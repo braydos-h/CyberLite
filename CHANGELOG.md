@@ -16,6 +16,10 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- CPU deployment measurement: `scripts/benchmark.py` now pins the model revision
+  and records load time and estimated fp32 storage; `scripts/api_benchmark.py`
+  measures the health, model-list, and chat endpoints in-process at three prompt
+  lengths with peak memory and explicit limitations.
 - Benchmark access records: `benchmarks/seceval/SOURCE.md` pins the upstream
   revision, licence, hashes, protocol, and no-redistribution rule;
   `benchmarks/cyberseceval/SOURCE.md` records the licence-gated access blocker
