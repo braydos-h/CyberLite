@@ -66,6 +66,14 @@ rag-index:
 rag-ablation:
 	python scripts/rag_ablation.py --dataset data/evaluation/cyberlite_eval_logs_ir_v1.jsonl --index data/processed/retrieval-index --limit 10 --max-new-tokens 128 --out results/e4-rag
 
+distill-teacher:
+	python scripts/generate_distillation_data.py \
+		--llamacpp-model /home/bh/models/Qwen3.5-4B-Q4_K_M.gguf \
+		--llamacpp-bin /tmp/opencode/llama.cpp/llama-b12921 \
+		--prompts data/seed/distill_prompts_v2.jsonl \
+		--output data/processed/distill_raw.jsonl \
+		--max-new-tokens 256 --temperature 0.4
+
 compare:
 	python scripts/compare_predictions.py \
 		--baseline results/baseline/e0-heldout-factual/predictions.jsonl \

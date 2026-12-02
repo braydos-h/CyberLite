@@ -26,6 +26,11 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- A llama.cpp teacher backend: `cyberlite/inference/llamacpp.py` starts a
+  loopback `llama-server`, waits for health, and exposes `complete`/`chat`
+  through the same settings as the HF engine. `scripts/generate_distillation_data.py`
+  accepts `--llamacpp-model`/`--llamacpp-bin` so a licensed local GGUF teacher can
+  produce distillation data without a paid API.
 - Paired analysis: `cyberlite/evaluation/stats.py` implements McNemar's exact
   test, paired percentile bootstrap intervals, Holm-Bonferroni correction, risk
   difference, and odds ratios. `scripts/compare_predictions.py` matches example
