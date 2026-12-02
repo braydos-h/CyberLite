@@ -16,6 +16,11 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- A local protocol freeze: dataset manifest and split hashes, held-out suite
+  hashes, model revision, prompt-template hashes, decoding settings, primary
+  benchmark revision, and the CPU/fp32/subset deviations are recorded in
+  `docs/preregistration.md`. The document explicitly separates this GitHub
+  timestamp from external pre-registration, which remains missing.
 - CPU deployment measurement: `scripts/benchmark.py` now pins the model revision
   and records load time and estimated fp32 storage; `scripts/api_benchmark.py`
   measures the health, model-list, and chat endpoints in-process at three prompt

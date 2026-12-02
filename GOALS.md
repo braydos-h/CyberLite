@@ -189,8 +189,20 @@ The compute request that unblocks the training matrix is in
 [docs/gpu-bringup.md](docs/gpu-bringup.md).
 
 - [x] Paper scaffold, model card, dataset card, and reproducibility docs exist with explicit placeholders.
-- [ ] Hypotheses and the analysis plan are pre-registered.
-- [ ] Dataset and evaluation versions are frozen for the paper.
+- [x] Hypotheses and the analysis plan are frozen locally before the first adapter run.
+
+  The freeze record, dataset/evaluation hashes, model revision, prompt hashes,
+  decoding settings, and deviations are in
+  [`docs/preregistration.md`](docs/preregistration.md#freezing-and-deviations).
+  This is a GitHub timestamped local commitment, not an external registration.
+- [ ] Hypotheses and the analysis plan are externally pre-registered.
+
+  No OSF/Zenodo/arXiv identifier exists. The research gate therefore remains
+  closed and trained adapters are labelled exploratory.
+- [x] Dataset and evaluation versions are frozen for the paper locally.
+
+  The balanced synthesis manifest, split hashes, and three held-out suite hashes
+  are recorded in the pre-registration freeze table. Raw splits remain local.
 - [ ] Every paper placeholder is replaced with a reviewed measurement.
 - [ ] A reproducibility archive (manifests, configs, hardware metadata) is released.
 - [ ] Independent review and responsible-disclosure checks are complete.
