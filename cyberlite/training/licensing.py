@@ -55,6 +55,7 @@ class LicenseValidationResult:
     rejected: list[LicenseIssue] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     unresolved_licenses: dict[str, list[str]] = field(default_factory=dict)
+    unresolved_training_licenses: dict[str, list[str]] = field(default_factory=dict)
     allowed_licenses: list[str] = field(default_factory=list)
     allow_unresolved_licenses: list[str] = field(default_factory=list)
 
@@ -75,6 +76,10 @@ class LicenseValidationResult:
             "unresolved_licenses": {
                 license_id: sorted(questions)
                 for license_id, questions in sorted(self.unresolved_licenses.items())
+            },
+            "unresolved_training_licenses": {
+                license_id: sorted(questions)
+                for license_id, questions in sorted(self.unresolved_training_licenses.items())
             },
             "rejected_examples": [issue.to_dict() for issue in self.rejected[:issue_limit]],
             "rejected_truncated": max(0, len(self.rejected) - issue_limit),
@@ -135,6 +140,7 @@ def validate_training_licenses(
     )
 
     seen_unresolved: dict[str, set[str]] = {}
+    seen_training_unresolved: dict[str, set[str]] = {}
     for record in records:
         result.checked_records += 1
         record_id = str(getattr(record, "id", "") or "<missing-id>")
@@ -172,11 +178,14 @@ def validate_training_licenses(
                 unresolved = list(guidance.get("unresolved") or [])
                 if unresolved:
                     seen_unresolved[license_id] = set(unresolved)
+                training_unresolved = list(guidance.get("training_unresolved") or [])
+                if training_unresolved:
+                    seen_training_unresolved[license_id] = set(training_unresolved)
                     if require_resolved_licenses and license_id not in acknowledged:
                         rejection = (
-                            "unresolved_license",
-                            "license has unresolved questions; acknowledge it explicitly "
-                            "with data.allow_unresolved_licenses after review",
+                            "unresolved_training_license",
+                            "license has unresolved training-use questions; acknowledge it "
+                            "explicitly with data.allow_unresolved_licenses after review",
                         )
 
         result.license_counts[license_id or "<missing>"] = (
@@ -199,6 +208,9 @@ def validate_training_licenses(
     result.unresolved_licenses = {
         license_id: sorted(questions) for license_id, questions in seen_unresolved.items()
     }
+    result.unresolved_training_licenses = {
+        license_id: sorted(questions) for license_id, questions in seen_training_unresolved.items()
+    }
     if profile == "smoke":
         result.warnings.append(
             "smoke profile: unresolved licensing questions are reported but do not block "
@@ -214,6 +226,7 @@ class LicensePolicyReconciliation:
     ingestion_only: list[str]
     training_only: list[str]
     unresolved_in_training: dict[str, list[str]]
+    redistribution_questions: dict[str, list[str]]
     unknown_in_training: list[str]
 
     def to_dict(self) -> dict[str, Any]:
@@ -225,6 +238,10 @@ class LicensePolicyReconciliation:
             "unresolved_in_training": {
                 license_id: sorted(questions)
                 for license_id, questions in sorted(self.unresolved_in_training.items())
+            },
+            "redistribution_questions": {
+                license_id: sorted(questions)
+                for license_id, questions in sorted(self.redistribution_questions.items())
             },
             "unknown_in_training": self.unknown_in_training,
         }
@@ -243,18 +260,23 @@ def reconcile_license_policies(
     ingestion = {normalize_license(item) for item in ingestion_licenses if str(item).strip()}
     training = {normalize_license(item) for item in training_licenses if str(item).strip()}
     unresolved: dict[str, list[str]] = {}
+    redistribution: dict[str, list[str]] = {}
     unknown: list[str] = []
     for license_id in sorted(training):
         guidance = _guidance(license_id)
         if guidance is DEFAULT_GUIDANCE:
             unknown.append(license_id)
-        elif guidance.get("unresolved"):
-            unresolved[license_id] = list(guidance["unresolved"])
+        else:
+            if guidance.get("training_unresolved"):
+                unresolved[license_id] = list(guidance["training_unresolved"])
+            if guidance.get("unresolved"):
+                redistribution[license_id] = list(guidance["unresolved"])
     return LicensePolicyReconciliation(
         ingestion_licenses=sorted(ingestion),
         training_licenses=sorted(training),
         ingestion_only=sorted(ingestion - training),
         training_only=sorted(training - ingestion),
         unresolved_in_training=unresolved,
+        redistribution_questions=redistribution,
         unknown_in_training=unknown,
     )

@@ -33,7 +33,7 @@ the harness must meet the data where it is.
 
 ## D-004 — Distinguish local training use from redistribution
 
-**Date:** 2026-12-02 (proposed; implementation in C1)
+**Date:** 2026-12-02 (implemented in `agent/exploratory-training-gate`)
 **Decision:** The licence gate should decide two separate questions: (a) is
 local research training permitted, and (b) may derived text or weights be
 redistributed? A "no" on (b) does not automatically mean "no" on (a).
@@ -44,7 +44,7 @@ the release gate stays fail-closed. No legal advice is claimed.
 
 ## D-005 — Exploratory runs are labelled, never promoted
 
-**Date:** 2026-12-02 (proposed; implementation in C5)
+**Date:** 2026-12-02 (implemented in `agent/exploratory-training-gate`)
 **Decision:** Add an explicit acknowledgement for local exploratory training
 when human review or external pre-registration is unavailable. Such runs record
 `research_claim=false` and are reported separately from research-ready results.

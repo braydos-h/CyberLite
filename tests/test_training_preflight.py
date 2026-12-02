@@ -135,6 +135,23 @@ def test_preflight_cli_fails_on_missing_dataset(
     assert any(blocker["code"] == "dataset_file_missing" for blocker in payload["blockers"])
 
 
+def test_quantized_training_on_cpu_fails_software_preflight(
+    dataset_builder, tmp_path: Path
+) -> None:
+    built = dataset_builder(name="preflight-qlora-cpu")
+    config_path = _write_config(tmp_path / "qlora.yaml", built)
+    text = config_path.read_text(encoding="utf-8").replace(
+        "training:\n",
+        "quantization:\n  load_in_4bit: true\n  bnb_4bit_compute_dtype: bfloat16\n\ntraining:\n",
+    )
+    config_path.write_text(text, encoding="utf-8")
+    config = load_config(config_path)
+    report = run_preflight(config, config_path=config_path)
+    assert not report.software_ready
+    assert any(blocker.code == "quantized_training_requires_cuda" for blocker in report.blockers)
+    assert report.checks["hardware"]["compatibility"]["effective_training_dtype"] == "float32"
+
+
 def test_preregistration_is_not_marked_complete(repo_root: Path) -> None:
     status = preregistration_status(repo_root / "docs" / "preregistration.md")
     assert status["status"] == "draft"

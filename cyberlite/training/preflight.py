@@ -176,21 +176,37 @@ def _license_blockers(
                 details=result.to_dict(),
             )
         )
-    if result.unresolved_licenses:
-        message = "licenses with unresolved questions remain: " + ", ".join(
-            sorted(result.unresolved_licenses)
+    blocked_training = {
+        issue.license for issue in result.rejected if issue.reason == "unresolved_training_license"
+    }
+    if blocked_training:
+        message = "licenses with unresolved training-use questions remain: " + ", ".join(
+            sorted(blocked_training)
         )
         if require_resolved:
             report.blockers.append(
                 PreflightBlocker(
-                    code="unresolved_license",
+                    code="unresolved_training_license",
                     severity="research",
                     message=message,
-                    details={"unresolved": result.unresolved_licenses},
+                    details={"unresolved_training": sorted(blocked_training)},
                 )
             )
         else:
             report.warnings.append(message)
+    acknowledged_training = set(result.unresolved_training_licenses) - blocked_training
+    if acknowledged_training:
+        report.warnings.append(
+            "training-use questions acknowledged for local-only research: "
+            + ", ".join(sorted(acknowledged_training))
+            + "; these are not redistribution approvals"
+        )
+    if result.unresolved_licenses:
+        report.warnings.append(
+            "redistribution questions remain for: "
+            + ", ".join(sorted(result.unresolved_licenses))
+            + "; do not redistribute derived text or weights without a review"
+        )
 
 
 def run_preflight(
@@ -425,9 +441,28 @@ def run_preflight(
             "status": "pass",
             "device": plan.device,
             "quantization_bits": plan.quantization_bits,
+            "effective_training_dtype": ("float32" if plan.device == "cpu" else config.model.dtype),
             "warnings": plan.warnings,
             "fit_by_vram": plan.fit_by_vram,
         }
+        if config.quantization.enabled and plan.device != "cuda":
+            compatibility["status"] = "fail"
+            report.blockers.append(
+                PreflightBlocker(
+                    code="quantized_training_requires_cuda",
+                    severity="software",
+                    message=(
+                        "this pipeline's bitsandbytes 4/8-bit training path requires CUDA; "
+                        "the selected device cannot start the run. Use a non-quantized CPU "
+                        "LoRA config or a documented local 4-bit alternative."
+                    ),
+                )
+            )
+        if plan.device == "cpu" and config.model.dtype in {"bfloat16", "float16"}:
+            report.warnings.append(
+                f"requested model.dtype={config.model.dtype} but CPU training uses float32; "
+                "do not describe this run as a reduced-precision run"
+            )
         if plan.warnings:
             compatibility["status"] = "warn"
             report.warnings.extend(plan.warnings)

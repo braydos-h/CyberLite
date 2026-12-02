@@ -16,16 +16,35 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- A runtime research gate and explicit `run.mode: exploratory-local` path: the
+  normal `research` mode now refuses to start without human review and external
+  pre-registration, while an exploratory run must present a version-bound,
+  fingerprint-bound acknowledgement and records `research_claim: false`. The
+  gate writes `run_mode.json` and carries the same flag into run metadata.
+- A documented licensing decision record
+  (`docs/execution/LICENSING_DECISIONS.md`) that separates local training use
+  from redistribution. The training gate now blocks on `training_unresolved`
+  questions and reports redistribution questions as warnings with an explicit
+  no-release constraint. Linux man-pages notices are acknowledged only for
+  local, non-released research.
 - The evaluation harness now reads the frozen `cyberlite_eval_*` held-out schema
   directly (object choices with `answer_choices`, and generation items with
   `logs`/`evidence`/`code` context) instead of requiring a rewrite of hash-frozen
   evaluation files. Tests cover choice-ID mapping, multi-answer sets, context
   rendering, and all three committed suites.
-
 - Persistent execution records under `docs/execution/` (master plan, task
   ledger, live state, experiment matrix, blockers, decisions, and PR ledger) so
   autonomous work can resume across sessions without losing verified state or
   re-reporting unexecuted plans as results.
+
+### Fixed
+
+- CPU preflight now fails closed for bitsandbytes 4/8-bit training (which
+  requires CUDA) instead of reporting software readiness for a run that cannot
+  start, and records the effective fp32 training dtype on CPU.
+- `scripts/sample_reviews.py --seed` now actually controls the sample order
+  instead of being silently ignored.
+- `scripts/evaluate.py --list-benchmarks` works without a `--dataset` argument.
 
 ### Removed
 

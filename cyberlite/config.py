@@ -42,6 +42,21 @@ class RunConfig(StrictModel):
     output_dir: str = "runs/cyberlite-lora"
     tags: list[str] = Field(default_factory=list)
     notes: str = ""
+    # "research" enforces the human-review and external-preregistration gates at
+    # runtime. "exploratory-local" is an explicitly labelled, non-releasable
+    # local run; it records research_claim=false and never clears the research
+    # readiness state used for publication.
+    mode: Literal["research", "exploratory-local"] = "research"
+    acknowledgement_file: str | None = None
+
+    @model_validator(mode="after")
+    def _exploratory_acknowledgement(self) -> RunConfig:
+        if self.mode == "exploratory-local" and not self.acknowledgement_file:
+            raise ValueError(
+                "run.mode=exploratory-local requires run.acknowledgement_file; "
+                "the acknowledgement must state the scope and that research claims are excluded"
+            )
+        return self
 
 
 class ModelConfig(StrictModel):

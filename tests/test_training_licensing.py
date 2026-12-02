@@ -112,37 +112,50 @@ def test_evaluation_id_match_is_rejected() -> None:
     assert result.rejected[0].reason == "evaluation_only"
 
 
-def test_unresolved_license_requires_explicit_acknowledgement() -> None:
+def test_redistribution_questions_do_not_block_local_training() -> None:
     records = [_record("a", "MITRE-ATTACK")]
-    blocked = _validate(records)
-    assert not blocked.ok
-    assert blocked.rejected[0].reason == "unresolved_license"
-    assert "MITRE-ATTACK" in blocked.unresolved_licenses
+    result = _validate(records)
+    assert result.ok
+    assert "MITRE-ATTACK" in result.unresolved_licenses
+    assert result.unresolved_training_licenses == {}
 
-    acknowledged = _validate(records, allow_unresolved_licenses=["MITRE-ATTACK"])
+
+def test_training_use_question_requires_explicit_acknowledgement() -> None:
+    records = [_record("a", "Linux-man-pages-1-para")]
+    blocked = _validate(records, allowed_licenses=["Linux-man-pages-1-para"])
+    assert not blocked.ok
+    assert blocked.rejected[0].reason == "unresolved_training_license"
+    assert "Linux-man-pages-1-para" in blocked.unresolved_training_licenses
+
+    acknowledged = _validate(
+        records,
+        allowed_licenses=["Linux-man-pages-1-para"],
+        allow_unresolved_licenses=["Linux-man-pages-1-para"],
+    )
     assert acknowledged.ok
-    assert acknowledged.unresolved_licenses
+    assert acknowledged.unresolved_training_licenses
 
 
 def test_smoke_profile_reports_but_does_not_block_unresolved() -> None:
     result = _validate(
-        [_record("a", "Synthetic")],
+        [_record("a", "Linux-man-pages-1-para")],
         profile="smoke",
         require_resolved_licenses=False,
-        allowed_licenses=["Synthetic"],
+        allowed_licenses=["Linux-man-pages-1-para"],
     )
     assert result.ok
-    assert result.unresolved_licenses
+    assert result.unresolved_training_licenses
 
 
-def test_reconciliation_does_not_auto_approve() -> None:
+def test_reconciliation_separates_training_from_redistribution() -> None:
     reconciliation = reconcile_license_policies(
-        ingestion_licenses=["Public-Domain", "MITRE-ATTACK"],
-        training_licenses=["Public-Domain", "MITRE-ATTACK"],
+        ingestion_licenses=["Public-Domain", "MITRE-ATTACK", "Linux-man-pages-1-para"],
+        training_licenses=["Public-Domain", "MITRE-ATTACK", "Linux-man-pages-1-para"],
     )
     assert reconciliation.ingestion_only == []
     assert reconciliation.training_only == []
-    assert "MITRE-ATTACK" in reconciliation.unresolved_in_training
+    assert "MITRE-ATTACK" in reconciliation.redistribution_questions
+    assert "Linux-man-pages-1-para" in reconciliation.unresolved_in_training
 
 
 def _write_records(path: Path, license_id: str, prefix: str) -> None:

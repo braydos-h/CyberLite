@@ -36,6 +36,7 @@ from cyberlite.hardware import (
 )
 from cyberlite.logging_utils import configure_logging, get_logger, log_event
 from cyberlite.training.dataset import DataCollatorForCausalLM, build_datasets
+from cyberlite.training.gate import ensure_training_mode
 from cyberlite.training.licensing import (
     LicenseValidationError,
     validate_training_licenses,
@@ -79,19 +80,21 @@ class TrainingPlan:
         }
 
 
-def _quantization_bits(config: ExperimentConfig) -> int:
+def _quantization_bits(config: ExperimentConfig, device: str) -> int:
     if config.quantization.load_in_4bit:
         return 4
     if config.quantization.load_in_8bit:
         return 8
-    # Planning estimate: fp32 CPU runs need twice the memory of a bf16 run.
+    # CPU training uses fp32 in this pipeline, regardless of the requested dtype.
+    if device == "cpu":
+        return 32
     return 32 if config.model.dtype == "float32" else 16
 
 
 def build_plan(config: ExperimentConfig, hardware: HardwareInfo) -> TrainingPlan:
     device = resolve_device(config, hardware)
     parameters_b = parse_parameters_b(config.model.id, config.model.parameters_b)
-    bits = _quantization_bits(config)
+    bits = _quantization_bits(config, device)
     training_memory = estimate_training_memory_gb(
         parameters_b,
         bits=bits,
@@ -563,6 +566,16 @@ def run_training(
     else:
         dump_effective_config(config, output_dir / "config.effective.yaml")
 
+    from cyberlite.training.preflight import preregistration_status
+
+    run_mode = ensure_training_mode(
+        config,
+        manifest=integrity_report.manifest,
+        preregistration=preregistration_status(),
+        license_payload=license_payload,
+        output_dir=output_dir,
+    )
+
     from transformers import Trainer, set_seed
 
     set_seed(config.run.seed)
@@ -661,6 +674,8 @@ def run_training(
         "config_sha256": config.sha256(),
         "config_fingerprint": config.training_fingerprint(),
         "config_source": getattr(config, "_source_path", None),
+        "run_mode": run_mode,
+        "research_claim": bool(run_mode.get("research_claim")),
         "model": model_stats,
         "model_revision": revision_info,
         "dataset": dataset_stats,
@@ -730,6 +745,8 @@ def run_training(
         "model_revision": revision_info,
         "dataset_version": integrity_report.dataset_version,
         "plan": plan.to_dict(),
+        "run_mode": run_mode,
+        "research_claim": bool(run_mode.get("research_claim")),
     }
     log_event(logger, "run_finished", output_dir=str(output_dir))
     return summary

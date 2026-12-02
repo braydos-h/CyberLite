@@ -97,6 +97,9 @@ LICENSE_GUIDANCE: dict[str, dict[str, Any]] = {
         "unresolved": [
             "Training use is not explicitly addressed; no derived text is redistributed."
         ],
+        "training_unresolved": [
+            "Training use is not explicitly addressed; a local-only decision is recorded in docs/execution/LICENSING_DECISIONS.md."
+        ],
     },
     "Linux-man-pages-1-para": {
         "permitted_uses": ["training", "research"],
@@ -104,6 +107,9 @@ LICENSE_GUIDANCE: dict[str, dict[str, Any]] = {
         "redistribution": "One-paragraph permission notice; preserve it with copies.",
         "restrictions": "Preserve the notice.",
         "unresolved": ["Training use is not explicitly addressed."],
+        "training_unresolved": [
+            "Training use is not explicitly addressed; a local-only decision is recorded in docs/execution/LICENSING_DECISIONS.md."
+        ],
     },
     "Mixed-SPDX": {
         "permitted_uses": ["training", "research"],
@@ -111,13 +117,17 @@ LICENSE_GUIDANCE: dict[str, dict[str, Any]] = {
         "redistribution": "Per-document SPDX licenses; see each record's license field.",
         "restrictions": "Do not assume a single license for the collection.",
         "unresolved": ["Documents without an explicit SPDX line are quarantined."],
+        "training_unresolved": [
+            "Per-document training permission must be established from the SPDX line."
+        ],
     },
     "Synthetic": {
         "permitted_uses": ["training", "research", "redistribution"],
         "attribution_required": False,
         "redistribution": "Project-authored content; repository code is Apache-2.0.",
         "restrictions": "AI-assisted drafts are not manually reviewed unless the record says so.",
-        "unresolved": ["No human quality review has been completed."],
+        "unresolved": [],
+        "review_required": True,
     },
     "CC-BY-4.0": {
         "permitted_uses": ["training", "research", "redistribution"],

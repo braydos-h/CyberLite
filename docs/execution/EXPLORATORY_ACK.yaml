@@ -1,0 +1,21 @@
+schema_version: 1
+# This is an autonomous-agent acknowledgement, not a human signature and not a
+# legal opinion. It authorizes a local, non-released exploratory run only.
+scope: local-only
+signer: CyberLite autonomous agent (not a human reviewer)
+signed_at: "2026-12-02"
+dataset_version: cyberlite-syn-2.0.0-c7a2b7f426ce-rev1-balanced-f13f867d
+config_fingerprint: fcaf906b990813d0023cd6e4ef4e2f02370a67a5c45e59cbc2aa5a4f41bb3c36
+acknowledged_blockers:
+  - manual_review_pending
+  - preregistration_not_external
+research_claim: false
+rationale: >-
+  The balanced synthesis corpus has no unresolved training-use licence question
+  after the documented local-only acknowledgement of Linux man-pages terms.
+  Human quality/safety review and external pre-registration are still missing,
+  so this run is exploratory: it may produce local engineering evidence about
+  CPU LoRA feasibility and held-out performance, but it must not be described
+  as research-ready, released as an adapter, or cited as a peer-reviewable
+  result. The acknowledgement is bound to the dataset version and experiment
+  fingerprint above; changing either invalidates it.

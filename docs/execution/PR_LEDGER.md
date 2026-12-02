@@ -7,4 +7,5 @@ merged until the merge commit is verified on `main`.
 | # | Branch | Task IDs | PR | Merge commit | Checks | Outcome |
 |---|---|---|---|---|---|---|
 | 17 | `agent/execution-plan` | A1–A4 | https://github.com/braydos-h/CyberLite/pull/17 | `c106980` | Python 3.11/3.12 pass | Persistent execution records merged |
-| 18 | `agent/eval-heldout-adapter` | B1 | pending | — | pending | Held-out schema adapter and tests |
+| 18 | `agent/eval-heldout-adapter` | B1 | https://github.com/braydos-h/CyberLite/pull/18 | `737d215` | Python 3.11/3.12 pass | Held-out schema adapter merged |
+| 19 | `agent/exploratory-training-gate` | C1, C5 | pending | — | pending | Licensing split, runtime gate, exploratory mode, CPU preflight fixes |
