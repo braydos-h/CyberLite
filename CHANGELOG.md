@@ -26,6 +26,10 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Paired analysis: `cyberlite/evaluation/stats.py` implements McNemar's exact
+  test, paired percentile bootstrap intervals, Holm-Bonferroni correction, risk
+  difference, and odds ratios. `scripts/compare_predictions.py` matches example
+  IDs, refuses mismatched sets, and writes a JSON/Markdown comparison.
 - GGUF export now merges a PEFT adapter into the base checkpoint first and can
   use a prebuilt llama.cpp binary directory (`--llama-cpp-bin`) instead of
   requiring an in-tree build. Adds `--merge-adapter` and `--revision` to the
