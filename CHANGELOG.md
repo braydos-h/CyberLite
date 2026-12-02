@@ -26,6 +26,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Release records finalized: PR ledger, live state, and the final report now point
+  to tag `v0.1.0-research-preview` and its archive/PDF assets.
 - A reproducible `v0.1.0-research-preview` release: release notes, a local
   permitted-artifact archive with a SHA-256 manifest, an execution final report,
   and the completed paper. The archive excludes weights, raw data, SecEval

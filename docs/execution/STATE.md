@@ -7,11 +7,11 @@ Last updated: 2026-12-02 (initial autonomous execution session)
 | Item | Value |
 |---|---|
 | Default branch | `main` at `e1bd9ca` (merge of PR #16, dataset expansion) |
-| Working branch | `agent/e3-distill-pilot` |
+| Working branch | `agent/finalize-records` |
 | Upstream | `https://github.com/braydos-h/CyberLite` |
 | Repository permission | ADMIN, default branch unprotected, no rulesets |
 | Open PRs / issues | none at session start |
-| Progress block | 27/47 milestones (57%) after the E1 result |
+| Progress block | 29/47 milestones (62%) |
 | Tests | 256 passed, 1 deselected (`not integration`) |
 | Lint/format/mypy/repo validation | pass at session start |
 | Research preflight | **blocked**: unresolved licences, human review pending, external pre-registration absent |
@@ -63,6 +63,13 @@ Full SecEval exact-set accuracy: E0 instruct **0.3465** (95% CI 0.3273–0.3650)
 to E1 LoRA **0.4528** (95% CI 0.4317–0.4739), +10.63 pp, paired CI
 8.94–12.37, McNemar p < 1e-30. E1 is exploratory (fp32 CPU, bounded subset,
 `research_claim=false`) and its adapter is not released.
+
+## Release
+
+- Tag `v0.1.0-research-preview` at `bee69db`.
+- GitHub release: https://github.com/braydos-h/CyberLite/releases/tag/v0.1.0-research-preview
+- Assets: reproducibility archive, SHA-256 manifest, CI-built paper PDF.
+- Final report: `docs/execution/FINAL_REPORT.md`.
 
 ## Resume notes
 
