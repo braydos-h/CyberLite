@@ -58,7 +58,8 @@ been established. Outcome-level progress is tracked in
 
 - [ ] Offline teacher-generated corpus with review and license analysis
 - [ ] Distilled student vs supervised student at matched compute
-- [ ] RAG ablations: top-k, citation requirement, evidence ordering
+- [x] RAG ablations: top-k, citation requirement, evidence ordering (executed
+      on 8 items; negative at this scale)
 - [ ] Grounding-proxy and human-review study for factual claims
 
 ## Phase 4 — Quantization and CPU deployment

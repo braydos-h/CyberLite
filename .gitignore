@@ -51,6 +51,8 @@ benchmarks/*/*.json
 benchmarks/*/*.jsonl
 
 # Experiment outputs
+# Local release archives (permitted artifacts only; not committed)
+dist/
 results/**/*.json
 results/**/*.jsonl
 results/**/*.csv

@@ -26,6 +26,10 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- A reproducible `v0.1.0-research-preview` release: release notes, a local
+  permitted-artifact archive with a SHA-256 manifest, an execution final report,
+  and the completed paper. The archive excludes weights, raw data, SecEval
+  items, and caches.
 - E3 offline-distillation pilot: a local Qwen3.5-4B Q4_K_M teacher generated
   40 defensive briefings through llama.cpp, the corpus was filtered for
   reasoning traces and provenance, and a 24/2/0 student split was trained for
