@@ -83,7 +83,9 @@ The untrained base model scores **0.3465** SecEval exact-set accuracy (95% CI
 (95% CI 0.4317–0.4739), a paired gain of **+10.63 points** (95% CI 8.94–12.37;
 McNemar p < 1e-30). This is an exploratory CPU/fp32/subset run, not a
 research-ready result. Full detail and limitations:
-[`results/e1-lora/`](results/e1-lora/README.md).
+[`results/e1-lora/`](results/e1-lora/README.md). A 24-example E3 distillation
+pilot reaches **0.3859** (+3.94 points over E0) but is **6.69 points worse than
+E1**; the matched-compute non-inferiority hypothesis fails at that scale.
 
 ## Evaluation data
 

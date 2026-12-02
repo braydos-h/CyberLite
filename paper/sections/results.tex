@@ -98,6 +98,15 @@ CUDA result is claimed. Held-out generation suites are scored on a fixed 20-item
 prefix for the first pass and are reported with their subset size, not
 presented as full-suite results.
 
+The E3 distillation pilot used a local Qwen3.5-4B Q4\_K\_M teacher to generate
+40 defensive briefings; 26 survived reasoning-block cleanup and 24/2/0 were used
+to train a 0.8B student for 12 steps. Full SecEval accuracy is **0.3859**
+(95\% CI 0.3653--0.4065), which is **+3.9 points over E0** but **−6.7 points
+versus E1** (paired CI −8.3 to −5.0; McNemar $p<10^{-10}$). The
+matched-compute non-inferiority hypothesis (H4) therefore fails at this pilot
+scale. This is a negative result about a 24-example corpus, not evidence that
+distillation cannot work with a larger, better-filtered teacher corpus.
+
 \begin{table}[t]
 \centering
 \small
@@ -109,8 +118,8 @@ measurements; dashes mean not measured under this condition.}
 \toprule
 Metric & Base & E1 LoRA & QLoRA & Distilled & +RAG \\
 \midrule
-SecEval accuracy & 0.346 & 0.453 & \pending{} & \pending{} & \pending{} \\
-SecEval 95\% CI & [0.327, 0.365] & [0.432, 0.474] & \pending{} & \pending{} & \pending{} \\
+SecEval accuracy & 0.346 & 0.453 & \pending{} & 0.386 & \pending{} \\
+SecEval 95\% CI & [0.327, 0.365] & [0.432, 0.474] & \pending{} & [0.365, 0.407] & \pending{} \\
 Held-out factual token F1 (20) & \pending{} & 0.314 & \pending{} & \pending{} & \pending{} \\
 Held-out vulnerability token F1 (19) & \pending{} & 0.301 & \pending{} & \pending{} & \pending{} \\
 Held-out logs/IR token F1 (20) & \pending{} & 0.342 & \pending{} & \pending{} & \pending{} \\
