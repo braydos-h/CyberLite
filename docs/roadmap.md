@@ -47,8 +47,9 @@ been established. Outcome-level progress is tracked in
 
 ## Phase 2 — Core post-training comparison
 
-- [ ] Base/instruct reference evaluation
-- [ ] LoRA (bf16) and QLoRA (4-bit) at matched data and steps
+- [x] Base/instruct reference evaluation (full SecEval E0 and exploratory E1 LoRA, with paired CI)
+- [ ] LoRA (bf16) and QLoRA (4-bit) at matched data and steps (a bounded
+      exploratory fp32 CPU LoRA run exists; the bf16 and QLoRA conditions do not)
 - [ ] Rank/sequence-length ablations at 4, 8, 12, and 16 GB targets
 - [ ] Peak VRAM, duration, throughput, and cost with explicit assumptions
 - [ ] Catastrophic-forgetting and general-retention evaluation

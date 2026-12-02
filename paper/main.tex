@@ -59,10 +59,15 @@ evaluation stack that includes fill-in-the-middle secure-code completion as an
 evaluation task rather than a shipped autocomplete product. This manuscript is a living
 research scaffold: it specifies hypotheses, data methodology, training
 protocols, evaluation metrics, and ablation plans, and it reports verified
-engineering facts about the implementation. \textbf{It does not report
-benchmark results.} All performance tables are explicitly marked as pending.
-The contribution at this stage is a reproducible, safety-conscious pipeline and
-a falsifiable experimental design, not a claim of state-of-the-art capability.
+engineering facts about the implementation. It also reports one executed,
+explicitly exploratory E1 LoRA measurement on SecEval (+10.6 percentage points
+over the untrained instruct checkpoint), while QLoRA, distillation, retrieval,
+and quantisation conditions remain pending. \textbf{The E1 run is not
+research-ready}: it is fp32 CPU on a bounded subset, human review is incomplete,
+and the protocol is not externally pre-registered. The contribution at this
+stage is a reproducible, safety-conscious pipeline, a falsifiable experimental
+design, and an honest first measurement, not a claim of state-of-the-art
+capability.
 \end{abstract}
 
 \input{sections/introduction}

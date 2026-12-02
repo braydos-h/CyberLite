@@ -117,6 +117,11 @@ at 4–16 GB VRAM.
   preflight test suite.
 - [x] A CPU smoke run exercises the full training path end to end.
 - [ ] A bf16 LoRA reference checkpoint is trained at matched data and steps.
+
+  An exploratory **fp32 CPU** LoRA run was completed on a bounded subset (86
+  steps, 6,589 s, 7.19 GiB peak RSS, train loss 3.01→1.51). It is not the bf16
+  matched condition and is labelled `research_claim=false`; this checkbox stays
+  open until the bf16 run exists.
 - [ ] A 4-bit QLoRA checkpoint is trained at matched data and steps.
 - [ ] Peak VRAM, wall-clock time, and throughput are measured for the 4, 6, 8, 12, and 16 GB targets.
 - [ ] Catastrophic forgetting and general retention are measured against the base model.
@@ -146,10 +151,23 @@ probe is a regression signal, not a benchmark.
   `benchmarks/cyberseceval/SOURCE.md`, but the gated data was not obtained and
   no converter exists yet. This is an access blocker, not a measured zero.
 
-- [ ] Base/instruct reference numbers replace the placeholders in the benchmark table.
+- [x] Base/instruct reference numbers replace the placeholders in the benchmark table.
+
+  Full SecEval E0 **0.3465** (95% CI 0.3273–0.3650) and exploratory E1 LoRA
+  **0.4528** (95% CI 0.4317–0.4739, +10.63 pp, McNemar p < 1e-30) are in
+  [`results/`](results/e1-lora/README.md), with fixed 20-item held-out baselines
+  and paired comparisons in [`results/analysis/`](results/analysis/README.md).
 - [ ] LoRA, QLoRA, distilled, and +RAG comparisons are reported with confidence intervals.
+
+  LoRA vs base is reported with a paired CI and McNemar test. A small retrieval
+  pilot (n=8) is negative. QLoRA and distilled comparisons are still missing.
 - [ ] Grounded-QA token F1 and the grounding proxy are reported.
-- [ ] Every published result is promoted to results/ with raw predictions, configuration, and hardware metadata.
+- [x] Every published result is promoted to results/ with raw predictions, configuration, and hardware metadata.
+
+  The E0/E1 summaries, redistributable predictions, comparison JSON, and
+  hardware/configuration metadata are committed; SecEval predictions remain
+  local under its evaluation-only licence, with the aggregate and hashes
+  committed.
 
 ## G4 — Practical local deployment
 

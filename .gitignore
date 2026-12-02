@@ -64,6 +64,30 @@ results/**/*.csv
 !results/baseline/e0-instruct-smoke/summary.json
 !results/baseline/e0-instruct-smoke/predictions.jsonl
 !results/baseline/e0-instruct-seceval/summary.json
+# E0 held-out baselines and the E1 exploratory adapter. SecEval predictions stay
+# local under the evaluation-only licence; only its summary is committed.
+!results/baseline/e0-heldout-factual/summary.json
+!results/baseline/e0-heldout-factual/predictions.jsonl
+!results/baseline/e0-heldout-vulnerability/summary.json
+!results/baseline/e0-heldout-vulnerability/predictions.jsonl
+!results/baseline/e0-heldout-logs_ir/summary.json
+!results/baseline/e0-heldout-logs_ir/predictions.jsonl
+!results/e1-lora/README.md
+!results/e1-lora/probe/summary.json
+!results/e1-lora/probe/predictions.jsonl
+!results/e1-lora/factual/summary.json
+!results/e1-lora/factual/predictions.jsonl
+!results/e1-lora/vulnerability/summary.json
+!results/e1-lora/vulnerability/predictions.jsonl
+!results/e1-lora/logs_ir/summary.json
+!results/e1-lora/logs_ir/predictions.jsonl
+!results/e1-lora/seceval/summary.json
+!results/e1-lora/inference_benchmark.json
+!results/e1-lora/api_benchmark.json
+!results/e1-lora/rag/ablation_summary.json
+!results/e1-lora/rag/*/summary.json
+!results/analysis/*.json
+!results/analysis/*.md
 # GPU bring-up reports are small and are required by docs/gpu-bringup.md.
 !results/bringup/**/*.json
 !results/bringup/**/*.jsonl
