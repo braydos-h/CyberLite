@@ -106,6 +106,12 @@ matched-compute non-inferiority hypothesis (H4) therefore fails at this pilot
 scale. This is a negative result about a 24-example corpus, not evidence that
 distillation cannot work with a larger, better-filtered teacher corpus.
 
+On the 10 full grounded-QA items, the E1 closed-book token F1 is 0.448 with a
+lexical proxy of 0.464. Top-5 retrieval gives 0.441 / 0.467, and reverse evidence
+ordering gives 0.456 / 0.400, but citation coverage is only 20\% in every
+retrieval condition. H3's +5-point F1 and 95\% citation thresholds are not met;
+retrieval is neutral-to-slightly-negative at this scale.
+
 \begin{table}[t]
 \centering
 \small

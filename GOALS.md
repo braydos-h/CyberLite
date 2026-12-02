@@ -207,10 +207,11 @@ fine-tuning at matched compute, or a documented negative result.
 - [ ] The distilled student is compared with the supervised student at matched compute.
 - [x] RAG ablations cover top-k, citation requirement, and evidence ordering.
 
-  `results/e1-lora/rag/` reports closed-book, top-1/3/5, citation-removed, and
-  reverse-order conditions on 8 grounded items. The result is negative at this
-  scale (top-5 F1 0.296 vs 0.292 closed book; proxy worsens; citation coverage
-  37.5%). It is an executed negative ablation, not a positive grounding claim.
+  `results/e4-rag-grounded/` reports closed-book, top-1/3/5, citation-removed,
+  and reverse-order conditions on all 10 grounded-QA items. The result is
+  negative at this scale: closed-book F1 0.448 vs top-5 0.441; reverse order
+  0.456; citation coverage 20% everywhere. H3 is not met. It is an executed
+  negative ablation, not a positive grounding claim.
 - [ ] The grounding proxy and human review of factual claims are reported.
 
 ## G6 — Publication and release

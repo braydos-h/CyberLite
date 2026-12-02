@@ -26,6 +26,9 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Full 10-item grounded-QA retrieval ablation: closed-book token F1 0.448 vs
+  top-5 0.441, reverse order 0.456, citation coverage 20% in every retrieval
+  condition. H3's +5-point F1 and 95% citation thresholds are not met.
 - Full 55-item held-out E0/E1/E3 evaluation: all three generation suites improve
   for E1 with paired intervals excluding zero (factual +0.0471, vulnerability
   +0.0525, logs/IR +0.0719 token F1). E3 improves over E0 on all three (smaller

@@ -390,7 +390,7 @@ not be cited as measurements. See
 | Held-out vulnerability | generation token F1 (n=54) | 0.262 | 0.315 | — | 0.280 | — |
 | Held-out logs/IR | generation token F1 (n=55) | 0.257 | 0.329 | — | 0.279 | — |
 | Vulnerability classification | macro F1 / FPR | 0.333 / 1.0 (probe) | 0.333 / 1.0 (probe) | — | — | — |
-| Grounded QA | token F1 / grounding proxy | — | 0.292 / 0.871 (closed book) | — | — | 0.296 / 0.923 (top-5, n=8) |
+| Grounded QA | token F1 / grounding proxy (n=10) | 0.374 / 0.607 | 0.448 / 0.464 (closed book) | — | 0.377 / 0.614 | 0.441 / 0.467 (top-5) |
 | General retention | retention accuracy | — | — | — | — | — |
 | Inference | tokens/s, peak memory | 5.8–6.6 tok/s | 4.5–5.4 tok/s, 5.5 GiB RSS | — | — | — |
 | Training | peak VRAM, duration, cost | — | 0 GiB VRAM, 1 h 50 m, 7.19 GiB RSS | — | — | — |
