@@ -17,7 +17,7 @@
 [![CI](https://github.com/braydos-h/CyberLite/actions/workflows/ci.yml/badge.svg)](https://github.com/braydos-h/CyberLite/actions/workflows/ci.yml)
 [![Paper](https://github.com/braydos-h/CyberLite/actions/workflows/paper.yml/badge.svg)](https://github.com/braydos-h/CyberLite/actions/workflows/paper.yml)
 [![Model: Qwen3.5-0.8B](https://img.shields.io/badge/base-Qwen3.5--0.8B-purple.svg)](https://huggingface.co/Qwen/Qwen3.5-0.8B)
-[![Progress](https://img.shields.io/badge/progress-62%25-yellow.svg)](#goals-and-live-progress) <!-- progress-badge -->
+[![Progress](https://img.shields.io/badge/progress-64%25-yellow.svg)](#goals-and-live-progress) <!-- progress-badge -->
 
 > **Research preview.** CyberLite is an active research project, not a released
 > security product. There are **no trained checkpoints**. The only verified
@@ -71,11 +71,11 @@ changing a checkbox; CI runs `make progress-check` and fails on a stale block.
 |---|---|---:|
 | [G1 — Licensed, reproducible data foundation](GOALS.md#g1--licensed-reproducible-data-foundation) | `████████░░` 85% | 11/13 |
 | [G2 — Post-training on consumer hardware](GOALS.md#g2--post-training-on-consumer-hardware) | `█████░░░░░` 50% | 4/8 |
-| [G3 — Honest, reproducible evaluation](GOALS.md#g3--honest-reproducible-evaluation) | `██████░░░░` 62% | 5/8 |
+| [G3 — Honest, reproducible evaluation](GOALS.md#g3--honest-reproducible-evaluation) | `████████░░` 75% | 6/8 |
 | [G4 — Practical local deployment](GOALS.md#g4--practical-local-deployment) | `███████░░░` 67% | 4/6 |
 | [G5 — Distillation and retrieval](GOALS.md#g5--distillation-and-retrieval) | `████░░░░░░` 40% | 2/5 |
 | [G6 — Publication and release](GOALS.md#g6--publication-and-release) | `████░░░░░░` 43% | 3/7 |
-| **Overall** | `██████░░░░` 62% | 29/47 |
+| **Overall** | `██████░░░░` 64% | 30/47 |
 
 | Roadmap phase | Progress | Items |
 |---|---|---:|
@@ -386,9 +386,9 @@ not be cited as measurements. See
 |---|---|---:|---:|---:|---:|---:|
 | CyberSecEval subset | task accuracy | — | — | — | — | — |
 | SecEval (full local set, eval only) | MCQ accuracy (exact set) | 0.346 (95% CI 0.327–0.365; n=2,182) | **0.453** (95% CI 0.432–0.474; +10.6 pp) | — | 0.386 (95% CI 0.365–0.407; +3.9 pp vs base, −6.7 vs E1) | — |
-| Held-out factual | generation token F1 (n=20) | 0.283 | 0.314 | — | — | — |
-| Held-out vulnerability | generation token F1 (n=19) | 0.280 | 0.301 | — | — | — |
-| Held-out logs/IR | generation token F1 (n=20) | 0.269 | 0.342 | — | — | — |
+| Held-out factual | generation token F1 (n=35) | 0.273 | 0.320 | — | 0.301 | — |
+| Held-out vulnerability | generation token F1 (n=54) | 0.262 | 0.315 | — | 0.280 | — |
+| Held-out logs/IR | generation token F1 (n=55) | 0.257 | 0.329 | — | 0.279 | — |
 | Vulnerability classification | macro F1 / FPR | 0.333 / 1.0 (probe) | 0.333 / 1.0 (probe) | — | — | — |
 | Grounded QA | token F1 / grounding proxy | — | 0.292 / 0.871 (closed book) | — | — | 0.296 / 0.923 (top-5, n=8) |
 | General retention | retention accuracy | — | — | — | — | — |

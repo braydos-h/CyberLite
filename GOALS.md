@@ -161,7 +161,12 @@ probe is a regression signal, not a benchmark.
 
   LoRA vs base is reported with a paired CI and McNemar test. A small retrieval
   pilot (n=8) is negative. QLoRA and distilled comparisons are still missing.
-- [ ] Grounded-QA token F1 and the grounding proxy are reported.
+- [x] Grounded-QA token F1 and the grounding proxy are reported.
+
+  On the 10 grounded-QA held-out items, token F1 rises from **0.3738** (E0) to
+  **0.4482** (E1), and the lexical unsupported-token proxy falls from **0.6069**
+  to **0.4640** (23.5% relative). E3 is 0.3773 / 0.6144. The proxy is lexical,
+  not a factual judge; the RAG condition is reported separately.
 - [x] Every published result is promoted to results/ with raw predictions, configuration, and hardware metadata.
 
   The E0/E1 summaries, redistributable predictions, comparison JSON, and

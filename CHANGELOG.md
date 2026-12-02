@@ -26,6 +26,11 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Full 55-item held-out E0/E1/E3 evaluation: all three generation suites improve
+  for E1 with paired intervals excluding zero (factual +0.0471, vulnerability
+  +0.0525, logs/IR +0.0719 token F1). E3 improves over E0 on all three (smaller
+  gains) but is below E1. Grounded-QA token F1 rises 0.3738→0.4482 and the
+  lexical proxy falls 0.6069→0.4640.
 - Release records finalized: PR ledger, live state, and the final report now point
   to tag `v0.1.0-research-preview` and its archive/PDF assets.
 - A reproducible `v0.1.0-research-preview` release: release notes, a local

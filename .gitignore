@@ -100,6 +100,15 @@ results/**/*.csv
 !results/e3-distill/probe/summary.json
 !results/e3-distill/probe/predictions.jsonl
 !results/e3-distill/seceval/summary.json
+!results/e3-distill/factual/summary.json
+!results/e3-distill/factual/predictions.jsonl
+!results/e3-distill/vulnerability/summary.json
+!results/e3-distill/vulnerability/predictions.jsonl
+!results/e3-distill/logs_ir/summary.json
+!results/e3-distill/logs_ir/predictions.jsonl
+!results/e2-qlora-cpu/probe.json
+!results/e4-rag-grounded/ablation_summary.json
+!results/e4-rag-grounded/*/summary.json
 # GPU bring-up reports are small and are required by docs/gpu-bringup.md.
 !results/bringup/**/*.json
 !results/bringup/**/*.jsonl

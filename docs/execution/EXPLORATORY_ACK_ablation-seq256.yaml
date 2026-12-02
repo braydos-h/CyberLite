@@ -1,0 +1,13 @@
+schema_version: 1
+scope: local-only
+signer: CyberLite autonomous agent (not a human reviewer)
+signed_at: '2026-12-02'
+dataset_version: cyberlite-syn-2.0.0-c7a2b7f426ce-rev1-balanced-f13f867d
+config_fingerprint: f9303b97ff49364346765f2f031ecc11437cb351a11c3d9192f3138025b4600a
+acknowledged_blockers:
+- manual_review_pending
+- preregistration_not_external
+research_claim: false
+rationale: Exploratory CPU ablation from E1. Human review and external pre-registration
+  remain missing; the run may inform engineering trade-offs but must not be released
+  or cited as a research-ready result.

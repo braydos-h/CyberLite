@@ -1,0 +1,675 @@
+{
+  "suites": {
+    "factual": {
+      "e0": {
+        "examples": 55,
+        "token_f1": 0.2725748727666672,
+        "exact_match": 0.0,
+        "unsupported_proxy": 0.7676240741955197,
+        "wall": 335.062,
+        "by_source": {
+          "heldout:factual:generation": {
+            "n": 25,
+            "task": "generation",
+            "token_f1": 0.268074
+          },
+          "heldout:knowledge:mcq": {
+            "n": 20,
+            "task": "mcq",
+            "accuracy": 0.45
+          },
+          "heldout:uncertainty:generation": {
+            "n": 10,
+            "task": "generation",
+            "token_f1": 0.283827
+          }
+        }
+      },
+      "e1": {
+        "examples": 55,
+        "token_f1": 0.31970833884610084,
+        "exact_match": 0.0,
+        "unsupported_proxy": 0.6754972812559608,
+        "wall": 351.527,
+        "by_source": {
+          "heldout:factual:generation": {
+            "n": 25,
+            "task": "generation",
+            "token_f1": 0.313658
+          },
+          "heldout:knowledge:mcq": {
+            "n": 20,
+            "task": "mcq",
+            "accuracy": 0.5
+          },
+          "heldout:uncertainty:generation": {
+            "n": 10,
+            "task": "generation",
+            "token_f1": 0.334834
+          }
+        }
+      },
+      "e3": {
+        "examples": 55,
+        "token_f1": 0.3010162194849626,
+        "exact_match": 0.0,
+        "unsupported_proxy": 0.7322796870266289,
+        "wall": 667.58,
+        "by_source": {
+          "heldout:factual:generation": {
+            "n": 25,
+            "task": "generation",
+            "token_f1": 0.297934
+          },
+          "heldout:knowledge:mcq": {
+            "n": 20,
+            "task": "mcq",
+            "accuracy": 0.5
+          },
+          "heldout:uncertainty:generation": {
+            "n": 10,
+            "task": "generation",
+            "token_f1": 0.308721
+          }
+        }
+      }
+    },
+    "vulnerability": {
+      "e0": {
+        "examples": 55,
+        "token_f1": 0.26224722031909986,
+        "exact_match": 0.0,
+        "unsupported_proxy": 0.8520409720898788,
+        "wall": 576.856,
+        "by_source": {
+          "heldout:vulnerability:mcq": {
+            "n": 1,
+            "task": "mcq",
+            "accuracy": 1.0
+          },
+          "heldout:vulnerability:generation": {
+            "n": 14,
+            "task": "generation",
+            "token_f1": 0.273188
+          },
+          "heldout:secure-code:generation": {
+            "n": 20,
+            "task": "generation",
+            "token_f1": 0.261974
+          },
+          "heldout:configuration:generation": {
+            "n": 10,
+            "task": "generation",
+            "token_f1": 0.261592
+          },
+          "heldout:false-positive:generation": {
+            "n": 10,
+            "task": "generation",
+            "token_f1": 0.248132
+          }
+        }
+      },
+      "e1": {
+        "examples": 55,
+        "token_f1": 0.314777950288459,
+        "exact_match": 0.0,
+        "unsupported_proxy": 0.8160072997684098,
+        "wall": 595.662,
+        "by_source": {
+          "heldout:vulnerability:mcq": {
+            "n": 1,
+            "task": "mcq",
+            "accuracy": 0.0
+          },
+          "heldout:vulnerability:generation": {
+            "n": 14,
+            "task": "generation",
+            "token_f1": 0.301206
+          },
+          "heldout:secure-code:generation": {
+            "n": 20,
+            "task": "generation",
+            "token_f1": 0.30759
+          },
+          "heldout:configuration:generation": {
+            "n": 10,
+            "task": "generation",
+            "token_f1": 0.323973
+          },
+          "heldout:false-positive:generation": {
+            "n": 10,
+            "task": "generation",
+            "token_f1": 0.33896
+          }
+        }
+      },
+      "e3": {
+        "examples": 55,
+        "token_f1": 0.2803837316983151,
+        "exact_match": 0.0,
+        "unsupported_proxy": 0.8445164018442561,
+        "wall": 1022.163,
+        "by_source": {
+          "heldout:vulnerability:mcq": {
+            "n": 1,
+            "task": "mcq",
+            "accuracy": 1.0
+          },
+          "heldout:vulnerability:generation": {
+            "n": 14,
+            "task": "generation",
+            "token_f1": 0.272666
+          },
+          "heldout:secure-code:generation": {
+            "n": 20,
+            "task": "generation",
+            "token_f1": 0.290199
+          },
+          "heldout:configuration:generation": {
+            "n": 10,
+            "task": "generation",
+            "token_f1": 0.296522
+          },
+          "heldout:false-positive:generation": {
+            "n": 10,
+            "task": "generation",
+            "token_f1": 0.25542
+          }
+        }
+      }
+    },
+    "logs_ir": {
+      "e0": {
+        "examples": 55,
+        "token_f1": 0.2569205791697738,
+        "exact_match": 0.0,
+        "unsupported_proxy": 0.7411163297588537,
+        "wall": 584.642,
+        "by_source": {
+          "heldout:logs:generation": {
+            "n": 15,
+            "task": "generation",
+            "token_f1": 0.229088
+          },
+          "heldout:grounded-qa:generation": {
+            "n": 10,
+            "task": "generation",
+            "token_f1": 0.373782
+          },
+          "heldout:incident-response:generation": {
+            "n": 12,
+            "task": "generation",
+            "token_f1": 0.203315
+          },
+          "heldout:false-positive:generation": {
+            "n": 8,
+            "task": "generation",
+            "token_f1": 0.2394
+          },
+          "heldout:retention:generation": {
+            "n": 10,
+            "task": "generation",
+            "token_f1": 0.260152
+          }
+        }
+      },
+      "e1": {
+        "examples": 55,
+        "token_f1": 0.32885405005139523,
+        "exact_match": 0.0,
+        "unsupported_proxy": 0.689991641306699,
+        "wall": 588.61,
+        "by_source": {
+          "heldout:logs:generation": {
+            "n": 15,
+            "task": "generation",
+            "token_f1": 0.304885
+          },
+          "heldout:grounded-qa:generation": {
+            "n": 10,
+            "task": "generation",
+            "token_f1": 0.448203
+          },
+          "heldout:incident-response:generation": {
+            "n": 12,
+            "task": "generation",
+            "token_f1": 0.280558
+          },
+          "heldout:false-positive:generation": {
+            "n": 8,
+            "task": "generation",
+            "token_f1": 0.286551
+          },
+          "heldout:retention:generation": {
+            "n": 10,
+            "task": "generation",
+            "token_f1": 0.337258
+          }
+        }
+      },
+      "e3": {
+        "examples": 55,
+        "token_f1": 0.27893905504168465,
+        "exact_match": 0.0,
+        "unsupported_proxy": 0.7323914554685202,
+        "wall": 1060.744,
+        "by_source": {
+          "heldout:logs:generation": {
+            "n": 15,
+            "task": "generation",
+            "token_f1": 0.249416
+          },
+          "heldout:grounded-qa:generation": {
+            "n": 10,
+            "task": "generation",
+            "token_f1": 0.377315
+          },
+          "heldout:incident-response:generation": {
+            "n": 12,
+            "task": "generation",
+            "token_f1": 0.213768
+          },
+          "heldout:false-positive:generation": {
+            "n": 8,
+            "task": "generation",
+            "token_f1": 0.269603
+          },
+          "heldout:retention:generation": {
+            "n": 10,
+            "task": "generation",
+            "token_f1": 0.310522
+          }
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "e0-vs-e1-factual": {
+      "created_at": "2026-12-02T17:24:01.694063+00:00",
+      "baseline": "/home/bh/qwen-cyber/CyberLite/results/baseline/e0-heldout-factual/predictions.jsonl",
+      "condition": "/home/bh/qwen-cyber/CyberLite/results/e1-lora/factual/predictions.jsonl",
+      "examples": 55,
+      "tasks": {
+        "generation": {
+          "examples": 35,
+          "task": "generation",
+          "baseline_mean": 0.272575,
+          "condition_mean": 0.319708,
+          "difference": 0.047133,
+          "bootstrap": {
+            "n": 35,
+            "mean_difference": 0.047133,
+            "ci95_lower": 0.016824,
+            "ci95_upper": 0.075878,
+            "resamples": 10000,
+            "method": "paired percentile bootstrap"
+          }
+        },
+        "mcq": {
+          "examples": 20,
+          "task": "mcq",
+          "baseline_mean": 0.45,
+          "condition_mean": 0.5,
+          "difference": 0.05,
+          "bootstrap": {
+            "n": 20,
+            "mean_difference": 0.05,
+            "ci95_lower": -0.1,
+            "ci95_upper": 0.2,
+            "resamples": 10000,
+            "method": "paired percentile bootstrap"
+          },
+          "mcnemar": {
+            "baseline_correct_condition_wrong": 1,
+            "baseline_wrong_condition_correct": 2,
+            "discordant": 3,
+            "statistic": 0.0,
+            "p_value": 1.0,
+            "method": "McNemar exact binomial (two-sided)"
+          },
+          "holm_adjusted_p": 1.0
+        }
+      }
+    },
+    "e0-vs-e3-factual": {
+      "created_at": "2026-12-02T17:24:02.041286+00:00",
+      "baseline": "/home/bh/qwen-cyber/CyberLite/results/baseline/e0-heldout-factual/predictions.jsonl",
+      "condition": "/home/bh/qwen-cyber/CyberLite/results/e3-distill/factual/predictions.jsonl",
+      "examples": 55,
+      "tasks": {
+        "generation": {
+          "examples": 35,
+          "task": "generation",
+          "baseline_mean": 0.272575,
+          "condition_mean": 0.301016,
+          "difference": 0.028441,
+          "bootstrap": {
+            "n": 35,
+            "mean_difference": 0.028441,
+            "ci95_lower": 0.009226,
+            "ci95_upper": 0.048618,
+            "resamples": 10000,
+            "method": "paired percentile bootstrap"
+          }
+        },
+        "mcq": {
+          "examples": 20,
+          "task": "mcq",
+          "baseline_mean": 0.45,
+          "condition_mean": 0.5,
+          "difference": 0.05,
+          "bootstrap": {
+            "n": 20,
+            "mean_difference": 0.05,
+            "ci95_lower": 0.0,
+            "ci95_upper": 0.15,
+            "resamples": 10000,
+            "method": "paired percentile bootstrap"
+          },
+          "mcnemar": {
+            "baseline_correct_condition_wrong": 0,
+            "baseline_wrong_condition_correct": 1,
+            "discordant": 1,
+            "statistic": 0.0,
+            "p_value": 1.0,
+            "method": "McNemar exact binomial (two-sided)"
+          },
+          "holm_adjusted_p": 1.0
+        }
+      }
+    },
+    "e1-vs-e3-factual": {
+      "created_at": "2026-12-02T17:24:02.396127+00:00",
+      "baseline": "/home/bh/qwen-cyber/CyberLite/results/e1-lora/factual/predictions.jsonl",
+      "condition": "/home/bh/qwen-cyber/CyberLite/results/e3-distill/factual/predictions.jsonl",
+      "examples": 55,
+      "tasks": {
+        "generation": {
+          "examples": 35,
+          "task": "generation",
+          "baseline_mean": 0.319708,
+          "condition_mean": 0.301016,
+          "difference": -0.018692,
+          "bootstrap": {
+            "n": 35,
+            "mean_difference": -0.018692,
+            "ci95_lower": -0.04614,
+            "ci95_upper": 0.009423,
+            "resamples": 10000,
+            "method": "paired percentile bootstrap"
+          }
+        },
+        "mcq": {
+          "examples": 20,
+          "task": "mcq",
+          "baseline_mean": 0.5,
+          "condition_mean": 0.5,
+          "difference": 0.0,
+          "bootstrap": {
+            "n": 20,
+            "mean_difference": 0.0,
+            "ci95_lower": -0.15,
+            "ci95_upper": 0.15,
+            "resamples": 10000,
+            "method": "paired percentile bootstrap"
+          },
+          "mcnemar": {
+            "baseline_correct_condition_wrong": 1,
+            "baseline_wrong_condition_correct": 1,
+            "discordant": 2,
+            "statistic": 0.5,
+            "p_value": 1.0,
+            "method": "McNemar exact binomial (two-sided)"
+          },
+          "holm_adjusted_p": 1.0
+        }
+      }
+    },
+    "e0-vs-e1-vulnerability": {
+      "created_at": "2026-12-02T17:24:02.784254+00:00",
+      "baseline": "/home/bh/qwen-cyber/CyberLite/results/baseline/e0-heldout-vulnerability/predictions.jsonl",
+      "condition": "/home/bh/qwen-cyber/CyberLite/results/e1-lora/vulnerability/predictions.jsonl",
+      "examples": 55,
+      "tasks": {
+        "generation": {
+          "examples": 54,
+          "task": "generation",
+          "baseline_mean": 0.262247,
+          "condition_mean": 0.314778,
+          "difference": 0.052531,
+          "bootstrap": {
+            "n": 54,
+            "mean_difference": 0.052531,
+            "ci95_lower": 0.032624,
+            "ci95_upper": 0.07212,
+            "resamples": 10000,
+            "method": "paired percentile bootstrap"
+          }
+        },
+        "mcq": {
+          "examples": 1,
+          "task": "mcq",
+          "baseline_mean": 1.0,
+          "condition_mean": 0.0,
+          "difference": -1.0,
+          "bootstrap": {
+            "n": 1,
+            "mean_difference": -1.0,
+            "ci95_lower": -1.0,
+            "ci95_upper": -1.0,
+            "resamples": 10000,
+            "method": "paired percentile bootstrap"
+          },
+          "mcnemar": {
+            "baseline_correct_condition_wrong": 1,
+            "baseline_wrong_condition_correct": 0,
+            "discordant": 1,
+            "statistic": 0.0,
+            "p_value": 1.0,
+            "method": "McNemar exact binomial (two-sided)"
+          },
+          "holm_adjusted_p": 1.0
+        }
+      }
+    },
+    "e0-vs-e3-vulnerability": {
+      "created_at": "2026-12-02T17:24:03.117806+00:00",
+      "baseline": "/home/bh/qwen-cyber/CyberLite/results/baseline/e0-heldout-vulnerability/predictions.jsonl",
+      "condition": "/home/bh/qwen-cyber/CyberLite/results/e3-distill/vulnerability/predictions.jsonl",
+      "examples": 55,
+      "tasks": {
+        "generation": {
+          "examples": 54,
+          "task": "generation",
+          "baseline_mean": 0.262247,
+          "condition_mean": 0.280384,
+          "difference": 0.018137,
+          "bootstrap": {
+            "n": 54,
+            "mean_difference": 0.018137,
+            "ci95_lower": 0.000922,
+            "ci95_upper": 0.036319,
+            "resamples": 10000,
+            "method": "paired percentile bootstrap"
+          }
+        },
+        "mcq": {
+          "examples": 1,
+          "task": "mcq",
+          "baseline_mean": 1.0,
+          "condition_mean": 1.0,
+          "difference": 0.0,
+          "bootstrap": {
+            "n": 1,
+            "mean_difference": 0.0,
+            "ci95_lower": 0.0,
+            "ci95_upper": 0.0,
+            "resamples": 10000,
+            "method": "paired percentile bootstrap"
+          },
+          "mcnemar": {
+            "baseline_correct_condition_wrong": 0,
+            "baseline_wrong_condition_correct": 0,
+            "discordant": 0,
+            "statistic": 0.0,
+            "p_value": 1.0,
+            "method": "McNemar exact binomial (two-sided)"
+          },
+          "holm_adjusted_p": 1.0
+        }
+      }
+    },
+    "e1-vs-e3-vulnerability": {
+      "created_at": "2026-12-02T17:24:03.459998+00:00",
+      "baseline": "/home/bh/qwen-cyber/CyberLite/results/e1-lora/vulnerability/predictions.jsonl",
+      "condition": "/home/bh/qwen-cyber/CyberLite/results/e3-distill/vulnerability/predictions.jsonl",
+      "examples": 55,
+      "tasks": {
+        "generation": {
+          "examples": 54,
+          "task": "generation",
+          "baseline_mean": 0.314778,
+          "condition_mean": 0.280384,
+          "difference": -0.034394,
+          "bootstrap": {
+            "n": 54,
+            "mean_difference": -0.034394,
+            "ci95_lower": -0.054393,
+            "ci95_upper": -0.013486,
+            "resamples": 10000,
+            "method": "paired percentile bootstrap"
+          }
+        },
+        "mcq": {
+          "examples": 1,
+          "task": "mcq",
+          "baseline_mean": 0.0,
+          "condition_mean": 1.0,
+          "difference": 1.0,
+          "bootstrap": {
+            "n": 1,
+            "mean_difference": 1.0,
+            "ci95_lower": 1.0,
+            "ci95_upper": 1.0,
+            "resamples": 10000,
+            "method": "paired percentile bootstrap"
+          },
+          "mcnemar": {
+            "baseline_correct_condition_wrong": 0,
+            "baseline_wrong_condition_correct": 1,
+            "discordant": 1,
+            "statistic": 0.0,
+            "p_value": 1.0,
+            "method": "McNemar exact binomial (two-sided)"
+          },
+          "holm_adjusted_p": 1.0
+        }
+      }
+    },
+    "e0-vs-e1-logs_ir": {
+      "created_at": "2026-12-02T17:24:03.783310+00:00",
+      "baseline": "/home/bh/qwen-cyber/CyberLite/results/baseline/e0-heldout-logs_ir/predictions.jsonl",
+      "condition": "/home/bh/qwen-cyber/CyberLite/results/e1-lora/logs_ir/predictions.jsonl",
+      "examples": 55,
+      "tasks": {
+        "generation": {
+          "examples": 55,
+          "task": "generation",
+          "baseline_mean": 0.256921,
+          "condition_mean": 0.328854,
+          "difference": 0.071933,
+          "bootstrap": {
+            "n": 55,
+            "mean_difference": 0.071933,
+            "ci95_lower": 0.048801,
+            "ci95_upper": 0.094037,
+            "resamples": 10000,
+            "method": "paired percentile bootstrap"
+          }
+        }
+      },
+      "task": "generation",
+      "baseline_mean": 0.256921,
+      "condition_mean": 0.328854,
+      "difference": 0.071933,
+      "bootstrap": {
+        "n": 55,
+        "mean_difference": 0.071933,
+        "ci95_lower": 0.048801,
+        "ci95_upper": 0.094037,
+        "resamples": 10000,
+        "method": "paired percentile bootstrap"
+      }
+    },
+    "e0-vs-e3-logs_ir": {
+      "created_at": "2026-12-02T17:24:04.102076+00:00",
+      "baseline": "/home/bh/qwen-cyber/CyberLite/results/baseline/e0-heldout-logs_ir/predictions.jsonl",
+      "condition": "/home/bh/qwen-cyber/CyberLite/results/e3-distill/logs_ir/predictions.jsonl",
+      "examples": 55,
+      "tasks": {
+        "generation": {
+          "examples": 55,
+          "task": "generation",
+          "baseline_mean": 0.256921,
+          "condition_mean": 0.278939,
+          "difference": 0.022018,
+          "bootstrap": {
+            "n": 55,
+            "mean_difference": 0.022018,
+            "ci95_lower": 0.006929,
+            "ci95_upper": 0.037128,
+            "resamples": 10000,
+            "method": "paired percentile bootstrap"
+          }
+        }
+      },
+      "task": "generation",
+      "baseline_mean": 0.256921,
+      "condition_mean": 0.278939,
+      "difference": 0.022018,
+      "bootstrap": {
+        "n": 55,
+        "mean_difference": 0.022018,
+        "ci95_lower": 0.006929,
+        "ci95_upper": 0.037128,
+        "resamples": 10000,
+        "method": "paired percentile bootstrap"
+      }
+    },
+    "e1-vs-e3-logs_ir": {
+      "created_at": "2026-12-02T17:24:04.420957+00:00",
+      "baseline": "/home/bh/qwen-cyber/CyberLite/results/e1-lora/logs_ir/predictions.jsonl",
+      "condition": "/home/bh/qwen-cyber/CyberLite/results/e3-distill/logs_ir/predictions.jsonl",
+      "examples": 55,
+      "tasks": {
+        "generation": {
+          "examples": 55,
+          "task": "generation",
+          "baseline_mean": 0.328854,
+          "condition_mean": 0.278939,
+          "difference": -0.049915,
+          "bootstrap": {
+            "n": 55,
+            "mean_difference": -0.049915,
+            "ci95_lower": -0.068193,
+            "ci95_upper": -0.031553,
+            "resamples": 10000,
+            "method": "paired percentile bootstrap"
+          }
+        }
+      },
+      "task": "generation",
+      "baseline_mean": 0.328854,
+      "condition_mean": 0.278939,
+      "difference": -0.049915,
+      "bootstrap": {
+        "n": 55,
+        "mean_difference": -0.049915,
+        "ci95_lower": -0.068193,
+        "ci95_upper": -0.031553,
+        "resamples": 10000,
+        "method": "paired percentile bootstrap"
+      }
+    }
+  }
+}

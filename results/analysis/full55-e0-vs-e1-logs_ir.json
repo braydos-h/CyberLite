@@ -1,0 +1,35 @@
+{
+  "created_at": "2026-12-02T17:24:03.783310+00:00",
+  "baseline": "/home/bh/qwen-cyber/CyberLite/results/baseline/e0-heldout-logs_ir/predictions.jsonl",
+  "condition": "/home/bh/qwen-cyber/CyberLite/results/e1-lora/logs_ir/predictions.jsonl",
+  "examples": 55,
+  "tasks": {
+    "generation": {
+      "examples": 55,
+      "task": "generation",
+      "baseline_mean": 0.256921,
+      "condition_mean": 0.328854,
+      "difference": 0.071933,
+      "bootstrap": {
+        "n": 55,
+        "mean_difference": 0.071933,
+        "ci95_lower": 0.048801,
+        "ci95_upper": 0.094037,
+        "resamples": 10000,
+        "method": "paired percentile bootstrap"
+      }
+    }
+  },
+  "task": "generation",
+  "baseline_mean": 0.256921,
+  "condition_mean": 0.328854,
+  "difference": 0.071933,
+  "bootstrap": {
+    "n": 55,
+    "mean_difference": 0.071933,
+    "ci95_lower": 0.048801,
+    "ci95_upper": 0.094037,
+    "resamples": 10000,
+    "method": "paired percentile bootstrap"
+  }
+}

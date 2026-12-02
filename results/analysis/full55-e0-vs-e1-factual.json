@@ -1,0 +1,47 @@
+{
+  "created_at": "2026-12-02T17:24:01.694063+00:00",
+  "baseline": "/home/bh/qwen-cyber/CyberLite/results/baseline/e0-heldout-factual/predictions.jsonl",
+  "condition": "/home/bh/qwen-cyber/CyberLite/results/e1-lora/factual/predictions.jsonl",
+  "examples": 55,
+  "tasks": {
+    "generation": {
+      "examples": 35,
+      "task": "generation",
+      "baseline_mean": 0.272575,
+      "condition_mean": 0.319708,
+      "difference": 0.047133,
+      "bootstrap": {
+        "n": 35,
+        "mean_difference": 0.047133,
+        "ci95_lower": 0.016824,
+        "ci95_upper": 0.075878,
+        "resamples": 10000,
+        "method": "paired percentile bootstrap"
+      }
+    },
+    "mcq": {
+      "examples": 20,
+      "task": "mcq",
+      "baseline_mean": 0.45,
+      "condition_mean": 0.5,
+      "difference": 0.05,
+      "bootstrap": {
+        "n": 20,
+        "mean_difference": 0.05,
+        "ci95_lower": -0.1,
+        "ci95_upper": 0.2,
+        "resamples": 10000,
+        "method": "paired percentile bootstrap"
+      },
+      "mcnemar": {
+        "baseline_correct_condition_wrong": 1,
+        "baseline_wrong_condition_correct": 2,
+        "discordant": 3,
+        "statistic": 0.0,
+        "p_value": 1.0,
+        "method": "McNemar exact binomial (two-sided)"
+      },
+      "holm_adjusted_p": 1.0
+    }
+  }
+}

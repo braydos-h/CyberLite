@@ -68,20 +68,25 @@ Topic breakdown:
 | Vulnerability | 334 | 0.338 | 0.455 |
 | Web security | 771 | 0.393 | 0.502 |
 
-## Held-out generation (fixed 20-item prefix)
+## Held-out generation (full 55-item suites)
 
-The held-out suites are project-authored and evaluation-only. Only the first 20
-items per suite were run in this first pass; these are **subset** results.
+The held-out suites are project-authored and evaluation-only. All 55 items per
+suite are scored; the vulnerability suite has 54 generation items and 1 MCQ.
+Token F1 is lexical, not a factual judge.
 
 | Suite | n | E0 token F1 | E1 token F1 | Paired difference [95% CI] |
 |---|---:|---:|---:|---:|
-| Factual/knowledge | 20 | 0.2827 | 0.3137 | +0.0310 [-0.0144, 0.0758] |
-| Vulnerability/secure code | 19 generation (+1 MCQ) | 0.2802 | 0.3012 | +0.0210 [-0.0048, 0.0484] |
-| Logs/IR/grounded QA | 20 | 0.2692 | 0.3422 | +0.0730 [0.0368, 0.1116] |
+| Factual/knowledge | 35 generation (+20 MCQ) | 0.2726 | 0.3197 | **+0.0471 [0.0168, 0.0759]** |
+| Vulnerability/secure code | 54 generation (+1 MCQ) | 0.2622 | 0.3148 | **+0.0525 [0.0326, 0.0721]** |
+| Logs/IR/grounded QA | 55 generation | 0.2569 | 0.3289 | **+0.0719 [0.0488, 0.0940]** |
 
-Only the logs/IR improvement has a 95% interval excluding zero. The vulnerability
-suite's single MCQ item is not informative and is reported separately in
-`results/analysis/e1-vs-e0-vulnerability.json`.
+All three paired intervals exclude zero. The factual suite's 20 MCQ items move
+from 0.45 to 0.50 (paired difference +0.05, CI [-0.10, 0.20]). The vulnerability
+suite's single MCQ is not informative and is reported separately.
+
+Grounded-QA subset (10 items): token F1 **0.3738 → 0.4482** (+0.0744).
+Retention subset (10 items): 0.2602 → 0.3373. Logs (15): 0.2291 → 0.3049.
+Incident response (12): 0.2033 → 0.2806. False positives (8): 0.2394 → 0.2866.
 
 ## Retrieval ablation (8 grounded-QA items, negative)
 
@@ -127,6 +132,6 @@ signal, not evidence of capability change.
 - It is not the full-corpus matched protocol; 817 training examples were dropped
   for exceeding 384 tokens.
 - It does not close human review or external pre-registration.
-- Held-out generation results are 20-item subsets, not full-suite results.
+- Held-out generation results are full 55-item suites; token F1 is lexical.
 - The retrieval result is a small negative pilot, not a definitive H3 test.
 - No unsafe-compliance or general-retention conclusion is drawn.
