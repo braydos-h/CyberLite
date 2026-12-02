@@ -16,6 +16,11 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Retrieval evaluation: `scripts/build_retrieval_index.py` builds a 439-fact
+  BM25 index from the curated knowledge packs (MCQs excluded), `scripts/evaluate.py`
+  accepts `--rag-index`/`--rag-top-k` and reports citation coverage, and
+  `scripts/rag_ablation.py` runs closed-book, top-k, citation-requirement, and
+  evidence-order conditions with one loaded model.
 - A runtime research gate and explicit `run.mode: exploratory-local` path: the
   normal `research` mode now refuses to start without human review and external
   pre-registration, while an exploratory run must present a version-bound,

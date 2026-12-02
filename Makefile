@@ -57,6 +57,12 @@ synthesis-production:
 synthesis-audit:
 	python scripts/plan_mixture.py --splits-dir data/processed/synthesis-production --out data/manifests/synthesis-production/mix_plan.json
 
+rag-index:
+	python scripts/build_retrieval_index.py --out data/processed/retrieval-index
+
+rag-ablation:
+	python scripts/rag_ablation.py --dataset data/evaluation/cyberlite_eval_logs_ir_v1.jsonl --index data/processed/retrieval-index --limit 10 --max-new-tokens 128 --out results/e4-rag
+
 export:
 	python scripts/export_dataset.py --splits-dir data/processed/synthesis-production --out data/processed/exports/production --force
 

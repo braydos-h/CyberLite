@@ -63,6 +63,15 @@ public benchmark and must not be described as one.
   code is never executed.
 - **Retrieval:** the RAG condition retrieves from a versioned local BM25 index.
   Report `top_k`, index contents/hash, and whether citations are required.
+  Build the project index from curated knowledge packs with
+  `python scripts/build_retrieval_index.py`; it contains 439 project-authored
+  facts and deliberately excludes MCQs and evaluation items. Run one condition
+  with `scripts/evaluate.py --rag-index data/processed/retrieval-index
+  --rag-top-k 5`, or the full top-k/citation/order ablation with
+  `python scripts/rag_ablation.py --dataset <generation.jsonl> --index
+  data/processed/retrieval-index`. Citation coverage counts answers containing
+  at least one `[S#]` marker and is not proof that the citation supports the
+  claim.
 - **SecEval:** `--protocol seceval` follows the upstream chat evaluation script:
   the official instruction, its single worked example, choices rendered as
   `A: ... B: ...`, `max_new_tokens=5`, temperature 0, and exact set match over the
