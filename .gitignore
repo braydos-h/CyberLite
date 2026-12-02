@@ -88,6 +88,12 @@ results/**/*.csv
 !results/e1-lora/rag/*/summary.json
 !results/analysis/*.json
 !results/analysis/*.md
+!results/e5-quant/README.md
+!results/e5-quant/llamacpp_bench.json
+!results/e5-quant/gguf-probe/summary.json
+!results/e5-quant/gguf-probe/predictions.jsonl
+!results/e5-quant/gguf-q8-probe/summary.json
+!results/e5-quant/gguf-q8-probe/predictions.jsonl
 # GPU bring-up reports are small and are required by docs/gpu-bringup.md.
 !results/bringup/**/*.json
 !results/bringup/**/*.jsonl

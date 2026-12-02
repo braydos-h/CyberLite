@@ -26,6 +26,11 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- GGUF validation for Qwen3.5-0.8B: the E1 adapter was merged, converted to f16,
+  and quantised to Q8_0 and Q4_K_M. llama.cpp b12921 runs both on CPU. Q8_0
+  preserves the 23/24 probe result; Q4_K_M falls to 19/24 while generating at
+  42.2 tok/s vs 29.6 for Q8_0 (6 threads). This is a measured quantisation
+  regression, not assumed parity. No GGUF file is committed.
 - First measured adapter result: full SecEval exact-set accuracy rises from
   **0.3465** (E0 instruct) to **0.4528** for the exploratory E1 LoRA adapter,
   +10.63 points with a paired bootstrap 95% CI of 8.94–12.37 and McNemar

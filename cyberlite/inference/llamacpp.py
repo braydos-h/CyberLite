@@ -61,6 +61,8 @@ class LlamaCppServer:
             str(self.config.context),
             "-t",
             str(self.config.threads),
+            "-rea",
+            "off",
             "--no-webui",
         ]
         logger.info("starting llama.cpp server", extra={"command": command})
@@ -136,8 +138,34 @@ class LlamaCppServer:
     def chat(
         self, messages: list[dict[str, str]], settings: GenerationSettings | None = None
     ) -> CompletionResult:
-        prompt = "\n".join(f"{message['role']}: {message['content']}" for message in messages)
-        return self.complete(prompt, settings)
+        settings = settings or GenerationSettings()
+        settings.validate()
+        payload = {
+            "messages": messages,
+            "max_tokens": settings.max_new_tokens,
+            "temperature": settings.temperature,
+            "top_p": settings.top_p,
+            "seed": settings.seed,
+            "stream": False,
+        }
+        started = time.perf_counter()
+        response = httpx.post(f"{self.base_url}/v1/chat/completions", json=payload, timeout=900.0)
+        response.raise_for_status()
+        body = response.json()
+        latency = time.perf_counter() - started
+        choice = (body.get("choices") or [{}])[0]
+        message = choice.get("message") or {}
+        usage = body.get("usage") or {}
+        completion_tokens = int(usage.get("completion_tokens") or 0)
+        return CompletionResult(
+            text=str(message.get("content") or "").strip(),
+            prompt_tokens=int(usage.get("prompt_tokens") or 0),
+            completion_tokens=completion_tokens,
+            latency_seconds=latency,
+            tokens_per_second=(completion_tokens / latency if latency > 0 else 0.0),
+            model_id=self.model_id,
+            finish_reason=str(choice.get("finish_reason") or "stop"),
+        )
 
     def info(self) -> dict[str, Any]:
         return {

@@ -9,6 +9,7 @@ generated code.
 from __future__ import annotations
 
 import argparse
+import atexit
 import hashlib
 import json
 import re
@@ -1012,6 +1013,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda", "mps"])
     parser.add_argument(
+        "--llamacpp-model",
+        default=None,
+        help="local GGUF model for llama.cpp server evaluation (CPU)",
+    )
+    parser.add_argument("--llamacpp-bin", default=None, help="directory containing llama-server")
+    parser.add_argument("--llamacpp-port", type=int, default=18082)
+    parser.add_argument("--llamacpp-threads", type=int, default=6)
+    parser.add_argument(
         "--dtype", default="auto", choices=["auto", "float32", "float16", "bfloat16"]
     )
     parser.add_argument("--load-in-4bit", action="store_true")
@@ -1057,16 +1066,35 @@ def main(argv: list[str] | None = None) -> int:
     revision = args.revision
     if revision is None and args.model == PINNED_QWEN35_MODEL_ID:
         revision = PINNED_QWEN35_REVISION
+    engine: Any
     try:
-        engine = InferenceEngine(
-            args.model,
-            adapter_path=args.adapter,
-            device=args.device,
-            dtype=args.dtype,
-            load_in_4bit=args.load_in_4bit,
-            load_in_8bit=args.load_in_8bit,
-            revision=revision,
-        )
+        if args.llamacpp_model:
+            if not args.llamacpp_bin:
+                print("error: --llamacpp-bin is required with --llamacpp-model", file=sys.stderr)
+                return 2
+            from cyberlite.inference.llamacpp import LlamaCppConfig, LlamaCppServer
+
+            llamacpp_server = LlamaCppServer(
+                LlamaCppConfig(
+                    model_path=args.llamacpp_model,
+                    binary_dir=args.llamacpp_bin,
+                    port=args.llamacpp_port,
+                    threads=args.llamacpp_threads,
+                )
+            )
+            llamacpp_server.start()
+            atexit.register(llamacpp_server.stop)
+            engine = llamacpp_server
+        else:
+            engine = InferenceEngine(
+                args.model,
+                adapter_path=args.adapter,
+                device=args.device,
+                dtype=args.dtype,
+                load_in_4bit=args.load_in_4bit,
+                load_in_8bit=args.load_in_8bit,
+                revision=revision,
+            )
     except (RuntimeError, OSError, ValueError) as exc:
         print(f"error: could not load model: {exc}", file=sys.stderr)
         return 2

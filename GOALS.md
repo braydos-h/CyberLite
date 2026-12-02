@@ -178,9 +178,17 @@ Advances [roadmap Phase 4](docs/roadmap.md#phase-4--quantization-and-cpu-deploym
 - [x] Local CPU/GPU inference engine with streaming is implemented.
 - [x] OpenAI-compatible API with optional bearer-token auth is implemented.
 - [x] Dependency-free BM25 retrieval and citation-bearing RAG are implemented.
-- [ ] GGUF export and llama.cpp inference are validated for Qwen3.5.
+- [x] GGUF export and llama.cpp inference are validated for Qwen3.5.
+
+  The E1 adapter was merged, converted to GGUF f16, and quantised to Q8_0 and
+  Q4_K_M. llama.cpp b12921 runs both on CPU. Q8_0 preserves the 23/24 probe
+  result; Q4_K_M falls to 19/24. Q4 generation is 42.2 tok/s vs 29.6 for Q8_0
+  on 6 threads. See [`results/e5-quant/`](results/e5-quant/README.md).
 - [ ] A CPU-only latency and memory profile is published for representative laptops.
 - [ ] Quality-regression thresholds for quantized deployment are defined and enforced.
+
+  The Q4_K_M probe regression (23/24 → 19/24) is measured, but no CI-enforced
+  acceptance threshold is implemented yet.
 
 ## G5 — Distillation and retrieval
 

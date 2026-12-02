@@ -117,6 +117,12 @@ FastAPI endpoints through an in-process `TestClient` (health, model list, and
 chat at three prompt lengths) and records load time, peak memory, and
 limitations. Neither script claims GPU/VRAM measurements on this CPU-only host.
 
+`scripts/evaluate.py` can also run a local GGUF model through a loopback
+`llama-server` (`--llamacpp-model`, `--llamacpp-bin`, `--llamacpp-port`). This is
+the path used for the Q4_K_M/Q8_0 probe comparison in
+[`results/e5-quant/`](../results/e5-quant/README.md); it disables reasoning
+tokens and uses the same examples and scoring as the HF path.
+
 ## Benchmark licenses and access
 
 | Benchmark | License / access | CyberLite behaviour |
