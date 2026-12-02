@@ -158,7 +158,8 @@ RSS. API: 5.68/5.44/4.76 tok/s at 29/82/225 prompt tokens.
 - Reproducibility archive: `dist/cyberlite-0.1.0.tar.gz` with a SHA-256 manifest;
   excludes weights, raw data, SecEval items, and caches.
 - Release notes: `docs/release-notes.md`.
-- Final repository commit: recorded by the release PR and tag.
+- Final repository commit: `bee69db` (tag `v0.1.0-research-preview`).
+- Release: https://github.com/braydos-h/CyberLite/releases/tag/v0.1.0-research-preview
 
 ## 11. Remaining verified limitations (not completion claims)
 
