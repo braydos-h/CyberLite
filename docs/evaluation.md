@@ -102,6 +102,12 @@ were measured factuality. `unsupported_token_rate` can over-penalize paraphrase
 and under-detect confidently wrong statements. Use human review or a validated
 judge for factual claims, and report the protocol.
 
+Paired comparisons are produced by `scripts/compare_predictions.py`, which
+matches example IDs and refuses mismatched sets. MCQ/classification conditions
+use McNemar's exact test; generation/completion conditions use a paired
+percentile bootstrap over token F1. Holm-Bonferroni correction is available for
+the three primary hypotheses.
+
 ## CPU deployment profile
 
 `scripts/benchmark.py` measures model load time, time to first token, prompt

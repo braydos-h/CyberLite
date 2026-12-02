@@ -66,6 +66,12 @@ rag-index:
 rag-ablation:
 	python scripts/rag_ablation.py --dataset data/evaluation/cyberlite_eval_logs_ir_v1.jsonl --index data/processed/retrieval-index --limit 10 --max-new-tokens 128 --out results/e4-rag
 
+compare:
+	python scripts/compare_predictions.py \
+		--baseline results/baseline/e0-heldout-factual/predictions.jsonl \
+		--condition results/e1-lora/factual/predictions.jsonl \
+		--out results/analysis/e1-vs-e0-factual.json --markdown
+
 benchmark-api:
 	python scripts/api_benchmark.py --adapter runs/e1-lora --out results/e6-cpu/api.json
 
