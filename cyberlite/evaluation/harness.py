@@ -251,6 +251,34 @@ def _resolve_answers(answer: Any, choices: Sequence[str]) -> list[int]:
     return [_resolve_answer(answer, choices)]
 
 
+def _render_heldout_context(value: Any) -> str | None:
+    """Render logs/evidence/code without leaking answer-rubric fields.
+
+    Vulnerability items store ``code`` as an object. Only the language and the
+    code body are prompt material; ``expected_properties`` and
+    ``forbidden_properties`` are grading rubrics and must not be shown to the
+    model.
+    """
+
+    if isinstance(value, str):
+        text = value.strip()
+        return text or None
+    if not isinstance(value, dict):
+        return None
+    language = str(value.get("language") or "").strip()
+    blocks: list[str] = []
+    for key in ("code", "snippet", "vulnerable", "secure", "source"):
+        body = value.get(key)
+        if isinstance(body, str) and body.strip():
+            body = body.strip()
+            blocks.append(f"```{language}\n{body}\n```" if language else body)
+    for key in ("logs", "context", "evidence"):
+        body = value.get(key)
+        if isinstance(body, str) and body.strip():
+            blocks.append(body.strip())
+    return "\n\n".join(blocks) if blocks else None
+
+
 def _heldout_example(payload: dict[str, Any]) -> EvalExample:
     """Convert a frozen CyberLite evaluation item to an ``EvalExample``.
 
@@ -326,7 +354,7 @@ def _heldout_example(payload: dict[str, Any]) -> EvalExample:
     if not reference:
         raise ValueError(f"{identifier}: held-out generation item requires an answer")
     context = payload.get("logs") or payload.get("evidence") or payload.get("code")
-    evidence = str(context).strip() if isinstance(context, str) and context.strip() else None
+    evidence = _render_heldout_context(context)
     prompt = f"Context:\n{evidence}\n\nQuestion:\n{question}" if evidence else question
     return EvalExample(
         id=identifier,
@@ -838,7 +866,7 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument("--adapter", default=None)
-    parser.add_argument("--dataset", required=True, help="JSONL evaluation file")
+    parser.add_argument("--dataset", default=None, help="JSONL evaluation file")
     parser.add_argument("--out", default=None, help="output directory")
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--seed", type=int, default=42)
@@ -882,6 +910,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.list_benchmarks:
         print(json.dumps(list_benchmarks(), indent=2))
         return 0
+    if not args.dataset:
+        print("error: --dataset is required unless --list-benchmarks is used", file=sys.stderr)
+        return 2
     try:
         examples = load_examples(args.dataset, limit=args.limit)
     except (OSError, ValueError) as exc:

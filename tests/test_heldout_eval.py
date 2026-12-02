@@ -111,6 +111,24 @@ def test_heldout_requires_id_suite_and_question() -> None:
         EvalExample.from_dict({"id": "eval-x", "suite": "factual", "answer": "a"})
 
 
+def test_heldout_object_code_context_excludes_rubric() -> None:
+    rows = [
+        json.loads(line)
+        for line in (EVAL_DIR / "cyberlite_eval_vulnerability_v1.jsonl")
+        .read_text(encoding="utf-8")
+        .splitlines()
+        if line.strip()
+    ]
+    record = next(item for item in rows if item["id"] == "eval-e2-vuln-sqli")
+    example = EvalExample.from_dict(record)
+    assert example.task == "generation"
+    assert "find_account" in (example.prompt or "")
+    assert "SELECT id, email" in (example.prompt or "")
+    assert "expected_properties" not in (example.prompt or "")
+    assert "forbidden_properties" not in (example.prompt or "")
+    assert "bind parameter" not in (example.prompt or "")
+
+
 @pytest.mark.parametrize(
     ("filename", "expected_mcq", "expected_generation"),
     [
