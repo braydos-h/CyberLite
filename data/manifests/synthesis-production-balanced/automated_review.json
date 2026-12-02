@@ -1,0 +1,111 @@
+{
+  "ai_independent_review": 0,
+  "by_source": {
+    "cyberlite_synthesis": {
+      "flag": 0,
+      "pass": 1378,
+      "total": 1378
+    },
+    "ietf_rfcs": {
+      "flag": 0,
+      "pass": 418,
+      "total": 418
+    },
+    "linux_man_pages": {
+      "flag": 0,
+      "pass": 216,
+      "total": 216
+    },
+    "mitre_attack": {
+      "flag": 0,
+      "pass": 799,
+      "total": 799
+    },
+    "mitre_cwe": {
+      "flag": 0,
+      "pass": 1019,
+      "total": 1019
+    },
+    "netfilter_nftables": {
+      "flag": 1,
+      "pass": 38,
+      "total": 39
+    },
+    "nist_nvd": {
+      "flag": 0,
+      "pass": 3431,
+      "total": 3431
+    },
+    "openssh_docs": {
+      "flag": 0,
+      "pass": 8,
+      "total": 8
+    },
+    "owasp_cheatsheets": {
+      "flag": 0,
+      "pass": 956,
+      "total": 956
+    },
+    "project_examples": {
+      "flag": 0,
+      "pass": 23,
+      "total": 23
+    }
+  },
+  "by_split": {
+    "test": {
+      "flag": 0,
+      "pass": 407,
+      "total": 407
+    },
+    "train": {
+      "flag": 1,
+      "pass": 7417,
+      "total": 7418
+    },
+    "validation": {
+      "flag": 0,
+      "pass": 462,
+      "total": 462
+    }
+  },
+  "check_failures": {
+    "low_repeated_line_ratio": 1
+  },
+  "coverage_ratio": 1.0,
+  "flagged": 1,
+  "flagged_records": [
+    {
+      "ai_independent_review": false,
+      "checks": {
+        "content_hash_present": true,
+        "low_prompt_response_overlap": true,
+        "low_repeated_line_ratio": false,
+        "no_execution_claim": true,
+        "no_secret_pattern": true,
+        "no_unsafe_compliance": true,
+        "not_evaluation_only": true,
+        "prompt_present": true,
+        "provenance": true,
+        "response_present": true
+      },
+      "content_hash": "5211ee08ba79612756c8dc24186723819d305a656b4a0e75c2d606441c3c091e",
+      "findings": [
+        "repeated-line ratio 0.350 is too high"
+      ],
+      "human_reviewed": false,
+      "license": "GPL-2.0-only",
+      "note": "deterministic automated checks, not technical or human review",
+      "record_id": "netfilter_nftables-0d65f11af7143784",
+      "source": "netfilter_nftables",
+      "split": "train",
+      "status": "automated-flag"
+    }
+  ],
+  "flagged_truncated": 0,
+  "human_reviewed": 0,
+  "note": "Deterministic checks over every accepted record. Passing is not technical, independent, or human review and does not approve an adapter for release.",
+  "passed": 8286,
+  "schema_version": 1,
+  "total_records": 8287
+}
