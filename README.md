@@ -17,7 +17,7 @@
 [![CI](https://github.com/braydos-h/CyberLite/actions/workflows/ci.yml/badge.svg)](https://github.com/braydos-h/CyberLite/actions/workflows/ci.yml)
 [![Paper](https://github.com/braydos-h/CyberLite/actions/workflows/paper.yml/badge.svg)](https://github.com/braydos-h/CyberLite/actions/workflows/paper.yml)
 [![Model: Qwen3.5-0.8B](https://img.shields.io/badge/base-Qwen3.5--0.8B-purple.svg)](https://huggingface.co/Qwen/Qwen3.5-0.8B)
-[![Progress](https://img.shields.io/badge/progress-51%25-yellow.svg)](#goals-and-live-progress) <!-- progress-badge -->
+[![Progress](https://img.shields.io/badge/progress-50%25-yellow.svg)](#goals-and-live-progress) <!-- progress-badge -->
 
 > **Research preview.** CyberLite is an active research project, not a released
 > security product. There are **no trained checkpoints**. The only verified
@@ -71,11 +71,11 @@ changing a checkbox; CI runs `make progress-check` and fails on a stale block.
 |---|---|---:|
 | [G1 — Licensed, reproducible data foundation](GOALS.md#g1--licensed-reproducible-data-foundation) | `████████░░` 85% | 11/13 |
 | [G2 — Post-training on consumer hardware](GOALS.md#g2--post-training-on-consumer-hardware) | `█████░░░░░` 50% | 4/8 |
-| [G3 — Honest, reproducible evaluation](GOALS.md#g3--honest-reproducible-evaluation) | `████░░░░░░` 43% | 3/7 |
+| [G3 — Honest, reproducible evaluation](GOALS.md#g3--honest-reproducible-evaluation) | `████░░░░░░` 38% | 3/8 |
 | [G4 — Practical local deployment](GOALS.md#g4--practical-local-deployment) | `█████░░░░░` 50% | 3/6 |
 | [G5 — Distillation and retrieval](GOALS.md#g5--distillation-and-retrieval) | `██░░░░░░░░` 20% | 1/5 |
 | [G6 — Publication and release](GOALS.md#g6--publication-and-release) | `██░░░░░░░░` 17% | 1/6 |
-| **Overall** | `█████░░░░░` 51% | 23/45 |
+| **Overall** | `█████░░░░░` 50% | 23/46 |
 
 | Roadmap phase | Progress | Items |
 |---|---|---:|

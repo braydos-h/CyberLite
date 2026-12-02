@@ -107,9 +107,9 @@ judge for factual claims, and report the protocol.
 
 | Benchmark | License / access | CyberLite behaviour |
 |---|---|---|
-| CyberSecEval / CyberSecEval 2 | Upstream Llama community terms; license-gated | No data bundled; local adapters only |
-| SecEval | CC-BY-NC-SA; evaluation-only | No training use; no redistribution |
-| Project held-out tasks | Synthetic/project-curated | Only the tiny smoke set is committed |
+| CyberSecEval / CyberSecEval 2 | Upstream Llama community terms; license-gated | Metadata only; no licensed data or converter; unmeasured |
+| SecEval | CC-BY-NC-SA; evaluation-only | Pinned local conversion, evaluation-only, no redistribution |
+| Project held-out tasks | Synthetic/project-curated | Three frozen 55-item suites; evaluation-only |
 
 `python scripts/evaluate.py --list-benchmarks` prints the registry. Record the
 upstream version/commit and access date for every published result.

@@ -139,7 +139,13 @@ probe is a regression signal, not a benchmark.
   training knowledge packs. They are not a validated public benchmark and no
   trained-model performance is claimed.
 - [x] Evaluation harness, metrics, bootstrap intervals, and report schema are implemented.
-- [x] CyberSecEval, SecEval (evaluation-only), and held-out MCQ adapters exist behind license gates.
+- [x] SecEval (evaluation-only) and held-out evaluation adapters exist behind license gates.
+- [ ] CyberSecEval adapter and licensed data are available.
+
+  The benchmark is registered with its licence and access notes in
+  `benchmarks/cyberseceval/SOURCE.md`, but the gated data was not obtained and
+  no converter exists yet. This is an access blocker, not a measured zero.
+
 - [ ] Base/instruct reference numbers replace the placeholders in the benchmark table.
 - [ ] LoRA, QLoRA, distilled, and +RAG comparisons are reported with confidence intervals.
 - [ ] Grounded-QA token F1 and the grounding proxy are reported.
