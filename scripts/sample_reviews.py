@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import random
 from collections import defaultdict
 from pathlib import Path
 
@@ -25,6 +26,9 @@ def _sample(records: list[Record], count: int, seed: int, key) -> list[Record]:
     buckets: dict[str, list[Record]] = defaultdict(list)
     for record in sorted(records, key=lambda item: item.id):
         buckets[key(record)].append(record)
+    rng = random.Random(seed)
+    for bucket in buckets.values():
+        rng.shuffle(bucket)
     selected: list[Record] = []
     cursor = 0
     keys = sorted(buckets)

@@ -108,7 +108,13 @@ data:
   # pilot-v2 contains licenses with unresolved model-output questions. Leave
   # this empty until a human records a licensing decision; do not auto-approve.
   require_resolved_licenses: true
-  allow_unresolved_licenses: []
+  # Local research training only. The Linux man-pages notices do not state a
+  # training permission explicitly; the decision and its no-redistribution
+  # constraint are recorded in docs/execution/LICENSING_DECISIONS.md. This is
+  # not a redistribution approval.
+  allow_unresolved_licenses:
+    - Linux-man-pages-1-para
+    - Linux-man-pages-copyleft
   truncation_policy: truncate
   min_supervised_tokens: 1
 

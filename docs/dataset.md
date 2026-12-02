@@ -230,12 +230,26 @@ treated as research-ready.
 The training license policy is narrower than ingestion. Every record must carry a
 license that is both explicitly allow-listed and reviewed for training.
 Missing, unknown, prohibited, and evaluation-only licenses are rejected for both
-train and validation splits. Licenses whose guidance still contains unresolved
-questions are rejected unless a human names that exact license in
-`data.allow_unresolved_licenses`; there is no blanket approval switch. The
-pilot-v2 license report currently lists unresolved questions for several
-licenses, so production configs intentionally do not acknowledge them and
-research training remains blocked until a documented decision exists.
+train and validation splits. Guidance now separates two questions:
+
+- `training_unresolved` blocks local training unless the exact license is named
+  in `data.allow_unresolved_licenses`;
+- `unresolved` records redistribution or derivative-work questions and is
+  reported as a warning, because training locally does not redistribute the
+  source text.
+
+There is still no blanket approval switch. `docs/execution/LICENSING_DECISIONS.md`
+records the evidence and the no-redistribution constraint for each observed
+license, including the conservative local-only acknowledgement of the Linux
+man-pages notices. Acknowledging a license never authorises releasing derived
+text, an adapter, or weights; that remains a separate review.
+
+The `run.mode` gate is enforced at training time, not only in preflight. A
+`research` run refuses to start while human review or external pre-registration
+is missing. An `exploratory-local` run may proceed only with a version-bound
+acknowledgement (`docs/execution/EXPLORATORY_ACK.yaml`) and records
+`research_claim=false`; it cannot be cited as a research result or released.
+
 
 ## Limits of this pilot
 

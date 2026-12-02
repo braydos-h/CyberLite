@@ -7,7 +7,7 @@ Last updated: 2026-12-02 (initial autonomous execution session)
 | Item | Value |
 |---|---|
 | Default branch | `main` at `e1bd9ca` (merge of PR #16, dataset expansion) |
-| Working branch | `agent/execution-plan` |
+| Working branch | `agent/exploratory-training-gate` |
 | Upstream | `https://github.com/braydos-h/CyberLite` |
 | Repository permission | ADMIN, default branch unprotected, no rulesets |
 | Open PRs / issues | none at session start |

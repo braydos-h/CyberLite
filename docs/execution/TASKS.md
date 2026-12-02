@@ -21,7 +21,7 @@ repository or be referenced by hash and local path; a plan is not evidence.
 
 | ID | Task | Milestone | Depends | Acceptance | Evidence | Status |
 |---|---|---|---|---|---|---|
-| B1 | Adapt the frozen `cyberlite_eval_*` held-out schema to the evaluation harness | G3 | A4 | `scripts/evaluate.py --dataset data/evaluation/cyberlite_eval_*.jsonl` validates and scores MCQ and generation items; no dataset mutation; tests cover choice-id mapping, answer sets, evidence/logs, and generation references | `cyberlite/evaluation/harness.py`, `tests/test_heldout_eval.py`, dry-run output | Validating |
+| B1 | Adapt the frozen `cyberlite_eval_*` held-out schema to the evaluation harness | G3 | A4 | `scripts/evaluate.py --dataset data/evaluation/cyberlite_eval_*.jsonl` validates and scores MCQ and generation items; no dataset mutation; tests cover choice-id mapping, answer sets, evidence/logs, and generation references | `cyberlite/evaluation/harness.py`, `tests/test_heldout_eval.py`, dry-run output | Verified complete |
 | B2 | Make evaluation resumable and output deterministic | G3 | B1 | Interrupted runs resume without re-scoring completed IDs; output directory and summary schema stable; tests | code + tests | Pending |
 | B3 | Produce E0 held-out baseline measurements | G3 / Phase 2 | B1 | Full 55-item factual, vulnerability, and logs/IR suites plus 36-item probe scored; raw predictions, summary, CI, hardware, hashes preserved | `results/baseline/e0-*` | Pending |
 | B4 | Benchmark access and licence ledger | G3 / Phase 2 | A3 | SecEval revision/licence/hash recorded; CyberSecEval access blocker documented with evidence; no restricted redistribution | `benchmarks/*/SOURCE.md`, `docs/evaluation.md` | Pending |
@@ -30,11 +30,11 @@ repository or be referenced by hash and local path; a plan is not evidence.
 
 | ID | Task | Milestone | Depends | Acceptance | Evidence | Status |
 |---|---|---|---|---|---|---|
-| C1 | Licensing decision separating local training from redistribution | G1 | A3 | Every observed licence has a documented training decision, evidence URL, and release constraint; unresolved redistribution questions no longer masquerade as training prohibitions; fail-closed release gate remains | `docs/execution/DECISIONS.md`, `docs/dataset.md`, `data/manifests/.../license_report.*`, code + tests | Pending |
+| C1 | Licensing decision separating local training from redistribution | G1 | A3 | Every observed licence has a documented training decision, evidence URL, and release constraint; unresolved redistribution questions no longer masquerade as training prohibitions; fail-closed release gate remains | `docs/execution/DECISIONS.md`, `docs/dataset.md`, `data/manifests/.../license_report.*`, code + tests | Validating |
 | C2 | Expand automated/AI review coverage and report residual human-review need | G1 | C1 | All accepted records receive deterministic checks; a stratified sample receives independent reviewer passes; human review is never claimed; quarantine reasons recorded | review report + ledger | Pending |
 | C3 | Freeze the training dataset version and hashes for the run | G1 / G2 | C1, C2 | Manifest version, split counts, SHA-256, token statistics, contamination report, and config references agree | `data/manifests/...`, configs | Pending |
 | C4 | Freeze the research protocol locally | G6 / Phase 5 | C3 | Dataset/eval versions, model revision, prompts, decoding, seeds, matrix, analysis rules, and hashes recorded; external registration limitation explicit | `docs/preregistration.md`, `docs/execution/EXPERIMENTS.md` | Pending |
-| C5 | Explicit exploratory-training acknowledgement | G2 | C1, C2, C4 | A clearly labelled path allows local exploratory training while the research-release gate stays blocked; metadata records `research_claim=false`; no silent bypass | config + preflight code + tests | Pending |
+| C5 | Explicit exploratory-training acknowledgement | G2 | C1, C2, C4 | A clearly labelled path allows local exploratory training while the research-release gate stays blocked; metadata records `research_claim=false`; no silent bypass | config + preflight code + tests | Validating |
 
 ## Phase D — Training and experiments
 
