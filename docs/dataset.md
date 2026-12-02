@@ -250,6 +250,13 @@ is missing. An `exploratory-local` run may proceed only with a version-bound
 acknowledgement (`docs/execution/EXPLORATORY_ACK.yaml`) and records
 `research_claim=false`; it cannot be cited as a research result or released.
 
+`scripts/automated_review.py` runs deterministic provenance, secret,
+execution-claim, overlap, and repetition checks over every accepted record.
+Passing means the record cleared those checks, not that it received independent
+technical review. On the balanced synthesis corpus, all 8,287 records were
+checked and one repeated-line record was flagged; the human-review milestone
+remains open.
+
 
 ## Limits of this pilot
 

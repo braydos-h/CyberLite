@@ -85,6 +85,11 @@ class Record:
                 parts.append(value)
         return "\n".join(parts)
 
+    def content_hash(self) -> str:
+        """Stable SHA-256 of the record text used for review binding."""
+
+        return hashlib.sha256(self.text_for_dedup().encode("utf-8")).hexdigest()
+
     def to_dict(self) -> dict[str, Any]:
         payload: dict[str, Any] = {
             "id": self.id,

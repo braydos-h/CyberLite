@@ -26,6 +26,13 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Deterministic automated review over every accepted record:
+  `cyberlite/data/automated_review.py` checks provenance, non-empty prompt and
+  response, evaluation-only contamination, secret patterns, execution claims,
+  unsafe-compliance phrasing, prompt/response overlap, repeated lines, and
+  content hashes. The balanced corpus reports 8,287/8,287 coverage and one
+  repeated-line flag; this is explicitly not technical, independent, or human
+  review.
 - A local protocol freeze: dataset manifest and split hashes, held-out suite
   hashes, model revision, prompt-template hashes, decoding settings, primary
   benchmark revision, and the CPU/fp32/subset deviations are recorded in

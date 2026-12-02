@@ -57,6 +57,9 @@ synthesis-production:
 synthesis-audit:
 	python scripts/plan_mixture.py --splits-dir data/processed/synthesis-production --out data/manifests/synthesis-production/mix_plan.json
 
+automated-review:
+	python scripts/automated_review.py
+
 rag-index:
 	python scripts/build_retrieval_index.py --out data/processed/retrieval-index
 
