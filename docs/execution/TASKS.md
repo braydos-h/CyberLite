@@ -24,7 +24,7 @@ repository or be referenced by hash and local path; a plan is not evidence.
 | B1 | Adapt the frozen `cyberlite_eval_*` held-out schema to the evaluation harness | G3 | A4 | `scripts/evaluate.py --dataset data/evaluation/cyberlite_eval_*.jsonl` validates and scores MCQ and generation items; no dataset mutation; tests cover choice-id mapping, answer sets, evidence/logs, and generation references | `cyberlite/evaluation/harness.py`, `tests/test_heldout_eval.py`, dry-run output | Verified complete |
 | B2 | Make evaluation resumable and output deterministic | G3 | B1 | Interrupted runs resume without re-scoring completed IDs; output directory and summary schema stable; tests | code + tests | Validating |
 | B3 | Produce E0 held-out baseline measurements | G3 / Phase 2 | B1 | Full 55-item factual, vulnerability, and logs/IR suites plus 36-item probe scored; raw predictions, summary, CI, hardware, hashes preserved | `results/baseline/e0-*` | Pending |
-| B4 | Benchmark access and licence ledger | G3 / Phase 2 | A3 | SecEval revision/licence/hash recorded; CyberSecEval access blocker documented with evidence; no restricted redistribution | `benchmarks/*/SOURCE.md`, `docs/evaluation.md` | Pending |
+| B4 | Benchmark access and licence ledger | G3 / Phase 2 | A3 | SecEval revision/licence/hash recorded; CyberSecEval access blocker documented with evidence; no restricted redistribution | `benchmarks/*/SOURCE.md`, `docs/evaluation.md` | Validating |
 
 ## Phase C — Data foundation and research gate
 
