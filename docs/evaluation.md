@@ -60,8 +60,7 @@ public benchmark and must not be described as one.
   benchmark-specific prompt tuning. Record `max_new_tokens`.
 - **Completion:** fill-in-the-middle when the tokenizer exposes the FIM control
   tokens; otherwise prefix completion. Python syntax is checked with `ast.parse`;
-  code is never executed.
-- **Retrieval:** the RAG condition retrieves from a versioned local BM25 index.
+  code is never executed.- **Retrieval:** the RAG condition retrieves from a versioned local BM25 index.
   Report `top_k`, index contents/hash, and whether citations are required.
   Build the project index from curated knowledge packs with
   `python scripts/build_retrieval_index.py`; it contains 439 project-authored
