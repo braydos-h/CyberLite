@@ -30,8 +30,8 @@
 \newcommand{\cyberlite}{\textsc{CyberLite}}
 
 \title{\bfseries \cyberlite: Resource-Efficient Post-Training of\\
-Sub-Billion-Parameter Language Models for Cybersecurity\\
-and Context-Aware Autocompletion}
+Sub-Billion-Parameter Language Models for\\
+Defensive Cybersecurity}
 
 \author{
   CyberLite Contributors\\
@@ -54,8 +54,9 @@ train and deploy on consumer hardware. The primary experimental model is
 Qwen3.5-0.8B, a hybrid linear/full-attention multimodal checkpoint that requires
 architecture-aware loading. The program combines LoRA and QLoRA supervised
 fine-tuning, offline knowledge distillation from a larger local teacher,
-retrieval augmentation, quantization, and a cybersecurity-aware
-fill-in-the-middle/prefix autocomplete engine. This manuscript is a living
+retrieval augmentation, quantization, and a local inference and
+evaluation stack that includes fill-in-the-middle secure-code completion as an
+evaluation task rather than a shipped autocomplete product. This manuscript is a living
 research scaffold: it specifies hypotheses, data methodology, training
 protocols, evaluation metrics, and ablation plans, and it reports verified
 engineering facts about the implementation. \textbf{It does not report

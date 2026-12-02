@@ -18,12 +18,12 @@ reranking, and query rewriting may improve grounding. Future work should measure
 whether gains survive on consumer hardware and whether citations remain faithful.
 Prompt-injection robustness of retrieved evidence is a priority.
 
-\paragraph{Autocomplete.}
-A controlled editor study is needed to measure acceptance, latency sensitivity,
-and error modes across Bash, Python, PowerShell, YARA, Sigma, and configuration
-files. FIM quality should be compared across base checkpoints with known training
-recipes. A language-server integration and a sandboxed evaluation of generated
-commands (never automatic execution) are future engineering goals.
+\paragraph{Secure-code completion evaluation.}
+A controlled study is needed to measure completion quality and latency across
+Bash, Python, PowerShell, YARA, Sigma, and configuration files. FIM quality should
+be compared across base checkpoints with known training recipes. Any editor
+integration or sandboxed execution of generated commands remains future work and
+is not part of the current release.
 
 \paragraph{Quantization and CPU deployment.}
 GGUF conversion support for Qwen3.5 must be validated as llama.cpp evolves.

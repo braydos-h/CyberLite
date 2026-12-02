@@ -3,7 +3,7 @@
 This directory contains a LaTeX scaffold for:
 
 > CyberLite: Resource-Efficient Post-Training of Sub-Billion-Parameter Language
-> Models for Cybersecurity and Context-Aware Autocompletion
+> Models for Defensive Cybersecurity
 
 ## Status
 

@@ -31,12 +31,13 @@ manuscript and the accompanying repository provide that scaffolding.
 \begin{enumerate}[leftmargin=1.4em]
   \item An architecture-aware, low-VRAM post-training pipeline for Qwen3.5-0.8B
   that explicitly handles its hybrid attention, multimodal checkpoint class,
-  LoRA target modules, and fill-in-the-middle tokenizer.
+  LoRA target modules, and fill-in-the-middle evaluation tokens.
   \item A provenance-first dataset preparation pipeline with license gates,
   secret redaction, exact and near-duplicate removal, deterministic splitting,
   and 13-gram benchmark contamination screening.
-  \item A local inference and autocomplete stack with streaming, an
-  OpenAI-compatible subset, non-executing completion, and CPU/GPU/MPS paths.
+  \item A local inference and evaluation stack with streaming, an
+  OpenAI-compatible subset, non-executing secure-code completion evaluation, and
+  CPU/GPU/MPS paths.
   \item A task-specific evaluation harness with fixed seeds, uncertainty
   intervals, false-positive measurement, lexical grounding proxies, and
   measured memory/latency/cost reporting.

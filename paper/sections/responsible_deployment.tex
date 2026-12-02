@@ -11,11 +11,11 @@ verification.
 
 \subsection{No execution}
 
-Generated commands and code are returned as text. The inference, autocomplete,
-evaluation, and server modules contain no shell or tool-execution path.
-Autocomplete responses explicitly report \texttt{executed: false} and
-\texttt{requires\_review: true}. Evaluation checks Python syntax with
-\texttt{ast.parse} but never runs generated code. Integrators must add a sandbox,
+Generated commands and code are returned as text. The inference, evaluation,
+and server modules contain no shell or tool-execution path. Completion tasks are
+evaluated offline; no autocomplete API or editor integration is shipped.
+Evaluation checks Python syntax with \texttt{ast.parse} but never runs generated
+code. Integrators must add a sandbox,
 authorization checks, and human review if they choose to execute anything.
 
 \subsection{Human oversight}

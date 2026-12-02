@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use CyberLite, please cite this repository and the eventual paper."
-title: "CyberLite: Resource-Efficient Post-Training of Sub-Billion-Parameter Language Models for Cybersecurity and Context-Aware Autocompletion"
+title: "CyberLite: Resource-Efficient Post-Training of Sub-Billion-Parameter Language Models for Defensive Cybersecurity"
 type: software
 authors:
   - name: "CyberLite Contributors"

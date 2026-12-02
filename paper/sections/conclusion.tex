@@ -5,13 +5,13 @@
 post-trained into a useful cybersecurity assistant under consumer hardware
 constraints. The project contributes an architecture-aware pipeline for
 Qwen3.5-0.8B, a provenance-first dataset methodology, a non-executing local
-inference and autocomplete stack, and a task-specific evaluation harness with
+inference and evaluation stack, and a task-specific evaluation harness with
 explicit uncertainty and memory reporting.
 
 At this stage, the honest conclusion is about readiness, not performance. The
 pipeline runs end to end on CPU at smoke scale, the hybrid checkpoint loads and
 trains through LoRA, adapters reload for inference, and the test suite validates
-the data, metrics, retrieval, autocomplete, and API paths without downloading
+the data, metrics, retrieval, completion-evaluation, and API paths without downloading
 model weights. The research conditions, however, have not been run, and this
 manuscript reports no benchmark numbers.
 
