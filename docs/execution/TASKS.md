@@ -22,7 +22,7 @@ repository or be referenced by hash and local path; a plan is not evidence.
 | ID | Task | Milestone | Depends | Acceptance | Evidence | Status |
 |---|---|---|---|---|---|---|
 | B1 | Adapt the frozen `cyberlite_eval_*` held-out schema to the evaluation harness | G3 | A4 | `scripts/evaluate.py --dataset data/evaluation/cyberlite_eval_*.jsonl` validates and scores MCQ and generation items; no dataset mutation; tests cover choice-id mapping, answer sets, evidence/logs, and generation references | `cyberlite/evaluation/harness.py`, `tests/test_heldout_eval.py`, dry-run output | Verified complete |
-| B2 | Make evaluation resumable and output deterministic | G3 | B1 | Interrupted runs resume without re-scoring completed IDs; output directory and summary schema stable; tests | code + tests | Pending |
+| B2 | Make evaluation resumable and output deterministic | G3 | B1 | Interrupted runs resume without re-scoring completed IDs; output directory and summary schema stable; tests | code + tests | Validating |
 | B3 | Produce E0 held-out baseline measurements | G3 / Phase 2 | B1 | Full 55-item factual, vulnerability, and logs/IR suites plus 36-item probe scored; raw predictions, summary, CI, hardware, hashes preserved | `results/baseline/e0-*` | Pending |
 | B4 | Benchmark access and licence ledger | G3 / Phase 2 | A3 | SecEval revision/licence/hash recorded; CyberSecEval access blocker documented with evidence; no restricted redistribution | `benchmarks/*/SOURCE.md`, `docs/evaluation.md` | Pending |
 
@@ -44,7 +44,7 @@ repository or be referenced by hash and local path; a plan is not evidence.
 | D2 | Train E1 LoRA on CPU at the frozen data version | G2 | C3, C5 | Real adapter checkpoint, effective config, loss curve, step time, RAM, duration; inference works | `runs/e1-lora/`, `results/e1-lora/` | Pending |
 | D3 | Attempt and document E2 4-bit QLoRA-equivalent | G2 | C5 | A genuine 4-bit local path is attempted (bitsandbytes CPU, torchao int4, GGUF/QAT); if unsupported, the exact failure and alternative are recorded; no mislabelling | `docs/execution/EXPERIMENTS.md`, run logs | Pending |
 | D4 | E3 offline distillation with a licensed local teacher | G5 | C5, D2 | Teacher provenance/licence, prompts, generation config, corpus filter, student training, matched-compute comparison | `runs/e3-*`, results | Pending |
-| D5 | E4 retrieval ablations | G5 | D2 or E0 | BM25 corpus, top-k/citation/ordering ablations, grounding metrics, untrusted-instruction tests | `results/e4-rag/` | Pending |
+| D5 | E4 retrieval ablations | G5 | D2 or E0 | BM25 corpus, top-k/citation/ordering ablations, grounding metrics, untrusted-instruction tests | `results/e4-rag/` | Validating |
 | D6 | E5 quantisation parity | G4 | D2 | fp32/fp16/int8/4-bit/GGUF where supported; quality, memory, latency; thresholds enforced; unsupported cells labelled | `results/e5-quant/` | Pending |
 | D7 | E6 CPU deployment profile | G4 | D2 | load time, TTFT, prefill, generation tok/s, RSS, storage, context scaling, API latency, offline check | `results/e6-cpu/` | Pending |
 | D8 | E7 optional larger-model control | G6 | D1–D7 | Only if licensing and RAM allow; must not delay primary matrix; otherwise documented N/A | decision record | Pending |

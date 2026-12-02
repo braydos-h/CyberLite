@@ -16,6 +16,10 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Resumable evaluation: `scripts/evaluate.py --out <dir> --resume` reuses
+  complete predictions by ID, generates only missing items, tolerates a partial
+  final line, and rewrites predictions in example order. Summaries record how
+  many predictions were resumed versus generated.
 - Retrieval evaluation: `scripts/build_retrieval_index.py` builds a 439-fact
   BM25 index from the curated knowledge packs (MCQs excluded), `scripts/evaluate.py`
   accepts `--rag-index`/`--rag-top-k` and reports citation coverage, and

@@ -491,10 +491,38 @@ class EvaluationHarness:
     bootstrap_resamples: int = 10_000
     rag_pipeline: Any | None = None
     rag_top_k: int = 5
+    resume_path: str | Path | None = None
 
     def __post_init__(self) -> None:
         self.predictions: list[dict[str, Any]] = []
         self.peak_memory: dict[str, Any] = {}
+        self.resumed_predictions = 0
+        self.generated_predictions = 0
+        self._completed: dict[str, dict[str, Any]] = {}
+        if self.resume_path:
+            path = Path(self.resume_path)
+            if path.is_file():
+                with path.open(encoding="utf-8") as handle:
+                    for line in handle:
+                        if not line.strip():
+                            continue
+                        try:
+                            record = json.loads(line)
+                        except json.JSONDecodeError:
+                            # A process interrupted mid-write can leave a partial
+                            # final line. Keep every complete prediction before it.
+                            continue
+                        if isinstance(record, dict) and record.get("id"):
+                            self._completed[str(record["id"])] = record
+
+    def _append_prediction(self, record: dict[str, Any]) -> None:
+        if not self.resume_path:
+            return
+        path = Path(self.resume_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+            handle.flush()
 
     def _generate(self, example: EvalExample, index: int) -> tuple[str, dict[str, Any]]:
         if self.max_new_tokens is not None:
@@ -623,6 +651,11 @@ class EvaluationHarness:
     def run(self) -> dict[str, Any]:
         started = time.perf_counter()
         for index, example in enumerate(self.examples):
+            existing = self._completed.get(example.id)
+            if existing is not None:
+                self.predictions.append(existing)
+                self.resumed_predictions += 1
+                continue
             output, runtime = self._generate(example, index)
             score = self._score(example, output)
             record = {
@@ -635,12 +668,27 @@ class EvaluationHarness:
                 **{key: value for key, value in runtime.items()},
             }
             self.predictions.append(record)
+            self._append_prediction(record)
+            self.generated_predictions += 1
             if index % 10 == 0:
                 logger.info(
                     "evaluation progress",
-                    extra={"completed": index + 1, "total": len(self.examples)},
+                    extra={
+                        "completed": index + 1,
+                        "total": len(self.examples),
+                        "resumed": self.resumed_predictions,
+                    },
                 )
         self.peak_memory = peak_memory_report()
+        if self.resume_path:
+            # Rewrite the incremental file in example order and drop any
+            # duplicate or malformed tail left by an interrupted process.
+            destination = Path(self.resume_path)
+            temporary = destination.with_suffix(destination.suffix + ".tmp")
+            with temporary.open("w", encoding="utf-8") as handle:
+                for record in self.predictions:
+                    handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+            temporary.replace(destination)
         return self.summarize(started)
 
     def summarize(self, started: float) -> dict[str, Any]:
@@ -834,6 +882,8 @@ class EvaluationHarness:
                 "bootstrap_resamples": self.bootstrap_resamples,
                 "max_new_tokens": self.max_new_tokens,
                 "examples": len(self.examples),
+                "resumed_predictions": self.resumed_predictions,
+                "generated_predictions": self.generated_predictions,
                 "wall_clock_seconds": round(time.perf_counter() - started, 3),
                 "research_status": "experimental; results require review before publication",
             },
@@ -967,6 +1017,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--load-in-4bit", action="store_true")
     parser.add_argument("--load-in-8bit", action="store_true")
     parser.add_argument("--dry-run", action="store_true", help="validate the dataset only")
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="reuse completed predictions in --out/predictions.jsonl and score only missing IDs",
+    )
     parser.add_argument("--list-benchmarks", action="store_true")
     parser.add_argument("--json-logs", action="store_true")
     return parser
@@ -1031,6 +1086,18 @@ def main(argv: list[str] | None = None) -> int:
             require_citations=not args.rag_no_citations,
             evidence_order=args.rag_evidence_order,
         )
+    out_dir = (
+        Path(args.out)
+        if args.out
+        else Path(
+            f"results/evaluation/{Path(args.dataset).stem}-{datetime.now(tz=UTC).strftime('%Y%m%dT%H%M%SZ')}"
+        )
+    )
+    if args.resume and not args.out:
+        print(
+            "error: --resume requires --out so the prior predictions can be found", file=sys.stderr
+        )
+        return 2
     harness = EvaluationHarness(
         engine,
         examples,
@@ -1045,6 +1112,7 @@ def main(argv: list[str] | None = None) -> int:
         bootstrap_resamples=args.bootstrap_resamples,
         rag_pipeline=rag_pipeline,
         rag_top_k=args.rag_top_k,
+        resume_path=(out_dir / "predictions.jsonl") if args.resume else None,
     )
     summary = harness.run()
     summary["dataset"] = {
@@ -1052,13 +1120,6 @@ def main(argv: list[str] | None = None) -> int:
         "sha256": _dataset_hash(examples),
         "examples": len(examples),
     }
-    out_dir = (
-        Path(args.out)
-        if args.out
-        else Path(
-            f"results/evaluation/{Path(args.dataset).stem}-{datetime.now(tz=UTC).strftime('%Y%m%dT%H%M%SZ')}"
-        )
-    )
     out_dir.mkdir(parents=True, exist_ok=True)
     write_json(out_dir / "summary.json", summary)
     with (out_dir / "predictions.jsonl").open("w", encoding="utf-8") as handle:
