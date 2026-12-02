@@ -26,6 +26,7 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Executed the first real E1 LoRA run on CPU: 86 optimizer steps, 683 retained examples, 110,891 supervised tokens, 1 h 50 m wall time, 7.19 GiB peak RSS, train loss 3.01→1.51, eval loss 1.56→1.43. It is explicitly exploratory (`research_claim=false`, fp32, bounded subset), not the pre-registered bf16 full-corpus condition. A 4-bit bitsandbytes CPU probe loaded but generation timed out, so E2 remains blocked and is recorded as a negative engineering result.
 - A llama.cpp teacher backend: `cyberlite/inference/llamacpp.py` starts a
   loopback `llama-server`, waits for health, and exposes `complete`/`chat`
   through the same settings as the HF engine. `scripts/generate_distillation_data.py`
