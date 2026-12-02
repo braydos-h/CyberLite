@@ -12,16 +12,16 @@ repository or be referenced by hash and local path; a plan is not evidence.
 
 | ID | Task | Milestone | Depends | Acceptance | Evidence | Status |
 |---|---|---|---|---|---|---|
-| A1 | Create persistent execution records | G6 / Phase 5 | — | Master plan, tasks, state, experiments, blockers, decisions, PR ledger exist and are internally consistent | `docs/execution/*` | Validating |
-| A2 | Record host capability and software versions | G2 / Phase 2 | — | CPU, RAM, GPU absence, torch/transformers versions, disk, and model revision measured on the host | `docs/execution/MASTER_PLAN.md`, `docs/hardware.md` | Validating |
-| A3 | Complete gap audit vs GOALS/roadmap/paper | all | A1 | Every unchecked milestone and placeholder mapped to a task with file references | `docs/execution/TASKS.md`, `docs/execution/STATE.md` | Validating |
-| A4 | Establish validation baseline | all | — | `ruff`, `ruff format --check`, `mypy`, unit tests, repo validation, progress check recorded | 256 tests pass; 23/45 milestones; see `STATE.md` | Validating |
+| A1 | Create persistent execution records | G6 / Phase 5 | — | Master plan, tasks, state, experiments, blockers, decisions, PR ledger exist and are internally consistent | `docs/execution/*` | Verified complete |
+| A2 | Record host capability and software versions | G2 / Phase 2 | — | CPU, RAM, GPU absence, torch/transformers versions, disk, and model revision measured on the host | `docs/execution/MASTER_PLAN.md`, `docs/hardware.md` | Verified complete |
+| A3 | Complete gap audit vs GOALS/roadmap/paper | all | A1 | Every unchecked milestone and placeholder mapped to a task with file references | `docs/execution/TASKS.md`, `docs/execution/STATE.md` | Verified complete |
+| A4 | Establish validation baseline | all | — | `ruff`, `ruff format --check`, `mypy`, unit tests, repo validation, progress check recorded | 256 tests pass; 23/45 milestones; see `STATE.md` | Verified complete |
 
 ## Phase B — Evaluation integrity
 
 | ID | Task | Milestone | Depends | Acceptance | Evidence | Status |
 |---|---|---|---|---|---|---|
-| B1 | Adapt the frozen `cyberlite_eval_*` held-out schema to the evaluation harness | G3 | A4 | `scripts/evaluate.py --dataset data/evaluation/cyberlite_eval_*.jsonl` validates and scores MCQ and generation items; no dataset mutation; tests cover choice-id mapping, answer sets, evidence/logs, and generation references | new adapter + tests + dry-run output | Pending |
+| B1 | Adapt the frozen `cyberlite_eval_*` held-out schema to the evaluation harness | G3 | A4 | `scripts/evaluate.py --dataset data/evaluation/cyberlite_eval_*.jsonl` validates and scores MCQ and generation items; no dataset mutation; tests cover choice-id mapping, answer sets, evidence/logs, and generation references | `cyberlite/evaluation/harness.py`, `tests/test_heldout_eval.py`, dry-run output | Validating |
 | B2 | Make evaluation resumable and output deterministic | G3 | B1 | Interrupted runs resume without re-scoring completed IDs; output directory and summary schema stable; tests | code + tests | Pending |
 | B3 | Produce E0 held-out baseline measurements | G3 / Phase 2 | B1 | Full 55-item factual, vulnerability, and logs/IR suites plus 36-item probe scored; raw predictions, summary, CI, hardware, hashes preserved | `results/baseline/e0-*` | Pending |
 | B4 | Benchmark access and licence ledger | G3 / Phase 2 | A3 | SecEval revision/licence/hash recorded; CyberSecEval access blocker documented with evidence; no restricted redistribution | `benchmarks/*/SOURCE.md`, `docs/evaluation.md` | Pending |

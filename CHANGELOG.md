@@ -16,6 +16,12 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- The evaluation harness now reads the frozen `cyberlite_eval_*` held-out schema
+  directly (object choices with `answer_choices`, and generation items with
+  `logs`/`evidence`/`code` context) instead of requiring a rewrite of hash-frozen
+  evaluation files. Tests cover choice-ID mapping, multi-answer sets, context
+  rendering, and all three committed suites.
+
 - Persistent execution records under `docs/execution/` (master plan, task
   ledger, live state, experiment matrix, blockers, decisions, and PR ledger) so
   autonomous work can resume across sessions without losing verified state or

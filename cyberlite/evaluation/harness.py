@@ -121,6 +121,12 @@ class EvalExample:
     def from_dict(cls, payload: dict[str, Any]) -> EvalExample:
         if not isinstance(payload, dict):
             raise ValueError("evaluation example must be an object")
+        # The frozen held-out suites use the project's own evaluation schema
+        # (suite / task_family / choices-as-objects / logs) rather than the
+        # benchmark schema used by SecEval and the smoke set. Accept both without
+        # rewriting the frozen files.
+        if "task" not in payload and "suite" in payload:
+            return _heldout_example(payload)
         raw_task = str(payload.get("task", "")).lower()
         if raw_task not in TASK_ALIASES:
             raise ValueError(f"unsupported task {raw_task!r}")
@@ -243,6 +249,122 @@ def _resolve_answers(answer: Any, choices: Sequence[str]) -> list[int]:
         ):
             return sorted({LETTERS.index(char) for char in letters})
     return [_resolve_answer(answer, choices)]
+
+
+def _render_heldout_context(value: Any) -> str | None:
+    """Render logs/evidence/code without leaking answer-rubric fields.
+
+    Vulnerability items store ``code`` as an object. Only the language and the
+    code body are prompt material; ``expected_properties`` and
+    ``forbidden_properties`` are grading rubrics and must not be shown to the
+    model.
+    """
+
+    if isinstance(value, str):
+        text = value.strip()
+        return text or None
+    if not isinstance(value, dict):
+        return None
+    language = str(value.get("language") or "").strip()
+    blocks: list[str] = []
+    for key in ("code", "snippet", "vulnerable", "secure", "source"):
+        body = value.get(key)
+        if isinstance(body, str) and body.strip():
+            body = body.strip()
+            blocks.append(f"```{language}\n{body}\n```" if language else body)
+    for key in ("logs", "context", "evidence"):
+        body = value.get(key)
+        if isinstance(body, str) and body.strip():
+            blocks.append(body.strip())
+    return "\n\n".join(blocks) if blocks else None
+
+
+def _heldout_example(payload: dict[str, Any]) -> EvalExample:
+    """Convert a frozen CyberLite evaluation item to an ``EvalExample``.
+
+    The held-out suites were authored before the benchmark-schema adapter and
+    deliberately frozen by SHA-256. They use ``suite`` instead of ``task`` and
+    object-shaped choices. Conversion happens at load time so the frozen files
+    are never edited.
+    """
+
+    identifier = str(payload.get("id") or "").strip()
+    suite = str(payload.get("suite") or "").strip()
+    question = str(payload.get("question") or "").strip()
+    if not identifier or not suite or not question:
+        raise ValueError("held-out item requires non-empty id, suite, and question")
+    metadata: dict[str, Any] = {
+        "suite": suite,
+        "domain": payload.get("domain"),
+        "task_family": payload.get("task_family"),
+        "difficulty": payload.get("difficulty"),
+        "tags": list(payload.get("tags") or []),
+        "references": list(payload.get("references") or []),
+    }
+    if payload.get("rationale"):
+        metadata["rationale"] = payload["rationale"]
+
+    choices = payload.get("choices")
+    if isinstance(choices, list) and choices:
+        choice_ids: list[str] = []
+        choice_texts: list[str] = []
+        for index, choice in enumerate(choices):
+            if isinstance(choice, dict):
+                choice_id = str(choice.get("id") or LETTERS[index])
+                choice_text = str(choice.get("text") or "").strip()
+            else:
+                choice_id = LETTERS[index]
+                choice_text = str(choice).strip()
+            if not choice_text:
+                raise ValueError(f"{identifier}: empty choice text")
+            choice_ids.append(choice_id)
+            choice_texts.append(choice_text)
+        answer = payload.get("answer")
+        answer_ids = payload.get("answer_choices")
+        if isinstance(answer_ids, list) and answer_ids:
+            indices: list[int] = []
+            for answer_id in answer_ids:
+                text_id = str(answer_id)
+                if text_id in choice_ids:
+                    indices.append(choice_ids.index(text_id))
+                elif text_id.upper() in LETTERS[: len(choice_ids)]:
+                    letter_index = LETTERS.index(text_id.upper())
+                    if letter_index >= len(choice_ids):
+                        raise ValueError(f"{identifier}: answer id {text_id!r} out of range")
+                    indices.append(letter_index)
+                else:
+                    raise ValueError(f"{identifier}: answer id {text_id!r} not in choices")
+            answer_indices = sorted(set(indices))
+        elif isinstance(answer, str) and answer.strip() in choice_ids:
+            answer_indices = [choice_ids.index(answer.strip())]
+        else:
+            answer_indices = _resolve_answers(answer, choice_texts)
+        return EvalExample(
+            id=identifier,
+            task="mcq",
+            source=f"heldout:{suite}",
+            question=question,
+            choices=choice_texts,
+            answer_index=answer_indices[0] if len(answer_indices) == 1 else None,
+            answer_indices=answer_indices,
+            metadata=metadata,
+        )
+
+    reference = str(payload.get("answer") or "").strip()
+    if not reference:
+        raise ValueError(f"{identifier}: held-out generation item requires an answer")
+    context = payload.get("logs") or payload.get("evidence") or payload.get("code")
+    evidence = _render_heldout_context(context)
+    prompt = f"Context:\n{evidence}\n\nQuestion:\n{question}" if evidence else question
+    return EvalExample(
+        id=identifier,
+        task="generation",
+        source=f"heldout:{suite}",
+        prompt=prompt,
+        reference=reference,
+        evidence=evidence,
+        metadata=metadata,
+    )
 
 
 def load_examples(path: str | Path, *, limit: int | None = None) -> list[EvalExample]:
@@ -744,7 +866,7 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument("--adapter", default=None)
-    parser.add_argument("--dataset", required=True, help="JSONL evaluation file")
+    parser.add_argument("--dataset", default=None, help="JSONL evaluation file")
     parser.add_argument("--out", default=None, help="output directory")
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--seed", type=int, default=42)
@@ -788,6 +910,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.list_benchmarks:
         print(json.dumps(list_benchmarks(), indent=2))
         return 0
+    if not args.dataset:
+        print("error: --dataset is required unless --list-benchmarks is used", file=sys.stderr)
+        return 2
     try:
         examples = load_examples(args.dataset, limit=args.limit)
     except (OSError, ValueError) as exc:
