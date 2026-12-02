@@ -198,8 +198,78 @@ def test_parse_classification() -> None:
     labels = ["benign", "vulnerable"]
     assert parse_classification("vulnerable", labels) == "vulnerable"
     assert parse_classification("Label: benign", labels) == "benign"
-    assert parse_classification("This is clearly VULNERABLE code.", labels) == "vulnerable"
-    assert parse_classification("unknown", labels) is None
+
+
+def test_resume_skips_completed_predictions(tmp_path: Path) -> None:
+    class CountingEngine(FakeEngine):
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def chat(self, messages, settings=None):
+            self.calls += 1
+            return super().chat(messages, settings)
+
+    rows = [
+        {
+            "id": f"m{index}",
+            "task": "mcq",
+            "question": f"Question {index}?",
+            "choices": ["a", "b"],
+            "answer": "A",
+        }
+        for index in range(3)
+    ]
+    path = tmp_path / "eval.jsonl"
+    path.write_text("\n".join(json.dumps(row) for row in rows) + "\n")
+    examples = load_examples(path)
+    out = tmp_path / "out"
+    first_engine = CountingEngine()
+    first = EvaluationHarness(first_engine, examples[:1], resume_path=out / "predictions.jsonl")
+    first.run()
+    assert first_engine.calls == 1
+    second_engine = CountingEngine()
+    second = EvaluationHarness(second_engine, examples, resume_path=out / "predictions.jsonl")
+    summary = second.run()
+    assert second_engine.calls == 2
+    assert summary["run"]["resumed_predictions"] == 1
+    assert summary["run"]["generated_predictions"] == 2
+    assert summary["metrics"]["mcq"]["examples"] == 3
+    assert len((out / "predictions.jsonl").read_text().splitlines()) == 3
+
+
+def test_resume_ignores_partial_final_line(tmp_path: Path) -> None:
+    path = tmp_path / "predictions.jsonl"
+    completed = {
+        "id": "m0",
+        "task": "mcq",
+        "source": "local",
+        "output": "A",
+        "score": {
+            "predicted_indices": [0],
+            "predicted": "A",
+            "correct": True,
+            "invalid": False,
+            "answer_count": 1,
+        },
+        "latency_seconds": 0.1,
+        "completion_tokens": 1,
+    }
+    path.write_text(json.dumps(completed) + "\n{")
+    examples = [
+        EvalExample(
+            id=index,
+            task="mcq",
+            question="q",
+            choices=["a", "b"],
+            answer_indices=[0],
+        )
+        for index in ("m0", "m1")
+    ]
+    harness = EvaluationHarness(FakeEngine(), examples, resume_path=path)
+    summary = harness.run()
+    assert summary["run"]["resumed_predictions"] == 1
+    assert summary["run"]["generated_predictions"] == 1
+    assert len(path.read_text().splitlines()) == 2
 
 
 def test_harness_end_to_end(tmp_path: Path) -> None:

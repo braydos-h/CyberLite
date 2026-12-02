@@ -135,6 +135,11 @@ Outputs:
   cost assumptions, limitations, and a run hash;
 - `predictions.jsonl` — outputs, hashes, per-example scores, tokens, latency.
 
+Long runs are resumable: pass `--out <dir> --resume` and the harness reuses
+every complete ID in `<dir>/predictions.jsonl`, generates only the missing
+items, and rewrites the file in example order. An interrupted final line is
+ignored. The summary records `resumed_predictions` and `generated_predictions`.
+
 Predictions can contain benchmark-derived outputs; store them according to the
 upstream license and your organization's policy.
 

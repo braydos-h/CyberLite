@@ -9,4 +9,5 @@ merged until the merge commit is verified on `main`.
 | 17 | `agent/execution-plan` | A1–A4 | https://github.com/braydos-h/CyberLite/pull/17 | `c106980` | Python 3.11/3.12 pass | Persistent execution records merged |
 | 18 | `agent/eval-heldout-adapter` | B1 | https://github.com/braydos-h/CyberLite/pull/18 | `737d215` | Python 3.11/3.12 pass | Held-out schema adapter merged |
 | 19 | `agent/exploratory-training-gate` | C1, C5 | https://github.com/braydos-h/CyberLite/pull/19 | `0f66d20` | Python 3.11/3.12 pass | Licensing split, runtime gate, exploratory mode, CPU preflight fixes merged |
-| 20 | `agent/e4-rag-evaluation` | D5 | pending | — | pending | Knowledge index, RAG evaluation integration, ablation script |
+| 20 | `agent/e4-rag-evaluation` | D5 | https://github.com/braydos-h/CyberLite/pull/20 | `f90e322` | Python 3.11/3.12 pass | Retrieval index, RAG evaluation, ablation runner merged |
+| 21 | `agent/eval-resume` | B2 | pending | — | pending | Resumable evaluation with per-ID reuse |
