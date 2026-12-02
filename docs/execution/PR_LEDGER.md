@@ -13,4 +13,5 @@ merged until the merge commit is verified on `main`.
 | 21 | `agent/eval-resume` | B2 | https://github.com/braydos-h/CyberLite/pull/21 | `0f66d20` | Python 3.11/3.12 pass | Resumable evaluation merged |
 | 22 | `agent/benchmark-source-record` | B4 | https://github.com/braydos-h/CyberLite/pull/22 | `737d215` | Python 3.11/3.12 pass | Benchmark source and access records merged |
 | 23 | `agent/e6-cpu-benchmark` | D7 | https://github.com/braydos-h/CyberLite/pull/23 | `768793b` | Python 3.11/3.12 pass | CPU/API deployment measurement tooling merged |
-| 24 | `agent/freeze-protocol` | C3, C4 | pending | — | pending | Local protocol freeze and hash record |
+| 24 | `agent/freeze-protocol` | C3, C4 | https://github.com/braydos-h/CyberLite/pull/24 | `b5f9c2b` | Python 3.11/3.12 pass | Local protocol freeze merged |
+| 25 | `agent/paper-claims` | E3 | pending | — | pending | Remove autocomplete claims and align hypotheses |

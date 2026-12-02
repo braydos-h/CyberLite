@@ -14,6 +14,16 @@ Move entries into a versioned section only when a release is tagged.
 
 ## [Unreleased]
 
+### Changed
+
+- The paper, citation metadata, and section text no longer claim a shipped
+  context-aware autocomplete engine. Fill-in-the-middle and prefix completion
+  remain supported as evaluation tasks, and the limitations of an untrained FIM
+  path are stated explicitly. H1–H6 now match `docs/preregistration.md`
+  (10-point MCQ threshold, 95% quantization retention, 5-point grounding gain,
+  matched-compute distillation non-inferiority, 8 GB deployment targets, and the
+  5-point safety gate).
+
 ### Added
 
 - A local protocol freeze: dataset manifest and split hashes, held-out suite

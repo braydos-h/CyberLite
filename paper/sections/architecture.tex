@@ -78,11 +78,11 @@ standard order
 \texttt{<|fim\_prefix|>}\,$p$\,\texttt{<|fim\_suffix|>}\,$s$\,\texttt{<|fim\_middle|>}\,$m$.
 \end{center}
 The existence of these tokens is necessary but not sufficient: the base
-checkpoint may not have been trained on FIM. The autocomplete engine therefore
+checkpoint may not have been trained on FIM. The evaluation harness therefore
 supports both FIM and instruction/prefix modes, reports the mode used, and treats
 the comparison as an experiment. A smoke adapter trained for two steps produced
 poor FIM output, which is expected and is not evidence about a fully trained
-model.
+model. FIM is an evaluation task, not a deployed editor feature.
 
 \subsection{System overview}
 
@@ -106,7 +106,7 @@ model.
 \node[train, below=of lora] (adapter) {adapter +\\run metadata};
 \node[serve, right=of lora] (quant) {quantize\\bnb / TorchAO / GGUF};
 \node[serve, below=of quant] (api) {OpenAI-compatible\\local API};
-\node[serve, below=of api] (auto) {autocomplete\\API (no execution)};
+\node[serve, below=of api] (auto) {completion\\evaluation (no execution)};
 \node[serve, left=of auto] (rag) {BM25 retrieval\\+ citations};
 \node[serve, below=of api] (eval) {evaluate.py\\local held-out data};
 \draw[arr] (src) -- (prep);
