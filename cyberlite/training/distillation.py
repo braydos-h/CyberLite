@@ -2,7 +2,10 @@
 
 The teacher runs locally; no paid API is required. Generated responses are
 filtered, deduplicated, redacted, and then passed through the standard dataset
-preparation pipeline before they can be used for student training.
+preparation pipeline before they can be used for student training. A local GGUF
+teacher can be run through `llama-server` with
+`--llamacpp-model`/`--llamacpp-bin`; the adapter binds to loopback and never
+executes generated text.
 """
 
 from __future__ import annotations
@@ -131,7 +134,10 @@ def build_parser():
     parser = argparse.ArgumentParser(
         description="Generate offline distillation data from a local teacher model."
     )
-    parser.add_argument("--teacher", required=True, help="teacher model ID or local path")
+    parser.add_argument("--teacher", default=None, help="teacher model ID or local path")
+    parser.add_argument("--llamacpp-model", default=None, help="local GGUF teacher for llama.cpp")
+    parser.add_argument("--llamacpp-bin", default=None, help="directory containing llama-server")
+    parser.add_argument("--llamacpp-port", type=int, default=18080)
     parser.add_argument("--prompts", required=True, help="JSONL prompts")
     parser.add_argument("--output", required=True)
     parser.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda", "mps"])
@@ -165,22 +171,50 @@ def main(argv: list[str] | None = None) -> int:
         print("error: --load-in-4bit requires CUDA in this pipeline", file=sys.stderr)
         return 2
     try:
-        engine = InferenceEngine(
-            args.teacher,
-            device=args.device,
-            dtype=args.dtype,
-            load_in_4bit=args.load_in_4bit,
-        )
-        stats = generate_distillation_data(
-            engine=engine,
-            prompts=prompts,
-            output_file=args.output,
-            max_new_tokens=args.max_new_tokens,
-            temperature=args.temperature,
-            top_p=args.top_p,
-            min_response_chars=args.min_response_chars,
-            seed=args.seed,
-        )
+        if args.llamacpp_model:
+            if not args.llamacpp_bin:
+                print("error: --llamacpp-bin is required with --llamacpp-model", file=sys.stderr)
+                return 2
+            from cyberlite.inference.llamacpp import LlamaCppConfig, LlamaCppServer
+
+            server = LlamaCppServer(
+                LlamaCppConfig(
+                    model_path=args.llamacpp_model,
+                    binary_dir=args.llamacpp_bin,
+                    port=args.llamacpp_port,
+                )
+            )
+            with server as teacher:
+                stats = generate_distillation_data(
+                    engine=teacher,
+                    prompts=prompts,
+                    output_file=args.output,
+                    max_new_tokens=args.max_new_tokens,
+                    temperature=args.temperature,
+                    top_p=args.top_p,
+                    min_response_chars=args.min_response_chars,
+                    seed=args.seed,
+                )
+        else:
+            if not args.teacher:
+                print("error: --teacher or --llamacpp-model is required", file=sys.stderr)
+                return 2
+            hf_engine = InferenceEngine(
+                args.teacher,
+                device=args.device,
+                dtype=args.dtype,
+                load_in_4bit=args.load_in_4bit,
+            )
+            stats = generate_distillation_data(
+                engine=hf_engine,
+                prompts=prompts,
+                output_file=args.output,
+                max_new_tokens=args.max_new_tokens,
+                temperature=args.temperature,
+                top_p=args.top_p,
+                min_response_chars=args.min_response_chars,
+                seed=args.seed,
+            )
     except (RuntimeError, OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
