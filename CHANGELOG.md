@@ -26,6 +26,13 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- E3 offline-distillation pilot: a local Qwen3.5-4B Q4_K_M teacher generated
+  40 defensive briefings through llama.cpp, the corpus was filtered for
+  reasoning traces and provenance, and a 24/2/0 student split was trained for
+  12 steps (528 s, 6.45 GiB peak RSS). The student probe is 23/24 MCQ. On full
+  SecEval it scores **0.3859**, +3.94 pp over E0 but **−6.69 pp** versus the E1
+  supervised adapter; H4's non-inferiority threshold fails at this pilot scale.
+  This is a negative/partial distillation result, not a matched-compute study.
 - GGUF validation for Qwen3.5-0.8B: the E1 adapter was merged, converted to f16,
   and quantised to Q8_0 and Q4_K_M. llama.cpp b12921 runs both on CPU. Q8_0
   preserves the 23/24 probe result; Q4_K_M falls to 19/24 while generating at

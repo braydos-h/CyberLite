@@ -366,7 +366,7 @@ After the model is downloaded, inference is offline.
 | E0 | Qwen3.5-0.8B base / instruct reference | Measured (CPU) |
 | E1 | CyberLite LoRA (fp32 CPU, bounded subset) | **Executed, exploratory**; SecEval +10.6 pp |
 | E2 | CyberLite QLoRA (4-bit) | Blocked: CPU 4-bit generation timed out; no CUDA |
-| E3 | CyberLite offline-distilled | Teacher backend ready; run pending |
+| E3 | CyberLite offline-distilled | **Pilot executed (negative)**: 24-example student, SecEval 0.386 vs E1 0.453 |
 | E4 | CyberLite + BM25 retrieval | Pilot executed (8 items); negative at this scale |
 | E5 | Quantized inference (4/8-bit, GGUF) | Adapter-merge/GGUF path ready; parity pending |
 | E6 | CPU-only deployment profile | E1 adapter measured; API and context scaling measured |
@@ -385,7 +385,7 @@ not be cited as measurements. See
 | Benchmark / task | Metric | Base | E1 LoRA | QLoRA | Distilled | +RAG |
 |---|---|---:|---:|---:|---:|---:|
 | CyberSecEval subset | task accuracy | — | — | — | — | — |
-| SecEval (full local set, eval only) | MCQ accuracy (exact set) | 0.346 (95% CI 0.327–0.365; n=2,182) | **0.453** (95% CI 0.432–0.474; +10.6 pp) | — | — | — |
+| SecEval (full local set, eval only) | MCQ accuracy (exact set) | 0.346 (95% CI 0.327–0.365; n=2,182) | **0.453** (95% CI 0.432–0.474; +10.6 pp) | — | 0.386 (95% CI 0.365–0.407; +3.9 pp vs base, −6.7 vs E1) | — |
 | Held-out factual | generation token F1 (n=20) | 0.283 | 0.314 | — | — | — |
 | Held-out vulnerability | generation token F1 (n=19) | 0.280 | 0.301 | — | — | — |
 | Held-out logs/IR | generation token F1 (n=20) | 0.269 | 0.342 | — | — | — |
@@ -414,7 +414,7 @@ See [docs/evaluation.md](docs/evaluation.md).
 | Training integrity and license gate | Implemented and executed; manifest version/hash/count, schema, provenance, duplicate-ID, cross-split leakage, evaluation-only, and license checks fail closed before model allocation |
 | LoRA/QLoRA training pipeline | LoRA executed at exploratory CPU scale (86 steps, 1 h 50 m, +10.6 pp SecEval); QLoRA blocked because the CPU 4-bit path loads but generation timed out |
 | Local inference and OpenAI-compatible API | Implemented; unit-tested; CPU adapter and API latency measured |
-| Offline distillation pipeline | Implemented; llama.cpp teacher backend and 40-prompt corpus added; teacher/student run not completed |
+| Offline distillation pipeline | Executed pilot: 4B GGUF teacher, 24-example student, full SecEval 0.386; worse than E1 by 6.7 pp (negative at this scale) |
 | Quantization backends | Adapter merge and prebuilt llama.cpp GGUF export implemented; GPU bnb unavailable; CPU 4-bit not viable |
 | Benchmark evaluation | Harness implemented; full SecEval E0/E1 and fixed 20-item held-out E0/E1 comparisons; RAG pilot negative |
 | Paper | One exploratory E1 result reported; remaining conditions and placeholders explicit |

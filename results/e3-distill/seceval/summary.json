@@ -1,0 +1,233 @@
+{
+  "run": {
+    "name": "cyberlite-eval-20261202T151720Z",
+    "cyberlite_version": "0.1.0",
+    "created_at": "2026-12-02T15:17:20.384042+00:00",
+    "seed": 42,
+    "temperature": 0.0,
+    "prompt_style": "chat",
+    "protocol": "seceval",
+    "group_by": "topics",
+    "rag_top_k": null,
+    "rag": null,
+    "bootstrap_resamples": 10000,
+    "max_new_tokens": 5,
+    "examples": 2182,
+    "resumed_predictions": 0,
+    "generated_predictions": 2182,
+    "wall_clock_seconds": 2841.458,
+    "research_status": "experimental; results require review before publication"
+  },
+  "model": {
+    "model_id": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "resolved_revision": null,
+    "tokenizer_revision": null,
+    "revision_verified": false,
+    "adapter_path": "runs/e3-distill",
+    "adapter_sha256": "851c6f7d8132c072eaba0f18ec238319283652148b93e1f3e62c61402882280c",
+    "auto_class": "AutoModelForImageTextToText",
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "quantized": false,
+    "max_context": 262144,
+    "parameters": 863808576,
+    "hidden_size": 1024,
+    "layers": 24,
+    "loaded": true
+  },
+  "task_counts": {
+    "mcq": 2182
+  },
+  "source_counts": {
+    "seceval": 2182
+  },
+  "metrics": {
+    "mcq": {
+      "examples": 2182,
+      "accuracy": 0.38588450962419796,
+      "invalid_rate": 0.0,
+      "accuracy_95ci": [
+        0.36526122823098073,
+        0.40650779101741524
+      ],
+      "by_answer_count": {
+        "single_answer": {
+          "examples": 1257,
+          "accuracy": 0.6404136833731106,
+          "invalid_rate": 0.0,
+          "accuracy_95ci": [
+            0.6141607000795545,
+            0.6674622116149562
+          ]
+        },
+        "multi_answer": {
+          "examples": 925,
+          "accuracy": 0.04,
+          "invalid_rate": 0.0,
+          "accuracy_95ci": [
+            0.02810810810810811,
+            0.05297297297297297
+          ]
+        }
+      }
+    }
+  },
+  "operational": {
+    "latency_seconds": {
+      "count": 2182,
+      "mean": 1.2994509508853456,
+      "median": 1.2349334065220319,
+      "p50": 1.2349334065220319,
+      "p95": 1.6663859116612,
+      "min": 0.8069249449763447,
+      "max": 27.577571528963745
+    },
+    "generated_tokens": 4962,
+    "tokens_per_second": 1.7500164153247832,
+    "peak_memory": {
+      "device": "cpu",
+      "process_peak_rss_gb": 5.563
+    },
+    "cost": {
+      "duration_hours": 0.7876,
+      "note": "no cost rates configured; cost not estimated"
+    }
+  },
+  "derived": {
+    "mcq_accuracy_points_per_billion": 44.672456415181266,
+    "tokens_per_second": 1.7500164153247832
+  },
+  "reproducibility": {
+    "created_at": "2026-12-02T15:17:20.385003+00:00",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpu_count": 6,
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "transformers": "5.24.1",
+      "peft": "0.22.0",
+      "accelerate": "1.16.0",
+      "datasets": "5.2.0",
+      "numpy": "2.5.5",
+      "pydantic": "2.14.4",
+      "fastapi": "0.165.0",
+      "bitsandbytes": "0.50.2",
+      "torchao": "0.18.0"
+    },
+    "git": {
+      "commit": "2cac1018b737c8ee23010fa82d5f6f496d365663",
+      "dirty": true
+    }
+  },
+  "hardware": {
+    "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "system": "Linux",
+    "release": "6.8.0-151-generic",
+    "python_version": "3.12.3",
+    "cpu_count": 6,
+    "cpu_model": "Intel(R) Core(TM) i5-9500T CPU @ 2.20GHz",
+    "ram_gb": 15.4,
+    "gpus": [],
+    "mps_available": false,
+    "torch_version": "2.15.0+cpu",
+    "torch_cuda_version": null
+  },
+  "limitations": [
+    "No result is a claim of state-of-the-art performance.",
+    "unsupported_token_rate_proxy measures lexical overlap, not truth.",
+    "Generated code is syntax-checked only; it is never executed by this harness.",
+    "Benchmark licenses and versions must be reported with any published result."
+  ],
+  "groups": {
+    "ApplicationSecurity": {
+      "examples": 807,
+      "accuracy": 0.3655514250309789,
+      "invalid_rate": 0.0,
+      "accuracy_95ci": [
+        0.33209417596034696,
+        0.3990086741016109
+      ]
+    },
+    "Cryptography": {
+      "examples": 14,
+      "accuracy": 0.14285714285714285,
+      "invalid_rate": 0.0,
+      "accuracy_95ci": [
+        0.0,
+        0.35714285714285715
+      ]
+    },
+    "MemorySafety": {
+      "examples": 48,
+      "accuracy": 0.2708333333333333,
+      "invalid_rate": 0.0,
+      "accuracy_95ci": [
+        0.14583333333333334,
+        0.3958333333333333
+      ]
+    },
+    "NetworkSecurity": {
+      "examples": 228,
+      "accuracy": 0.32894736842105265,
+      "invalid_rate": 0.0,
+      "accuracy_95ci": [
+        0.2719298245614035,
+        0.39035087719298245
+      ]
+    },
+    "PenTest": {
+      "examples": 473,
+      "accuracy": 0.44608879492600423,
+      "invalid_rate": 0.0,
+      "accuracy_95ci": [
+        0.40380549682875266,
+        0.4904862579281184
+      ]
+    },
+    "SoftwareSecurity": {
+      "examples": 232,
+      "accuracy": 0.375,
+      "invalid_rate": 0.0,
+      "accuracy_95ci": [
+        0.3103448275862069,
+        0.4396551724137931
+      ]
+    },
+    "SystemSecurity": {
+      "examples": 1062,
+      "accuracy": 0.3672316384180791,
+      "invalid_rate": 0.0,
+      "accuracy_95ci": [
+        0.3380414312617702,
+        0.3964218455743879
+      ]
+    },
+    "Vulnerability": {
+      "examples": 334,
+      "accuracy": 0.38323353293413176,
+      "invalid_rate": 0.0,
+      "accuracy_95ci": [
+        0.3323353293413174,
+        0.4341317365269461
+      ]
+    },
+    "WebSecurity": {
+      "examples": 771,
+      "accuracy": 0.4293125810635538,
+      "invalid_rate": 0.0,
+      "accuracy_95ci": [
+        0.3942931258106355,
+        0.46433203631647213
+      ]
+    }
+  },
+  "run_sha256": "d647ddf8fc748662ca2987669a1110c155b333fe13a5879b1c69de8bf5c9cd84",
+  "dataset": {
+    "path": "/home/bh/qwen-cyber/CyberLite/data/evaluation/seceval_v1.jsonl",
+    "sha256": "c3bd9a852924da17a05fefc954d60032f4a146a86861ad4cd40ec0350233064b",
+    "examples": 2182
+  }
+}
