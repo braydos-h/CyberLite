@@ -26,6 +26,10 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- GGUF export now merges a PEFT adapter into the base checkpoint first and can
+  use a prebuilt llama.cpp binary directory (`--llama-cpp-bin`) instead of
+  requiring an in-tree build. Adds `--merge-adapter` and `--revision` to the
+  quantisation CLI.
 - Deterministic automated review over every accepted record:
   `cyberlite/data/automated_review.py` checks provenance, non-empty prompt and
   response, evaluation-only contamination, secret patterns, execution claims,

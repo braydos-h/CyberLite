@@ -190,11 +190,53 @@ def quantize_dynamic_int8(model_id: str, output: Path) -> Any:
     return model
 
 
+def merge_adapter(
+    model_id: str,
+    adapter_path: str,
+    output: Path,
+    *,
+    revision: str | None = None,
+    dtype: str = "float32",
+) -> Path:
+    """Merge a PEFT adapter into the base checkpoint and save a plain HF model."""
+
+    import torch
+    from peft import PeftModel
+    from transformers import (
+        AutoConfig,
+        AutoModelForCausalLM,
+        AutoModelForImageTextToText,
+        AutoTokenizer,
+    )
+
+    config = AutoConfig.from_pretrained(model_id, revision=revision)
+    multimodal = hasattr(config, "vision_config") or any(
+        "ConditionalGeneration" in str(arch) for arch in (config.architectures or [])
+    )
+    auto_class = AutoModelForImageTextToText if multimodal else AutoModelForCausalLM
+    torch_dtype = {"float32": torch.float32, "bfloat16": torch.bfloat16}.get(dtype, torch.float32)
+    model = auto_class.from_pretrained(
+        model_id,
+        revision=revision,
+        torch_dtype=torch_dtype,
+        low_cpu_mem_usage=True,
+    )
+    peft_model = PeftModel.from_pretrained(model, adapter_path, is_trainable=False)
+    merged: Any = peft_model.merge_and_unload()
+    destination = output / "merged"
+    destination.mkdir(parents=True, exist_ok=True)
+    merged.save_pretrained(destination, safe_serialization=True)
+    tokenizer = AutoTokenizer.from_pretrained(model_id, revision=revision, use_fast=True)
+    tokenizer.save_pretrained(destination)
+    return destination
+
+
 def export_gguf(
     model_id: str,
     output: Path,
     *,
     llama_cpp_dir: str | None,
+    llama_cpp_bin: str | None = None,
     quant_type: str = "Q4_K_M",
 ) -> dict[str, Any]:
     if not llama_cpp_dir:
@@ -203,12 +245,19 @@ def export_gguf(
         )
     root = Path(llama_cpp_dir)
     converter = root / "convert_hf_to_gguf.py"
-    quantizer = root / "build" / "bin" / "llama-quantize"
+    quantizer_candidates = []
+    if llama_cpp_bin:
+        quantizer_candidates.append(Path(llama_cpp_bin) / "llama-quantize")
+    quantizer_candidates.extend(
+        [root / "build" / "bin" / "llama-quantize", root / "llama-quantize"]
+    )
+    quantizer = next((path for path in quantizer_candidates if path.is_file()), None)
     if not converter.is_file():
         raise FileNotFoundError(f"converter not found: {converter}")
-    if not quantizer.is_file():
+    if quantizer is None:
         raise FileNotFoundError(
-            f"llama-quantize not found: {quantizer}; build llama.cpp or place the binary there"
+            "llama-quantize not found; pass --llama-cpp-bin with the prebuilt binary "
+            "directory or build llama.cpp"
         )
     output.mkdir(parents=True, exist_ok=True)
     f16 = output / "model-f16.gguf"
@@ -236,6 +285,9 @@ def build_parser():
     parser.add_argument("--bits", type=int, default=4, choices=[4, 8])
     parser.add_argument("--parameters-b", type=float, default=0.8)
     parser.add_argument("--llama-cpp-dir", default=None)
+    parser.add_argument("--llama-cpp-bin", default=None)
+    parser.add_argument("--merge-adapter", default=None)
+    parser.add_argument("--revision", default=None)
     parser.add_argument("--quant-type", default="Q4_K_M")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--json-logs", action="store_true")
@@ -261,6 +313,27 @@ def main(argv: list[str] | None = None) -> int:
         print("dry run complete; no model was loaded and no artifact was written")
         return 0
     output.mkdir(parents=True, exist_ok=True)
+    model_id = args.model
+    if args.merge_adapter:
+        if args.backend != "gguf":
+            print(
+                "error: --merge-adapter is currently supported for the gguf backend",
+                file=sys.stderr,
+            )
+            return 2
+        try:
+            model_id = str(
+                merge_adapter(
+                    args.model,
+                    args.merge_adapter,
+                    output,
+                    revision=args.revision,
+                )
+            )
+        except (RuntimeError, OSError, ValueError) as exc:
+            print(f"error: could not merge adapter: {exc}", file=sys.stderr)
+            return 2
+        print(f"merged adapter written to {model_id}")
     try:
         if args.backend == "bitsandbytes":
             model = quantize_bitsandbytes(args.model, output, bits=args.bits)
@@ -270,9 +343,10 @@ def main(argv: list[str] | None = None) -> int:
             model = quantize_dynamic_int8(args.model, output)
         else:
             result = export_gguf(
-                args.model,
+                model_id,
                 output,
                 llama_cpp_dir=args.llama_cpp_dir,
+                llama_cpp_bin=args.llama_cpp_bin,
                 quant_type=args.quant_type,
             )
             print(json.dumps(result, indent=2))

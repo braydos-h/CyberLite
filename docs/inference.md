@@ -74,13 +74,17 @@ checkout:
 ```bash
 python scripts/quantize.py \
   --model Qwen/Qwen3.5-0.8B \
+  --merge-adapter runs/e1-lora \
   --backend gguf \
-  --llama-cpp-dir /path/to/llama.cpp \
+  --llama-cpp-dir /path/to/llama.cpp-src \
+  --llama-cpp-bin /path/to/llama.cpp-bin \
   --quant-type Q4_K_M \
   --output models/gguf
 ```
 
-The script calls `convert_hf_to_gguf.py` and `llama-quantize`. Review llama.cpp
+The script merges the adapter into a plain HF checkpoint, then calls
+`convert_hf_to_gguf.py` and `llama-quantize`. `--llama-cpp-bin` is optional when
+the binary is at `build/bin/llama-quantize` in the checkout. Review llama.cpp
 support for the Qwen3.5 architecture before relying on this path; conversion may
 lag architecture releases.
 
