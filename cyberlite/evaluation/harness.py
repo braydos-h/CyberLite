@@ -489,6 +489,8 @@ class EvaluationHarness:
     protocol: str = "default"
     group_by: str | None = None
     bootstrap_resamples: int = 10_000
+    rag_pipeline: Any | None = None
+    rag_top_k: int = 5
 
     def __post_init__(self) -> None:
         self.predictions: list[dict[str, Any]] = []
@@ -532,6 +534,24 @@ class EvaluationHarness:
             temperature=max(self.temperature, 0.0),
             seed=self.seed + index,
         )
+        if example.task == "generation" and self.rag_pipeline is not None:
+            answer = self.rag_pipeline.answer(
+                build_prompt(example),
+                top_k=self.rag_top_k,
+                settings=settings,
+            )
+            citations = re.findall(r"\[S\d+\]", answer.text)
+            return answer.text, {
+                "latency_seconds": answer.latency_seconds,
+                "prompt_tokens": getattr(answer.completion, "prompt_tokens", None),
+                "completion_tokens": getattr(answer.completion, "completion_tokens", None),
+                "finish_reason": getattr(answer.completion, "finish_reason", None),
+                "mode": "rag",
+                "retrieved": answer.retrieved,
+                "sources": answer.sources,
+                "citation_count": len(citations),
+                "citation_present": bool(citations),
+            }
         prompt = (
             _seceval_prompt(example)
             if self.protocol == "seceval" and example.task == "mcq"
@@ -719,6 +739,27 @@ class EvaluationHarness:
                 / len(rows),
                 "note": "unsupported_token_rate_proxy is lexical, not a factual hallucination rate.",
             }
+            rag_rows = [row for row in rows if row.get("mode") == "rag"]
+            if rag_rows:
+                metrics_payload["generation"]["rag"] = {
+                    "examples": len(rag_rows),
+                    "citation_coverage": sum(bool(row.get("citation_present")) for row in rag_rows)
+                    / len(rag_rows),
+                    "mean_retrieved": sum(int(row.get("retrieved") or 0) for row in rag_rows)
+                    / len(rag_rows),
+                    "mean_citation_count": sum(
+                        int(row.get("citation_count") or 0) for row in rag_rows
+                    )
+                    / len(rag_rows),
+                    "mean_retrieval_latency_seconds": sum(
+                        float(row.get("latency_seconds") or 0.0) for row in rag_rows
+                    )
+                    / len(rag_rows),
+                    "note": (
+                        "citation_coverage is the fraction of answers containing at least one "
+                        "[S#] marker; it is not proof that the citation supports the claim."
+                    ),
+                }
         if "completion" in by_task:
             rows = by_task["completion"]
             outputs = [row["output"] for row in rows]
@@ -780,6 +821,16 @@ class EvaluationHarness:
                 "prompt_style": self.prompt_style,
                 "protocol": self.protocol,
                 "group_by": self.group_by,
+                "rag_top_k": self.rag_top_k if self.rag_pipeline is not None else None,
+                "rag": (
+                    {
+                        "index_documents": len(self.rag_pipeline.index.documents),
+                        "require_citations": self.rag_pipeline.require_citations,
+                        "evidence_order": self.rag_pipeline.evidence_order,
+                    }
+                    if self.rag_pipeline is not None
+                    else None
+                ),
                 "bootstrap_resamples": self.bootstrap_resamples,
                 "max_new_tokens": self.max_new_tokens,
                 "examples": len(self.examples),
@@ -892,6 +943,23 @@ def build_parser() -> argparse.ArgumentParser:
         help="bootstrap resamples for accuracy intervals (pre-registration: 10,000)",
     )
     parser.add_argument("--cost-per-hour-usd", type=float, default=None)
+    parser.add_argument(
+        "--rag-index",
+        default=None,
+        help="local BM25 index directory for retrieval-augmented generation tasks",
+    )
+    parser.add_argument("--rag-top-k", type=int, default=5)
+    parser.add_argument(
+        "--rag-no-citations",
+        action="store_true",
+        help="omit the citation requirement from the RAG system prompt (ablation)",
+    )
+    parser.add_argument(
+        "--rag-evidence-order",
+        choices=["score", "reverse"],
+        default="score",
+        help="present retrieved evidence by descending score or in reverse order",
+    )
     parser.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda", "mps"])
     parser.add_argument(
         "--dtype", default="auto", choices=["auto", "float32", "float16", "bfloat16"]
@@ -947,6 +1015,22 @@ def main(argv: list[str] | None = None) -> int:
     except (RuntimeError, OSError, ValueError) as exc:
         print(f"error: could not load model: {exc}", file=sys.stderr)
         return 2
+    rag_pipeline = None
+    if args.rag_index:
+        from cyberlite.retrieval.rag import RAGPipeline
+        from cyberlite.retrieval.store import BM25Index
+
+        try:
+            rag_index = BM25Index.load(args.rag_index)
+        except (OSError, ValueError) as exc:
+            print(f"error: could not load retrieval index: {exc}", file=sys.stderr)
+            return 2
+        rag_pipeline = RAGPipeline(
+            rag_index,
+            engine=engine,
+            require_citations=not args.rag_no_citations,
+            evidence_order=args.rag_evidence_order,
+        )
     harness = EvaluationHarness(
         engine,
         examples,
@@ -959,6 +1043,8 @@ def main(argv: list[str] | None = None) -> int:
         protocol=args.protocol,
         group_by=args.group_by,
         bootstrap_resamples=args.bootstrap_resamples,
+        rag_pipeline=rag_pipeline,
+        rag_top_k=args.rag_top_k,
     )
     summary = harness.run()
     summary["dataset"] = {
