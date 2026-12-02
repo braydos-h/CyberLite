@@ -82,59 +82,71 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 2
     ids = sorted(baseline)
-    baseline_values = [_metric(baseline[item]) for item in ids]
-    condition_values = [_metric(condition[item]) for item in ids]
-    task = baseline[ids[0]].get("task")
+    grouped: dict[str, list[str]] = {}
+    for identifier in ids:
+        grouped.setdefault(str(baseline[identifier].get("task")), []).append(identifier)
+
+    def compare_group(group_ids: list[str]) -> dict[str, Any]:
+        baseline_values = [_metric(baseline[item]) for item in group_ids]
+        condition_values = [_metric(condition[item]) for item in group_ids]
+        task = str(baseline[group_ids[0]].get("task"))
+        result: dict[str, Any] = {
+            "examples": len(group_ids),
+            "task": task,
+            "baseline_mean": round(sum(baseline_values) / len(group_ids), 6),
+            "condition_mean": round(sum(condition_values) / len(group_ids), 6),
+            "difference": round(
+                sum(condition_values) / len(group_ids) - sum(baseline_values) / len(group_ids),
+                6,
+            ),
+            "bootstrap": paired_bootstrap_difference(
+                baseline_values,
+                condition_values,
+                seed=args.seed,
+                resamples=args.resamples,
+            ),
+        }
+        if task in {"mcq", "classification"}:
+            result["mcnemar"] = mcnemar_test(
+                [bool(value) for value in baseline_values],
+                [bool(value) for value in condition_values],
+            ).to_dict()
+            result["holm_adjusted_p"] = holm_bonferroni([result["mcnemar"]["p_value"]])[0]
+        return result
+
+    per_task = {task: compare_group(group_ids) for task, group_ids in sorted(grouped.items())}
     payload: dict[str, Any] = {
         "created_at": datetime.now(tz=UTC).isoformat(),
         "baseline": str(Path(args.baseline).resolve()),
         "condition": str(Path(args.condition).resolve()),
         "examples": len(ids),
-        "task": task,
-        "baseline_mean": round(sum(baseline_values) / len(ids), 6),
-        "condition_mean": round(sum(condition_values) / len(ids), 6),
-        "difference": round(sum(condition_values) / len(ids) - sum(baseline_values) / len(ids), 6),
-        "bootstrap": paired_bootstrap_difference(
-            baseline_values,
-            condition_values,
-            seed=args.seed,
-            resamples=args.resamples,
-        ),
+        "tasks": per_task,
     }
-    if task in {"mcq", "classification"}:
-        payload["mcnemar"] = mcnemar_test(
-            [bool(value) for value in baseline_values],
-            [bool(value) for value in condition_values],
-        ).to_dict()
-        payload["holm_adjusted_p"] = holm_bonferroni([payload["mcnemar"]["p_value"]])[0]
+    if len(per_task) == 1:
+        only = next(iter(per_task.values()))
+        payload.update(only)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     write_json(out, payload)
     if args.markdown:
-        out.with_suffix(".md").write_text(
-            "\n".join(
-                [
-                    "# Paired comparison",
-                    "",
-                    f"- Baseline: `{args.baseline}`",
-                    f"- Condition: `{args.condition}`",
-                    f"- Examples: {payload['examples']}",
-                    f"- Baseline mean: {payload['baseline_mean']}",
-                    f"- Condition mean: {payload['condition_mean']}",
-                    f"- Difference: {payload['difference']}",
-                    f"- Paired bootstrap 95% CI: "
-                    f"[{payload['bootstrap']['ci95_lower']}, {payload['bootstrap']['ci95_upper']}]",
-                    (
-                        f"- McNemar exact p: {payload['mcnemar']['p_value']}"
-                        if "mcnemar" in payload
-                        else "- McNemar: not applicable"
-                    ),
-                    "",
-                ]
+        lines = [
+            "# Paired comparison",
+            "",
+            f"- Baseline: `{args.baseline}`",
+            f"- Condition: `{args.condition}`",
+            f"- Examples: {payload['examples']}",
+            "",
+            "| Task | n | Baseline | Condition | Difference | 95% CI |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+        for task, row in per_task.items():
+            lines.append(
+                f"| {task} | {row['examples']} | {row['baseline_mean']} | "
+                f"{row['condition_mean']} | {row['difference']} | "
+                f"[{row['bootstrap']['ci95_lower']}, {row['bootstrap']['ci95_upper']}] |"
             )
-            + "\n",
-            encoding="utf-8",
-        )
+        lines.append("")
+        out.with_suffix(".md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps(payload, indent=2))
     return 0
 

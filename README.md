@@ -17,7 +17,7 @@
 [![CI](https://github.com/braydos-h/CyberLite/actions/workflows/ci.yml/badge.svg)](https://github.com/braydos-h/CyberLite/actions/workflows/ci.yml)
 [![Paper](https://github.com/braydos-h/CyberLite/actions/workflows/paper.yml/badge.svg)](https://github.com/braydos-h/CyberLite/actions/workflows/paper.yml)
 [![Model: Qwen3.5-0.8B](https://img.shields.io/badge/base-Qwen3.5--0.8B-purple.svg)](https://huggingface.co/Qwen/Qwen3.5-0.8B)
-[![Progress](https://img.shields.io/badge/progress-53%25-yellow.svg)](#goals-and-live-progress) <!-- progress-badge -->
+[![Progress](https://img.shields.io/badge/progress-57%25-yellow.svg)](#goals-and-live-progress) <!-- progress-badge -->
 
 > **Research preview.** CyberLite is an active research project, not a released
 > security product. There are **no trained checkpoints**. The only verified
@@ -71,17 +71,17 @@ changing a checkbox; CI runs `make progress-check` and fails on a stale block.
 |---|---|---:|
 | [G1 — Licensed, reproducible data foundation](GOALS.md#g1--licensed-reproducible-data-foundation) | `████████░░` 85% | 11/13 |
 | [G2 — Post-training on consumer hardware](GOALS.md#g2--post-training-on-consumer-hardware) | `█████░░░░░` 50% | 4/8 |
-| [G3 — Honest, reproducible evaluation](GOALS.md#g3--honest-reproducible-evaluation) | `████░░░░░░` 38% | 3/8 |
+| [G3 — Honest, reproducible evaluation](GOALS.md#g3--honest-reproducible-evaluation) | `██████░░░░` 62% | 5/8 |
 | [G4 — Practical local deployment](GOALS.md#g4--practical-local-deployment) | `█████░░░░░` 50% | 3/6 |
 | [G5 — Distillation and retrieval](GOALS.md#g5--distillation-and-retrieval) | `██░░░░░░░░` 20% | 1/5 |
 | [G6 — Publication and release](GOALS.md#g6--publication-and-release) | `████░░░░░░` 43% | 3/7 |
-| **Overall** | `█████░░░░░` 53% | 25/47 |
+| **Overall** | `██████░░░░` 57% | 27/47 |
 
 | Roadmap phase | Progress | Items |
 |---|---|---:|
 | Phase 0 — Reproducible foundation | `██████████` 100% | 10/10 |
 | Phase 1 — Dataset pilot | `█████████░` 88% | 7/8 |
-| Phase 2 — Core post-training comparison | `░░░░░░░░░░` 0% | 0/5 |
+| Phase 2 — Core post-training comparison | `██░░░░░░░░` 20% | 1/5 |
 | Phase 3 — Distillation and retrieval | `░░░░░░░░░░` 0% | 0/4 |
 | Phase 4 — Quantization and CPU deployment | `░░░░░░░░░░` 0% | 0/4 |
 | Phase 5 — Publication | `░░░░░░░░░░` 0% | 0/5 |
@@ -359,43 +359,46 @@ After the model is downloaded, inference is offline.
 6. **Review before publication.** No number is promoted to `results/` without
    raw predictions, configuration, dataset version, and hardware metadata.
 
-### Experimental matrix (planned)
+### Experimental matrix (executed and planned)
 
 | ID | Condition | Status |
 |---|---|---|
 | E0 | Qwen3.5-0.8B base / instruct reference | Measured (CPU) |
-| E1 | CyberLite LoRA (bf16) | Planned |
-| E2 | CyberLite QLoRA (4-bit) | Planned |
-| E3 | CyberLite offline-distilled | Planned |
-| E4 | CyberLite + BM25 retrieval | Planned |
-| E5 | Quantized inference (4/8-bit, GGUF) | Planned |
-| E6 | CPU-only deployment profile | Planned |
-| E7 | Larger general-purpose control models | Optional |
+| E1 | CyberLite LoRA (fp32 CPU, bounded subset) | **Executed, exploratory**; SecEval +10.6 pp |
+| E2 | CyberLite QLoRA (4-bit) | Blocked: CPU 4-bit generation timed out; no CUDA |
+| E3 | CyberLite offline-distilled | Teacher backend ready; run pending |
+| E4 | CyberLite + BM25 retrieval | Pilot executed (8 items); negative at this scale |
+| E5 | Quantized inference (4/8-bit, GGUF) | Adapter-merge/GGUF path ready; parity pending |
+| E6 | CPU-only deployment profile | E1 adapter measured; API and context scaling measured |
+| E7 | Larger general-purpose control models | Optional; not run |
 
 ## Benchmark status
 
-**One verified baseline exists.** The untrained `Qwen/Qwen3.5-0.8B` instruct
-model was evaluated on the full SecEval set with the upstream chat protocol; the
-number and its 95% confidence interval are below. All other cells are pending
-and must not be cited as measurements. See
-[`results/baseline/e0-instruct-seceval/`](results/baseline/e0-instruct-seceval/README.md).
+**One exploratory adapter result and its untrained baseline exist.** The
+untrained instruct model and the E1 LoRA adapter were evaluated on the full
+SecEval set with the upstream chat protocol. The E1 run is fp32 CPU on a bounded
+subset and is labelled `research_claim=false`; it is not externally
+pre-registered and is not research-ready. All other cells are pending and must
+not be cited as measurements. See
+[`results/e1-lora/`](results/e1-lora/README.md).
 
-| Benchmark / task | Metric | Base | LoRA | QLoRA | Distilled | +RAG |
+| Benchmark / task | Metric | Base | E1 LoRA | QLoRA | Distilled | +RAG |
 |---|---|---:|---:|---:|---:|---:|
 | CyberSecEval subset | task accuracy | — | — | — | — | — |
-| SecEval (full local set, eval only) | MCQ accuracy (exact set) | 0.346 (95% CI 0.327–0.365; n=2,182) | — | — | — | — |
-| Held-out security MCQ | accuracy (95% CI) | — | — | — | — | — |
-| Vulnerability classification | macro F1 / FPR | — | — | — | — | — |
-| Secure code completion | exact match / syntax valid | — | — | — | — | — |
-| Grounded QA | token F1 / grounding proxy | — | — | — | — | — |
+| SecEval (full local set, eval only) | MCQ accuracy (exact set) | 0.346 (95% CI 0.327–0.365; n=2,182) | **0.453** (95% CI 0.432–0.474; +10.6 pp) | — | — | — |
+| Held-out factual | generation token F1 (n=20) | 0.283 | 0.314 | — | — | — |
+| Held-out vulnerability | generation token F1 (n=19) | 0.280 | 0.301 | — | — | — |
+| Held-out logs/IR | generation token F1 (n=20) | 0.269 | 0.342 | — | — | — |
+| Vulnerability classification | macro F1 / FPR | 0.333 / 1.0 (probe) | 0.333 / 1.0 (probe) | — | — | — |
+| Grounded QA | token F1 / grounding proxy | — | 0.292 / 0.871 (closed book) | — | — | 0.296 / 0.923 (top-5, n=8) |
 | General retention | retention accuracy | — | — | — | — | — |
-| Inference | tokens/s, peak memory | — | — | — | — | — |
-| Training | peak VRAM, duration, cost | — | — | — | — | — |
+| Inference | tokens/s, peak memory | 5.8–6.6 tok/s | 4.5–5.4 tok/s, 5.5 GiB RSS | — | — | — |
+| Training | peak VRAM, duration, cost | — | 0 GiB VRAM, 1 h 50 m, 7.19 GiB RSS | — | — | — |
 
 The SecEval baseline splits into **0.5911** on single-answer items (n=1,257) and
-**0.0141** on multi-answer items (n=925); the aggregate hides that gap. It is the
-untrained checkpoint, not a CyberLite model. Protocol, per-topic table, and
-hashes: [`results/baseline/e0-instruct-seceval/`](results/baseline/e0-instruct-seceval/README.md).
+**0.0141** on multi-answer items (n=925); E1 reaches **0.6945** and **0.1243**.
+The paired difference is 10.63 points (95% CI 8.94–12.37; McNemar p < 1e-30).
+The E1 adapter is not distributed.
 
 Licenses differ: CyberSecEval is obtained under upstream terms; SecEval is
 CC-BY-NC-SA and evaluation-only. CyberLite does not redistribute either dataset.
@@ -408,13 +411,13 @@ See [docs/evaluation.md](docs/evaluation.md).
 | Repository, package, tests, CI | Implemented |
 | Qwen3.5 architecture compatibility | Verified by local load and LoRA backward pass |
 | Data preparation, provenance, contamination screen | Implemented and executed: pilot-v2 has 7,188 accepted records from nine sources; the synthesis expansion adds 15,590 gated records (8,287 in a mixture-capped training view), with committed manifests, quality, contamination, license, and audit reports. Independent review is sampled (5 accepted records) and the expansion is **not approved for training**; manual review is pending |
-| Training integrity and license gate | Implemented; manifest version/hash/count, schema, provenance, duplicate-ID, cross-split leakage, evaluation-only, and license checks fail closed before model allocation |
-| LoRA/QLoRA training pipeline | Implemented; smoke-tested on CPU; research configs pinned to the E0 revision and pilot-v2, but research-ready is blocked pending licensing, manual review, and pre-registration |
-| Local inference and OpenAI-compatible API | Implemented; unit-tested |
-| Offline distillation pipeline | Implemented; not yet run at research scale |
-| Quantization backends | bnb path implemented; GGUF delegated; CPU INT8 experimental |
-| Benchmark evaluation | Harness implemented; one untrained base-model SecEval baseline; **no trained-checkpoint results** |
-| Paper | Scaffold with explicit placeholders |
+| Training integrity and license gate | Implemented and executed; manifest version/hash/count, schema, provenance, duplicate-ID, cross-split leakage, evaluation-only, and license checks fail closed before model allocation |
+| LoRA/QLoRA training pipeline | LoRA executed at exploratory CPU scale (86 steps, 1 h 50 m, +10.6 pp SecEval); QLoRA blocked because the CPU 4-bit path loads but generation timed out |
+| Local inference and OpenAI-compatible API | Implemented; unit-tested; CPU adapter and API latency measured |
+| Offline distillation pipeline | Implemented; llama.cpp teacher backend and 40-prompt corpus added; teacher/student run not completed |
+| Quantization backends | Adapter merge and prebuilt llama.cpp GGUF export implemented; GPU bnb unavailable; CPU 4-bit not viable |
+| Benchmark evaluation | Harness implemented; full SecEval E0/E1 and fixed 20-item held-out E0/E1 comparisons; RAG pilot negative |
+| Paper | One exploratory E1 result reported; remaining conditions and placeholders explicit |
 
 ## Repository layout
 

@@ -1,35 +1,122 @@
 \section{Results}
 \label{sec:results}
 
-\subsection{Current status: no verified benchmark results}
+\subsection{Exploratory E1 LoRA result}
 
-At the time of writing, no condition in Table~\ref{tab:conditions} has completed a
-research-scale training and evaluation cycle. Consequently, this section reports
-\textbf{no performance numbers}. The tables below are reporting templates. Dashes
-and \pending{} markers are intentional. They must not be cited as
-findings, and they must not be replaced with borrowed numbers from other models
-or blog posts.
+One exploratory condition has completed training and evaluation: E1 LoRA on
+CPU (fp32, rank 16, 683 retained training examples at 384 tokens, 86 optimizer
+steps). It is \textbf{not} the pre-registered bf16 full-corpus condition and is
+not research-ready: human review and external pre-registration are still
+missing. The run records \texttt{research\_claim=false}. We report it because
+the measurement is real and reproducible, not because it closes the research
+matrix.
 
 \begin{table}[t]
 \centering
 \small
-\caption{Primary results template. Every cell is pending. A completed table must
-include dataset versions, prompt templates, seeds, hardware, and raw
-predictions.}
+\caption{SecEval (2,182 evaluation-only items) for the untrained instruct
+checkpoint and the exploratory E1 LoRA adapter. Both runs use the official
+SecEval chat protocol, seed 42, temperature 0, and exact-set-match scoring.
+Intervals are 10,000-resample percentile bootstraps. The paired difference is
+10.6 points (95\% CI 8.9--12.4); McNemar's exact test gives $p<10^{-30}$ with
+312 baseline-wrong/condition-correct and 80 baseline-correct/condition-wrong
+discordant items.}
+\label{tab:results-e1-seceval}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Subset & E0 instruct & E1 LoRA & Difference \\
+\midrule
+Overall (n=2,182) & 0.346 [0.327, 0.365] & 0.453 [0.432, 0.474] & +10.6 pp \\
+Single-answer (n=1,257) & 0.591 [0.562, 0.619] & 0.695 [0.669, 0.720] & +10.3 pp \\
+Multi-answer (n=925) & 0.014 [0.008, 0.023] & 0.124 [0.103, 0.146] & +11.0 pp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{SecEval topic breakdown for the same two runs. All nine topics improve;
+the smallest gain is +7.1 points on the 14-item cryptography subset.}
+\label{tab:results-e1-topics}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Topic & n & E0 & E1 \\
+\midrule
+Application security & 807 & 0.326 & 0.435 \\
+Cryptography & 14 & 0.143 & 0.214 \\
+Memory safety & 48 & 0.208 & 0.354 \\
+Network security & 228 & 0.289 & 0.421 \\
+Penetration testing & 473 & 0.412 & 0.541 \\
+Software security & 232 & 0.332 & 0.418 \\
+System security & 1,062 & 0.318 & 0.430 \\
+Vulnerability & 334 & 0.338 & 0.455 \\
+Web security & 771 & 0.393 & 0.502 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the 36-item project probe, both runs score 23/24 MCQ and 0.50
+classification accuracy with a false-positive rate of 1.0. The probe is
+saturated for MCQ and is a regression signal, not evidence of a capability
+change. The SecEval result is the informative measurement.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Measured E1 training and inference resources on the CPU-only host. No
+VRAM is reported because the host has no GPU.}
+\label{tab:results-e1-ops}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Measurement & E1 LoRA (CPU) \\
+\midrule
+Optimizer steps & 86 \\
+Retained train / validation examples & 683 / 29 \\
+Supervised tokens & 110,891 \\
+Training wall time & 1 h 50 m \\
+Peak process RSS & 7.19 GiB \\
+Peak VRAM & 0 GB (no GPU) \\
+Trainable parameters & 10.8 M (1.25\%) \\
+Train loss & 3.01 $\rightarrow$ 1.51 \\
+Validation loss & 1.56 $\rightarrow$ 1.43 \\
+Model load time & 5.6 s \\
+Generation, 128-token prompt & 5.36 tokens/s, TTFT 0.97 s \\
+Generation, 512-token prompt & 4.47 tokens/s, TTFT 3.19 s \\
+Peak inference RSS & 5.54 GiB \\
+API chat, 29/82/225 prompt tokens & 5.68 / 5.44 / 4.76 tokens/s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Remaining conditions}
+
+QLoRA, offline distillation, retrieval, quantisation parity, and larger-model
+controls are reported only when they execute. A bitsandbytes 4-bit CPU load
+succeeded, but 16-token generation did not complete within 400 s; no QLoRA or
+CUDA result is claimed. Held-out generation suites are scored on a fixed 20-item
+prefix for the first pass and are reported with their subset size, not
+presented as full-suite results.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Primary results template. Cells are filled only by executed
+measurements; dashes mean not measured under this condition.}
 \label{tab:results-main}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Metric & Base & LoRA & QLoRA & Distilled & +RAG \\
+Metric & Base & E1 LoRA & QLoRA & Distilled & +RAG \\
 \midrule
-Held-out security MCQ accuracy & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
-MCQ 95\% CI & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
+SecEval accuracy & 0.346 & 0.453 & \pending{} & \pending{} & \pending{} \\
+SecEval 95\% CI & [0.327, 0.365] & [0.432, 0.474] & \pending{} & \pending{} & \pending{} \\
+Held-out factual token F1 (20) & \pending{} & 0.314 & \pending{} & \pending{} & \pending{} \\
+Held-out vulnerability token F1 (19) & \pending{} & 0.301 & \pending{} & \pending{} & \pending{} \\
+Held-out logs/IR token F1 (20) & \pending{} & 0.342 & \pending{} & \pending{} & \pending{} \\
 Vulnerability macro F1 & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
-Vulnerability FPR & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
-Secure-code exact match & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
-Secure-code syntax valid & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
+Vulnerability FPR & 1.0 & 1.0 & \pending{} & \pending{} & \pending{} \\
 Grounded QA token F1 & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
-Grounding proxy (lower better) & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
 General retention accuracy & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
 \bottomrule
 \end{tabular}

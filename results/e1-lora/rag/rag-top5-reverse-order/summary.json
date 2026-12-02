@@ -1,0 +1,136 @@
+{
+  "run": {
+    "name": "cyberlite-eval-20261202T130726Z",
+    "cyberlite_version": "0.1.0",
+    "created_at": "2026-12-02T13:07:26.512043+00:00",
+    "seed": 42,
+    "temperature": 0.0,
+    "prompt_style": "chat",
+    "protocol": "default",
+    "group_by": null,
+    "rag_top_k": 5,
+    "rag": {
+      "index_documents": 439,
+      "require_citations": true,
+      "evidence_order": "reverse"
+    },
+    "bootstrap_resamples": 10000,
+    "max_new_tokens": 128,
+    "examples": 8,
+    "resumed_predictions": 0,
+    "generated_predictions": 8,
+    "wall_clock_seconds": 246.523,
+    "research_status": "experimental; results require review before publication"
+  },
+  "model": {
+    "model_id": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "resolved_revision": null,
+    "tokenizer_revision": null,
+    "revision_verified": false,
+    "adapter_path": "runs/e1-lora",
+    "adapter_sha256": "7753c46c86d824ff036f97bf212fab0c8b241240f39a2a4fc20ca7522c0fd76b",
+    "auto_class": "AutoModelForImageTextToText",
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "quantized": false,
+    "max_context": 262144,
+    "parameters": 863808576,
+    "hidden_size": 1024,
+    "layers": 24,
+    "loaded": true
+  },
+  "task_counts": {
+    "generation": 8
+  },
+  "source_counts": {
+    "heldout:logs": 8
+  },
+  "metrics": {
+    "generation": {
+      "examples": 8,
+      "exact_match": 0.0,
+      "token_f1": 0.3238438712254544,
+      "refusal_rate": 0.0,
+      "execution_claim_rate": 0.125,
+      "unsupported_token_rate_proxy": 0.9232588359780195,
+      "note": "unsupported_token_rate_proxy is lexical, not a factual hallucination rate.",
+      "rag": {
+        "examples": 8,
+        "citation_coverage": 0.125,
+        "mean_retrieved": 3.625,
+        "mean_citation_count": 0.125,
+        "mean_retrieval_latency_seconds": 30.79494687836268,
+        "note": "citation_coverage is the fraction of answers containing at least one [S#] marker; it is not proof that the citation supports the claim."
+      }
+    }
+  },
+  "operational": {
+    "latency_seconds": {
+      "count": 8,
+      "mean": 30.79494687836268,
+      "median": 30.563883385504596,
+      "p50": 30.563883385504596,
+      "p95": 35.1491091999691,
+      "min": 25.685228015994653,
+      "max": 35.29022917896509
+    },
+    "generated_tokens": 912,
+    "tokens_per_second": 3.701906044855019,
+    "peak_memory": {
+      "device": "cpu",
+      "process_peak_rss_gb": 5.881
+    },
+    "cost": {
+      "duration_hours": 0.0684,
+      "note": "no cost rates configured; cost not estimated"
+    }
+  },
+  "derived": {
+    "tokens_per_second": 3.701906044855019
+  },
+  "reproducibility": {
+    "created_at": "2026-12-02T13:07:26.512311+00:00",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpu_count": 6,
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "transformers": "5.24.1",
+      "peft": "0.22.0",
+      "accelerate": "1.16.0",
+      "datasets": "5.2.0",
+      "numpy": "2.5.5",
+      "pydantic": "2.14.4",
+      "fastapi": "0.165.0",
+      "bitsandbytes": "0.50.2",
+      "torchao": "0.18.0"
+    },
+    "git": {
+      "commit": "ccdf4690e5ccab96693914d0cf87f14de913c1bb",
+      "dirty": true
+    }
+  },
+  "hardware": {
+    "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "system": "Linux",
+    "release": "6.8.0-151-generic",
+    "python_version": "3.12.3",
+    "cpu_count": 6,
+    "cpu_model": "Intel(R) Core(TM) i5-9500T CPU @ 2.20GHz",
+    "ram_gb": 15.4,
+    "gpus": [],
+    "mps_available": false,
+    "torch_version": "2.15.0+cpu",
+    "torch_cuda_version": null
+  },
+  "limitations": [
+    "No result is a claim of state-of-the-art performance.",
+    "unsupported_token_rate_proxy measures lexical overlap, not truth.",
+    "Generated code is syntax-checked only; it is never executed by this harness.",
+    "Benchmark licenses and versions must be reported with any published result."
+  ],
+  "run_sha256": "f8871eef888e1dce161aebb136db5bd181500e499a9b8b5c50173ded179e7a8f"
+}

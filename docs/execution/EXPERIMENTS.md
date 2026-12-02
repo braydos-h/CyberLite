@@ -23,12 +23,12 @@ as a result.
 | ID | Condition | Status | Artifact | Notes |
 |---|---|---|---|---|
 | E0 | Base/instruct reference | Partially measured | `results/baseline/e0-instruct-seceval/`, `results/baseline/e0-instruct-probe/`, `results/baseline/e0-instruct-smoke/` | SecEval 2,182 items and 36-item probe exist. Held-out suites not yet scored (B1/B3). |
-| E1 | LoRA (CPU fp32 in this environment) | Executed; evaluation in progress | `runs/e1-lora/`, `results/e1-lora/` | 86 optimizer steps, 683 retained training examples, 1,108,891 supervised tokens, 6,589 s training, 7.19 GiB peak RSS, 10.8 M trainable parameters, train loss 3.01→1.51, eval loss 1.56→1.43. Labeled exploratory (`research_claim=false`). |
+| E1 | LoRA (CPU fp32 in this environment) | Executed and evaluated | `runs/e1-lora/`, `results/e1-lora/` | 86 steps, 683 retained examples, 110,891 supervised tokens, 6,589 s, 7.19 GiB RSS, 10.8 M trainable, train loss 3.01→1.51. SecEval 0.4528 vs 0.3465 (+10.63 pp, 95% CI 8.94–12.37, McNemar p < 1e-30). Held-out 20-item F1 0.314/0.301/0.342. Exploratory, not released. |
 | E2 | 4-bit QLoRA-equivalent | Attempted; not viable on CPU | `docs/execution/EXPERIMENTS.md` | bitsandbytes 0.50.2 loads the model in 4-bit on CPU (~25 s), but 16-token generation exceeded 400 s and timed out. No 4-bit training or CUDA claim is made. |
 | E3 | Offline distillation | Infrastructure ready | `runs/e3-distill/` | llama.cpp teacher backend and 40-prompt corpus added; teacher/student runs pending. |
-| E4 | RAG / retrieval ablations | Infrastructure ready | `results/e4-rag/` | 439-fact BM25 index and ablation runner added; model run pending. |
+| E4 | RAG / retrieval ablations | Pilot executed (n=8, negative) | `results/e1-lora/rag/` | Closed-book F1 0.292 vs top-5 0.296; proxy 0.871 vs 0.923; citation coverage 0.375. Negative at this scale, not a definitive H3 test. |
 | E5 | Quantisation parity | Infrastructure ready | `results/e5-quant/` | Adapter merge + GGUF conversion path added; conversion/parity pending. |
-| E6 | CPU-only deployment | Partially measured | `results/baseline/e0-instruct-probe/inference_benchmark.json` | E0 128/512-token prompts measured. Adapter load, API, and context scaling pending. |
+| E6 | CPU-only deployment | Measured on this host | `results/e1-lora/inference_benchmark.json`, `results/e1-lora/api_benchmark.json` | Load 5.56 s; 5.36/4.47 tok/s at 128/512-token prompts; 5.54 GiB peak RSS; API 5.68/5.44/4.76 tok/s at 29/82/225 prompt tokens. One host only. |
 | E7 | Larger-model control | Not run | — | RAM/licence would permit a 4B GGUF control, but it would delay E0–E6; documented as optional. |
 
 ## Executed runs
@@ -55,10 +55,15 @@ as a result.
 | artifacts | `runs/e1-lora/` (local), `results/e1-lora/` (selected summaries) |
 | limitations | Not bf16; bounded subset; no human review; no external pre-registration; revision-resolution metadata is null even though the pinned cache snapshot was used |
 
-Probe result after training: MCQ 23/24 (0.958, identical to E0), classification
-0.50 with FPR 1.0 (identical to E0). The probe is saturated for MCQ and is a
-regression signal, not evidence of capability change. SecEval and held-out
-results are recorded when the evaluation run completes.
+**Evaluation headline.** Full SecEval exact-set accuracy is **0.4528** (95% CI
+0.4317–0.4739) versus **0.3465** for E0 (95% CI 0.3273–0.3650): +10.63 points,
+paired CI 8.94–12.37, McNemar p < 1e-30 (312 vs 80 discordant items). The
+single-answer split is 0.591→0.695 and multi-answer 0.014→0.124.
+
+Held-out first-20 generation token F1: factual 0.283→0.314, vulnerability
+0.280→0.301, logs/IR 0.269→0.342 (only logs/IR interval excludes zero).
+Probe MCQ and classification are unchanged (23/24; 0.50; FPR 1.0). The retrieval
+pilot is negative at n=8. Full detail: `results/e1-lora/README.md`.
 
 
 ## Run record template

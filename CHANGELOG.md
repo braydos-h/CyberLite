@@ -26,6 +26,21 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- First measured adapter result: full SecEval exact-set accuracy rises from
+  **0.3465** (E0 instruct) to **0.4528** for the exploratory E1 LoRA adapter,
+  +10.63 points with a paired bootstrap 95% CI of 8.94–12.37 and McNemar
+  p < 1e-30. Single-answer accuracy rises 0.591→0.695 and multi-answer
+  0.014→0.124. The run is fp32 CPU on a bounded subset and remains
+  `research_claim=false`; the adapter is not distributed. Results, hashes, and
+  limitations are in `results/e1-lora/README.md`.
+- Fixed 20-item held-out E0/E1 baselines and paired comparisons: factual token
+  F1 0.283→0.314, vulnerability 0.280→0.301, logs/IR 0.269→0.342 (only the
+  logs/IR interval excludes zero). A small RAG pilot (n=8) is negative: top-5
+  token F1 0.296 vs 0.292 closed-book, with a worse lexical proxy and 37.5%
+  citation coverage.
+- E1 CPU/API measurements: 5.56 s load, 5.36/4.47 tokens/s at 128/512-token
+  prompts, 5.54 GiB peak inference RSS, and 5.68/5.44/4.76 tokens/s on the
+  in-process API at 29/82/225 prompt tokens.
 - Executed the first real E1 LoRA run on CPU: 86 optimizer steps, 683 retained examples, 110,891 supervised tokens, 1 h 50 m wall time, 7.19 GiB peak RSS, train loss 3.01→1.51, eval loss 1.56→1.43. It is explicitly exploratory (`research_claim=false`, fp32, bounded subset), not the pre-registered bf16 full-corpus condition. A 4-bit bitsandbytes CPU probe loaded but generation timed out, so E2 remains blocked and is recorded as a negative engineering result.
 - A llama.cpp teacher backend: `cyberlite/inference/llamacpp.py` starts a
   loopback `llama-server`, waits for health, and exposes `complete`/`chat`
@@ -93,6 +108,10 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Fixed
 
+- `scripts/compare_predictions.py` now groups mixed-task prediction files by
+  task instead of treating the first task as representative; a vulnerability
+  suite with one MCQ and 19 generation items no longer reports a misleading
+  single number.
 - CPU preflight now fails closed for bitsandbytes 4/8-bit training (which
   requires CUDA) instead of reporting software readiness for a run that cannot
   start, and records the effective fp32 training dtype on CPU.

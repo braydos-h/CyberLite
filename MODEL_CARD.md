@@ -5,22 +5,26 @@
 | Field | Value |
 |---|---|
 | Model name | CyberLite (research preview) |
-| Version | 0.1.0 (repository scaffold; no research checkpoint released) |
+| Version | 0.1.0 (repository + one exploratory local adapter; no research checkpoint released) |
 | Base model | `Qwen/Qwen3.5-0.8B` (instruct); matched runs pin revision `2fc06364715b967f1860aea9cf38778875588b17` |
 | Architecture | `Qwen3_5ForConditionalGeneration`; hybrid linear/full attention, multimodal, text-only use |
-| Parameters | 852,985,920 total; 100,592,896 vision; LoRA adapters add ~2.7M at rank 4 |
-| Adaptation | LoRA / 4-bit QLoRA supervised fine-tuning |
-| Planned variants | Base reference, LoRA, QLoRA, offline-distilled, RAG, quantized |
+| Parameters | 852,985,920 total; 100,592,896 vision; the executed rank-16 adapter adds 10,822,656 trainable parameters (1.25%) |
+| Adaptation | LoRA executed; 4-bit QLoRA blocked on the CPU-only host |
+| Variants | Base reference measured; exploratory LoRA measured; QLoRA/distilled/RAG/quantized pending |
 | Repository license | Apache-2.0 for original code |
 | Base model license | Apache-2.0 (verify upstream) |
 | Contact | Repository issues; security reports via private advisory |
 
 ### Released artifacts
 
-- **No trained research checkpoint or adapter is released in 0.1.0.**
-- The smoke adapter under `runs/` (if generated locally) is a two-step pipeline
-  validation artifact. It is not a cybersecurity model.
-- The repository releases code, configurations, tests, and a paper scaffold.
+- **No research checkpoint or adapter is released in 0.1.0.**
+- An exploratory E1 LoRA adapter exists locally at `runs/e1-lora/`
+  (SHA-256 `7753c46c86d824ff036f97bf212fab0c8b241240f39a2a4fc20ca7522c0fd76b`).
+  It is `research_claim=false`, fp32 CPU, trained on a bounded subset, and is
+  **not distributed**.
+- The smoke adapter under `runs/` is a two-step pipeline validation artifact. It
+  is not a cybersecurity model.
+- The repository releases code, configurations, results, tests, and a paper.
 
 ## Intended use
 
@@ -74,10 +78,12 @@ Planned metrics, with exact definitions in `docs/evaluation.md`:
 - estimated cost only with explicit rates;
 - performance per billion parameters and per dollar.
 
-No metric has been measured for a research CyberLite checkpoint. The untrained
-base model's SecEval baseline is recorded in
-[`results/baseline/e0-instruct-seceval/`](results/baseline/e0-instruct-seceval/README.md).
-It describes the starting point, not a CyberLite model.
+The untrained base model scores **0.3465** SecEval exact-set accuracy (95% CI
+0.3273–0.3650; n=2,182). The exploratory E1 LoRA adapter scores **0.4528**
+(95% CI 0.4317–0.4739), a paired gain of **+10.63 points** (95% CI 8.94–12.37;
+McNemar p < 1e-30). This is an exploratory CPU/fp32/subset run, not a
+research-ready result. Full detail and limitations:
+[`results/e1-lora/`](results/e1-lora/README.md).
 
 ## Evaluation data
 
@@ -95,18 +101,20 @@ deduplication, contamination screening, and a frozen-manifest integrity gate.
 See `DATASET_CARD.md`. The committed smoke corpus is 34 original synthetic
 records.
 
-Research training is **not currently authorized** by the repository: the
-pilot-v2 license report contains unresolved model-output questions, the manual
-quality/safety review is incomplete, and the analysis plan is not externally
-pre-registered. The preflight reports these as research blockers instead of
-treating public accessibility as training permission.
+Research-ready training is **not currently authorized**: the manual
+quality/safety review is incomplete and the analysis plan is not externally
+pre-registered. The executed E1 run is explicitly `exploratory-local`, records
+`research_claim=false`, and cannot be released or cited as a research result.
+The preflight reports the remaining blockers instead of treating public
+accessibility as training permission.
 
 ## Quantitative analyses
 
-There are no verified benchmark results, fairness audits, or red-team
-measurements for a trained CyberLite model. The only real-benchmark measurement
-in the repository is the untrained base model's SecEval baseline. Any numbers in
-issues or drafts must be treated as unverified until reproduced and reviewed.
+There are no research-ready benchmark results, fairness audits, or red-team
+measurements for a CyberLite model. The E1 SecEval gain is a real but exploratory
+measurement on a bounded CPU run; held-out generation results use 20-item
+subsets, and the retrieval pilot is negative at n=8. Any number in issues or
+drafts must be treated as unverified until reproduced and reviewed.
 
 ## Ethical considerations
 

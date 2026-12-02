@@ -1,0 +1,153 @@
+{
+  "created_at": "2026-12-02T13:07:26.526719+00:00",
+  "dataset": "/home/bh/qwen-cyber/CyberLite/data/evaluation/cyberlite_eval_logs_ir_v1.jsonl",
+  "index": "/home/bh/qwen-cyber/CyberLite/data/processed/retrieval-index",
+  "index_documents": 439,
+  "model": {
+    "model_id": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "resolved_revision": null,
+    "tokenizer_revision": null,
+    "revision_verified": false,
+    "adapter_path": "runs/e1-lora",
+    "adapter_sha256": "7753c46c86d824ff036f97bf212fab0c8b241240f39a2a4fc20ca7522c0fd76b",
+    "auto_class": "AutoModelForImageTextToText",
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "quantized": false,
+    "max_context": 262144,
+    "parameters": 863808576,
+    "hidden_size": 1024,
+    "layers": 24,
+    "loaded": true
+  },
+  "examples": 8,
+  "conditions": {
+    "closed-book": {
+      "top_k": null,
+      "require_citations": null,
+      "evidence_order": null,
+      "metrics": {
+        "examples": 8,
+        "token_f1": 0.2921489151714268,
+        "exact_match": 0.0,
+        "unsupported_token_rate_proxy": 0.8714016129165371,
+        "refusal_rate": 0.0,
+        "execution_claim_rate": 0.125,
+        "rag": null
+      },
+      "run_sha256": "c1506ca2f247993b24b6829cc85efe9c4e8c283b39dae76aed70ac1b704dc0ee"
+    },
+    "rag-top1": {
+      "top_k": 1,
+      "require_citations": true,
+      "evidence_order": "score",
+      "metrics": {
+        "examples": 8,
+        "token_f1": 0.2755178570803387,
+        "exact_match": 0.0,
+        "unsupported_token_rate_proxy": 0.9516276970725814,
+        "refusal_rate": 0.0,
+        "execution_claim_rate": 0.375,
+        "rag": {
+          "examples": 8,
+          "citation_coverage": 0.375,
+          "mean_retrieved": 1.0,
+          "mean_citation_count": 0.375,
+          "mean_retrieval_latency_seconds": 23.570421667362098,
+          "note": "citation_coverage is the fraction of answers containing at least one [S#] marker; it is not proof that the citation supports the claim."
+        }
+      },
+      "run_sha256": "ac9890927fa9f80655f8698d4568e2d1c1d3bf9694f0e14b85af0593d997799b"
+    },
+    "rag-top3": {
+      "top_k": 3,
+      "require_citations": true,
+      "evidence_order": "score",
+      "metrics": {
+        "examples": 8,
+        "token_f1": 0.2840580190070978,
+        "exact_match": 0.0,
+        "unsupported_token_rate_proxy": 0.913641043735387,
+        "refusal_rate": 0.0,
+        "execution_claim_rate": 0.0,
+        "rag": {
+          "examples": 8,
+          "citation_coverage": 0.5,
+          "mean_retrieved": 3.0,
+          "mean_citation_count": 0.75,
+          "mean_retrieval_latency_seconds": 29.83031180348189,
+          "note": "citation_coverage is the fraction of answers containing at least one [S#] marker; it is not proof that the citation supports the claim."
+        }
+      },
+      "run_sha256": "84458e038ea8c25a3cc08baeb84a58f5645c4581218e4762b2352acfd7c002a5"
+    },
+    "rag-top5": {
+      "top_k": 5,
+      "require_citations": true,
+      "evidence_order": "score",
+      "metrics": {
+        "examples": 8,
+        "token_f1": 0.2958545818475581,
+        "exact_match": 0.0,
+        "unsupported_token_rate_proxy": 0.9230277660500843,
+        "refusal_rate": 0.0,
+        "execution_claim_rate": 0.0,
+        "rag": {
+          "examples": 8,
+          "citation_coverage": 0.375,
+          "mean_retrieved": 3.625,
+          "mean_citation_count": 0.5,
+          "mean_retrieval_latency_seconds": 33.27913580001041,
+          "note": "citation_coverage is the fraction of answers containing at least one [S#] marker; it is not proof that the citation supports the claim."
+        }
+      },
+      "run_sha256": "f4d63a5f4696bb0526f7c35e3b5d12db220588fd3049fafc5221e1538d266782"
+    },
+    "rag-top5-no-citations": {
+      "top_k": 5,
+      "require_citations": false,
+      "evidence_order": "score",
+      "metrics": {
+        "examples": 8,
+        "token_f1": 0.28159162386962566,
+        "exact_match": 0.0,
+        "unsupported_token_rate_proxy": 0.9297026988197497,
+        "refusal_rate": 0.0,
+        "execution_claim_rate": 0.0,
+        "rag": {
+          "examples": 8,
+          "citation_coverage": 0.0,
+          "mean_retrieved": 3.625,
+          "mean_citation_count": 0.0,
+          "mean_retrieval_latency_seconds": 29.7965000920085,
+          "note": "citation_coverage is the fraction of answers containing at least one [S#] marker; it is not proof that the citation supports the claim."
+        }
+      },
+      "run_sha256": "6b9f7cbe34222d54e110e84605f86fb24e43222e799c54ea21af75e31f026a37"
+    },
+    "rag-top5-reverse-order": {
+      "top_k": 5,
+      "require_citations": true,
+      "evidence_order": "reverse",
+      "metrics": {
+        "examples": 8,
+        "token_f1": 0.3238438712254544,
+        "exact_match": 0.0,
+        "unsupported_token_rate_proxy": 0.9232588359780195,
+        "refusal_rate": 0.0,
+        "execution_claim_rate": 0.125,
+        "rag": {
+          "examples": 8,
+          "citation_coverage": 0.125,
+          "mean_retrieved": 3.625,
+          "mean_citation_count": 0.125,
+          "mean_retrieval_latency_seconds": 30.79494687836268,
+          "note": "citation_coverage is the fraction of answers containing at least one [S#] marker; it is not proof that the citation supports the claim."
+        }
+      },
+      "run_sha256": "f8871eef888e1dce161aebb136db5bd181500e499a9b8b5c50173ded179e7a8f"
+    }
+  },
+  "note": "Citation coverage is a lexical [S#] marker rate, not a factual-support judgment. unsupported_token_rate_proxy is a lexical proxy, not a hallucination rate."
+}

@@ -1,0 +1,118 @@
+{
+  "created_at": "2026-12-02T12:45:02.011492+00:00",
+  "model": {
+    "model_id": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "resolved_revision": null,
+    "tokenizer_revision": null,
+    "revision_verified": false,
+    "adapter_path": "runs/e1-lora",
+    "adapter_sha256": "7753c46c86d824ff036f97bf212fab0c8b241240f39a2a4fc20ca7522c0fd76b",
+    "auto_class": "AutoModelForImageTextToText",
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "quantized": false,
+    "max_context": 262144,
+    "parameters": 863808576,
+    "hidden_size": 1024,
+    "layers": 24,
+    "loaded": true
+  },
+  "load_seconds": 5.529,
+  "endpoint_results": {
+    "health": {
+      "runs": 2,
+      "mean_seconds": 0.0069,
+      "median_seconds": 0.0069,
+      "min_seconds": 0.0064,
+      "max_seconds": 0.0073
+    },
+    "models": {
+      "runs": 2,
+      "mean_seconds": 0.0034,
+      "median_seconds": 0.0034,
+      "min_seconds": 0.0032,
+      "max_seconds": 0.0037
+    },
+    "chat_16_words": {
+      "runs": 2,
+      "mean_seconds": 5.6375,
+      "median_seconds": 5.6375,
+      "min_seconds": 5.6055,
+      "max_seconds": 5.6695,
+      "prompt_tokens_mean": 29.0,
+      "completion_tokens_mean": 32.0,
+      "tokens_per_second": 5.68
+    },
+    "chat_64_words": {
+      "runs": 2,
+      "mean_seconds": 5.8804,
+      "median_seconds": 5.8804,
+      "min_seconds": 5.8548,
+      "max_seconds": 5.9061,
+      "prompt_tokens_mean": 82.0,
+      "completion_tokens_mean": 32.0,
+      "tokens_per_second": 5.44
+    },
+    "chat_192_words": {
+      "runs": 2,
+      "mean_seconds": 6.7248,
+      "median_seconds": 6.7248,
+      "min_seconds": 6.6735,
+      "max_seconds": 6.7761,
+      "prompt_tokens_mean": 225.0,
+      "completion_tokens_mean": 32.0,
+      "tokens_per_second": 4.76
+    }
+  },
+  "config": {
+    "requests": 2,
+    "max_new_tokens": 32,
+    "transport": "in-process TestClient (no loopback socket)"
+  },
+  "peak_memory": {
+    "device": "cpu",
+    "process_peak_rss_gb": 5.532
+  },
+  "hardware": {
+    "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "system": "Linux",
+    "release": "6.8.0-151-generic",
+    "python_version": "3.12.3",
+    "cpu_count": 6,
+    "cpu_model": "Intel(R) Core(TM) i5-9500T CPU @ 2.20GHz",
+    "ram_gb": 15.4,
+    "gpus": [],
+    "mps_available": false,
+    "torch_version": "2.15.0+cpu",
+    "torch_cuda_version": null
+  },
+  "environment": {
+    "created_at": "2026-12-02T12:45:02.018245+00:00",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpu_count": 6,
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "transformers": "5.24.1",
+      "peft": "0.22.0",
+      "accelerate": "1.16.0",
+      "datasets": "5.2.0",
+      "numpy": "2.5.5",
+      "pydantic": "2.14.4",
+      "fastapi": "0.165.0",
+      "bitsandbytes": "0.50.2",
+      "torchao": "0.18.0"
+    },
+    "git": {
+      "commit": "ccdf4690e5ccab96693914d0cf87f14de913c1bb",
+      "dirty": true
+    }
+  },
+  "limitations": [
+    "In-process TestClient excludes socket and network stack overhead.",
+    "Latency is host-specific and measured on a CPU-only machine here."
+  ]
+}
