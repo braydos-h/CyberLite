@@ -29,6 +29,26 @@ as `"AC"` / `["A", "C"]`. Multi-select items are correct only when the predicted
 set exactly equals the key. IDs must be unique. Malformed records fail with a
 line number.
 
+### Frozen held-out schema
+
+The three committed `cyberlite_eval_*` suites use the project's evaluation
+authoring schema rather than the benchmark schema above. The loader detects an
+item with `suite` and no `task` and converts it without modifying the frozen
+file:
+
+- items with a non-empty `choices` list become `mcq`; object choices
+  (`{"id": "A", "text": "..."}`) are mapped by `answer_choices` IDs first, then
+  by letter or exact text;
+- all other items become `generation`, with `question` as the prompt,
+  `answer` as the reference, and any `logs`, `evidence`, or `code` rendered as
+  context before the question;
+- `suite`, `domain`, `task_family`, `difficulty`, `tags`, and `references` are
+  preserved in `metadata` for grouped reporting.
+
+These suites are project-authored and evaluation-only. They are not a validated
+public benchmark and must not be described as one.
+
+
 ## Protocols
 
 - **Chat-style models:** the system prompt identifies CyberLite as a defensive

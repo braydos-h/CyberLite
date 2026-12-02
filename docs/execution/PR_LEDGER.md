@@ -6,4 +6,5 @@ merged until the merge commit is verified on `main`.
 
 | # | Branch | Task IDs | PR | Merge commit | Checks | Outcome |
 |---|---|---|---|---|---|---|
-| — | `agent/execution-plan` | A1–A4 | pending | — | pending | Control-plane records and gap audit |
+| 17 | `agent/execution-plan` | A1–A4 | https://github.com/braydos-h/CyberLite/pull/17 | `c106980` | Python 3.11/3.12 pass | Persistent execution records merged |
+| 18 | `agent/eval-heldout-adapter` | B1 | pending | — | pending | Held-out schema adapter and tests |
