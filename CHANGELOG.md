@@ -26,6 +26,11 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- LoRA rank and sequence-length ablations on the E1 data (500-item SecEval
+  subset): rank 16 is best at 0.458; rank 8 0.430 (-0.028, CI [-0.054,-0.004]),
+  rank 32 0.414 (-0.044, CI [-0.076,-0.012]), sequence 256 0.446 (-0.012, CI
+  [-0.042,0.016]) with 36 rather than 86 steps. Rank 16 is retained and
+  sequence 256 is a near-non-inferior efficiency setting.
 - Full 10-item grounded-QA retrieval ablation: closed-book token F1 0.448 vs
   top-5 0.441, reverse order 0.456, citation coverage 20% in every retrieval
   condition. H3's +5-point F1 and 95% citation thresholds are not met.

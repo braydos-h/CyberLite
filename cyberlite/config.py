@@ -112,6 +112,10 @@ class QuantizationConfig(StrictModel):
     bnb_4bit_quant_type: Literal["nf4", "fp4"] = "nf4"
     bnb_4bit_use_double_quant: bool = True
     bnb_4bit_compute_dtype: Literal["bfloat16", "float16", "float32"] = "bfloat16"
+    # bitsandbytes CPU 4-bit is experimental: loading and a LoRA step were
+    # verified on this host, but inference kernels were not. Require an explicit
+    # opt-in so a CUDA-oriented config cannot silently run a different backend.
+    allow_cpu_bitsandbytes: bool = False
 
     @model_validator(mode="after")
     def _one_mode(self) -> QuantizationConfig:

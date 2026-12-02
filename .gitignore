@@ -107,6 +107,16 @@ results/**/*.csv
 !results/e3-distill/logs_ir/summary.json
 !results/e3-distill/logs_ir/predictions.jsonl
 !results/e2-qlora-cpu/probe.json
+!results/ablation-lora-r8/probe/summary.json
+!results/ablation-lora-r8/probe/predictions.jsonl
+!results/ablation-lora-r8/seceval500/summary.json
+!results/ablation-lora-r32/probe/summary.json
+!results/ablation-lora-r32/probe/predictions.jsonl
+!results/ablation-lora-r32/seceval500/summary.json
+!results/ablation-seq256/probe/summary.json
+!results/ablation-seq256/probe/predictions.jsonl
+!results/ablation-seq256/seceval500/summary.json
+!results/ablations/README.md
 !results/e4-rag-grounded/ablation_summary.json
 !results/e4-rag-grounded/*/summary.json
 # GPU bring-up reports are small and are required by docs/gpu-bringup.md.

@@ -395,6 +395,19 @@ not be cited as measurements. See
 | Inference | tokens/s, peak memory | 5.8–6.6 tok/s | 4.5–5.4 tok/s, 5.5 GiB RSS | — | — | — |
 | Training | peak VRAM, duration, cost | — | 0 GiB VRAM, 1 h 50 m, 7.19 GiB RSS | — | — | — |
 
+### CPU ablations (500-item SecEval subset)
+
+| Run | Rank | Seq | Steps | SecEval-500 | vs E1 |
+|---|---:|---:|---:|---:|---:|
+| E1 reference | 16 | 384 | 86 | **0.458** | — |
+| Rank 8 | 8 | 384 | 86 | 0.430 | −0.028 [−0.054, −0.004] |
+| Rank 32 | 32 | 384 | 86 | 0.414 | −0.044 [−0.076, −0.012] |
+| Sequence 256 | 16 | 256 | 36 | 0.446 | −0.012 [−0.042, 0.016] |
+
+Rank 16 is best; sequence 256 is nearly non-inferior at much lower cost. Full
+detail: [`results/ablations/`](results/ablations/README.md). These are
+exploratory CPU runs, not GPU/VRAM measurements.
+
 The SecEval baseline splits into **0.5911** on single-answer items (n=1,257) and
 **0.0141** on multi-answer items (n=925); E1 reaches **0.6945** and **0.1243**.
 The paired difference is 10.63 points (95% CI 8.94–12.37; McNemar p < 1e-30).

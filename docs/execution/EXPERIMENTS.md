@@ -60,8 +60,10 @@ as a result.
 paired CI 8.94–12.37, McNemar p < 1e-30 (312 vs 80 discordant items). The
 single-answer split is 0.591→0.695 and multi-answer 0.014→0.124.
 
-Held-out first-20 generation token F1: factual 0.283→0.314, vulnerability
-0.280→0.301, logs/IR 0.269→0.342 (only logs/IR interval excludes zero).
+Full 55-item held-out generation token F1: factual 0.2726→0.3197 (+0.0471,
+95% CI 0.0168–0.0759), vulnerability 0.2622→0.3148 (+0.0525, 0.0326–0.0721),
+logs/IR 0.2569→0.3289 (+0.0719, 0.0488–0.0940). All three intervals exclude
+zero. E3 reaches 0.3010 / 0.2804 / 0.2789.
 Probe MCQ and classification are unchanged (23/24; 0.50; FPR 1.0). The retrieval
 pilot is negative at n=8. Full detail: `results/e1-lora/README.md`.
 

@@ -1,0 +1,19 @@
+{
+  "created_at": "2026-12-02T21:33:46.216120+00:00",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "bits": 4,
+  "device": "cpu",
+  "steps_requested": 1,
+  "max_seq_length": 128,
+  "load_seconds": 5.662,
+  "trainable_parameters": 5411328,
+  "step_1_seconds": 1.689,
+  "status": "completed",
+  "losses": [
+    3.941667318344116
+  ],
+  "peak_rss_gb": 3.278,
+  "adapter_dir": "results/e2-qlora-cpu/adapter",
+  "total_seconds": 10.005
+}

@@ -445,18 +445,27 @@ def run_preflight(
             "warnings": plan.warnings,
             "fit_by_vram": plan.fit_by_vram,
         }
-        if config.quantization.enabled and plan.device != "cuda":
+        if (
+            config.quantization.enabled
+            and plan.device != "cuda"
+            and not config.quantization.allow_cpu_bitsandbytes
+        ):
             compatibility["status"] = "fail"
             report.blockers.append(
                 PreflightBlocker(
                     code="quantized_training_requires_cuda",
                     severity="software",
                     message=(
-                        "this pipeline's bitsandbytes 4/8-bit training path requires CUDA; "
-                        "the selected device cannot start the run. Use a non-quantized CPU "
-                        "LoRA config or a documented local 4-bit alternative."
+                        "this pipeline's bitsandbytes 4/8-bit training path requires CUDA "
+                        "unless quantization.allow_cpu_bitsandbytes=true is set for the "
+                        "experimental CPU backend."
                     ),
                 )
+            )
+        elif config.quantization.enabled and plan.device == "cpu":
+            report.warnings.append(
+                "experimental bitsandbytes CPU quantized training is enabled; verify "
+                "checkpoint reload and inference separately"
             )
         if plan.device == "cpu" and config.model.dtype in {"bfloat16", "float16"}:
             report.warnings.append(

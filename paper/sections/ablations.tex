@@ -31,6 +31,31 @@ Prompt style & chat vs raw for base/instruct & format validity and accuracy \\
 \end{tabular}
 \end{table}
 
+\begin{table}[t]
+\centering
+\small
+\caption{Executed CPU ablations on the E1 data. SecEval is a fixed 500-item
+subset; E1 is scored on the same IDs. No GPU/VRAM measurement exists.}
+\label{tab:ablations-executed}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Run & Rank & Seq & Trainable & Steps & SecEval-500 & vs E1 [95\% CI] \\
+\midrule
+E1 reference & 16 & 384 & 10.8M & 86 & 0.458 & -- \\
+Rank 8 & 8 & 384 & 5.4M & 86 & 0.430 & -0.028 [-0.054, -0.004] \\
+Rank 32 & 32 & 384 & 21.6M & 86 & 0.414 & -0.044 [-0.076, -0.012] \\
+Sequence 256 & 16 & 256 & 10.8M & 36 & 0.446 & -0.012 [-0.042, 0.016] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Rank 16 is the best tested rank; both rank 8 and rank 32 are worse with
+intervals excluding zero. Sequence length 256 is nearly non-inferior (-1.2
+points, interval includes zero) while using 36 rather than 86 steps, making it a
+useful efficiency setting rather than a quality improvement. The full
+2,182-item SecEval result remains the primary measurement; these 500-item
+comparisons are ablations.
+
 \subsection{Interpretation rules}
 
 \begin{itemize}[leftmargin=1.4em]

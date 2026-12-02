@@ -235,10 +235,11 @@ def load_base_model(
     if config.quantization.enabled:
         from transformers import BitsAndBytesConfig
 
-        if device != "cuda":
+        if device != "cuda" and not config.quantization.allow_cpu_bitsandbytes:
             raise RuntimeError(
-                "bitsandbytes 4/8-bit loading requires CUDA in this pipeline; "
-                "use GGUF/CPU quantization for CPU-only deployment (see scripts/quantize.py)."
+                "bitsandbytes 4/8-bit loading requires CUDA unless "
+                "quantization.allow_cpu_bitsandbytes=true is set for the experimental "
+                "CPU backend; use GGUF/CPU quantization for deployment."
             )
         kwargs["quantization_config"] = BitsAndBytesConfig(
             load_in_4bit=config.quantization.load_in_4bit,
@@ -248,7 +249,7 @@ def load_base_model(
             bnb_4bit_compute_dtype=_torch_dtype(config.quantization.bnb_4bit_compute_dtype),
         )
         if for_training:
-            kwargs["device_map"] = {"": 0}
+            kwargs["device_map"] = {"": 0} if device == "cuda" else "cpu"
     elif not for_training and device == "cuda" and hardware.gpus:
         kwargs["device_map"] = "auto"
     if config.model.max_memory:
