@@ -46,7 +46,7 @@ repository or be referenced by hash and local path; a plan is not evidence.
 | D4 | E3 offline distillation with a licensed local teacher | G5 | C5, D2 | Teacher provenance/licence, prompts, generation config, corpus filter, student training, matched-compute comparison | `runs/e3-*`, results | Pending |
 | D5 | E4 retrieval ablations | G5 | D2 or E0 | BM25 corpus, top-k/citation/ordering ablations, grounding metrics, untrusted-instruction tests | `results/e4-rag/` | Validating |
 | D6 | E5 quantisation parity | G4 | D2 | fp32/fp16/int8/4-bit/GGUF where supported; quality, memory, latency; thresholds enforced; unsupported cells labelled | `results/e5-quant/` | Pending |
-| D7 | E6 CPU deployment profile | G4 | D2 | load time, TTFT, prefill, generation tok/s, RSS, storage, context scaling, API latency, offline check | `results/e6-cpu/` | Pending |
+| D7 | E6 CPU deployment profile | G4 | D2 | load time, TTFT, prefill, generation tok/s, RSS, storage, context scaling, API latency, offline check | `results/e6-cpu/` | Validating |
 | D8 | E7 optional larger-model control | G6 | D1–D7 | Only if licensing and RAM allow; must not delay primary matrix; otherwise documented N/A | decision record | Pending |
 
 ## Phase E — Analysis, paper, release

@@ -103,6 +103,15 @@ were measured factuality. `unsupported_token_rate` can over-penalize paraphrase
 and under-detect confidently wrong statements. Use human review or a validated
 judge for factual claims, and report the protocol.
 
+## CPU deployment profile
+
+`scripts/benchmark.py` measures model load time, time to first token, prompt
+processing, generation tokens/s, and peak RSS at fixed prompt lengths. It pins
+the model revision with `--revision`. `scripts/api_benchmark.py` measures the
+FastAPI endpoints through an in-process `TestClient` (health, model list, and
+chat at three prompt lengths) and records load time, peak memory, and
+limitations. Neither script claims GPU/VRAM measurements on this CPU-only host.
+
 ## Benchmark licenses and access
 
 | Benchmark | License / access | CyberLite behaviour |

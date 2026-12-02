@@ -12,6 +12,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from cyberlite.config import PINNED_QWEN35_MODEL_ID, PINNED_QWEN35_REVISION
 from cyberlite.hardware import detect_hardware, estimate_cost, peak_memory_report
 from cyberlite.inference.engine import GenerationSettings, InferenceEngine
 from cyberlite.logging_utils import configure_logging, get_logger
@@ -147,6 +148,7 @@ def benchmark_engine(
 def build_parser():
     parser = argparse.ArgumentParser(description="Benchmark local CyberLite inference.")
     parser.add_argument("--model", default="Qwen/Qwen3.5-0.8B")
+    parser.add_argument("--revision", default=None)
     parser.add_argument("--adapter", default=None)
     parser.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda", "mps"])
     parser.add_argument(
@@ -193,13 +195,19 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
     try:
+        load_started = time.perf_counter()
+        revision = args.revision
+        if revision is None and args.model == PINNED_QWEN35_MODEL_ID:
+            revision = PINNED_QWEN35_REVISION
         engine = InferenceEngine(
             args.model,
             adapter_path=args.adapter,
             device=args.device,
             dtype=args.dtype,
             load_in_4bit=args.load_in_4bit,
+            revision=revision,
         )
+        load_seconds = time.perf_counter() - load_started
     except (RuntimeError, OSError, ValueError) as exc:
         print(f"error: could not load model: {exc}", file=sys.stderr)
         return 2
@@ -211,6 +219,13 @@ def main(argv: list[str] | None = None) -> int:
         temperature=args.temperature,
         cost_per_hour_usd=args.cost_per_hour_usd,
     )
+    payload["load_seconds"] = round(load_seconds, 3)
+    parameters = (engine.info() or {}).get("parameters")
+    if parameters:
+        payload["model_storage_bytes_estimate"] = int(parameters * 4)
+        payload["model_storage_note"] = (
+            "fp32 parameter bytes; excludes tokenizer and optimizer state"
+        )
     out = (
         Path(args.out)
         if args.out

@@ -11,4 +11,5 @@ merged until the merge commit is verified on `main`.
 | 19 | `agent/exploratory-training-gate` | C1, C5 | https://github.com/braydos-h/CyberLite/pull/19 | `0f66d20` | Python 3.11/3.12 pass | Licensing split, runtime gate, exploratory mode, CPU preflight fixes merged |
 | 20 | `agent/e4-rag-evaluation` | D5 | https://github.com/braydos-h/CyberLite/pull/20 | `f90e322` | Python 3.11/3.12 pass | Retrieval index, RAG evaluation, ablation runner merged |
 | 21 | `agent/eval-resume` | B2 | https://github.com/braydos-h/CyberLite/pull/21 | `0f66d20` | Python 3.11/3.12 pass | Resumable evaluation merged |
-| 22 | `agent/benchmark-source-record` | B4 | pending | — | pending | SecEval/CyberSecEval source and access records |
+| 22 | `agent/benchmark-source-record` | B4 | https://github.com/braydos-h/CyberLite/pull/22 | `737d215` | Python 3.11/3.12 pass | Benchmark source and access records merged |
+| 23 | `agent/e6-cpu-benchmark` | D7 | pending | — | pending | CPU/API deployment measurement tooling |
