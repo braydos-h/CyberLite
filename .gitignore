@@ -110,6 +110,9 @@ paper/*.synctex.gz
 paper/*.toc
 paper/sections/*.aux
 
+# Local run logs and process output (large, host-specific, never committed)
+logs/
+
 # Dataset acquisition cache and local review artifacts (never commit raw text)
 data/cache/
 **/review_samples.jsonl

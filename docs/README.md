@@ -16,6 +16,7 @@
 | [compute-budget.md](compute-budget.md) | GPU-hour model, rent-versus-buy, electricity |
 | [gpu-bringup.md](gpu-bringup.md) | Four-hour CUDA checklist and bring-up report template |
 | [testing.md](testing.md) | Unit, integration, static checks, CI |
+| [execution/](execution/README.md) | Persistent autonomous execution records: plan, tasks, state, experiments, blockers, decisions, PR ledger |
 
 Project-wide documents at the repository root:
 

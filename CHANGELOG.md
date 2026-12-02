@@ -14,6 +14,13 @@ Move entries into a versioned section only when a release is tagged.
 
 ## [Unreleased]
 
+### Added
+
+- Persistent execution records under `docs/execution/` (master plan, task
+  ledger, live state, experiment matrix, blockers, decisions, and PR ledger) so
+  autonomous work can resume across sessions without losing verified state or
+  re-reporting unexecuted plans as results.
+
 ### Removed
 
 - The autocomplete feature: the `cyberlite/autocomplete` package, the
