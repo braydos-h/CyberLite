@@ -109,8 +109,12 @@ def generate_distillation_data(
                 "task": "distillation",
                 "prompt": prompt_text,
                 "response": response,
+                "url": f"https://huggingface.co/{getattr(engine, 'model_id', 'unknown')}",
                 "metadata": {
                     "teacher_model": getattr(engine, "model_id", "unknown"),
+                    "source_url": f"https://huggingface.co/{getattr(engine, 'model_id', 'unknown')}",
+                    "source_version": str(getattr(engine, "model_id", "unknown")),
+                    "transformation": "teacher-sequence-generation-v1",
                     "prompt_id": item.get("id"),
                     "seed": seed + index,
                     "temperature": temperature,

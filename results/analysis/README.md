@@ -11,6 +11,8 @@ completion use a paired percentile bootstrap over token F1.
 | `e1-vs-e0-factual.json` | E0 vs E1, held-out factual subset | 20 | +0.031 token F1, 95% CI [-0.014, 0.076] |
 | `e1-vs-e0-vulnerability.json` | E0 vs E1, held-out vulnerability subset | 19 generation, 1 MCQ | +0.021 token F1, 95% CI [-0.005, 0.048]; MCQ n=1 not informative |
 | `e1-vs-e0-logs_ir.json` | E0 vs E1, held-out logs/IR subset | 20 | +0.073 token F1, 95% CI [0.037, 0.112] |
+| `e3-vs-e0-seceval.json` | E0 vs E3 distilled pilot, full SecEval | 2,182 | +3.94 pp, 95% CI [2.84, 5.09], McNemar p < 1e-10 |
+| `e3-vs-e1-seceval.json` | E1 vs E3 distilled pilot, full SecEval | 2,182 | −6.69 pp, 95% CI [−8.34, −5.04], McNemar p < 1e-10 |
 
 ## Reproduction
 

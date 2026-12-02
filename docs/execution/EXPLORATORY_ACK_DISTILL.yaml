@@ -1,0 +1,18 @@
+schema_version: 1
+# Autonomous-agent acknowledgement, not a human signature and not legal advice.
+scope: local-only
+signer: CyberLite autonomous agent (not a human reviewer)
+signed_at: "2026-12-02"
+dataset_version: cyberlite-data-2.0.0-aae09ef08f18
+config_fingerprint: ca3cad5ab31ee51160a7c17fd1aa331dbb13e992f64dfe0e44b746983c40570c
+acknowledged_blockers:
+  - manual_review_pending
+  - preregistration_not_external
+research_claim: false
+rationale: >-
+  Pilot E3 student run on 40 locally generated Qwen3.5-4B teacher briefings
+  (37/2/1 split). The teacher corpus is Synthetic and was generated locally with
+  llama.cpp; no paid API was used. This is a small pilot, not a matched
+  research comparison. Human review and external pre-registration remain
+  missing, so the run must not be released, cited as a research result, or
+  described as research-ready.

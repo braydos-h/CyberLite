@@ -95,6 +95,9 @@ smoke:
 paper:
 	cd paper && latexmk -pdf main.tex
 
+release-archive:
+	python scripts/build_release_archive.py --out dist --version 0.1.0
+
 preview-web:
 	npx --yes serve web
 

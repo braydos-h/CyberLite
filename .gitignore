@@ -94,6 +94,10 @@ results/**/*.csv
 !results/e5-quant/gguf-probe/predictions.jsonl
 !results/e5-quant/gguf-q8-probe/summary.json
 !results/e5-quant/gguf-q8-probe/predictions.jsonl
+!results/e3-distill/README.md
+!results/e3-distill/probe/summary.json
+!results/e3-distill/probe/predictions.jsonl
+!results/e3-distill/seceval/summary.json
 # GPU bring-up reports are small and are required by docs/gpu-bringup.md.
 !results/bringup/**/*.json
 !results/bringup/**/*.jsonl
