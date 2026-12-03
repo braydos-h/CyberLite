@@ -59,6 +59,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Count-only cross-corpus overlap diagnostics bind split hashes and report exact, SimHash and CVE leakage checks without exporting source text.
+
 - Pinned CISA KEV and NIST SP 800-53 guidance pilots with source-specific normalization, isolated reports, and explicit outstanding review and leakage blockers.
 - Isolated Kubernetes RBAC, Rust error-handling and OpenSSF Scorecard source pilots, with pinned licenses and technical-review findings.
 

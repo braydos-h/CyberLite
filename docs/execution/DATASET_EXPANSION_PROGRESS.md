@@ -183,3 +183,16 @@ sha256sum data/processed/cisa-kev-v3/{train,validation,test,quarantine}.jsonl \
 sha256sum data/processed/nist-guidance-v2/{train,validation,test,quarantine}.jsonl \
   /tmp/cyberlite-rebuild-nist-v2/{train,validation,test,quarantine}.jsonl
 ```
+
+A separate combined diagnostic over the six CISA v3 and NIST v2 splits
+checked 1,955 records. It found zero duplicate IDs, exact duplicates, SimHash
+near duplicates, cross-split exact/SimHash findings, or cross-split CVE matches
+under the implemented checks. This does not include the missing historical
+master and is not a semantic or training-readiness determination. Input hashes,
+counts, and limitations are in `docs/reports/cisa-nist-overlap-v1.json`.
+Reproduce into a new report path with:
+
+```bash
+python scripts/check_corpus_overlap.py --splits-dir data/processed/cisa-kev-v3 \
+  --splits-dir data/processed/nist-guidance-v2 --out /tmp/cisa-nist-overlap.json
+```
