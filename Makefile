@@ -83,6 +83,9 @@ compare:
 benchmark-api:
 	python scripts/api_benchmark.py --adapter runs/e1-lora --out results/e6-cpu/api.json
 
+quant-gate:
+	python scripts/quant_gate.py --reference results/e1-lora/probe/summary.json --candidate results/e5-quant/gguf-q8-probe/summary.json
+
 export:
 	python scripts/export_dataset.py --splits-dir data/processed/synthesis-production --out data/processed/exports/production --force
 

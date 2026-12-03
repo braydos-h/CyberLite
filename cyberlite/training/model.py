@@ -219,9 +219,9 @@ def load_base_model(
     )
 
     dtype = _DTYPE_MAP[config.model.dtype]
-    if for_training and device == "cpu":
+    if for_training and device == "cpu" and not config.model.allow_cpu_bf16:
         # CPU training in reduced precision is not reliably supported across
-        # kernels; use fp32 and measure before changing this.
+        # kernels; use fp32 unless the config explicitly opts in.
         dtype = "float32"
 
     kwargs: dict[str, Any] = {

@@ -76,6 +76,9 @@ class ModelConfig(StrictModel):
     # Planning hint used by --estimate-only before weights are downloaded.
     # Set this when testing a control model whose size is not in its name.
     parameters_b: float | None = Field(default=None, gt=0)
+    # Experimental: allow bf16 CPU training. The loader defaults to fp32 on CPU
+    # because many kernels are slower or unsupported; require an explicit opt-in.
+    allow_cpu_bf16: bool = False
     max_memory: dict[str, str] | None = None
 
     @field_validator("id")

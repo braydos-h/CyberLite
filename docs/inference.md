@@ -96,7 +96,11 @@ lag architecture releases.
   Hybrid/linear-attention models may not reload cleanly; a state dict and an
   explicit warning are written instead of pretending it is a drop-in checkpoint.
 
-No quantization method is assumed to preserve accuracy. Benchmark before use.
+No quantization method is assumed to preserve accuracy. `scripts/quant_gate.py`
+enforces a fail-closed quality gate against a full-precision summary: it requires
+at least 95% relative accuracy retention and at most a 2-point absolute drop by
+default. On the committed probe, Q8_0 passes (0.958 vs 0.958) and Q4_K_M fails
+(0.792, 82.7% retention). `tests/test_quant_gate.py` runs this check in CI.
 
 ## Offline operation
 

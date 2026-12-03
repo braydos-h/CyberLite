@@ -26,6 +26,12 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Quantisation quality gate (`cyberlite/inference/quant_gate.py`,
+  `scripts/quant_gate.py`): fail-closed ≥95% relative retention and ≤2-point
+  absolute drop by default. Q8_0 passes the probe; Q4_K_M fails at 82.7%
+  retention. CI tests enforce both outcomes.
+- Experimental bf16 CPU training opt-in (`model.allow_cpu_bf16`) with a matched
+  config and preflight warning; a one-step probe completed at 118 s.
 - Reproducibility-archive milestone checked after publishing the v0.1.1 archive and manifest.
 - Release `v0.1.1-research-preview`: full 55-item held-out results, matched
   CPU QLoRA, rank/sequence ablations, grounded-QA retrieval ablation, updated
