@@ -246,3 +246,10 @@ A bounded exact response-level lexical audit of the NIST v2 train split compared
 200,661 pairs: 20 scored at least 0.70 and six at least 0.75 on five-word-shingle
 Jaccard; none reached 0.88. These are pair counts, not adjudicated duplicates.
 No records were removed. See `docs/reports/nist-guidance-v2-response-similarity.json`.
+
+The coordinating AI agent reviewed nine KEV v3 training records independently
+of the adapter author, but participated in the overall task. All nine were
+recommended for revision as standalone advice because applicability, source
+verification or compactness needs work. This convenience sample is not human
+review or representative coverage, and no decisions were applied. See the
+hash-bound ledger in `docs/reviews/cisa-kev-v3-sample-ai.json`.
