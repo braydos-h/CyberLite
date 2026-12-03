@@ -94,10 +94,10 @@ API chat, 29/82/225 prompt tokens & 5.68 / 5.44 / 4.76 tokens/s \\
 QLoRA was executed with the experimental bitsandbytes 4-bit CPU backend. A
 matched E2 adapter (683 examples, 86 steps, r=16) reaches **0.4349** on full
 SecEval, retaining **96.1%** of E1's accuracy and passing H2's 95% accuracy
-component. The paired difference is −1.79 points (95% CI −3.16 to −0.41;
+component. The paired difference is -1.79 points (95% CI -3.16 to -0.41;
 McNemar $p=0.012$), concentrated in multi-answer items (0.0778 vs 0.1243).
 Held-out generation is statistically indistinguishable from E1 (factual +0.015,
-vulnerability −0.006, logs/IR −0.011; all intervals include zero). However, the
+vulnerability -0.006, logs/IR -0.011; all intervals include zero). However, the
 10-item retention subset falls from 0.3373 to 0.3059, a **3.14-point drop**
 against H2's ≤2-point limit. **H2 therefore fails its general-retention
 component**, even though it passes the accuracy-retention component. 4-bit CPU
