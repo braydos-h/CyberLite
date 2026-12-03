@@ -26,6 +26,7 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Reproducibility-archive milestone checked after publishing the v0.1.1 archive and manifest.
 - Release `v0.1.1-research-preview`: full 55-item held-out results, matched
   CPU QLoRA, rank/sequence ablations, grounded-QA retrieval ablation, updated
   paper, and a rebuilt reproducibility archive/PDF.

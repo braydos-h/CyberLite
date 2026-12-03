@@ -255,7 +255,11 @@ The compute request that unblocks the training matrix is in
   The balanced synthesis manifest, split hashes, and three held-out suite hashes
   are recorded in the pre-registration freeze table. Raw splits remain local.
 - [ ] Every paper placeholder is replaced with a reviewed measurement.
-- [ ] A reproducibility archive (manifests, configs, hardware metadata) is released.
+- [x] A reproducibility archive (manifests, configs, hardware metadata) is released.
+
+  `v0.1.1-research-preview` ships `cyberlite-0.1.1.tar.gz` with a SHA-256
+  manifest, the CI-built paper PDF, configs, manifests, results, and hardware
+  metadata. Weights, raw data, SecEval items, and caches are excluded.
 - [ ] Independent review and responsible-disclosure checks are complete.
 
 ## Non-goals
