@@ -1,0 +1,67 @@
+schema_version: 1
+name: kubernetes-rbac-v1
+version: "1.0.0"
+seed: 42
+out_dir: data/processed/kubernetes-rbac-v1
+raw_dir: data/raw
+cache_dir: data/cache
+eval_dir: data/evaluation
+manifest_dir: data/manifests/kubernetes-rbac-v1
+registry: data/sources.yaml
+offline: false
+download: true
+tokenizer: Qwen/Qwen3.5-0.8B
+tokenizer_local_only: true
+split:
+  train: 0.90
+  validation: 0.05
+  test: 0.05
+min_chars: 120
+max_chars: 200000
+dedup_threshold: 3
+contamination_n: 13
+contamination_threshold: 0.20
+contamination_group_quarantine: true
+group_splits: true
+verify_split_leakage: true
+allowed_licenses: [CC-BY-4.0]
+quality:
+  min_prompt_chars: 10
+  min_response_chars: 120
+  max_response_chars: 20000
+  min_total_chars: 120
+  max_total_chars: 200000
+  max_repeated_line_ratio: 0.35
+  min_unique_token_ratio: 0.20
+  max_url_ratio: 0.45
+  max_boilerplate_ratio: 0.50
+  max_navigation_line_ratio: 0.25
+  reject_pii: true
+  reject_unsupported_absolute_claims: false
+  max_sequence_tokens: 1024
+sources:
+  - name: kubernetes_rbac_practices
+    include: true
+    revision: 1ad3951a91f073a5ac0037ede662bebdc054774b
+    sha256: 66a7beea269cf055a305172a472d074527c07de5051ab5eb1ac4f811df78f81b
+    options:
+      min_section_chars: 200
+      max_section_chars: 6000
+      max_heading_level: 3
+      task: cloud-security
+      prompt_style: source-section
+      include_headings:
+        - Least privilege
+        - Minimize distribution of privileged tokens
+        - Hardening
+        - Periodic review
+        - Listing secrets
+        - Workload creation
+        - Persistent volume creation
+        - Access to `proxy` subresource of Nodes
+        - Escalate verb
+        - Bind verb
+        - Impersonate verb
+        - CSRs and certificate issuing
+        - Control admission webhooks
+        - Namespace modification

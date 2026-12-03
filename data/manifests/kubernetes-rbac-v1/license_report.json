@@ -1,0 +1,33 @@
+{
+  "disclaimer": "This report is a research aid, not legal advice. Public accessibility does not imply permission for unrestricted use. Verify upstream terms before redistributing derived text or a trained model.",
+  "licenses": [
+    {
+      "allowed_by_config": true,
+      "attribution_required": true,
+      "identifier": "CC-BY-4.0",
+      "license_url": "https://github.com/kubernetes/website/blob/1ad3951a91f073a5ac0037ede662bebdc054774b/LICENSE",
+      "permitted_uses": [
+        "training",
+        "research",
+        "redistribution"
+      ],
+      "records": 14,
+      "redistribution": "Permitted with attribution.",
+      "restrictions": "Attribute the source and indicate changes.",
+      "source_records": {
+        "kubernetes_rbac_practices": 14
+      },
+      "source_redistribution_notes": "CC BY 4.0 requires attribution, a license link, and indication of changes. Check excluded third-party material and do not suggest endorsement.",
+      "sources": [
+        "kubernetes_rbac_practices"
+      ],
+      "terms_url": "https://kubernetes.io/docs/contribute/about/cc-by-4.0/",
+      "unresolved": []
+    }
+  ],
+  "redistribution_policy": "CyberLite commits manifests and reports only. Raw downloads, derived splits, and restricted benchmark items remain outside Git.",
+  "report": "source-license",
+  "schema_version": 1,
+  "unresolved_or_quarantined": [],
+  "unresolved_questions": []
+}

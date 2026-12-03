@@ -31,6 +31,7 @@ from cyberlite.data.contamination import (
 )
 from cyberlite.data.detection import generate_detection_records
 from cyberlite.data.grounded import generate_grounded
+from cyberlite.data.identifier_screen import quarantine_cross_split_cves, screen_cve_identifiers
 from cyberlite.data.quality import (
     QualityAssessment,
     assess_record,
@@ -526,9 +527,14 @@ def _contamination(
                 "limitations": "This is not evidence of absence.",
             },
         )
+    # Run identifier screening first: subsequent lexical reports include record
+    # IDs and must not disclose held-out CVE membership through those IDs.
+    identifier_kept, direct_count, removed_count = screen_cve_identifiers(
+        records, [str(path) for path in files]
+    )
     index = build_benchmark_index(files, n=options.contamination_n)
     kept, findings, report = check_contamination_v2(
-        records,
+        identifier_kept,
         index,
         threshold=options.contamination_threshold,
         group_quarantine=True,
@@ -544,6 +550,7 @@ def _contamination(
         }
         for finding in findings
     ]
+    rejected.extend({"reason": "benchmark_cve_identifier"} for _ in range(removed_count))
     direct = {finding.id for finding in findings}
     for record_id in report.get("group_removed_ids", []):
         if record_id in direct:
@@ -552,11 +559,15 @@ def _contamination(
             {"reason": "benchmark_contamination_group", "id": record_id, "source": "unknown"}
         )
     report["status"] = "screened"
+    report["cve_identifier_screen"] = {
+        "direct_matches": direct_count,
+        "records_removed_including_groups": removed_count,
+    }
     report["files"] = [str(path) for path in files]
     report["benchmarks_available"] = [path.stem for path in files]
     report["benchmarks_unavailable"] = ["CyberSecEval (not present locally)"]
     report["limitations"] = (
-        "13-gram lexical overlap only. Paraphrase, translation, and conceptual "
+        "Exact CVE identifiers and lexical n-gram overlap only. Paraphrase, translation, and conceptual "
         "overlap are not detected. An unavailable benchmark is not a pass."
     )
     return kept, rejected, report
@@ -605,9 +616,23 @@ def build(options: BuildOptions) -> BuildResult:
         generated = pilot_records + generated
 
     considered = _stratified_sample(generated, max(options.target * 4, options.target))
+    considered_count = len(considered)
+    early_direct = early_removed = 0
+    eval_files = _eval_files(options.evaluation_dir)
+    if eval_files:
+        considered, early_direct, early_removed = screen_cve_identifiers(
+            considered, [str(path) for path in eval_files]
+        )
     quality_kept, quality_rejected, assessments = _assess(considered, options)
     dedup_kept, dedup_rejected, dedup_stats = _dedup(quality_kept, options)
     screened, contamination_rejected, contamination_report = _contamination(dedup_kept, options)
+    if eval_files:
+        contamination_rejected.extend(
+            {"reason": "benchmark_cve_identifier"} for _ in range(early_removed)
+        )
+        identifier_report = contamination_report["cve_identifier_screen"]
+        identifier_report["direct_matches"] += early_direct
+        identifier_report["records_removed_including_groups"] += early_removed
     quota_stats: dict[str, Any] = {}
     if len(screened) > options.target:
         screened, quota_stats = _quota_sample(
@@ -638,6 +663,8 @@ def build(options: BuildOptions) -> BuildResult:
             )
 
     splits = split_records(screened, options.ratios, options.split_seed)
+    splits, cve_direct, cve_removed = quarantine_cross_split_cves(splits)
+    contamination_rejected.extend({"reason": "cve_cross_split_leakage"} for _ in range(cve_removed))
     leak_findings = cross_split_leakage(splits, threshold=options.dedup_threshold)
     removed_ids: set[str] = set()
     for finding in leak_findings:
@@ -743,7 +770,7 @@ def build(options: BuildOptions) -> BuildResult:
         + len(grounded.records)
         + len(detection)
         + (len(pilot_records) if options.include_pilot else 0),
-        "considered_candidates": len(considered),
+        "considered_candidates": considered_count,
         "deferred_for_target": deferred,
         "quota_selection": quota_stats,
         "accepted_records": len(final_records),
@@ -768,6 +795,10 @@ def build(options: BuildOptions) -> BuildResult:
         "deduplication": dedup_stats,
         "contamination": contamination_report,
         "cross_split_leakage": [finding.to_dict() for finding in leak_findings[:100]],
+        "cve_cross_split": {
+            "direct_matches": cve_direct,
+            "records_removed_including_groups": cve_removed,
+        },
         "group_split_violations": group_violations,
         "token_lengths": token_report,
         "review_coverage": {

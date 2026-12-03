@@ -45,6 +45,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--splits-dir", required=True)
     parser.add_argument("--out-dir", required=True)
+    parser.add_argument(
+        "--split",
+        choices=("all", "train", "validation", "test"),
+        default="all",
+        help="Select a single split for training; all retains the legacy combined export.",
+    )
     parser.add_argument("--force", action="store_true")
     return parser
 
@@ -53,15 +59,24 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     splits_dir = Path(args.splits_dir)
     out_dir = Path(args.out_dir)
-    if out_dir.exists() and any(out_dir.iterdir()) and not args.force:
-        raise SystemExit(f"{out_dir} is not empty; pass --force")
+    if out_dir.exists() and any(out_dir.iterdir()):
+        if args.split != "all":
+            raise SystemExit(f"{out_dir} must be empty for a split-specific export")
+        if not args.force:
+            raise SystemExit(f"{out_dir} is not empty; pass --force")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     records: list[Record] = []
-    for name in ("train", "validation", "test"):
+    split_names = ("train", "validation", "test") if args.split == "all" else (args.split,)
+    for name in split_names:
         path = splits_dir / f"{name}.jsonl"
+        if not path.is_file() and args.split != "all":
+            raise SystemExit(f"selected split does not exist: {path}")
         if path.exists():
-            records.extend(load_records(path))
+            loaded = load_records(path)
+            if args.split != "all" and any(record.split != name for record in loaded):
+                raise SystemExit(f"record split does not match selected file: {path}")
+            records.extend(loaded)
     if not records:
         raise SystemExit(f"no records in {splits_dir}")
 
@@ -77,6 +92,12 @@ def main(argv: list[str] | None = None) -> int:
     manifest: dict[str, Any] = {
         "splits_dir": str(splits_dir),
         "records": len(records),
+        "split_selection": args.split,
+        "training_use_warning": (
+            "Combined exports may contain validation and test records; select --split train for training."
+            if args.split == "all"
+            else None
+        ),
         "kind": {name: len(items) for name, items in sorted(by_kind.items())},
         "task_family": {name: len(items) for name, items in sorted(by_family.items())},
         "domain": {name: len(items) for name, items in sorted(by_domain.items())},
@@ -103,7 +124,9 @@ def main(argv: list[str] | None = None) -> int:
             }
 
     preferences_path = splits_dir / "preferences.jsonl"
-    if preferences_path.is_file():
+    # Preference files have no guaranteed split binding; never include them in a
+    # split-specific training export until their lineage can be checked.
+    if args.split == "all" and preferences_path.is_file():
         preferences = _validate_preferences(preferences_path)
         write_jsonl_objects = out_dir / "preferences.jsonl"
         with write_jsonl_objects.open("w", encoding="utf-8") as handle:
@@ -119,6 +142,8 @@ def main(argv: list[str] | None = None) -> int:
     (out_dir / "export_manifest.json").write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
+    if args.split == "all":
+        print("WARNING: combined export may include held-out records; do not train on it")
     print(f"exported {len(records)} records to {out_dir}")
     print(json.dumps(manifest["kind"], sort_keys=True))
     return 0

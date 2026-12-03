@@ -49,6 +49,7 @@ from cyberlite.data.contamination import (
     check_contamination_v2,
     cross_split_leakage,
 )
+from cyberlite.data.identifier_screen import quarantine_cross_split_cves, screen_cve_identifiers
 from cyberlite.data.quality import (
     QualityAssessment,
     assess_record,
@@ -277,7 +278,18 @@ def prepare_records(
     quality_assessments: list[QualityAssessment] = []
     warning_by_source: dict[str, dict[str, int]] = {}
 
-    for record in records:
+    active_eval_files = eval_files or []
+    early_direct_matches = early_removed_count = 0
+    screened_records = records
+    if active_eval_files:
+        screened_records, early_direct_matches, early_removed_count = screen_cve_identifiers(
+            records, active_eval_files
+        )
+        rejected.extend(
+            {"reason": "benchmark_identifier_overlap"} for _ in range(early_removed_count)
+        )
+
+    for record in screened_records:
         if not license_allowed(record.license, options.allowed_licenses):
             rejected.append(
                 {
@@ -324,7 +336,6 @@ def prepare_records(
 
     deduplicator = Deduplicator(threshold=options.dedup_threshold)
     unique: list[Record] = []
-    id_sources = {record.id: record.source for record in cleaned}
     exact_sources: dict[str, str] = {}
     cross_source_duplicates = 0
     for record in cleaned:
@@ -336,7 +347,11 @@ def prepare_records(
             if reason == "exact":
                 other_source = exact_sources.get(exact_key, "")
             elif reason.startswith("near:"):
-                other_source = id_sources.get(reason.split(":", 1)[1], "")
+                # Deduplicator reports a one-based position among kept records,
+                # not a record ID or a position in the original input.
+                position = int(reason.split(":", 1)[1])
+                if 1 <= position <= len(unique):
+                    other_source = unique[position - 1].source
             if other_source and other_source != record.source:
                 cross_source_duplicates += 1
             rejected.append(
@@ -365,10 +380,16 @@ def prepare_records(
         ),
     }
     benchmark_index: BenchmarkIndex | None = None
-    active_eval_files = eval_files or []
     if active_eval_files:
-        benchmark_index = build_benchmark_index(active_eval_files, n=options.contamination_n)
         before = len(unique)
+        unique, direct_matches, identifier_removed_count = screen_cve_identifiers(
+            unique, active_eval_files
+        )
+        # Do not serialize matched identifiers, benchmark content, or record IDs.
+        rejected.extend(
+            {"reason": "benchmark_identifier_overlap"} for _ in range(identifier_removed_count)
+        )
+        benchmark_index = build_benchmark_index(active_eval_files, n=options.contamination_n)
         id_to_record = {record.id: record for record in unique}
         unique, contamination_findings, contamination_report = check_contamination_v2(
             unique,
@@ -402,11 +423,31 @@ def prepare_records(
         contamination_report["records_before"] = before
         contamination_report["records_after"] = len(unique)
 
+        contamination_report["cve_identifier_screen"] = {
+            "status": "screened",
+            "direct_matches": early_direct_matches + direct_matches,
+            "removed_including_groups": early_removed_count + identifier_removed_count,
+            "limitations": "Exact CVE identifiers only; not a semantic contamination screen.",
+        }
+
     leaks: list[dict[str, Any]] = []
     if options.group_splits:
         splits = split_records(unique, options.ratios, options.seed)
     else:
         splits = split_records(unique, options.ratios, options.seed, group_key=lambda item: item.id)
+    if options.smoke:
+        # Populate smoke splits before leakage screening, not after it.
+        for name in ("validation", "test"):
+            if not splits[name] and len(splits["train"]) > 2:
+                splits[name].append(splits["train"].pop())
+    splits, cve_cross_split_matches, cve_cross_split_removed = quarantine_cross_split_cves(splits)
+    contamination_report["cve_cross_split_screen"] = {
+        "status": "screened",
+        "direct_matches": cve_cross_split_matches,
+        "removed_including_groups": cve_cross_split_removed,
+        "limitations": "Exact CVE identifiers only; not a semantic leakage screen.",
+    }
+    rejected.extend({"reason": "cross_split_cve_overlap"} for _ in range(cve_cross_split_removed))
     group_violations = group_split_violations(splits)
     if options.verify_split_leakage:
         leak_findings = cross_split_leakage(splits, threshold=options.dedup_threshold)
@@ -427,12 +468,6 @@ def prepare_records(
             for split_name, items in splits.items():
                 splits[split_name] = [item for item in items if item.id not in removed_ids]
             group_violations = group_split_violations(splits)
-    if options.smoke:
-        # Guarantee non-empty evaluation splits for pipeline validation only.
-        for name in ("validation", "test"):
-            if not splits[name] and len(splits["train"]) > 2:
-                splits[name].append(splits["train"].pop())
-
     source_counts: dict[str, int] = {}
     task_counts: dict[str, int] = {}
     output_records: list[Record] = []

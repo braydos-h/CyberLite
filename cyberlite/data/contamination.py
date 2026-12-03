@@ -290,8 +290,14 @@ class BenchmarkIndex:
             metadata=metadata,
         )
         # A duplicate benchmark name would make per-benchmark reporting ambiguous.
-        if any(existing.name == name for existing in self.sets):
-            name = f"{name}:{file_path.stem}"
+        names = {existing.name for existing in self.sets}
+        if name in names:
+            base_name = f"{name}:{file_path.stem}"
+            name = base_name
+            suffix = 2
+            while name in names:
+                name = f"{base_name}:{suffix}"
+                suffix += 1
             item.name = name
         self.sets.append(item)
         self._fingerprints[name] = fingerprints

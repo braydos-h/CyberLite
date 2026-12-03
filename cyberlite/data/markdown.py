@@ -12,15 +12,17 @@ import html
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 
 _FENCE_RE = re.compile(r"^(\s*)(```+|~~~+)(.*)$")
 _HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
 _FRONT_MATTER_RE = re.compile(r"\A---\s*\n.*?\n---\s*\n", re.DOTALL)
 _HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
-_INLINE_LINK_RE = re.compile(r"!?\[([^\]]*)\]\((?:[^()]|\([^)]*\))*\)")
+_INLINE_LINK_RE = re.compile(r"(!?)\[([^\]]*)\]\(((?:[^()]|\([^)]*\))*)\)")
 _REFERENCE_LINK_RE = re.compile(r"\[([^\]]+)\]\[[^\]]*\]")
 _REFERENCE_DEF_RE = re.compile(r"^\s*\[[^\]]+\]:\s+\S+.*$", re.MULTILINE)
 _HTML_TAG_RE = re.compile(r"</?[A-Za-z][^>]*>")
+_INLINE_CODE_RE = re.compile(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)")
 _NAV_LINE_RES = [
     re.compile(r"^\s*\[[^\]]+\]\([^)]+\)\s*$"),
     re.compile(r"^\s*[-*+]\s+\[[^\]]+\]\([^)]+\)\s*$"),
@@ -97,12 +99,45 @@ def _strip_html_outside_fences(text: str) -> str:
         if in_fence:
             output.append(line)
         else:
-            output.append(_HTML_TAG_RE.sub("", line))
+            # Tags outside code are markup, but Rust generics and shell
+            # placeholders inside inline code are literal technical content.
+            cursor = 0
+            parts: list[str] = []
+            for match in _INLINE_CODE_RE.finditer(line):
+                parts.append(_HTML_TAG_RE.sub("", line[cursor : match.start()]))
+                parts.append(match.group())
+                cursor = match.end()
+            parts.append(_HTML_TAG_RE.sub("", line[cursor:]))
+            output.append("".join(parts))
     return "\n".join(output)
 
 
-def _clean_inline_markdown(text: str) -> str:
-    """Remove link targets, images, and reference definitions outside fences."""
+def _safe_link_target(target: str, base_url: str) -> str | None:
+    """Resolve a documentation link without accessing it or admitting unsafe URLs."""
+
+    target = html.unescape(target).strip()
+    if not target or target.startswith("//") or any(c.isspace() or ord(c) < 32 for c in target):
+        return None
+    try:
+        parsed_target = urlsplit(target)
+        if parsed_target.scheme and parsed_target.scheme.lower() != "https":
+            return None
+        absolute = urljoin(base_url, target)
+        parsed = urlsplit(absolute)
+        if (
+            parsed.scheme.lower() != "https"
+            or not parsed.hostname
+            or parsed.username
+            or parsed.password
+        ):
+            return None
+        return absolute
+    except ValueError:
+        return None
+
+
+def _clean_inline_markdown(text: str, *, link_base: str = "") -> str:
+    """Clean links outside fences, optionally retaining validated HTTPS targets."""
 
     lines = text.split("\n")
     output: list[str] = []
@@ -115,7 +150,13 @@ def _clean_inline_markdown(text: str) -> str:
         if in_fence:
             output.append(line)
             continue
-        line = _INLINE_LINK_RE.sub(lambda match: match.group(1), line)
+
+        def clean_link(match: re.Match[str]) -> str:
+            image, label, target = match.groups()
+            resolved = _safe_link_target(target, link_base) if link_base and not image else None
+            return f"[{label}]({resolved})" if resolved else label
+
+        line = _INLINE_LINK_RE.sub(clean_link, line)
         line = _REFERENCE_LINK_RE.sub(lambda match: match.group(1), line)
         if _REFERENCE_DEF_RE.match(line):
             continue
@@ -133,7 +174,7 @@ def _is_navigation_line(line: str) -> bool:
     return any(pattern.match(stripped) for pattern in _NAV_LINE_RES)
 
 
-def _remove_navigation(text: str) -> tuple[str, float]:
+def _remove_navigation(text: str, *, preserve_content_links: bool = False) -> tuple[str, float]:
     lines = text.split("\n")
     kept: list[str] = []
     nonempty = 0
@@ -142,7 +183,13 @@ def _remove_navigation(text: str) -> tuple[str, float]:
     for line in lines:
         if _FENCE_RE.match(line):
             in_fence = not in_fence
-        if not in_fence and _is_navigation_line(line):
+        content_link = _INLINE_LINK_RE.fullmatch(line.strip())
+        keep_link = (
+            preserve_content_links
+            and content_link is not None
+            and content_link.group(2).strip().lower() not in _NAV_WORDS
+        )
+        if not in_fence and not keep_link and _is_navigation_line(line):
             navigation += 1
             continue
         if line.strip():
@@ -230,6 +277,8 @@ def segment_markdown(
     max_section_chars: int = 6000,
     max_heading_level: int = 3,
     drop_boilerplate_headings: bool = True,
+    preserve_headings: tuple[str, ...] = (),
+    link_base: str = "",
 ) -> list[MarkdownSection]:
     """Split Markdown into heading-delimited, code-safe sections."""
 
@@ -237,7 +286,7 @@ def segment_markdown(
     text = _FRONT_MATTER_RE.sub("", text)
     text = _HTML_COMMENT_RE.sub("", text)
     text = _strip_html_outside_fences(text)
-    text = _clean_inline_markdown(text)
+    text = _clean_inline_markdown(text, link_base=link_base)
     text = _REFERENCE_DEF_RE.sub("", text)
 
     rows = _iter_lines_with_fences(text)
@@ -276,6 +325,7 @@ def segment_markdown(
     flush()
 
     sections: list[MarkdownSection] = []
+    preserved = {heading.strip().lower() for heading in preserve_headings}
     for heading, level, lines, start_line in raw_sections:
         if level > max_heading_level:
             # Attach deep subsections to their parent rather than dropping them.
@@ -287,9 +337,13 @@ def segment_markdown(
         body = "\n".join(lines).strip()
         if not body:
             continue
-        if drop_boilerplate_headings and heading.strip().lower() in _BOILERPLATE_HEADINGS:
+        if (
+            drop_boilerplate_headings
+            and heading.strip().lower() in _BOILERPLATE_HEADINGS
+            and heading.strip().lower() not in preserved
+        ):
             continue
-        body, navigation_ratio = _remove_navigation(body)
+        body, navigation_ratio = _remove_navigation(body, preserve_content_links=bool(link_base))
         body = re.sub(r"\n{3,}", "\n\n", body).strip()
         if _unclosed_fence(body):
             # A truncated input must not produce an unterminated code block.
@@ -320,6 +374,8 @@ def load_markdown_sections(
     min_section_chars: int = 200,
     max_section_chars: int = 6000,
     max_heading_level: int = 3,
+    preserve_headings: tuple[str, ...] = (),
+    link_base: str = "",
 ) -> list[MarkdownSection]:
     file_path = Path(path)
     text = file_path.read_text(encoding="utf-8", errors="replace")
@@ -329,4 +385,6 @@ def load_markdown_sections(
         min_section_chars=min_section_chars,
         max_section_chars=max_section_chars,
         max_heading_level=max_heading_level,
+        preserve_headings=preserve_headings,
+        link_base=link_base,
     )

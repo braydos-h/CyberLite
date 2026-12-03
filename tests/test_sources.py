@@ -189,3 +189,87 @@ def test_markdown_opt_in_section_selection_and_source_question(
     )
     assert "go vet ./..." in records[0].response
     assert records[0].license == "BSD-3-Clause"
+
+
+def test_cisa_kev_preserves_snapshot_and_rejects_malformed_catalog(
+    tmp_path: Path, registry: SourceRegistry
+) -> None:
+    entry = {
+        "cveID": "CVE-2024-12345",
+        "vendorProject": "Example",
+        "product": "Widget",
+        "shortDescription": "A fictional vulnerability affects a widget in certain configurations.",
+        "dateAdded": "2024-01-01",
+        "knownRansomwareCampaignUse": "Unknown",
+        "notes": "https://third-party.invalid/not-ingested",
+        "requiredAction": "A due date that does not apply universally.",
+    }
+    payload = {"catalogVersion": "2024.01.01", "count": 1, "vulnerabilities": [entry]}
+    path = tmp_path / "kev.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    records = normalize_source(path, registry.get("cisa_kev"))
+    assert len(records) == 1
+    record = records[0]
+    assert record.metadata["cve_id"] == "CVE-2024-12345"
+    assert record.metadata["catalog_version"] == "2024.01.01"
+    assert record.metadata["generation_method"] == "deterministic-catalog-template-v1"
+    assert record.metadata["origin"] == "source-derived"
+    assert record.metadata["review_status"] == "automated-screened"
+    assert record.metadata["human_reviewed"] is False
+    assert record.license == "CC0-1.0"
+    assert "Unknown ransomware-use value does not mean" in record.response
+    assert "third-party.invalid" not in record.response
+    assert "A due date that does not apply universally" not in record.response
+    from cyberlite.data.sources import normalize_source_outcome
+
+    payload["vulnerabilities"].append(entry)
+    payload["count"] = 2
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    outcome = normalize_source_outcome(path, registry.get("cisa_kev"))
+    assert not outcome.records
+    assert "duplicate" in outcome.errors[0].error
+
+
+def test_nist_guidance_excludes_incomplete_and_withdrawn_and_groups_enhancements(
+    tmp_path: Path, registry: SourceRegistry
+) -> None:
+    from cyberlite.data.sources import normalize_nist_control_guidance
+
+    prose = "Guidance explains security and privacy considerations for this defensive control. " * 4
+    child = {
+        "id": "ac-2.1",
+        "title": "Enhancement",
+        "parts": [{"name": "guidance", "prose": prose + " enhanced"}],
+    }
+    root = {
+        "id": "ac-2",
+        "title": "Account management",
+        "parts": [{"name": "guidance", "prose": prose}],
+        "controls": [child],
+    }
+    skipped = {
+        "id": "ac-3",
+        "title": "Incomplete",
+        "parts": [{"name": "guidance", "prose": prose + " {{ insert: param, x }}"}],
+    }
+    withdrawn = {
+        "id": "ac-4",
+        "title": "Withdrawn",
+        "props": [{"name": "status", "value": "withdrawn"}],
+        "parts": [{"name": "guidance", "prose": prose}],
+    }
+    payload = {
+        "catalog": {
+            "metadata": {"version": "5.2.0"},
+            "groups": [{"title": "Access Control", "controls": [root, skipped, withdrawn]}],
+        }
+    }
+    path = tmp_path / "catalog.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    records = normalize_nist_control_guidance(path, registry.get("nist_800_53_guidance"))
+    assert len(records) == 2
+    assert {r.metadata["group"] for r in records} == {"nist_800_53_guidance:ac-2"}
+    assert records[1].metadata["control_label"] == "AC-2(1)"
+    assert "AC-2(1)" in records[1].prompt
+    assert all(r.metadata["review_status"] == "automated-screened" for r in records)
+    assert all("full control" in r.response for r in records)

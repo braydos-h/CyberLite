@@ -1,0 +1,75 @@
+schema_version: 1
+name: openssf-scorecard-v4
+version: "1.0.0"
+seed: 42
+out_dir: data/processed/openssf-scorecard-v4
+raw_dir: data/raw
+cache_dir: data/cache
+eval_dir: data/evaluation
+manifest_dir: data/manifests/openssf-scorecard-v4
+registry: data/sources.yaml
+offline: false
+download: true
+tokenizer: Qwen/Qwen3.5-0.8B
+tokenizer_local_only: true
+split:
+  train: 0.90
+  validation: 0.05
+  test: 0.05
+min_chars: 120
+max_chars: 200000
+dedup_threshold: 3
+contamination_n: 13
+contamination_threshold: 0.20
+contamination_group_quarantine: true
+group_splits: true
+verify_split_leakage: true
+allowed_licenses: [Apache-2.0]
+quality:
+  min_prompt_chars: 10
+  min_response_chars: 120
+  max_response_chars: 20000
+  min_total_chars: 120
+  max_total_chars: 200000
+  max_repeated_line_ratio: 0.35
+  min_unique_token_ratio: 0.20
+  max_url_ratio: 0.45
+  max_boilerplate_ratio: 0.50
+  max_navigation_line_ratio: 0.25
+  reject_pii: true
+  reject_unsupported_absolute_claims: false
+  max_sequence_tokens: 1024
+sources:
+  - name: openssf_scorecard_checks
+    include: true
+    revision: 4c48271472229429091d1e65621856a377c13982
+    sha256: 19984eb3688ff0f676bddcc4a3ee8406f1214b596ce7a9b4eed2bde110994d49
+    options:
+      min_section_chars: 200
+      max_section_chars: 6000
+      max_heading_level: 3
+      task: supply-chain
+      prompt_style: source-section
+      preserve_links: true
+      preserve_headings: [Contributors, License]
+      include_headings:
+        - Binary-Artifacts
+        - Branch-Protection
+        - CI-Tests
+        - CII-Best-Practices
+        - Code-Review
+        - Contributors
+        - Dangerous-Workflow
+        - Dependency-Update-Tool
+        - Fuzzing
+        - License
+        - Maintained
+        - Packaging
+        - Pinned-Dependencies
+        - SAST
+        - SBOM
+        - Security-Policy
+        - Signed-Releases
+        - Token-Permissions
+        - Vulnerabilities
+        - Webhooks

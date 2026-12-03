@@ -215,3 +215,71 @@ def test_missing_evaluation_files_fail_closed(dataset_builder, tmp_path: Path) -
     )
     assert not report.ok
     assert any(issue.check == "evaluation_files_missing" for issue in report.errors)
+
+
+def test_required_screen_without_directory_fails_closed(dataset_builder) -> None:
+    report = _verify(dataset_builder(name="no-eval-dir"), require_contamination_screen=True)
+    assert not report.ok
+    assert not report.evaluation_contamination["checked"]
+    assert any(issue.check == "evaluation_files_missing" for issue in report.errors)
+
+
+def test_partial_evaluation_index_fails_closed(dataset_builder, tmp_path: Path) -> None:
+    eval_dir = tmp_path / "mixed-eval"
+    eval_dir.mkdir()
+    (eval_dir / "valid.jsonl").write_text(
+        json.dumps({"question": " ".join(f"word{n}" for n in range(20))}) + "\n",
+        encoding="utf-8",
+    )
+    (eval_dir / "empty.jsonl").write_text("", encoding="utf-8")
+    report = _verify(
+        dataset_builder(name="partial-eval"),
+        require_contamination_screen=True,
+        eval_dir=eval_dir,
+    )
+    assert not report.ok
+    assert not report.evaluation_contamination["checked"]
+    assert len(report.evaluation_contamination["sets"]) == 1
+    assert any(issue.check == "evaluation_index_invalid" for issue in report.errors)
+
+
+def test_heldout_cve_identifier_fails_integrity_without_disclosure(
+    dataset_builder, tmp_path: Path
+) -> None:
+    identifier = "CVE-2025-12345"
+    built = dataset_builder(
+        name="identifier-overlap",
+        splits={
+            "train": [
+                {
+                    "id": "train-opaque",
+                    "source": "unit",
+                    "license": "Public-Domain",
+                    "prompt": "Summarize",
+                    "response": identifier,
+                }
+            ],
+            "validation": [],
+            "test": [],
+        },
+    )
+    eval_dir = tmp_path / "identifier-eval"
+    eval_dir.mkdir()
+    (eval_dir / "bench.jsonl").write_text(
+        json.dumps({"question": identifier + " " + " ".join(f"word{i}" for i in range(20))}) + "\n"
+    )
+    report = _verify(built, require_contamination_screen=True, eval_dir=eval_dir)
+    assert not report.ok
+    assert any(issue.check == "benchmark_identifier_contamination" for issue in report.errors)
+    assert report.evaluation_contamination["cve_identifier_screen"]["direct_matches"] == 1
+    assert identifier not in json.dumps(report.to_dict())
+
+
+def test_malformed_evaluation_json_fails_identifier_screen(dataset_builder, tmp_path: Path) -> None:
+    eval_dir = tmp_path / "bad-eval"
+    eval_dir.mkdir()
+    (eval_dir / "bad.jsonl").write_text("invalid json with enough words " * 5)
+    report = _verify(dataset_builder(), require_contamination_screen=True, eval_dir=eval_dir)
+    assert not report.ok
+    assert not report.evaluation_contamination["checked"]
+    assert any(issue.check == "evaluation_identifier_index_invalid" for issue in report.errors)

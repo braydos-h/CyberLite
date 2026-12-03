@@ -14,14 +14,37 @@ Move entries into a versioned section only when a release is tagged.
 
 ## [Unreleased]
 
+### Docs
+
+- Record an independent, hash-bound AI technical review of the 20 OpenSSF
+  Scorecard v2 training records, including source-link and accuracy gaps.
+
 ### Security
 
+- Quarantine held-out CVE matches before quality and deduplication reporting,
+  preventing early rejection details from revealing benchmark membership.
+- Detect CVE identifiers shared across dataset splits and quarantine whole
+  affected groups, preserving held-out splits before training data.
+- Screen synthesis and research training datasets for exact held-out CVE
+  identifiers, quarantine affected groups, and report counts without identifiers.
+- Fail research dataset integrity checks when a required benchmark directory is
+  missing or any evaluation file cannot be indexed, rather than treating a
+  partially screened corpus as fully checked.
+- Keep benchmark indexes distinct even when multiple evaluation files share a
+  benchmark name and filename, avoiding accidental loss of coverage.
 - Screen all training text for known credentials and PII, preserve redaction
   metadata for completion and fill-in-middle records, and prevent overlapping
   secret matches from restoring redacted text.
 
 ### Changed
 
+- Preserve inline code syntax and provide opt-in documented link and heading handling for technical Markdown ingestion.
+
+- Export dataset views by an explicit split, preventing held-out records and unbound preference pairs from entering training exports.
+
+- Balanced dataset builds require all three correctly labeled input splits,
+  verify any supplied source manifest, and write manifests inside the selected
+  output directory to protect frozen historical evidence.
 - Mixture planning can report the training split separately and exposes source, domain, and task-family token shares alongside missing-token coverage.
 
 - The paper, citation metadata, and section text no longer claim a shipped
@@ -33,6 +56,15 @@ Move entries into a versioned section only when a release is tagged.
   5-point safety gate).
 
 ### Added
+
+- Pinned CISA KEV and NIST SP 800-53 guidance pilots with source-specific normalization, isolated reports, and explicit outstanding review and leakage blockers.
+- Isolated Kubernetes RBAC, Rust error-handling and OpenSSF Scorecard source pilots, with pinned licenses and technical-review findings.
+
+- Deterministic, hash-verified dataset profiles preserve held-out splits and refuse undersized inputs; KEV smoke and development profiles are engineering artifacts pending review.
+
+- Pinned-tokenizer measurement reports for dataset splits, with source shares and input hashes; runtime tokenization failures no longer masquerade as measured counts.
+- Independent AI technical reviews of the Go, Kubernetes RBAC, and CISA KEV pilots, with limitations and remaining review work.
+- Twelve unapproved source-discovery leads with pinned observed commits and explicit open licensing and quality questions.
 
 - A pinned Go security documentation pilot, with isolated build reports and explicit review and contamination limitations.
 - A source triage checkpoint recording 19 leads and their outstanding licensing and quality reviews.

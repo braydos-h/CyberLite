@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from cyberlite.data.cleaning import (
     Deduplicator,
+    SecretFinding,
     find_secrets,
     hamming_distance,
     license_allowed,
@@ -45,6 +46,16 @@ def test_overlapping_secret_findings_do_not_reveal_suffix() -> None:
     redacted, findings = redact_secrets(text)
     assert len(findings) >= 2
     assert value not in redacted
+    assert redacted == "[REDACTED_SECRET] trailing"
+
+
+def test_nested_secret_findings_do_not_restore_enclosing_match(monkeypatch) -> None:
+    text = "1234567890 trailing"
+    monkeypatch.setattr(
+        "cyberlite.data.cleaning.find_secrets",
+        lambda _: [SecretFinding("outer", 0, 10, ""), SecretFinding("inner", 2, 5, "")],
+    )
+    redacted, _ = redact_secrets(text)
     assert redacted == "[REDACTED_SECRET] trailing"
 
 

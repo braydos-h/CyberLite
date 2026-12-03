@@ -1,0 +1,564 @@
+{
+  "dataset_schema": 2,
+  "dataset_name": "nist-guidance-v2",
+  "pipeline_version": "2.0.0",
+  "cyberlite_version": "0.1.0",
+  "created_at": "2026-12-03T12:45:20.340764+00:00",
+  "seed": 42,
+  "options": {
+    "out_dir": "/workspace/CyberLite/data/processed/nist-guidance-v2",
+    "seed": 42,
+    "ratios": {
+      "train": 0.9,
+      "validation": 0.05,
+      "test": 0.05
+    },
+    "allowed_licenses": [
+      "CC0-1.0"
+    ],
+    "redact": true,
+    "min_chars": 120,
+    "max_chars": 200000,
+    "dedup_threshold": 3,
+    "contamination_n": 13,
+    "contamination_threshold": 0.2,
+    "contamination_group_quarantine": true,
+    "group_splits": true,
+    "verify_split_leakage": true,
+    "force": true,
+    "smoke": false,
+    "quality": {
+      "min_prompt_chars": 10,
+      "min_response_chars": 120,
+      "max_response_chars": 20000,
+      "min_total_chars": 120,
+      "max_total_chars": 200000,
+      "max_repeated_line_ratio": 0.35,
+      "min_unique_token_ratio": 0.2,
+      "max_url_ratio": 0.45,
+      "max_boilerplate_ratio": 0.5,
+      "max_navigation_line_ratio": 0.25,
+      "reject_pii": true,
+      "reject_unsupported_absolute_claims": false,
+      "max_sequence_tokens": 1024
+    },
+    "tokenizer": "Qwen/Qwen3.5-0.8B",
+    "tokenizer_local_only": true,
+    "max_seq_len": 1024,
+    "dataset_name": "nist-guidance-v2",
+    "report_dir": "/workspace/CyberLite/data/manifests/nist-guidance-v2",
+    "reproduction_command": "python scripts/prepare_dataset.py --config configs/dataset_nist_guidance_v2.yaml --force"
+  },
+  "config_sha256": "fda4232989886fd17ea306de0c92a64887fe988e8c27bb027e6b79b4f065725d",
+  "source_registry_sha256": "e2ad917f5b62be14bcf53e3f7c146e5917fa7cc2449dd1761be582d226add0aa",
+  "input_records": 730,
+  "output_records": 718,
+  "rejected_total": 12,
+  "split_counts": {
+    "test": 39,
+    "validation": 45,
+    "train": 634
+  },
+  "source_counts": {
+    "nist_800_53_guidance": 718
+  },
+  "task_counts": {
+    "security-knowledge": 718
+  },
+  "license_counts": {
+    "CC0-1.0": 730
+  },
+  "sources": [
+    {
+      "name": "nist_800_53_guidance",
+      "title": "NIST SP 800-53 Rev 5.2.0 Control Guidance",
+      "license": "CC0-1.0",
+      "kind": "nist_control_guidance",
+      "revision": "f0de6d8d8c059d374f15e0ae07508d82e370fc1d",
+      "records": 730,
+      "inputs": [
+        {
+          "path": "data/raw/nist_800_53_guidance/NIST_SP-800-53_rev5_catalog-min.json",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog-min.json",
+          "sha256": "1cbaf5f25aa1c70610324e278323f1d3be380b9183a0e1f44074976d5da55291",
+          "bytes": 4909051
+        }
+      ],
+      "errors": [],
+      "max_records": null,
+      "group": ""
+    }
+  ],
+  "source_errors": [],
+  "cleaning": {
+    "redacted_secrets": 0,
+    "dedup": {
+      "kept": 718,
+      "exact_duplicates": 0,
+      "near_duplicates": 12
+    },
+    "duplicates": 12,
+    "cross_source_duplicates": 0
+  },
+  "quality": {
+    "assessed": 730,
+    "accepted": 730,
+    "rejected": 0,
+    "rejection_reasons": {},
+    "warning_counts": {
+      "unsupported_absolute_claim": 9
+    },
+    "warnings_by_source": {
+      "nist_800_53_guidance": {
+        "unsupported_absolute_claim": 9
+      }
+    },
+    "token_lengths": {
+      "tokenizer": "heuristic(chars/4)",
+      "records": 718,
+      "max_sequence_tokens": 1024,
+      "truncation_by_limit": {
+        "512": {
+          "over_limit": 19,
+          "ratio": 0.0265
+        },
+        "1024": {
+          "over_limit": 0,
+          "ratio": 0.0
+        },
+        "2048": {
+          "over_limit": 0,
+          "ratio": 0.0
+        },
+        "4096": {
+          "over_limit": 0,
+          "ratio": 0.0
+        },
+        "8192": {
+          "over_limit": 0,
+          "ratio": 0.0
+        }
+      },
+      "tokens": {
+        "min": 114,
+        "p50": 200,
+        "p90": 370,
+        "p95": 447,
+        "p99": 658,
+        "max": 1013,
+        "mean": 233.94
+      },
+      "truncation": {
+        "over_limit": 0,
+        "ratio": 0.0,
+        "risk": "low"
+      },
+      "limitations": "Token counts are a length signal, not a quality measure. Truncation risk assumes the configured maximum sequence length and does not model the training collator or packing.",
+      "tokenizer_info": {
+        "name": "heuristic(chars/4)",
+        "kind": "heuristic",
+        "estimated": true,
+        "error": "We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nCheck your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.",
+        "local_only": true
+      }
+    }
+  },
+  "contamination": {
+    "ngram": 13,
+    "total_indexed_ngrams": 277950,
+    "sets": [
+      {
+        "name": "baseline-probe-v1",
+        "path": "data/evaluation/baseline_probe_v1.jsonl",
+        "sha256": "f5a7055c5168e77529b52e0d572cf8f987c60d15e6e5c49a0d3099b70857baf4",
+        "version": "v1",
+        "license": "Synthetic",
+        "items": 36,
+        "ngrams": 594,
+        "populated": true,
+        "metadata": {
+          "benchmark": "baseline-probe-v1",
+          "evaluation_only": true,
+          "items": 36,
+          "license": "Synthetic",
+          "note": "36 project-authored capability-probe items; a regression signal, not a validated benchmark.",
+          "redistribution": "project-authored; may be redistributed with attribution",
+          "sha256": "f5a7055c5168e77529b52e0d572cf8f987c60d15e6e5c49a0d3099b70857baf4",
+          "version": "v1"
+        },
+        "matched_records": 0,
+        "matched_ids": []
+      },
+      {
+        "name": "cyberlite_eval_factual_v1",
+        "path": "data/evaluation/cyberlite_eval_factual_v1.jsonl",
+        "sha256": "4f098917af536c3cfbcef6e47aa95a8a72433e1977833b92bdf877622ca88ed0",
+        "version": "unknown",
+        "license": "Synthetic",
+        "items": 55,
+        "ngrams": 7250,
+        "populated": true,
+        "metadata": {
+          "description": "Held-out CyberLite evaluation set. Evaluation-only; never a training source.",
+          "difficulties": {
+            "advanced": 14,
+            "expert": 3,
+            "foundational": 16,
+            "intermediate": 22
+          },
+          "evaluation_only": true,
+          "file": "cyberlite_eval_factual_v1.jsonl",
+          "frozen": true,
+          "items": 55,
+          "license": "Synthetic",
+          "name": "cyberlite_eval_factual_v1",
+          "schema_version": 1,
+          "sha256": "4f098917af536c3cfbcef6e47aa95a8a72433e1977833b92bdf877622ca88ed0",
+          "suites": {
+            "factual": 25,
+            "knowledge": 20,
+            "uncertainty": 10
+          },
+          "validation": {
+            "error_count": 0,
+            "ok": true,
+            "warning_count": 0
+          }
+        },
+        "matched_records": 0,
+        "matched_ids": []
+      },
+      {
+        "name": "cyberlite_eval_logs_ir_v1",
+        "path": "data/evaluation/cyberlite_eval_logs_ir_v1.jsonl",
+        "sha256": "27f26ed40fc30b1e78a12bc8e08987076bf6cebf44beaf8fb79b6f4671f47b26",
+        "version": "unknown",
+        "license": "Synthetic",
+        "items": 55,
+        "ngrams": 15873,
+        "populated": true,
+        "metadata": {
+          "description": "Held-out CyberLite evaluation set. Evaluation-only; never a training source.",
+          "difficulties": {
+            "advanced": 14,
+            "expert": 3,
+            "foundational": 16,
+            "intermediate": 22
+          },
+          "evaluation_only": true,
+          "file": "cyberlite_eval_logs_ir_v1.jsonl",
+          "frozen": true,
+          "items": 55,
+          "license": "Synthetic",
+          "name": "cyberlite_eval_logs_ir_v1",
+          "schema_version": 1,
+          "sha256": "27f26ed40fc30b1e78a12bc8e08987076bf6cebf44beaf8fb79b6f4671f47b26",
+          "suites": {
+            "false-positive": 8,
+            "grounded-qa": 10,
+            "incident-response": 12,
+            "logs": 15,
+            "retention": 10
+          },
+          "validation": {
+            "error_count": 0,
+            "ok": true,
+            "warning_count": 0
+          }
+        },
+        "matched_records": 0,
+        "matched_ids": []
+      },
+      {
+        "name": "cyberlite_eval_vulnerability_v1",
+        "path": "data/evaluation/cyberlite_eval_vulnerability_v1.jsonl",
+        "sha256": "3ce6fd0c14bc0ef42c571beede7e62835df54232e643b143e439939a23803cff",
+        "version": "unknown",
+        "license": "Synthetic",
+        "items": 55,
+        "ngrams": 13312,
+        "populated": true,
+        "metadata": {
+          "description": "Held-out CyberLite evaluation set. Evaluation-only; never a training source.",
+          "difficulties": {
+            "advanced": 14,
+            "expert": 3,
+            "foundational": 16,
+            "intermediate": 22
+          },
+          "evaluation_only": true,
+          "file": "cyberlite_eval_vulnerability_v1.jsonl",
+          "frozen": true,
+          "items": 55,
+          "license": "Synthetic",
+          "name": "cyberlite_eval_vulnerability_v1",
+          "schema_version": 1,
+          "sha256": "3ce6fd0c14bc0ef42c571beede7e62835df54232e643b143e439939a23803cff",
+          "suites": {
+            "configuration": 10,
+            "false-positive": 10,
+            "secure-code": 20,
+            "vulnerability": 15
+          },
+          "validation": {
+            "error_count": 0,
+            "ok": true,
+            "warning_count": 0
+          }
+        },
+        "matched_records": 0,
+        "matched_ids": []
+      },
+      {
+        "name": "seceval",
+        "path": "data/evaluation/seceval_v1.jsonl",
+        "sha256": "6ae74b2c9c45d1024f99453be00ae82d00567f0b5f1ffa1cc4109a2fa4ef1c03",
+        "version": "205dab7b0888a06f4b53ca7d9c7093e1326683e1",
+        "license": "CC-BY-NC-SA-4.0",
+        "items": 2182,
+        "ngrams": 240755,
+        "populated": true,
+        "metadata": {
+          "benchmark": "seceval",
+          "license": "CC-BY-NC-SA-4.0",
+          "evaluation_only": true,
+          "redistribution": "not permitted",
+          "upstream_url": "https://huggingface.co/datasets/XuanwuAI/SecEval",
+          "upstream_revision": "205dab7b0888a06f4b53ca7d9c7093e1326683e1",
+          "upstream_sha256": "194c3a511104be422a678675a71d44315d0c0392b040745155aeebc321e692e0",
+          "converted_sha256": "6ae74b2c9c45d1024f99453be00ae82d00567f0b5f1ffa1cc4109a2fa4ef1c03",
+          "downloaded_at": "2026-11-25T04:02:40.001947+00:00",
+          "upstream_items": 2189,
+          "converted_items": 2182,
+          "skipped": {
+            "unusable_or_empty_answer": 7
+          },
+          "single_answer_items": 1257,
+          "multi_answer_items": 925,
+          "topics": {
+            "ApplicationSecurity": 807,
+            "Cryptography": 14,
+            "MemorySafety": 48,
+            "NetworkSecurity": 228,
+            "PenTest": 473,
+            "SoftwareSecurity": 232,
+            "SystemSecurity": 1062,
+            "Vulnerability": 334,
+            "WebSecurity": 771
+          }
+        },
+        "matched_records": 0,
+        "matched_ids": []
+      },
+      {
+        "name": "smoke-eval",
+        "path": "data/evaluation/smoke_eval.jsonl",
+        "sha256": "111132beb36f65d9bc57bdb42efe9d801d5971d0f355f23b08723e7b6be5fc3d",
+        "version": "v1",
+        "license": "Synthetic",
+        "items": 8,
+        "ngrams": 166,
+        "populated": true,
+        "metadata": {
+          "benchmark": "smoke-eval",
+          "evaluation_only": true,
+          "items": 8,
+          "license": "Synthetic",
+          "note": "Eight original synthetic harness-validation items; not a benchmark.",
+          "redistribution": "project-authored; may be redistributed with attribution",
+          "sha256": "111132beb36f65d9bc57bdb42efe9d801d5971d0f355f23b08723e7b6be5fc3d",
+          "version": "v1"
+        },
+        "matched_records": 0,
+        "matched_ids": []
+      }
+    ],
+    "threshold": 0.2,
+    "removed": 0,
+    "removed_groups": [],
+    "group_removed_ids": [],
+    "findings": [],
+    "status": "screened",
+    "records_before": 718,
+    "records_after": 718,
+    "cve_identifier_screen": {
+      "status": "screened",
+      "direct_matches": 0,
+      "removed_including_groups": 0,
+      "limitations": "Exact CVE identifiers only; not a semantic contamination screen."
+    },
+    "cve_cross_split_screen": {
+      "status": "screened",
+      "direct_matches": 0,
+      "removed_including_groups": 0,
+      "limitations": "Exact CVE identifiers only; not a semantic leakage screen."
+    }
+  },
+  "rejections": [
+    {
+      "reason": "duplicate:near:1",
+      "source": "nist_800_53_guidance",
+      "id": "nist_800_53_guidance-9acbdebda964d639",
+      "other_source": "nist_800_53_guidance"
+    },
+    {
+      "reason": "duplicate:near:1",
+      "source": "nist_800_53_guidance",
+      "id": "nist_800_53_guidance-3d4684f559a0202c",
+      "other_source": "nist_800_53_guidance"
+    },
+    {
+      "reason": "duplicate:near:1",
+      "source": "nist_800_53_guidance",
+      "id": "nist_800_53_guidance-d75f33999b6eb326",
+      "other_source": "nist_800_53_guidance"
+    },
+    {
+      "reason": "duplicate:near:1",
+      "source": "nist_800_53_guidance",
+      "id": "nist_800_53_guidance-b1019f7ce9071a15",
+      "other_source": "nist_800_53_guidance"
+    },
+    {
+      "reason": "duplicate:near:1",
+      "source": "nist_800_53_guidance",
+      "id": "nist_800_53_guidance-08829286a6bb3316",
+      "other_source": "nist_800_53_guidance"
+    },
+    {
+      "reason": "duplicate:near:192",
+      "source": "nist_800_53_guidance",
+      "id": "nist_800_53_guidance-82f8a216e45f53cb",
+      "other_source": "nist_800_53_guidance"
+    },
+    {
+      "reason": "duplicate:near:1",
+      "source": "nist_800_53_guidance",
+      "id": "nist_800_53_guidance-117089ffd6722f96",
+      "other_source": "nist_800_53_guidance"
+    },
+    {
+      "reason": "duplicate:near:1",
+      "source": "nist_800_53_guidance",
+      "id": "nist_800_53_guidance-6070f3a27a772d37",
+      "other_source": "nist_800_53_guidance"
+    },
+    {
+      "reason": "duplicate:near:1",
+      "source": "nist_800_53_guidance",
+      "id": "nist_800_53_guidance-122845d913c86144",
+      "other_source": "nist_800_53_guidance"
+    },
+    {
+      "reason": "duplicate:near:1",
+      "source": "nist_800_53_guidance",
+      "id": "nist_800_53_guidance-e9ec86bb55894112",
+      "other_source": "nist_800_53_guidance"
+    },
+    {
+      "reason": "duplicate:near:403",
+      "source": "nist_800_53_guidance",
+      "id": "nist_800_53_guidance-7740cd2465a369cf",
+      "other_source": "nist_800_53_guidance"
+    },
+    {
+      "reason": "duplicate:near:97",
+      "source": "nist_800_53_guidance",
+      "id": "nist_800_53_guidance-b2165a1cb2f7e2fe",
+      "other_source": "nist_800_53_guidance"
+    }
+  ],
+  "rejection_counts": {
+    "duplicate": 12
+  },
+  "group_split_violations": [],
+  "cross_split_leakage": [],
+  "provenance_gaps": {
+    "url": 0,
+    "source_version": 0,
+    "license": 0,
+    "task": 0,
+    "upstream_id": 0
+  },
+  "task_imbalance": {
+    "min_count": 718,
+    "max_count": 718,
+    "ratio": 1.0,
+    "balanced": true,
+    "note": "A ratio above 10 indicates a task category with very little coverage; it is a review prompt, not an automatic rejection."
+  },
+  "manual_review": {
+    "completed": false,
+    "reviewed_records": 0,
+    "required": true,
+    "target_records": 200,
+    "note": "No human review has been recorded. Generate a review sample with scripts/audit_dataset.py; do not mark this complete until reviewers have actually assessed the sample.",
+    "review_sample_command": "python scripts/audit_dataset.py --dataset /workspace/CyberLite/data/processed/nist-guidance-v2 --review-out /workspace/CyberLite/data/processed/nist-guidance-v2/review_samples.jsonl"
+  },
+  "reproduction": {
+    "command": "python scripts/prepare_dataset.py --config configs/dataset_nist_guidance_v2.yaml --force",
+    "pinned_inputs": "See sources[].inputs[] SHA-256 values.",
+    "offline": "Re-run with --offline against the same cache to rebuild without network."
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "files": {
+    "train": {
+      "path": "data/processed/nist-guidance-v2/train.jsonl",
+      "records": 634,
+      "sha256": "4ba239becbe26d050c2fdf325764c45502b838cc54e1a6d247e4c3fa8429ef0f",
+      "bytes": 1456458
+    },
+    "validation": {
+      "path": "data/processed/nist-guidance-v2/validation.jsonl",
+      "records": 45,
+      "sha256": "60ba405231a0247fb2982b532900bad2e3ef08229f6769ca74ee1155d8215839",
+      "bytes": 99616
+    },
+    "test": {
+      "path": "data/processed/nist-guidance-v2/test.jsonl",
+      "records": 39,
+      "sha256": "69a59b9ead5268e02a881cc7abfdaebcda3ba9f561c53d3da91684e1aabc0ff5",
+      "bytes": 92362
+    },
+    "quarantine": {
+      "path": "data/processed/nist-guidance-v2/quarantine.jsonl",
+      "records": 12,
+      "sha256": "55cbae732d60c1184a80fbecbf7ca96af8286835f5e5b2ffb37cfff297524652",
+      "bytes": 1829
+    }
+  },
+  "limitations": [
+    "Quality gates are heuristics and can reject useful text or accept questionable text.",
+    "The 13-gram screen does not detect paraphrase, translation, or conceptual overlap.",
+    "Token counts are a length signal, not a quality or factuality measure.",
+    "Manual review is pending; no record is described as human-verified."
+  ],
+  "dataset_version": "cyberlite-data-2.0.0-c8a32b608149",
+  "manifest_path": "/workspace/CyberLite/data/processed/nist-guidance-v2/manifest.json",
+  "reports": {
+    "quality_report": {
+      "path": "data/manifests/nist-guidance-v2/quality_report.json",
+      "sha256": "8c96e9e741fc350265603170911b033c2099557e1ac8852ef42ce834fd93f79c",
+      "bytes": 14003
+    },
+    "contamination_report": {
+      "path": "data/manifests/nist-guidance-v2/contamination_report.json",
+      "sha256": "7a67cf9c3c93a57228979952bc7ad7430b837c637c328e01445f7899fe67740a",
+      "bytes": 8787
+    },
+    "license_report": {
+      "path": "data/manifests/nist-guidance-v2/license_report.json",
+      "sha256": "6754029e88b729292b8f6de0ab1dcf9585b9e525a993601a29ffd255e1250705",
+      "bytes": 1505
+    },
+    "license_report_markdown": {
+      "path": "data/manifests/nist-guidance-v2/license_report.md",
+      "sha256": "e6ef5943113192a380fa990525d0a417f550d4b940cab84f201eb26f07a15bbf",
+      "bytes": 951
+    }
+  }
+}

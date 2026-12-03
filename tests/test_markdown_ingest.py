@@ -84,3 +84,121 @@ def test_long_section_splits_outside_code_fences() -> None:
     combined = "\n".join(section.body for section in sections)
     assert combined.count("```") % 2 == 0
     assert "print(99)" in combined
+
+
+def test_inline_code_keeps_generic_types_while_html_is_removed() -> None:
+    text = (
+        "# Rust\n\n"
+        "Use `Result<T, E>` and ``Vec<Option<T>>`` for values. "
+        "<em>Important</em>: keep the generic parameters in examples. "
+        "See [`Result<T, E>`][result] for a return type.\n\n"
+        "```rust\nlet x: Option<Vec<T>> = None;\n```\n"
+    )
+    sections = segment_markdown(text, min_section_chars=10)
+    body = sections[0].body
+    assert body.count("`Result<T, E>`") == 2
+    assert "``Vec<Option<T>>``" in body
+    assert "<em>" not in body and "Important" in body
+    assert "Option<Vec<T>>" in body
+
+
+def test_explicit_heading_preservation_keeps_default_boilerplate_filter() -> None:
+    text = (
+        "# Overview\n\n" + "Overview text. " * 20 + "\n\n"
+        "## License\n\n" + "A substantive license check. " * 15 + "\n\n"
+        "## Contributors\n\n" + "A substantive contributor check. " * 15 + "\n\n"
+        "## Acknowledgments\n\n" + "Acknowledgment boilerplate. " * 15
+    )
+    default = segment_markdown(text, min_section_chars=50)
+    assert [section.heading for section in default] == ["Overview"]
+    preserved = segment_markdown(
+        text, min_section_chars=50, preserve_headings=("License", "Contributors")
+    )
+    assert [section.heading for section in preserved] == ["Overview", "License", "Contributors"]
+
+
+def test_source_options_can_preserve_substantive_boilerplate_heading(
+    tmp_path: Path, repo_root: Path
+) -> None:
+    from dataclasses import replace
+
+    file_path = tmp_path / "checks.md"
+    file_path.write_text(
+        "## License\n\n" + "A substantive license check and its limitations. " * 8,
+        encoding="utf-8",
+    )
+    spec = SourceRegistry.load(repo_root / "data" / "sources.yaml").get("owasp_cheatsheets")
+    assert not normalize_source(file_path, spec)
+    spec = replace(spec, options={"preserve_headings": ["License"]})
+    records = normalize_source(file_path, spec)
+    assert len(records) == 1
+    assert records[0].metadata["heading"] == "License"
+
+
+def test_opt_in_safe_link_preservation_and_relative_resolution() -> None:
+    text = """# Guidance
+
+Read [documentation](../guide.md#setup), [section](#checks), and
+[external](https://example.org/guide). Avoid [script](javascript:alert(1)),
+[protocol relative](//evil.example/a), [credentials](https://user:pass@example.org/x),
+[invalid](https://[broken), and ![image](https://example.org/a.png).
+
+[See security guidance](https://example.org/security)
+
+[Back to top](#top)
+
+```text
+[not a link](javascript:alert(1))
+```
+"""
+    default = segment_markdown(text, min_section_chars=10)[0].body
+    assert "https://example.org/guide" not in default
+    body = segment_markdown(
+        text, min_section_chars=10, link_base="https://example.com/docs/checks.md"
+    )[0].body
+    assert "[documentation](https://example.com/guide.md#setup)" in body
+    assert "[section](https://example.com/docs/checks.md#checks)" in body
+    assert "[external](https://example.org/guide)" in body
+    assert "[See security guidance](https://example.org/security)" in body
+    assert "[Back to top]" not in body
+    assert "[script](" not in body and "[credentials](" not in body
+    assert "[protocol relative](" not in body and "![image]" not in body
+    assert "[invalid](" not in body
+    assert "[not a link](javascript:alert(1))" in body
+
+
+def test_included_heading_retains_all_split_parts(tmp_path: Path, repo_root: Path) -> None:
+    from dataclasses import replace
+
+    file_path = tmp_path / "checks.md"
+    paragraphs = [f"Paragraph {i}: " + "grounded technical explanation " * 8 for i in range(4)]
+    file_path.write_text("## Details\n\n" + "\n\n".join(paragraphs), encoding="utf-8")
+    spec = SourceRegistry.load(repo_root / "data" / "sources.yaml").get("owasp_cheatsheets")
+    spec = replace(
+        spec,
+        options={
+            "include_headings": ["Details"],
+            "min_section_chars": 120,
+            "max_section_chars": 350,
+        },
+    )
+    records = normalize_source(file_path, spec)
+    assert len(records) == 4
+    assert all(f"Paragraph {i}:" in records[i].response for i in range(4))
+
+
+def test_source_option_preserves_resolved_links(tmp_path: Path, repo_root: Path) -> None:
+    from dataclasses import replace
+
+    file_path = tmp_path / "checks.md"
+    file_path.write_text(
+        "## Guidance\n\n" + "Refer to [guidance](./details) for the full context. " * 8,
+        encoding="utf-8",
+    )
+    spec = SourceRegistry.load(repo_root / "data" / "sources.yaml").get("owasp_cheatsheets")
+    spec = replace(
+        spec, homepage="https://example.org/docs/checks", options={"preserve_links": True}
+    )
+    records = normalize_source(file_path, spec)
+    assert len(records) == 1
+    assert "[guidance](https://example.org/docs/details)" in records[0].response

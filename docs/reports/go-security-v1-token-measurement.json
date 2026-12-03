@@ -1,0 +1,62 @@
+{
+  "input": "data/processed/go-security-v1/train.jsonl",
+  "input_sha256": "46488be7eb6a63b7b33cc7d059611ce199cf70e587548dd72eccd56e5e4f8884",
+  "length_distribution": {
+    "limitations": "Token counts are a length signal, not a quality measure. Truncation risk assumes the configured maximum sequence length and does not model the training collator or packing.",
+    "max_sequence_tokens": 2048,
+    "records": 2,
+    "tokenizer": "Qwen/Qwen3.5-0.8B",
+    "tokens": {
+      "max": 231,
+      "mean": 207.0,
+      "min": 183,
+      "p50": 183,
+      "p90": 231,
+      "p95": 231,
+      "p99": 231
+    },
+    "truncation": {
+      "over_limit": 0,
+      "ratio": 0.0,
+      "risk": "low"
+    },
+    "truncation_by_limit": {
+      "1024": {
+        "over_limit": 0,
+        "ratio": 0.0
+      },
+      "2048": {
+        "over_limit": 0,
+        "ratio": 0.0
+      },
+      "4096": {
+        "over_limit": 0,
+        "ratio": 0.0
+      },
+      "512": {
+        "over_limit": 0,
+        "ratio": 0.0
+      },
+      "8192": {
+        "over_limit": 0,
+        "ratio": 0.0
+      }
+    }
+  },
+  "limitations": "Canonical record text only; excludes training-template overhead and packing. Not a quality or readiness assessment.",
+  "records": 2,
+  "source_token_shares": {
+    "go_security_best_practices": 1.0
+  },
+  "tokenizer": {
+    "estimated": false,
+    "kind": "transformers",
+    "local_only": true,
+    "name": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17"
+  },
+  "tokens_by_source": {
+    "go_security_best_practices": 414
+  },
+  "total_tokens": 414
+}

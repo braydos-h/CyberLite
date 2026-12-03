@@ -405,3 +405,127 @@ sources:
       may overlap with programming benchmarks; lexical screening is incomplete.
       Sections are source extracts, pending technical review and not a claim of
       independence from benchmark questions.
+
+  kubernetes_rbac_practices:
+    title: Kubernetes RBAC Good Practices
+    kind: markdown
+    license: CC-BY-4.0
+    homepage: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+    url: https://raw.githubusercontent.com/kubernetes/website/1ad3951a91f073a5ac0037ede662bebdc054774b/content/en/docs/concepts/security/rbac-good-practices.md
+    filename: rbac-good-practices.md
+    enabled: false
+    redistributable: true
+    revision: 1ad3951a91f073a5ac0037ede662bebdc054774b
+    license_url: https://github.com/kubernetes/website/blob/1ad3951a91f073a5ac0037ede662bebdc054774b/LICENSE
+    terms_url: https://kubernetes.io/docs/contribute/about/cc-by-4.0/
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      CC BY 4.0 requires attribution, a license link, and indication of changes.
+      Check excluded third-party material and do not suggest endorsement.
+    citation: Kubernetes Authors. Role Based Access Control Good Practices.
+    notes: >-
+      One pinned documentation page; output is source extraction pending review.
+      Screen against local benchmarks and check for benchmark and source overlap;
+      lexical screening alone cannot establish independence.
+
+  cisa_kev:
+    title: CISA Known Exploited Vulnerabilities Catalog
+    kind: cisa_kev
+    license: CC0-1.0
+    homepage: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    url: https://raw.githubusercontent.com/cisagov/kev-data/cba9bd5ebbcdf6e914d9398f08009795aca87dec/known_exploited_vulnerabilities.json
+    filename: known_exploited_vulnerabilities.json
+    enabled: false
+    redistributable: true
+    revision: cba9bd5ebbcdf6e914d9398f08009795aca87dec
+    license_url: https://github.com/cisagov/kev-data/blob/cba9bd5ebbcdf6e914d9398f08009795aca87dec/LICENSE
+    terms_url: https://github.com/cisagov/kev-data/blob/cba9bd5ebbcdf6e914d9398f08009795aca87dec/LICENSE
+    attribution_required: false
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      The KEV database is CC0 1.0; third-party websites linked by it have their
+      own terms and are not ingested. Do not use CISA or DHS marks or imply endorsement.
+    citation: CISA. Known Exploited Vulnerabilities Catalog.
+    notes: >-
+      Pin commit and file SHA-256. Descriptions and dates are historical catalog
+      assertions, not evidence that a specific asset remains affected. Existing
+      CVE-based corpora require cross-source and cross-split identifier screening.
+
+  rust_by_example_result:
+    title: Rust by Example - Result
+    kind: markdown
+    license: MIT
+    homepage: https://doc.rust-lang.org/rust-by-example/error/result.html
+    url: https://raw.githubusercontent.com/rust-lang/rust-by-example/dcc14f912bf8790792a2df082eddc82ab2539229/src/error/result.md
+    filename: result.md
+    enabled: false
+    redistributable: true
+    revision: dcc14f912bf8790792a2df082eddc82ab2539229
+    license_url: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/LICENSE-MIT
+    terms_url: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/README.md#license
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      Rust by Example is dual MIT OR Apache-2.0; this source selects MIT.
+      Retain copyright and permission notices in copies or substantial portions.
+    citation: The Rust Project Developers. Rust by Example, Result.
+    notes: >-
+      Only the pinned first-party Result page is in scope. Contains a deliberate
+      panic demonstration that must retain its explanation; do not execute its
+      code. Public programming documentation may overlap benchmarks, and local
+      lexical screening cannot establish benchmark independence. AI and human
+      review remain pending.
+
+  openssf_scorecard_checks:
+    title: OpenSSF Scorecard Check Documentation
+    kind: markdown
+    license: Apache-2.0
+    homepage: https://github.com/ossf/scorecard/blob/4c48271472229429091d1e65621856a377c13982/docs/checks.md
+    url: https://raw.githubusercontent.com/ossf/scorecard/4c48271472229429091d1e65621856a377c13982/docs/checks.md
+    filename: checks.md
+    enabled: false
+    redistributable: true
+    revision: 4c48271472229429091d1e65621856a377c13982
+    license_url: https://github.com/ossf/scorecard/blob/4c48271472229429091d1e65621856a377c13982/LICENSE
+    terms_url: https://github.com/ossf/scorecard/blob/4c48271472229429091d1e65621856a377c13982/LICENSE
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      Apache 2.0 applies to the repository; retain the licence and any applicable
+      NOTICE and identify modifications. Linked third-party content is not acquired.
+    citation: Open Source Security Foundation. Scorecard Check Documentation.
+    notes: >-
+      Only the pinned generated checks.md page is acquired. Tool-specific scoring,
+      vendor references, and remediation advice can change. The source is not a
+      benchmark; lexical checks alone cannot prove independence from benchmarks.
+      Preserve source version and review sections and omitted links before use.
+
+  nist_800_53_guidance:
+    title: NIST SP 800-53 Rev 5.2.0 Control Guidance
+    kind: nist_control_guidance
+    license: CC0-1.0
+    homepage: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    url: https://raw.githubusercontent.com/usnistgov/oscal-content/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog-min.json
+    filename: NIST_SP-800-53_rev5_catalog-min.json
+    enabled: false
+    redistributable: true
+    revision: f0de6d8d8c059d374f15e0ae07508d82e370fc1d
+    license_url: https://github.com/usnistgov/oscal-content/blob/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/LICENSE.md
+    terms_url: https://github.com/usnistgov/oscal-content/blob/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/LICENSE.md
+    attribution_required: false
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      NIST identifies this repository as US government work and dedicates it
+      under CC0 1.0 worldwide. Do not imply NIST endorsement; linked external
+      sources are not acquired or licensed by this entry.
+    citation: NIST. Security and Privacy Controls for Information Systems and Organizations, SP 800-53 Rev. 5.
+    notes: >-
+      Pinned OSCAL guidance excerpt only; withdrawn controls, references,
+      parameter substitutions, assessment procedures, and linked sources are
+      excluded. Guidance is not the full control and needs source and technical review.

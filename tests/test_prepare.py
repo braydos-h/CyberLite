@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -51,6 +52,19 @@ def test_prepare_deduplicates(tmp_path: Path) -> None:
     assert dataset.manifest["cleaning"]["dedup"]["exact_duplicates"] == 1
 
 
+def test_cross_source_near_duplicate_reports_kept_source(tmp_path: Path) -> None:
+    text = "Defenders review security logs and validate alerts before taking action. " * 30
+    records = [
+        _record("q", text, source="first"),
+        _record("q", text, source="first"),  # Does not occupy a kept position.
+        _record("q", text + "action", source="second"),
+    ]
+    dataset = prepare_records(records, PrepareOptions(out_dir=tmp_path))
+    assert dataset.manifest["cleaning"]["cross_source_duplicates"] == 1
+    near = next(item for item in dataset.rejected if item["reason"].startswith("duplicate:near:"))
+    assert near["other_source"] == "first"
+
+
 def test_prepare_removes_contamination(tmp_path: Path) -> None:
     shared = (
         "Which command lists listening TCP sockets with owning processes on a Linux host? "
@@ -69,6 +83,99 @@ def test_prepare_removes_contamination(tmp_path: Path) -> None:
     )
     assert dataset.manifest["output_records"] == 0
     assert dataset.manifest["contamination"]["removed"] == 1
+
+
+def test_identifier_screen_precedes_lexical_report(tmp_path: Path) -> None:
+    identifier = "CVE-2025-12345"
+    shared = (
+        "A vulnerable service should be isolated while administrators examine the logs, "
+        "verify the installed version and apply a tested security update. "
+    )
+    record = Record(
+        id=identifier,
+        source="unit",
+        license="Synthetic",
+        prompt="Explain how to assess and address the issue.",
+        response=f"{identifier}: {shared}",
+    )
+    eval_file = tmp_path / "heldout.jsonl"
+    eval_file.write_text(json.dumps({"question": f"{identifier}: {shared}"}) + "\n")
+    dataset = prepare_records(
+        [record], PrepareOptions(out_dir=tmp_path, smoke=True), eval_files=[str(eval_file)]
+    )
+    assert dataset.manifest["contamination"]["cve_identifier_screen"]["direct_matches"] == 1
+    assert dataset.manifest["contamination"]["removed"] == 0
+    assert identifier not in json.dumps([dataset.rejected, dataset.manifest["contamination"]])
+
+
+def test_identifier_screen_precedes_license_and_duplicate_rejections(tmp_path: Path) -> None:
+    identifier = "CVE-2025-12345"
+    text = "Review the configuration and apply the security update after testing. " * 4
+    records = [
+        Record(
+            id=identifier + "-license",
+            source="unit",
+            license="Proprietary",
+            prompt="Review the case.",
+            response=text,
+        ),
+        Record(
+            id=identifier + "-duplicate",
+            source="unit",
+            license="Synthetic",
+            prompt="Review the case.",
+            response=text,
+        ),
+        Record(
+            id="sibling",
+            source="unit",
+            license="Synthetic",
+            prompt="Other prompt",
+            response=text,
+            metadata={"group": "same"},
+        ),
+    ]
+    records[1].metadata["group"] = "same"
+    eval_file = tmp_path / "heldout.jsonl"
+    eval_file.write_text(json.dumps({"question": identifier + " " + text}) + "\n")
+    dataset = prepare_records(
+        records, PrepareOptions(out_dir=tmp_path), eval_files=[str(eval_file)]
+    )
+    assert dataset.manifest["input_records"] == 3
+    assert (
+        dataset.manifest["contamination"]["cve_identifier_screen"]["removed_including_groups"] == 3
+    )
+    assert len(dataset.rejected) == 3
+    assert identifier not in json.dumps([dataset.rejected, dataset.manifest["contamination"]])
+
+
+def test_prepare_quarantines_cross_split_cve_group_without_ids(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from cyberlite.data import prepare
+
+    train = _record("Assess the training item", "First detailed vulnerability description. " * 8)
+    heldout = _record("Assess the test item", "Different detailed vulnerability description. " * 8)
+    sibling = _record("Review related training context", "Another distinct explanation. " * 8)
+    train.metadata.update({"cve_id": "CVE-2024-12345", "group": "shared"})
+    sibling.metadata["group"] = "shared"
+    heldout.metadata.update({"cve_id": "cve-2024-12345", "group": "test"})
+    monkeypatch.setattr(
+        prepare,
+        "split_records",
+        lambda *_args, **_kwargs: {"train": [train, sibling], "validation": [], "test": [heldout]},
+    )
+    dataset = prepare_records([train, heldout, sibling], PrepareOptions(out_dir=tmp_path))
+    assert dataset.splits["train"] == []
+    assert [record.id for record in dataset.splits["test"]] == [heldout.id]
+    assert dataset.manifest["contamination"]["cve_cross_split_screen"]["direct_matches"] == 1
+    assert (
+        dataset.manifest["contamination"]["cve_cross_split_screen"]["removed_including_groups"] == 2
+    )
+    assert [item for item in dataset.rejected if item["reason"] == "cross_split_cve_overlap"] == [
+        {"reason": "cross_split_cve_overlap"},
+        {"reason": "cross_split_cve_overlap"},
+    ]
 
 
 def test_write_manifest_hashes(tmp_path: Path) -> None:
@@ -107,7 +214,8 @@ def test_run_prepare_smoke(repo_root: Path, tmp_path: Path) -> None:
     )
     assert manifest["split_counts"]["train"] > manifest["split_counts"]["test"]
     assert manifest["source_registry_sha256"]
-    assert manifest["license_counts"] == {"Synthetic": 34}
+    assert manifest["license_counts"] == {"Synthetic": 33}
+    assert manifest["contamination"]["cve_identifier_screen"]["removed_including_groups"] == 1
     assert manifest["contamination"]["removed"] == 0
 
 

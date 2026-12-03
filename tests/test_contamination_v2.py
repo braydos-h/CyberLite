@@ -55,6 +55,32 @@ def test_empty_evaluation_index_is_rejected(tmp_path: Path) -> None:
         build_benchmark_index([path])
 
 
+def test_repeated_benchmark_names_keep_distinct_indexes(tmp_path: Path) -> None:
+    paths = []
+    for number in range(3):
+        directory = tmp_path / str(number)
+        directory.mkdir()
+        paths.append(
+            _eval_file(
+                directory / "same.jsonl",
+                " ".join(f"unique{number}word{i}" for i in range(20)),
+                benchmark="repeated",
+                version="v1",
+            )
+        )
+    index = build_benchmark_index(paths)
+    assert len({item.name for item in index.sets}) == 3
+    for number, item in enumerate(index.sets):
+        record = Record(
+            id=str(number),
+            source="unit",
+            license="Synthetic",
+            prompt="q",
+            response=" ".join(f"unique{number}word{i}" for i in range(20)),
+        )
+        assert [finding.benchmark for finding in index.screen(record)] == [item.name]
+
+
 def test_group_quarantine_removes_whole_document(tmp_path: Path) -> None:
     shared = " ".join(["credential", "exposure", "rotation"] * 30)
     eval_path = _eval_file(tmp_path / "bench.jsonl", shared, benchmark="b", version="v1")

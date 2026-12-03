@@ -241,6 +241,30 @@ data, or unauthorized target data.
 - MCQ benchmarks reward test-taking behaviour and may not reflect operational
   skill.
 
+## Expansion pilots (not a balanced training release)
+
+A pinned CC0 CISA KEV snapshot v2 produced 1,241 automatically screened records:
+1,112 train, 69 validation, and 60 test. The corpus contains dated catalog
+summaries rather than remediation advice. Four records or groups were removed
+because their CVE identifiers appeared in locally available evaluation material;
+565 were excluded as SimHash near duplicates, and an audit indicates substantial
+risk of lost distinct facts. The v2 train records contain 241,779 Qwen tokens of canonical text, excluding
+formatting and packing; ten v2 records had independent AI review. A later v3
+contains 1,237 automatically screened records (1,108 train, 69 validation,
+60 test) and awaits independent review. No human review is claimed. Cross-source leakage against
+the unavailable historical corpus and review against CyberSecEval remain open.
+See `docs/cisa-kev-source.md` and `docs/reports/cisa-kev-v2-dedup-analysis.md`.
+
+A separate NIST guidance v2 pilot contains 718 automatically screened records
+(634 train, 45 validation, 39 test); nine absolute-claim warnings and independent
+technical review remain open. Its train split has 113,377 measured Qwen
+canonical-text tokens, excluding template and packing overhead.
+
+Separate small Go, Kubernetes RBAC, OpenSSF Scorecard and Rust documentation pilots are exploratory.
+Independent review identified technical and formatting problems. They are not
+promoted into the training mixture. All source-specific profiles retain their
+parent's unresolved licensing, review and contamination limitations.
+
 ## Evaluation and contamination
 
 Evaluation data is kept in `data/evaluation/` and is never mixed into training.

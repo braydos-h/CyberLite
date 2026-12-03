@@ -3,8 +3,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from cyberlite.data.build_synthesis import BuildOptions, build, write_build
-from cyberlite.data.schema import load_records
+import pytest
+from cyberlite.data.build_synthesis import BuildOptions, _contamination, build, write_build
+from cyberlite.data.schema import Record, load_records
 
 from test_synthesis import _fact, _pack
 
@@ -58,3 +59,66 @@ def test_limit_is_respected(tmp_path: Path) -> None:
     _pack(tmp_path)
     result = build(_options(tmp_path, limit=5))
     assert len(result.records) <= 5
+
+
+def test_synthesis_quarantines_cve_group_without_disclosing_identifier(tmp_path: Path) -> None:
+    options = _options(tmp_path)
+    options.evaluation_dir.mkdir()
+    identifier = "CVE-2025-12345"
+    (options.evaluation_dir / "heldout.jsonl").write_text(
+        json.dumps({"question": identifier + " " + " ".join(f"word{i}" for i in range(20))}) + "\n"
+    )
+    records = [
+        Record(
+            id="a",
+            source="unit",
+            license="Synthetic",
+            prompt="Analyze",
+            response=identifier,
+            metadata={"group": "g"},
+        ),
+        Record(
+            id="b",
+            source="unit",
+            license="Synthetic",
+            prompt="Other",
+            response="group peer",
+            metadata={"group": "g"},
+        ),
+        Record(id="c", source="unit", license="Synthetic", prompt="Separate", response="unrelated"),
+    ]
+    kept, rejected, report = _contamination(records, options)
+    assert [record.id for record in kept] == ["c"]
+    assert len(rejected) == 2
+    assert report["cve_identifier_screen"]["direct_matches"] == 1
+    assert identifier not in json.dumps([rejected, report])
+
+
+def test_synthesis_invalid_evaluation_json_fails_closed(tmp_path: Path) -> None:
+    options = _options(tmp_path)
+    options.evaluation_dir.mkdir()
+    (options.evaluation_dir / "bad.jsonl").write_text("invalid json with enough words " * 5)
+    with pytest.raises(ValueError):
+        _contamination([], options)
+
+
+def test_synthesis_identifier_screen_precedes_quality_rejection(
+    tmp_path: Path, monkeypatch
+) -> None:
+    from cyberlite.data import build_synthesis
+
+    _pack(tmp_path)
+    options = _options(tmp_path)
+    options.evaluation_dir.mkdir()
+    identifier = "CVE-2025-12345"
+    text = " ".join(f"distinctword{i}" for i in range(20))
+    (options.evaluation_dir / "heldout.jsonl").write_text(
+        json.dumps({"question": identifier + " " + text}) + "\n"
+    )
+    record = Record(id=identifier, source="unit", license="Synthetic", prompt="short", response="x")
+    monkeypatch.setattr(build_synthesis, "_stratified_sample", lambda *_: [record])
+    result = build(options)
+    assert result.manifest["considered_candidates"] == 1
+    assert result.manifest["contamination"]["cve_identifier_screen"]["direct_matches"] == 1
+    assert len(result.rejected) == 1
+    assert identifier not in json.dumps([result.rejected, result.manifest["contamination"]])

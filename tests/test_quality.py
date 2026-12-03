@@ -133,3 +133,29 @@ def test_token_length_report_is_labeled_estimate() -> None:
     counter, info = load_token_counter("definitely-not-a-real-model-xyz", local_only=True)
     assert info["estimated"] is True
     assert counter.count("hello") >= 1
+
+
+def test_tokenizer_runtime_error_does_not_masquerade_as_measured() -> None:
+    from cyberlite.data.quality import TransformersTokenCounter
+
+    class BrokenTokenizer:
+        def __call__(self, *args: object, **kwargs: object) -> object:
+            raise ValueError("unavailable")
+
+    import pytest
+
+    with pytest.raises(RuntimeError, match="refusing to label an estimate"):
+        TransformersTokenCounter(BrokenTokenizer(), "test").count("text")
+
+
+def test_missing_token_ids_are_not_reported_as_zero() -> None:
+    from cyberlite.data.quality import TransformersTokenCounter
+
+    class MissingIDs:
+        def __call__(self, *args: object, **kwargs: object) -> dict:
+            return {}
+
+    import pytest
+
+    with pytest.raises(RuntimeError, match="refusing to label an estimate"):
+        TransformersTokenCounter(MissingIDs(), "test").count("text")

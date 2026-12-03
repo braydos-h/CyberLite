@@ -11,8 +11,8 @@ automated-screened, 23 pending human review. NVD accounts for 3,431 records.
 The manifest reports zero cross-split findings and zero benchmark matches under
 its lexical checks; this does not establish semantic isolation. The historical
 production token report covers 15,590 records, not the balanced selection.
-The checkout has no processed corpus or source cache; historical counts are not
-new measurements. No NVIDIA GPU is visible. No human review is evidenced.
+At the initial checkpoint the historical processed corpus and its source cache
+were absent; historical counts are not new measurements. No NVIDIA GPU is visible. No human review is evidenced.
 
 ## Plan
 
@@ -78,3 +78,90 @@ Final local checks: Ruff lint and format passed; mypy passed (57 source files);
 `pytest -m 'not integration'` passed 306 tests (1 deselected, 2 warnings);
 `validate_repo.py` and `make progress-check` passed. These validate the current
 implementation, not the technical correctness of the source extracts.
+
+## Continuation: new source and integrity work
+
+PR #41 was merged externally. Continuation branch: `codex/dataset-expansion-next`
+from `dbfc983`. The pinned SecEval file was reacquired locally and verified
+against the frozen converted SHA-256; its content remains evaluation-only and
+Git-ignored. CyberSecEval and the historical processed master remain absent.
+The pinned Qwen tokenizer was cached without model weights.
+
+- Kubernetes RBAC v1 yielded 14 automatically screened records, all in test.
+  Independent AI review found an omitted CSR permission, a Secret-printing
+  example, and claims requiring qualification. No records are promoted to
+  training. See `docs/reports/kubernetes-rbac-independent-ai-review.md`.
+- Go v1's two train records were independently AI-reviewed; both need revision
+  or quarantine. See `docs/reports/go-security-independent-ai-review.md`.
+- CISA KEV v2 is a separate snapshot: 1,810 input, 1,241 automatically screened
+  records (1,112 train, 69 validation, 60 test), 565 near-duplicate removals
+  and 4 identifier-overlap removals. Counts are source-specific, not added to
+  the historical master. AI review covers 10 train samples and a literal field
+  check; no human review. Near-duplicate false positives and cross-source
+  overlap remain open. See `docs/reports/cisa-kev-v2-independent-ai-review.md`.
+- The exact CVE identifier screen caught overlaps missed by 13-gram screening;
+  it remains a limited lexical check, not evidence of semantic independence.
+- Actual pinned Qwen tokenization of KEV v2 train yields 241,779 canonical-text
+  tokens; this excludes training-template and packing overhead. Reports bind to
+  input SHA-256. Source extraction and rights require further review.
+- Twelve additional GitHub source leads were recorded as **unapproved** in
+  `docs/reports/additional-source-leads-2026-12-03.md`; aggregate metadata does
+  not establish file-level terms or quality.
+- Balanced exports no longer overwrite a frozen historical manifest. Training
+  exports can select `--split train`; split-specific output must be empty and
+  omits preferences lacking split lineage. Neither action certifies readiness.
+
+Do not train the KEV v1 intermediate or the documentation pilots. Keep the
+v2 snapshot separate until full benchmark, cross-source, technical, privacy,
+and licence review is completed. Repeat checks against unavailable benchmarks
+when access is provided; do not adjust historical manifests.
+
+Follow-up: a reproducible audit reconstructed all 565 KEV near-duplicate
+rejections. 400 description pairs had word-set Jaccard below 0.25 and 444
+pairs named different products; this is evidence of lost distinct facts, not a
+human-adjudicated false-positive rate. No records have been restored. See
+`docs/reports/cisa-kev-v2-dedup-analysis.md`. Standalone source-specific smoke
+(256 train) and development (1,000 train) profiles preserve parent holdouts;
+they are unbalanced and not approved training datasets.
+
+A Rust by Example error-handling pilot exposed a Markdown bug that removed
+inline generic type arguments. Version 2 preserves them; both two-record
+versions remain withheld pending technical and source review. See
+`docs/rust-result-source.md`. Exact CVE checks now also detect cross-split
+identifier leakage and remove entire affected groups, preserving held-out
+splits before train; lexical and identifier screens remain incomplete for
+conceptual overlap.
+
+Validation at this checkpoint: Ruff lint and format passed; mypy passed for 58
+source files; 340 non-integration tests passed (one deselected; two dependency
+warnings); repository validation and progress check passed. Additional changes
+underway require another final run.
+
+CVE screening moved before quality and deduplication after the v2 snapshot.
+This can change selected records, and that intermediate pipeline state was not
+committed: v2 and its profiles cannot be assumed reproducible from the current
+code. Preserve their historical reports and build a fresh v3 against the
+finalized pipeline and registry; do not overwrite v2 evidence.
+
+## Latest checkpoint
+
+- CISA KEV v3, built after early CVE screening and with explicit source-derived
+  generation metadata: 1,237 automatically screened records (1,108 train,
+  69 validation, 60 test), 563 near-duplicate removals, six held-out CVE
+  matches and four cross-split identifier removals. Train canonical text measured
+  240,857 Qwen tokens. Independent v3 review and cross-corpus checks remain open.
+- NIST SP 800-53 guidance v2 corrects v1 control labels and contains 718
+  automatically screened records (634 train, 45 validation, 39 test), with 12
+  near-duplicate removals and nine absolute-claim warnings. Train canonical text
+  measured 113,377 Qwen tokens. Independent review remains open.
+- OpenSSF Scorecard v2 independent AI review recommended revision for 19 of
+  20 records; v4 retains some links but has a partially quarantined topic and
+  remains withheld. The isolated documentation pilots are not added to the
+  historical master and are not evidence of overall coverage.
+- The independent reviewers hit their usage limit before reviewing the current
+  CISA and NIST versions. Actual human review, historical-corpus recovery,
+  CyberSecEval access and cross-source leakage checks remain open. No model
+  training or matched evaluation was performed in this continuation.
+- Current checks: Ruff lint and format, mypy (58 source files), repository
+  validation and progress-check passed; 349 non-integration tests passed,
+  one was deselected and two dependency warnings were emitted.

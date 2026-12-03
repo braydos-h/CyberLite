@@ -9,6 +9,7 @@ an offline rebuild can reuse exact cached inputs.
 from __future__ import annotations
 
 import json
+import re
 import tempfile
 import xml.etree.ElementTree as ET
 from collections.abc import Iterable
@@ -578,6 +579,150 @@ def normalize_nvd_json(path: str | Path, spec: SourceSpec) -> list[Record]:
     return _apply_limit(_normalize_nvd_page(payload, spec), spec)
 
 
+def normalize_cisa_kev(path: str | Path, spec: SourceSpec) -> list[Record]:
+    """Summarize a pinned CISA KEV snapshot without importing linked content."""
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or not isinstance(payload.get("vulnerabilities"), list):
+        raise ValueError("invalid KEV catalog")
+    entries = payload["vulnerabilities"]
+    version = payload.get("catalogVersion")
+    if not isinstance(version, str) or not version or payload.get("count") != len(entries):
+        raise ValueError("KEV catalog version or count is invalid")
+    records: list[Record] = []
+    seen: set[str] = set()
+    for entry in entries:
+        if not isinstance(entry, dict):
+            raise ValueError("invalid KEV entry")
+        cve = entry.get("cveID")
+        fields = ("vendorProject", "product", "shortDescription", "dateAdded")
+        if (
+            not isinstance(cve, str)
+            or not re.fullmatch(r"CVE-\d{4}-\d{4,}", cve)
+            or cve in seen
+            or any(not isinstance(entry.get(key), str) or not entry[key].strip() for key in fields)
+        ):
+            raise ValueError("invalid or duplicate KEV entry")
+        seen.add(cve)
+        ransomware = entry.get("knownRansomwareCampaignUse")
+        if ransomware not in {"Known", "Unknown"}:
+            raise ValueError("invalid KEV ransomware-use value")
+        response = (
+            f"In CISA KEV catalog {version}, {cve} is listed for "
+            f"{entry['vendorProject']} {entry['product']}. "
+            f"CISA's description: {entry['shortDescription']}\n\n"
+            f"Added to KEV: {entry['dateAdded']}. "
+            f"Known ransomware campaign use: {ransomware}. "
+            "This is a dated catalog snapshot, not proof that a specific asset is affected. "
+            "Verify the product, versions, exposure, and current vendor guidance before action; "
+            "an Unknown ransomware-use value does not mean no such use occurred. "
+            "This summary omits the catalog's required action, due date, and triage fields."
+        )
+        record = _record(
+            spec,
+            identifier=cve,
+            prompt=(
+                f"In CISA KEV catalog {version}, what description, date added, and "
+                f"ransomware-use status are recorded for {cve}?"
+            ),
+            response=response,
+            task="vulnerability",
+            metadata={
+                "cve_id": cve,
+                "catalog_version": version,
+                "date_added": entry["dateAdded"],
+                "group": f"{spec.name}:{cve}",
+                "origin": "source-derived",
+                "generation_method": "deterministic-catalog-template-v1",
+                "task_family": "vulnerability-intelligence",
+                "difficulty": "intermediate",
+                "difficulty_method": "source-adapter-assigned",
+                "review_status": "automated-screened",
+                "human_reviewed": False,
+            },
+            url=spec.homepage,
+        )
+        if record:
+            records.append(record)
+    return _apply_limit(records, spec)
+
+
+def normalize_nist_control_guidance(path: str | Path, spec: SourceSpec) -> list[Record]:
+    """Extract standalone NIST control guidance; never infer parameter values."""
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    catalog = payload.get("catalog", {})
+    version = catalog.get("metadata", {}).get("version")
+    if version != "5.2.0" or not isinstance(catalog.get("groups"), list):
+        raise ValueError("unexpected NIST control catalog or version")
+    records: list[Record] = []
+    seen: set[str] = set()
+
+    def walk(control: dict[str, Any], family: str) -> None:
+        identifier = control.get("id")
+        title = control.get("title")
+        if not isinstance(identifier, str) or not isinstance(title, str) or identifier in seen:
+            raise ValueError("invalid or duplicate control identifier")
+        seen.add(identifier)
+        labels = [
+            p.get("value")
+            for p in control.get("props", [])
+            if p.get("name") == "label" and not p.get("class") and p.get("value")
+        ]
+        label = str(labels[0]) if labels else re.sub(r"\.(\d+)$", r"(\1)", identifier.upper())
+        withdrawn = any(
+            p.get("name") == "status" and p.get("value") == "withdrawn"
+            for p in control.get("props", [])
+        )
+        for part in control.get("parts", []):
+            text = part.get("prose", "")
+            if (
+                withdrawn
+                or part.get("name") != "guidance"
+                or not isinstance(text, str)
+                or not 200 <= len(text) <= 4500
+                or re.search(r"\{\{|\}\}|\[|\]|<|https?://", text)
+                or re.search(
+                    r"\b(?:this control enhancement|the control enhancement|above|below)\b",
+                    text,
+                    re.IGNORECASE,
+                )
+            ):
+                continue
+            record = _record(
+                spec,
+                identifier=identifier,
+                prompt=f"What does NIST SP 800-53 Rev 5.2.0 guidance say about {label} ({title})?",
+                response=(
+                    f"NIST guidance excerpt, {family}, {label} ({title}):\n\n{text}\n\n"
+                    "This excerpt is guidance; consult the full control and its organization-defined parameters."
+                ),
+                task="security-knowledge",
+                metadata={
+                    "control_id": identifier,
+                    "control_label": label,
+                    "control_family": family,
+                    "catalog_version": version,
+                    "group": f"{spec.name}:{identifier.split('.')[0]}",
+                    "origin": "source-derived",
+                    "generation_method": "deterministic-guidance-extract-v1",
+                    "task_family": "security-control-guidance",
+                    "difficulty": "intermediate",
+                    "difficulty_method": "source-adapter-assigned",
+                    "review_status": "automated-screened",
+                    "human_reviewed": False,
+                },
+                url=spec.homepage,
+            )
+            if record:
+                records.append(record)
+        for child in control.get("controls", []):
+            walk(child, family)
+
+    for group in catalog["groups"]:
+        for control in group.get("controls", []):
+            walk(control, str(group.get("title", "")))
+    return _apply_limit(records, spec)
+
+
 def normalize_nvd_pages(paths: Iterable[str | Path], spec: SourceSpec) -> list[Record]:
     records: list[Record] = []
     for path in paths:
@@ -643,12 +788,19 @@ def normalize_markdown(path: str | Path, spec: SourceSpec) -> list[Record]:
         min_section_chars=int(spec.options.get("min_section_chars", 200)),
         max_section_chars=int(spec.options.get("max_section_chars", 6000)),
         max_heading_level=int(spec.options.get("max_heading_level", 3)),
+        preserve_headings=tuple(spec.options.get("preserve_headings", ())),
+        link_base=spec.homepage if spec.options.get("preserve_links", False) else "",
     )
     records: list[Record] = []
     for section in sections:
         included_headings = spec.options.get("include_headings")
-        if included_headings is not None and section.heading not in included_headings:
-            continue
+        if included_headings is not None:
+            original_heading = re.sub(r" \(part \d+\)$", "", section.heading)
+            if (
+                section.heading not in included_headings
+                and original_heading not in included_headings
+            ):
+                continue
         if len(section.body.strip()) < 120:
             continue
         task = _markdown_task(spec, section.heading, section.code_blocks)
@@ -813,6 +965,8 @@ NORMALIZERS = {
     "stix_attack": normalize_stix_attack,
     "cwe_xml": normalize_cwe_xml,
     "nvd_json": normalize_nvd_json,
+    "cisa_kev": normalize_cisa_kev,
+    "nist_control_guidance": normalize_nist_control_guidance,
     "jsonl": normalize_jsonl,
     "markdown": normalize_markdown,
     "manpage": normalize_manpage,
@@ -914,6 +1068,8 @@ def _directory_files(path: Path, spec: SourceSpec) -> list[Path]:
     extensions = {
         "stix_attack": (".json",),
         "nvd_json": (".json",),
+        "cisa_kev": (".json",),
+        "nist_control_guidance": (".json",),
         "cwe_xml": (".xml",),
         "jsonl": (".jsonl",),
         "markdown": (".md", ".markdown", ".rst", ".txt"),

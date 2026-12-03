@@ -321,18 +321,23 @@ class TransformersTokenCounter:
         try:
             encoded = self.tokenizer(text, add_special_tokens=False)
             if isinstance(encoded, dict):
-                ids = encoded.get("input_ids", [])
+                ids = encoded.get("input_ids")
             else:
-                ids = getattr(encoded, "input_ids", [])
+                ids = getattr(encoded, "input_ids", None)
+            if ids is None:
+                raise ValueError("tokenizer did not return input_ids")
             return len(ids)
-        except Exception:
-            return HeuristicTokenCounter().count(text)
+        except Exception as exc:
+            raise RuntimeError(
+                "tokenizer failed while counting; refusing to label an estimate as measured"
+            ) from exc
 
 
 def load_token_counter(
     model_or_path: str,
     *,
     local_only: bool = True,
+    revision: str | None = None,
 ) -> tuple[TokenCounter, dict[str, Any]]:
     """Load only the tokenizer, never model weights.
 
@@ -347,15 +352,15 @@ def load_token_counter(
             model_or_path,
             local_files_only=local_only,
             trust_remote_code=False,
+            revision=revision,
         )
-        revision = ""
         init_kwargs = getattr(tokenizer, "init_kwargs", {}) or {}
-        revision = str(init_kwargs.get("_commit_hash") or init_kwargs.get("revision") or "")
+        loaded_revision = str(init_kwargs.get("_commit_hash") or init_kwargs.get("revision") or "")
         return TransformersTokenCounter(tokenizer, model_or_path), {
             "name": model_or_path,
             "kind": "transformers",
             "estimated": False,
-            "revision": revision,
+            "revision": loaded_revision,
             "local_only": local_only,
         }
     except Exception as exc:

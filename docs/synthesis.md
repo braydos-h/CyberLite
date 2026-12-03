@@ -153,3 +153,42 @@ invalid counts; inspect `token_coverage` before interpreting them. Counts may
 be tokenizer estimates and do not account for chat-template or packing overhead.
 These statistics describe the selected split; they do not establish quality or
 prove an optimal mixture.
+
+For a training-only export, select the train split explicitly:
+
+```bash
+python scripts/export_dataset.py --splits-dir data/processed/synthesis-production-balanced \
+  --out-dir data/processed/synthesis-production-train-export --split train
+```
+
+The legacy default combines all available splits and is for inspection, not
+training. A split-specific export rejects records whose embedded split disagrees
+with the selected file. Preference pairs are omitted from split-specific
+exports because the preference file does not establish their split lineage.
+Split-specific exports require an empty output directory, even with `--force`,
+so stale files from a previous combined export cannot enter a training run.
+
+Balanced builds now write `manifest.json` and `balanced_manifest.json` inside
+the selected `--out-dir`; older configurations pointing to frozen manifests
+remain historical and must be updated to the new path for a new build. All
+three input splits must exist, and embedded split labels must match their files.
+The input and output directories cannot overlap. `--force` replaces only the
+known output files and rejects unexpected files or non-regular entries. Pass
+`--source-manifest PATH` to bind the build to a source manifest whose split
+hashes match the inputs. The new manifest describes the selection and does not
+inherit previous screening or review claims; run the applicable integrity,
+contamination, and review gates before training.
+
+For a separately versioned, input-hash-bound token report, cache the exact
+Qwen tokenizer revision through the Hugging Face Hub, then run:
+
+```bash
+python scripts/measure_dataset_tokens.py \
+  --input data/processed/cisa-kev-v2/train.jsonl \
+  --out /tmp/cisa-kev-v2-train-tokens.json \
+  --revision 2fc06364715b967f1860aea9cf38778875588b17
+```
+
+The script loads only a matching local snapshot and refuses a heuristic fallback
+or an existing output. Counts cover canonical record text; they exclude training
+templates and packing and do not indicate model quality.
