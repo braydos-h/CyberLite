@@ -1,0 +1,13 @@
+schema_version: 1
+scope: local-only
+signer: CyberLite autonomous agent (not a human reviewer)
+signed_at: '2026-12-03'
+dataset_version: cyberlite-syn-2.0.0-c7a2b7f426ce-rev1-balanced-f13f867d
+config_fingerprint: 26752493aec06df5e117c5c8f8b26954e1b25b34e9aeb7fceed9894a17bf63d3
+acknowledged_blockers:
+- manual_review_pending
+- preregistration_not_external
+research_claim: false
+rationale: Exploratory bf16 CPU LoRA matched to the fp32 E1 data and steps. CPU bf16
+  is experimental and much slower; the run may inform precision trade-offs but is
+  not research-ready.

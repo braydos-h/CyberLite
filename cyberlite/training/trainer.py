@@ -87,7 +87,7 @@ def _quantization_bits(config: ExperimentConfig, device: str) -> int:
         return 8
     # CPU training uses fp32 in this pipeline, regardless of the requested dtype.
     if device == "cpu":
-        return 32
+        return 16 if config.model.allow_cpu_bf16 else 32
     return 32 if config.model.dtype == "float32" else 16
 
 
@@ -444,7 +444,7 @@ def _training_arguments(
 ) -> Any:
     from transformers import TrainingArguments
 
-    bf16 = config.training.bf16 and device == "cuda"
+    bf16 = config.training.bf16 and (device == "cuda" or config.model.allow_cpu_bf16)
     fp16 = config.training.fp16 and device == "cuda" and not bf16
     if device == "cuda" and config.training.bf16 and not torch.cuda.is_bf16_supported():
         logger.warning("bfloat16 requested but unsupported on this GPU; disabling bf16")

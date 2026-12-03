@@ -119,9 +119,10 @@ at 4–16 GB VRAM.
 - [ ] A bf16 LoRA reference checkpoint is trained at matched data and steps.
 
   An exploratory **fp32 CPU** LoRA run was completed on a bounded subset (86
-  steps, 6,589 s, 7.19 GiB peak RSS, train loss 3.01→1.51). It is not the bf16
-  matched condition and is labelled `research_claim=false`; this checkbox stays
-  open until the bf16 run exists.
+  steps, 6,589 s, 7.19 GiB peak RSS, train loss 3.01→1.51). A bf16 CPU probe
+  took 118 s for one forward/backward at 384 tokens, implying ~21 h for the
+  matched 86-step run, so the bf16 condition is blocked by CPU throughput
+  (BL-8), not merely unimplemented. It remains open.
 - [x] A 4-bit QLoRA checkpoint is trained at matched data and steps.
 
   `configs/exploratory-qlora-cpu.yaml` trains a bitsandbytes NF4 4-bit adapter
@@ -204,10 +205,12 @@ Advances [roadmap Phase 4](docs/roadmap.md#phase-4--quantization-and-cpu-deploym
   result; Q4_K_M falls to 19/24. Q4 generation is 42.2 tok/s vs 29.6 for Q8_0
   on 6 threads. See [`results/e5-quant/`](results/e5-quant/README.md).
 - [ ] A CPU-only latency and memory profile is published for representative laptops.
-- [ ] Quality-regression thresholds for quantized deployment are defined and enforced.
+- [x] Quality-regression thresholds for quantized deployment are defined and enforced.
 
-  The Q4_K_M probe regression (23/24 → 19/24) is measured, but no CI-enforced
-  acceptance threshold is implemented yet.
+  `cyberlite/inference/quant_gate.py` requires ≥95% relative retention and a
+  ≤2-point absolute drop by default. Q8_0 passes the committed probe
+  (0.958 vs 0.958); Q4_K_M fails (0.792, 82.7% retention).
+  `tests/test_quant_gate.py` enforces both outcomes in CI.
 
 ## G5 — Distillation and retrieval
 

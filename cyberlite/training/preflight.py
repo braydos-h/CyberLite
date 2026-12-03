@@ -467,10 +467,19 @@ def run_preflight(
                 "experimental bitsandbytes CPU quantized training is enabled; verify "
                 "checkpoint reload and inference separately"
             )
-        if plan.device == "cpu" and config.model.dtype in {"bfloat16", "float16"}:
+        if (
+            plan.device == "cpu"
+            and config.model.dtype in {"bfloat16", "float16"}
+            and not config.model.allow_cpu_bf16
+        ):
             report.warnings.append(
                 f"requested model.dtype={config.model.dtype} but CPU training uses float32; "
                 "do not describe this run as a reduced-precision run"
+            )
+        elif plan.device == "cpu" and config.model.allow_cpu_bf16:
+            report.warnings.append(
+                "experimental bf16 CPU training is enabled; verify kernel support, speed, "
+                "and numerical parity against the fp32 run"
             )
         if plan.warnings:
             compatibility["status"] = "warn"
