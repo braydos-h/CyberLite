@@ -1,0 +1,47 @@
+{
+  "created_at": "2026-12-03T00:42:23.084290+00:00",
+  "baseline": "/home/bh/qwen-cyber/CyberLite/results/e1-lora/factual/predictions.jsonl",
+  "condition": "/home/bh/qwen-cyber/CyberLite/results/e2-qlora/factual/predictions.jsonl",
+  "examples": 55,
+  "tasks": {
+    "generation": {
+      "examples": 35,
+      "task": "generation",
+      "baseline_mean": 0.319708,
+      "condition_mean": 0.334705,
+      "difference": 0.014997,
+      "bootstrap": {
+        "n": 35,
+        "mean_difference": 0.014997,
+        "ci95_lower": -0.008566,
+        "ci95_upper": 0.039942,
+        "resamples": 10000,
+        "method": "paired percentile bootstrap"
+      }
+    },
+    "mcq": {
+      "examples": 20,
+      "task": "mcq",
+      "baseline_mean": 0.5,
+      "condition_mean": 0.45,
+      "difference": -0.05,
+      "bootstrap": {
+        "n": 20,
+        "mean_difference": -0.05,
+        "ci95_lower": -0.15,
+        "ci95_upper": 0.0,
+        "resamples": 10000,
+        "method": "paired percentile bootstrap"
+      },
+      "mcnemar": {
+        "baseline_correct_condition_wrong": 1,
+        "baseline_wrong_condition_correct": 0,
+        "discordant": 1,
+        "statistic": 0.0,
+        "p_value": 1.0,
+        "method": "McNemar exact binomial (two-sided)"
+      },
+      "holm_adjusted_p": 1.0
+    }
+  }
+}

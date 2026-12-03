@@ -80,7 +80,7 @@ E3 vs E1: −6.69 pp, CI [−8.34, −5.04], McNemar p < 1e-10.
 
 Subsets: E1 single-answer 0.6945, multi-answer 0.1243. E3 0.6404 / 0.0400.
 
-### Held-out generation (20-item prefixes, token F1)
+### Held-out generation (full 55-item suites, token F1)
 
 | Suite | E0 | E1 | Difference [95% CI] |
 |---|---:|---:|---:|

@@ -26,6 +26,12 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Matched CPU 4-bit QLoRA run: bitsandbytes NF4, 86 steps, 683 examples, 1 h 29 m,
+  5.33 GiB RSS. Full SecEval **0.4349** retains **96.1%** of E1 (passing H2's
+  accuracy component; paired −1.79 pp, CI −3.16 to −0.41). Held-out generation
+  is statistically indistinguishable from E1. The 10-item retention subset falls
+  0.3373→0.3059 (−3.14 pp), exceeding H2's ≤2-point limit, so **H2 fails
+  overall**. 4-bit CPU inference remains impractical; no CUDA/VRAM claim.
 - LoRA rank and sequence-length ablations on the E1 data (500-item SecEval
   subset): rank 16 is best at 0.458; rank 8 0.430 (-0.028, CI [-0.054,-0.004]),
   rank 32 0.414 (-0.044, CI [-0.076,-0.012]), sequence 256 0.446 (-0.012, CI

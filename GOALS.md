@@ -122,7 +122,15 @@ at 4–16 GB VRAM.
   steps, 6,589 s, 7.19 GiB peak RSS, train loss 3.01→1.51). It is not the bf16
   matched condition and is labelled `research_claim=false`; this checkbox stays
   open until the bf16 run exists.
-- [ ] A 4-bit QLoRA checkpoint is trained at matched data and steps.
+- [x] A 4-bit QLoRA checkpoint is trained at matched data and steps.
+
+  `configs/exploratory-qlora-cpu.yaml` trains a bitsandbytes NF4 4-bit adapter
+  on the same 683 examples and 86 steps as E1. Full SecEval is **0.4349**,
+  retaining **96.1%** of E1's 0.4528 (passing H2's 95% accuracy component) but
+  1.79 points lower (paired CI −3.16 to −0.41; p=0.012). Held-out generation is
+  statistically indistinguishable. The 10-item retention subset drops 0.3373 →
+  0.3059 (**−3.14 points**), exceeding H2's ≤2-point limit, so **H2 fails
+  overall**. This is a CPU result; no CUDA/VRAM claim.
 - [ ] Peak VRAM, wall-clock time, and throughput are measured for the 4, 6, 8, 12, and 16 GB targets.
 - [ ] Catastrophic forgetting and general retention are measured against the base model.
 
@@ -157,7 +165,13 @@ probe is a regression signal, not a benchmark.
   **0.4528** (95% CI 0.4317–0.4739, +10.63 pp, McNemar p < 1e-30) are in
   [`results/`](results/e1-lora/README.md), with fixed 20-item held-out baselines
   and paired comparisons in [`results/analysis/`](results/analysis/README.md).
-- [ ] LoRA, QLoRA, distilled, and +RAG comparisons are reported with confidence intervals.
+- [x] LoRA, QLoRA, distilled, and +RAG comparisons are reported with confidence intervals.
+
+  LoRA vs base: +10.63 pp SecEval, CI 8.94–12.37. QLoRA vs LoRA: −1.79 pp,
+  CI −3.16 to −0.41; 96.1% accuracy retention but a 3.14-point retention-subset
+  drop, so H2 fails overall. Distilled vs supervised: −6.69 pp, CI −8.34 to
+  −5.04. Grounded-QA RAG: closed-book 0.448 vs top-5 0.441, citation coverage
+  20%, H3 not met.
 
   LoRA vs base is reported with a paired CI and McNemar test. A small retrieval
   pilot (n=8) is negative. QLoRA and distilled comparisons are still missing.

@@ -47,10 +47,11 @@ repository or be referenced by hash and local path; a plan is not evidence.
 | D5 | E4 retrieval ablations | G5 | D2 or E0 | BM25 corpus, top-k/citation/ordering ablations, grounding metrics, untrusted-instruction tests | `results/e4-rag/` | Validating |
 | D6 | E5 quantisation parity | G4 | D2 | fp32/fp16/int8/4-bit/GGUF where supported; quality, memory, latency; thresholds enforced; unsupported cells labelled | `results/e5-quant/` | Validating |
 | D7 | E6 CPU deployment profile | G4 | D2 | load time, TTFT, prefill, generation tok/s, RSS, storage, context scaling, API latency, offline check | `results/e6-cpu/` | Validating |
-| D9 | Run full 55-item held-out E0/E1/E3 evaluations | G3 | D2, D4 | All three suites at n=55 for E0, E1, E3; paired comparisons and updated results | `results/*/factual|vulnerability|logs_ir`, `results/analysis/full55-*` | In progress |
-| D10 | Run LoRA rank and sequence-length ablations | G2 | D2 | Matched r=8/r=32 and seq=256 runs on the E1 data; probe and 500-item SecEval comparison | `runs/ablation-*`, `results/ablation-*` | In progress |
-| D11 | Run full grounded-QA evidence-order/citation ablation | G5 | D5 | All 10 grounded-QA items, closed-book/top-k/citation/order conditions | `results/e4-rag-grounded/` | In progress |
-| D12 | Probe CPU 4-bit QLoRA training | G2 | C5 | One real bnb 4-bit LoRA optimizer step on CPU, or a timed-out/error record | `results/e2-qlora-cpu/probe.json` | In progress |
+| D9 | Run full 55-item held-out E0/E1/E3 evaluations | G3 | D2, D4 | All three suites at n=55 for E0, E1, E3; paired comparisons and updated results | `results/*/factual|vulnerability|logs_ir`, `results/analysis/full55-*` | Verified complete |
+| D10 | Run LoRA rank and sequence-length ablations | G2 | D2 | Matched r=8/r=32 and seq=256 runs on the E1 data; probe and 500-item SecEval comparison | `runs/ablation-*`, `results/ablation-*` | Verified complete |
+| D11 | Run full grounded-QA evidence-order/citation ablation | G5 | D5 | All 10 grounded-QA items, closed-book/top-k/citation/order conditions | `results/e4-rag-grounded/` | Verified complete |
+| D12 | Probe CPU 4-bit QLoRA training | G2 | C5 | One real bnb 4-bit LoRA optimizer step on CPU, or a timed-out/error record | `results/e2-qlora-cpu/probe.json` | Verified complete |
+| D13 | Train a matched CPU 4-bit QLoRA checkpoint | G2 | D12 | Same data/steps as E1; full SecEval and H2 retention comparison | `runs/e2-qlora/`, `results/e2-qlora/` | In progress |
 | D8 | E7 optional larger-model control | G6 | D1–D7 | Only if licensing and RAM allow; must not delay primary matrix; otherwise documented N/A | decision record | Pending |
 
 ## Phase E — Analysis, paper, release

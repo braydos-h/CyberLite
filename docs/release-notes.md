@@ -16,13 +16,13 @@ research-ready or production-ready model release.
 | SecEval E1 LoRA, full 2,182 items | **0.4528** (95% CI 0.4317–0.4739) |
 | E1 − E0 | **+10.63 pp** (paired 95% CI 8.94–12.37; McNemar p < 1e-30) |
 | E1 single-answer / multi-answer | 0.6945 / 0.1243 |
-| E1 held-out token F1, 20-item prefixes | factual 0.314, vulnerability 0.301, logs/IR 0.342 |
+| E1 held-out token F1, full 55 items | factual 0.320, vulnerability 0.315, logs/IR 0.329 (all CIs exclude zero) |
 | E1 training | 86 steps, 683 examples, 1 h 50 m, 7.19 GiB RSS, 0 GB VRAM |
 | E1 CPU inference | 5.36 / 4.47 tok/s at 128 / 512-token prompts; 5.54 GiB RSS |
 | GGUF Q8_0 | probe 23/24; 29.6 gen tok/s; 775 MB |
 | GGUF Q4_K_M | probe **19/24**; 42.2 gen tok/s; 510 MB |
-| E3 distillation pilot | full SecEval **0.3859** (+3.94 pp vs E0, −6.69 pp vs E1); 24/2/0 split, 12 steps, 528 s |
-| RAG pilot (n=8) | closed-book F1 0.292 vs top-5 0.296; negative at this scale |
+| E3 distillation pilot | full SecEval **0.3859**; held-out F1 0.301/0.280/0.279; below E1 |
+| Grounded-QA RAG (n=10) | closed-book F1 0.448 vs top-5 0.441; reverse 0.456; citation coverage 20%; H3 not met |
 
 **The E1 and E3 runs are exploratory** (`research_claim=false`): fp32 CPU,
 bounded subsets, no human review, no external pre-registration. They must not be

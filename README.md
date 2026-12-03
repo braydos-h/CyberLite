@@ -17,7 +17,7 @@
 [![CI](https://github.com/braydos-h/CyberLite/actions/workflows/ci.yml/badge.svg)](https://github.com/braydos-h/CyberLite/actions/workflows/ci.yml)
 [![Paper](https://github.com/braydos-h/CyberLite/actions/workflows/paper.yml/badge.svg)](https://github.com/braydos-h/CyberLite/actions/workflows/paper.yml)
 [![Model: Qwen3.5-0.8B](https://img.shields.io/badge/base-Qwen3.5--0.8B-purple.svg)](https://huggingface.co/Qwen/Qwen3.5-0.8B)
-[![Progress](https://img.shields.io/badge/progress-64%25-yellow.svg)](#goals-and-live-progress) <!-- progress-badge -->
+[![Progress](https://img.shields.io/badge/progress-68%25-yellow.svg)](#goals-and-live-progress) <!-- progress-badge -->
 
 > **Research preview.** CyberLite is an active research project, not a released
 > security product. There are **no trained checkpoints**. The only verified
@@ -70,12 +70,12 @@ changing a checkbox; CI runs `make progress-check` and fails on a stale block.
 | Goal | Progress | Milestones |
 |---|---|---:|
 | [G1 — Licensed, reproducible data foundation](GOALS.md#g1--licensed-reproducible-data-foundation) | `████████░░` 85% | 11/13 |
-| [G2 — Post-training on consumer hardware](GOALS.md#g2--post-training-on-consumer-hardware) | `█████░░░░░` 50% | 4/8 |
-| [G3 — Honest, reproducible evaluation](GOALS.md#g3--honest-reproducible-evaluation) | `████████░░` 75% | 6/8 |
+| [G2 — Post-training on consumer hardware](GOALS.md#g2--post-training-on-consumer-hardware) | `██████░░░░` 62% | 5/8 |
+| [G3 — Honest, reproducible evaluation](GOALS.md#g3--honest-reproducible-evaluation) | `█████████░` 88% | 7/8 |
 | [G4 — Practical local deployment](GOALS.md#g4--practical-local-deployment) | `███████░░░` 67% | 4/6 |
 | [G5 — Distillation and retrieval](GOALS.md#g5--distillation-and-retrieval) | `████░░░░░░` 40% | 2/5 |
 | [G6 — Publication and release](GOALS.md#g6--publication-and-release) | `████░░░░░░` 43% | 3/7 |
-| **Overall** | `██████░░░░` 64% | 30/47 |
+| **Overall** | `███████░░░` 68% | 32/47 |
 
 | Roadmap phase | Progress | Items |
 |---|---|---:|
@@ -365,7 +365,7 @@ After the model is downloaded, inference is offline.
 |---|---|---|
 | E0 | Qwen3.5-0.8B base / instruct reference | Measured (CPU) |
 | E1 | CyberLite LoRA (fp32 CPU, bounded subset) | **Executed, exploratory**; SecEval +10.6 pp |
-| E2 | CyberLite QLoRA (4-bit) | Blocked: CPU 4-bit generation timed out; no CUDA |
+| E2 | CyberLite QLoRA (4-bit) | **Executed**: CPU 4-bit training, SecEval 0.435, 96.1% of E1 |
 | E3 | CyberLite offline-distilled | **Pilot executed (negative)**: 24-example student, SecEval 0.386 vs E1 0.453 |
 | E4 | CyberLite + BM25 retrieval | Pilot executed (8 items); negative at this scale |
 | E5 | Quantized inference (4/8-bit, GGUF) | Adapter-merge/GGUF path ready; parity pending |
@@ -385,13 +385,13 @@ not be cited as measurements. See
 | Benchmark / task | Metric | Base | E1 LoRA | QLoRA | Distilled | +RAG |
 |---|---|---:|---:|---:|---:|---:|
 | CyberSecEval subset | task accuracy | — | — | — | — | — |
-| SecEval (full local set, eval only) | MCQ accuracy (exact set) | 0.346 (95% CI 0.327–0.365; n=2,182) | **0.453** (95% CI 0.432–0.474; +10.6 pp) | — | 0.386 (95% CI 0.365–0.407; +3.9 pp vs base, −6.7 vs E1) | — |
-| Held-out factual | generation token F1 (n=35) | 0.273 | 0.320 | — | 0.301 | — |
-| Held-out vulnerability | generation token F1 (n=54) | 0.262 | 0.315 | — | 0.280 | — |
-| Held-out logs/IR | generation token F1 (n=55) | 0.257 | 0.329 | — | 0.279 | — |
+| SecEval (full local set, eval only) | MCQ accuracy (exact set) | 0.346 (95% CI 0.327–0.365; n=2,182) | **0.453** (95% CI 0.432–0.474; +10.6 pp) | **0.435** (95% CI 0.414–0.456; 96.1% of E1) | 0.386 (95% CI 0.365–0.407; +3.9 pp vs base, −6.7 vs E1) | — |
+| Held-out factual | generation token F1 (n=35) | 0.273 | 0.320 | 0.335 | 0.301 | — |
+| Held-out vulnerability | generation token F1 (n=54) | 0.262 | 0.315 | 0.308 | 0.280 | — |
+| Held-out logs/IR | generation token F1 (n=55) | 0.257 | 0.329 | 0.318 | 0.279 | — |
 | Vulnerability classification | macro F1 / FPR | 0.333 / 1.0 (probe) | 0.333 / 1.0 (probe) | — | — | — |
 | Grounded QA | token F1 / grounding proxy (n=10) | 0.374 / 0.607 | 0.448 / 0.464 (closed book) | — | 0.377 / 0.614 | 0.441 / 0.467 (top-5) |
-| General retention | retention accuracy | — | — | — | — | — |
+| General retention | retention-subset token F1 (n=10) | 0.260 | 0.337 | 0.306 | 0.311 | — |
 | Inference | tokens/s, peak memory | 5.8–6.6 tok/s | 4.5–5.4 tok/s, 5.5 GiB RSS | — | — | — |
 | Training | peak VRAM, duration, cost | — | 0 GiB VRAM, 1 h 50 m, 7.19 GiB RSS | — | — | — |
 
@@ -425,7 +425,7 @@ See [docs/evaluation.md](docs/evaluation.md).
 | Qwen3.5 architecture compatibility | Verified by local load and LoRA backward pass |
 | Data preparation, provenance, contamination screen | Implemented and executed: pilot-v2 has 7,188 accepted records from nine sources; the synthesis expansion adds 15,590 gated records (8,287 in a mixture-capped training view), with committed manifests, quality, contamination, license, and audit reports. Independent review is sampled (5 accepted records) and the expansion is **not approved for training**; manual review is pending |
 | Training integrity and license gate | Implemented and executed; manifest version/hash/count, schema, provenance, duplicate-ID, cross-split leakage, evaluation-only, and license checks fail closed before model allocation |
-| LoRA/QLoRA training pipeline | LoRA executed at exploratory CPU scale (86 steps, 1 h 50 m, +10.6 pp SecEval); QLoRA blocked because the CPU 4-bit path loads but generation timed out |
+| LoRA/QLoRA training pipeline | Both executed at exploratory CPU scale: LoRA 86 steps, 1 h 50 m, +10.6 pp SecEval; 4-bit QLoRA 86 steps, 1 h 29 m, 0.435 (96.1% retention). 4-bit CPU inference remains impractical |
 | Local inference and OpenAI-compatible API | Implemented; unit-tested; CPU adapter and API latency measured |
 | Offline distillation pipeline | Executed pilot: 4B GGUF teacher, 24-example student, full SecEval 0.386; worse than E1 by 6.7 pp (negative at this scale) |
 | Quantization backends | Adapter merge and prebuilt llama.cpp GGUF export implemented; GPU bnb unavailable; CPU 4-bit not viable |
