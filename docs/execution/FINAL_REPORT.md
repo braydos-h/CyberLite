@@ -9,7 +9,7 @@
 | Item | Start | End |
 |---|---|---|
 | Default branch | `e1bd9ca` | `9404df1` plus release PR |
-| GOALS milestones | 23/45 (51%) | 32/47 (68%) |
+| GOALS milestones | 23/45 (51%) | 33/47 (70%) |
 | Unit tests | 256 passed | 295 passed |
 | Research preflight | blocked on licences, review, preregistration | blocked on human review + external preregistration only |
 | Trained adapters | none | E1 LoRA, E2 QLoRA, E3 distilled student (local, unreleased) |
