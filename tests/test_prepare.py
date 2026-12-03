@@ -246,3 +246,11 @@ def test_prepare_output_is_deterministic(repo_root: Path, tmp_path: Path) -> Non
     )
     assert first["dataset_version"] == second["dataset_version"]
     assert first["files"]["train"]["sha256"] == second["files"]["train"]["sha256"]
+
+
+def test_prepare_quarantines_instead_of_truncating_normalized_text(tmp_path: Path) -> None:
+    record = _record("question", "ﬀ" * 60)
+    result = prepare_records([record], PrepareOptions(out_dir=tmp_path, max_chars=100))
+    assert result.manifest["output_records"] == 0
+    assert len(result.rejected) == 1
+    assert "refusing truncation" in result.rejected[0]["reason"]

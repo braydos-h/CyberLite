@@ -145,7 +145,11 @@ def _clean_text_fields(record: Record, options: PrepareOptions) -> tuple[Record,
     def clean(value: str | None) -> str | None:
         if value is None:
             return None
-        cleaned = normalize_text(value, max_chars=options.max_chars)
+        # Probe one character beyond the bound so normalization cannot silently
+        # truncate a training field, including Unicode expansion under NFKC.
+        cleaned = normalize_text(value, max_chars=options.max_chars + 1)
+        if len(cleaned) > options.max_chars:
+            raise ValueError("normalized text exceeds max_chars; refusing truncation")
         if options.redact:
             cleaned, findings = redact_secrets(cleaned)
             stats["redactions"] += len(findings)

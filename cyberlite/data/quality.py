@@ -21,11 +21,6 @@ from cyberlite.data.schema import Record
 _URL_RE = re.compile(r"https?://\S+")
 _EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 _ORGANIZATIONAL_CONTACTS = {"nvd@nist.gov", "cve@mitre.org"}
-_ORGANIZATIONAL_LOCAL_RE = re.compile(
-    r"^(?:security|secure|psirt|secalert|cna|audit|cert|sirt|disclosures|"
-    r"product-security|productcert|cve-coordination|ics-cert|package-announce|"
-    r"help|info|support|contact|abuse|report|vuln|vulnerability|security-advisories|cve|nvd)"
-)
 _SSN_RE = re.compile(r"\b(?!000|666|9\d{2})\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b")
 _CREDIT_CARD_RE = re.compile(r"\b(?:\d[ -]*?){13,19}\b")
 _ABSOLUTE_CLAIM_RE = re.compile(
@@ -251,7 +246,6 @@ def assess_record(
         match.group(0).lower()
         for match in _EMAIL_RE.finditer(total)
         if match.group(0).lower() not in _ORGANIZATIONAL_CONTACTS
-        and not _ORGANIZATIONAL_LOCAL_RE.match(match.group(0).split("@", 1)[0].lower())
     }
     if emails:
         pii_kinds.append("email")
@@ -264,11 +258,7 @@ def assess_record(
             break
     metrics["pii_kinds"] = ",".join(sorted(set(pii_kinds)))
     if pii_kinds:
-        severity = (
-            "reject"
-            if thresholds.reject_pii and ({"ssn", "payment_card"} & set(pii_kinds))
-            else "warning"
-        )
+        severity = "reject" if thresholds.reject_pii else "warning"
         issues.append(QualityIssue("pii_detected", severity, ",".join(sorted(set(pii_kinds)))))
 
     missing = [key for key in required_metadata if not record.metadata.get(key)]

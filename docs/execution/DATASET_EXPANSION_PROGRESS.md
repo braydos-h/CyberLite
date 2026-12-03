@@ -253,3 +253,28 @@ recommended for revision as standalone advice because applicability, source
 verification or compactness needs work. This convenience sample is not human
 review or representative coverage, and no decisions were applied. See the
 hash-bound ledger in `docs/reviews/cisa-kev-v3-sample-ai.json`.
+
+Privacy follow-up: the quality gate previously warned on email-shaped strings
+even with `reject_pii` enabled and broadly exempted role-like prefixes. It now
+rejects those candidates except two explicit public organizational contacts;
+pattern checks still cannot prove absence of PII. Rebuilding KEV v3 and NIST v2
+offline after the change produced identical train, validation, test and
+quarantine files (all eight byte-for-byte comparisons matched); historical
+manifests were not modified.
+
+A hypothetical concatenation of only the two isolated train splits would have
+1,742 records: 63.61% CISA and 36.39% NIST by record count. Their measured
+canonical-text token total is 354,234, of which 67.99% is CISA and 32.01% NIST.
+This is a concentration diagnostic, not a constructed balanced master or an
+optimized training mixture; formatting and packing tokens are excluded.
+
+The privacy gate now rejects non-exempt email-shaped strings when PII rejection
+is enabled, and normalization quarantines fields exceeding the normalized
+size limit rather than silently truncating. After both changes, new offline
+rebuilds of KEV v3 and NIST v2 produced byte-identical train, validation, test
+and quarantine files to their frozen reports. Pattern-based privacy checks
+remain incomplete.
+
+Following the email and truncation fixes, Ruff lint and formatting, mypy,
+repository validation and progress-check passed; 358 non-integration tests
+passed, one was deselected, and two dependency warnings were emitted.

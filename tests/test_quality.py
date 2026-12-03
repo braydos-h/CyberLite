@@ -159,3 +159,21 @@ def test_missing_token_ids_are_not_reported_as_zero() -> None:
 
     with pytest.raises(RuntimeError, match="refusing to label an estimate"):
         TransformersTokenCounter(MissingIDs(), "test").count("text")
+
+
+def test_email_candidates_are_quarantined_without_prefix_whitelist() -> None:
+    text = "Please contact security.alice@example.invalid about this support request."
+    strict = assess_record(_record(text), QualityThresholds(min_response_chars=10, reject_pii=True))
+    assert "pii_detected" in strict.rejection_reasons
+    permissive = assess_record(
+        _record(text), QualityThresholds(min_response_chars=10, reject_pii=False)
+    )
+    assert "pii_detected" in permissive.warnings
+
+
+def test_known_public_organizational_contact_is_not_flagged_as_personal() -> None:
+    text = "Contact nvd@nist.gov about the public vulnerability database."
+    assessment = assess_record(
+        _record(text), QualityThresholds(min_response_chars=10, reject_pii=True)
+    )
+    assert "pii_detected" not in assessment.rejection_reasons

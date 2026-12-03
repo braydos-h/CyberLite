@@ -27,6 +27,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Security
 
+- Quarantine email-shaped personal-information candidates when PII rejection is enabled and narrow the organizational-contact exception to explicit known addresses.
+
 - Quarantine held-out CVE matches before quality and deduplication reporting,
   preventing early rejection details from revealing benchmark membership.
 - Detect CVE identifiers shared across dataset splits and quarantine whole
@@ -216,6 +218,8 @@ Move entries into a versioned section only when a release is tagged.
   re-reporting unexecuted plans as results.
 
 ### Fixed
+
+- Quarantine text fields exceeding the normalized size limit rather than silently truncating training records.
 
 - `scripts/compare_predictions.py` now groups mixed-task prediction files by
   task instead of treating the first task as representative; a vulnerability

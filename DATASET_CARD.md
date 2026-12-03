@@ -159,11 +159,14 @@ project-authored capability-probe items. Neither is a validated benchmark.
 2. **Normalization.** STIX, CWE XML/ZIP, NVD JSON, Markdown, roff/mdoc, RFC text,
    and JSONL adapters preserve provenance and upstream identifiers.
 3. **Cleaning.** Unicode and line-ending normalization; code indentation is
-   preserved; fenced code blocks are never split at arbitrary character offsets.
+   preserved; fields over the normalized size limit are quarantined rather than
+   silently truncated, and fenced code blocks are never split at arbitrary
+   character offsets.
 4. **Secret and PII handling.** Redaction of private keys, cloud keys, tokens,
    JWTs, connection-string passwords, and contextual high-entropy blobs.
-   High-confidence PII and unredacted secrets are rejected; organizational NVD
-   contacts are excluded from the PII warning count. The quality gate screens
+   When `reject_pii` is enabled, email candidates, SSNs, payment-card patterns
+   and unredacted secrets are quarantined. Two explicitly listed public
+   organizational contacts are exempt from email matching. The quality gate screens
    all training text, including prompts, chat turns, and fill-in-middle context;
    these pattern-based checks cannot guarantee detection of all sensitive data.
 5. **License gate.** Per-record licenses are checked against the configured
@@ -222,9 +225,9 @@ must document truncation or packing behavior.
 The pipeline targets public technical documentation and project-authored
 examples. It does not intentionally collect personal data. Secret and PII checks
 are best-effort; logs, code, and security reports can still contain sensitive
-material. NVD records include organizational CVSS source identifiers such as
-`nvd@nist.gov`; these are not treated as personal contact data unless they appear
-as ordinary email addresses. Do not ingest production credentials, customer
+material. The email screen exempts two explicitly listed public organizational contacts,
+including `nvd@nist.gov`; other email-shaped strings are quarantined when
+`reject_pii` is enabled, even if they resemble role addresses. Do not ingest production credentials, customer
 data, or unauthorized target data.
 
 ## Biases and gaps
