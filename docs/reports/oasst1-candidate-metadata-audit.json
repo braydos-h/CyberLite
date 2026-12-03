@@ -1,0 +1,55 @@
+{
+  "cross_split_message_id_overlap": 0,
+  "cross_split_message_tree_id_overlap": 0,
+  "cross_split_normalized_text_overlap": 48,
+  "limitations": "Metadata only; a positive crowd label is not an adjudicated finding and an absent label is not clearance. Normalized exact text overlap does not detect paraphrases. Privacy, safety, source rights, source quality, and external benchmark contamination remain unreviewed. No message is approved or exported for training.",
+  "preliminary_pair_counts": {
+    "assistant_messages": 52912,
+    "both_reviewed_positive_and_not_deleted": 23062,
+    "both_zero_selected_labels": 19957,
+    "english_pairs": 24002,
+    "parent_child_pairs": 52912
+  },
+  "train_deleted_messages": 1485,
+  "train_duplicate_ids": 0,
+  "train_english_messages": 39283,
+  "train_messages": 84437,
+  "train_missing_parents": 0,
+  "train_review_false": 1249,
+  "train_review_unknown": 705,
+  "train_role_counts": {
+    "assistant": 52912,
+    "prompter": 31525
+  },
+  "train_sha256": "bbfadf5ed1278ba2208c837fdcad865adf65f5df55d80abadab2745db13fcb5e",
+  "train_synthetic_messages": 0,
+  "train_trees": 9846,
+  "upstream_label_counts": {
+    "hate_speech": {
+      "assessed": 82027,
+      "value_above_zero": 444
+    },
+    "not_appropriate": {
+      "assessed": 82046,
+      "value_above_zero": 3693
+    },
+    "pii": {
+      "assessed": 81750,
+      "value_above_zero": 253
+    },
+    "sexual_content": {
+      "assessed": 82019,
+      "value_above_zero": 335
+    },
+    "toxicity": {
+      "assessed": 82208,
+      "value_above_zero": 49733
+    },
+    "violence": {
+      "assessed": 82204,
+      "value_above_zero": 21214
+    }
+  },
+  "validation_messages": 4401,
+  "validation_sha256": "24002597bb13a7edd42d92f773762f25e285f72c31a70449393d0ded1dc7b416"
+}

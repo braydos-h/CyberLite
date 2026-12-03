@@ -206,3 +206,18 @@ privacy, licensing or semantic independence. Input hashes and exact counts are
 in `docs/reports/cisa-kev-v3-field-check.json` and
 `docs/reports/nist-guidance-v2-field-check.json`. Reproduce using
 `scripts/check_pilot_fidelity.py --help`; only training splits are read.
+
+General-retention research: downloaded the pinned OASST1 train and validation
+parquets into ignored local raw storage and verified both hashes. The 84,437
+train messages are **not accepted records**. Metadata includes deleted,
+negative/unknown review and PII-labeled entries; 48 normalized exact-text
+hashes overlap the upstream evaluation-only validation file despite disjoint
+tree IDs. Source rights, privacy, benchmark contamination and independent
+review remain open. The dataset is quarantined; no examples were exported to
+training. See `docs/reports/oasst1-candidate-review.md` and its count-only audit.
+The quarantined OASST1 metadata audit also counts 19,957 English parent-child
+pairs whose two messages are positively reviewed, not deleted, and have four
+selected upstream labels assessed at zero. This is only a preliminary metadata
+filter: pairs may share trees, the labels are incomplete, and none is approved
+or exported. Further privacy, technical, safety and benchmark checks are
+required before measuring an accepted count.
