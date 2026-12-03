@@ -61,6 +61,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- A bounded response-level lexical similarity audit measures possible repeated answers without removing or exporting records.
+
 - Count-only OASST1 exploratory screening measures holdout, privacy and duplicate rejections while keeping all candidate conversations quarantined.
 
 - A quarantined OASST1 candidate audit records source terms, privacy flags, and upstream train/validation text overlap without exporting conversations.

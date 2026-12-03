@@ -241,3 +241,8 @@ common policy boilerplate, exercise scope and authentication caveats need work.
 The hash-bound rubric ledger is `docs/reviews/nist-guidance-v2-sample-ai.json`.
 This convenience sample is not representative, is not human review, and has
 not been applied to the dataset.
+
+A bounded exact response-level lexical audit of the NIST v2 train split compared
+200,661 pairs: 20 scored at least 0.70 and six at least 0.75 on five-word-shingle
+Jaccard; none reached 0.88. These are pair counts, not adjudicated duplicates.
+No records were removed. See `docs/reports/nist-guidance-v2-response-similarity.json`.

@@ -1,0 +1,13 @@
+{
+  "input": "data/processed/nist-guidance-v2/train.jsonl",
+  "input_sha256": "4ba239becbe26d050c2fdf325764c45502b838cc54e1a6d247e4c3fa8429ef0f",
+  "limitations": "Counts are pairs, not records or verified duplicates. Thresholds are descriptive; shingle similarity is lexical, ignores semantic equivalence, and no record was removed or reviewed.",
+  "possible_pairs": 200661,
+  "records": 634,
+  "response_five_shingle_jaccard_pair_counts": {
+    "at_least_0.70": 20,
+    "at_least_0.75": 6,
+    "at_least_0.88": 0,
+    "exact": 0
+  }
+}

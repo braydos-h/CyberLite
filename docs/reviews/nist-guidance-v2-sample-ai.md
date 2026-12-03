@@ -27,3 +27,12 @@ catalog but does not prove source truth or completeness. The full control,
 organization-defined parameters, current guidance, privacy and license checks,
 benchmark independence and actual human review remain necessary. No review
 status was applied to the corpus and no training was run.
+
+A follow-up exact, bounded response-only five-word-shingle audit compared all
+200,661 pairs among the 634 training records: 20 pairs had Jaccard similarity
+at least 0.70, six at least 0.75, and none at least 0.88. The counts are pairs,
+not adjudicated duplicates or distinct records; lexical overlap is not proof of
+semantic equivalence. No records were removed. AC-1/AU-1, AC-1/IR-1 and
+AU-1/IR-1 had response-shingle similarities 0.7256, 0.7593 and 0.7610,
+respectively. The input-hash-bound count report is
+`docs/reports/nist-guidance-v2-response-similarity.json`.
