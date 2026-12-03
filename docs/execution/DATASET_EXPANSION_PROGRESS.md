@@ -196,3 +196,13 @@ Reproduce into a new report path with:
 python scripts/check_corpus_overlap.py --splits-dir data/processed/cisa-kev-v3 \
   --splits-dir data/processed/nist-guidance-v2 --out /tmp/cisa-nist-overlap.json
 ```
+
+An automated field-presence comparison against the pinned raw catalogs found all
+selected fields present in 1,108 of 1,108 KEV v3 training records and all
+selected NIST guidance text and published labels present in 634 of 634 NIST v2
+training records, after NFKC and whitespace normalization. This is not an
+independent AI or human review and does not establish truth, completeness,
+privacy, licensing or semantic independence. Input hashes and exact counts are
+in `docs/reports/cisa-kev-v3-field-check.json` and
+`docs/reports/nist-guidance-v2-field-check.json`. Reproduce using
+`scripts/check_pilot_fidelity.py --help`; only training splits are read.

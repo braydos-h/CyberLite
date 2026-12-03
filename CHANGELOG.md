@@ -59,6 +59,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Hash-bound literal source-field checks for the CISA and NIST pilot training splits, explicitly separate from technical review.
+
 - Count-only cross-corpus overlap diagnostics bind split hashes and report exact, SimHash and CVE leakage checks without exporting source text.
 
 - Pinned CISA KEV and NIST SP 800-53 guidance pilots with source-specific normalization, isolated reports, and explicit outstanding review and leakage blockers.
