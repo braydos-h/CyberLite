@@ -53,7 +53,7 @@ as a result.
 | run mode | `exploratory-local`, `research_claim=false` |
 | training commit | `1377752` plus the exploratory-gate changes later merged in PR #19; metadata records `dirty=true` |
 | artifacts | `runs/e1-lora/` (local), `results/e1-lora/` (selected summaries) |
-| limitations | Not bf16; bounded subset; no human review; no external pre-registration; revision-resolution metadata is null even though the pinned cache snapshot was used |
+| limitations | Not bf16 (bf16 CPU probe implies ~21 h for the matched run; BL-8); bounded subset; no human review or external pre-registration; revision-resolution metadata is null even though the pinned cache snapshot was used |
 
 **Evaluation headline.** Full SecEval exact-set accuracy is **0.4528** (95% CI
 0.4317–0.4739) versus **0.3465** for E0 (95% CI 0.3273–0.3650): +10.63 points,

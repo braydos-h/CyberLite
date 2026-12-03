@@ -119,9 +119,10 @@ at 4–16 GB VRAM.
 - [ ] A bf16 LoRA reference checkpoint is trained at matched data and steps.
 
   An exploratory **fp32 CPU** LoRA run was completed on a bounded subset (86
-  steps, 6,589 s, 7.19 GiB peak RSS, train loss 3.01→1.51). It is not the bf16
-  matched condition and is labelled `research_claim=false`; this checkbox stays
-  open until the bf16 run exists.
+  steps, 6,589 s, 7.19 GiB peak RSS, train loss 3.01→1.51). A bf16 CPU probe
+  took 118 s for one forward/backward at 384 tokens, implying ~21 h for the
+  matched 86-step run, so the bf16 condition is blocked by CPU throughput
+  (BL-8), not merely unimplemented. It remains open.
 - [x] A 4-bit QLoRA checkpoint is trained at matched data and steps.
 
   `configs/exploratory-qlora-cpu.yaml` trains a bitsandbytes NF4 4-bit adapter

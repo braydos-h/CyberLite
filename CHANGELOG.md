@@ -31,7 +31,9 @@ Move entries into a versioned section only when a release is tagged.
   absolute drop by default. Q8_0 passes the probe; Q4_K_M fails at 82.7%
   retention. CI tests enforce both outcomes.
 - Experimental bf16 CPU training opt-in (`model.allow_cpu_bf16`) with a matched
-  config and preflight warning; a one-step probe completed at 118 s.
+  config and preflight warning. One forward/backward at 384 tokens took 118 s;
+  an 8-microbatch optimizer step implies ~16 min and ~21 h for 86 steps, so the
+  matched bf16 run was not executed and is recorded as a throughput blocker.
 - Reproducibility-archive milestone checked after publishing the v0.1.1 archive and manifest.
 - Release `v0.1.1-research-preview`: full 55-item held-out results, matched
   CPU QLoRA, rank/sequence ablations, grounded-QA retrieval ablation, updated
