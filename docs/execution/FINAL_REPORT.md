@@ -9,11 +9,11 @@
 | Item | Start | End |
 |---|---|---|
 | Default branch | `e1bd9ca` | `9404df1` plus release PR |
-| GOALS milestones | 23/45 (51%) | 29/47 (62%) |
+| GOALS milestones | 23/45 (51%) | 32/47 (68%) |
 | Unit tests | 256 passed | 295 passed |
 | Research preflight | blocked on licences, review, preregistration | blocked on human review + external preregistration only |
-| Trained adapters | none | E1 LoRA, E3 distilled student (local, unreleased) |
-| Full SecEval adapter result | none | E1 0.4528, E3 0.3859 |
+| Trained adapters | none | E1 LoRA, E2 QLoRA, E3 distilled student (local, unreleased) |
+| Full SecEval adapter result | none | E1 0.4528, E2 0.4349, E3 0.3859 |
 | GGUF deployment | unvalidated | Q8_0 parity, Q4_K_M regression measured |
 | Paper | no results | one exploratory result + negative E3/RAG results |
 
@@ -40,16 +40,19 @@ All changes went through branches and merged PRs; no direct push to `main`.
 | #31 | Report the first measured E1 LoRA result and paired baselines | `b8686fa` |
 | #32 | Validate GGUF quantisation and llama.cpp inference for the E1 adapter | `2cac101` |
 | #33 | Run a local distillation pilot and report the negative matched-compute result | `9404df1` |
-| #34 | Release v0.1.0 research preview | release PR |
+| #34 | Release v0.1.0 research preview | `bee69db` |
+| #35 | Finalize release records | `742f1d7` |
+| #36 | Full 55-item held-out, CPU ablations, matched 4-bit QLoRA | `663142a` |
 
-17 implementation/results PRs were merged in this session; the release PR is
-the 18th.
+20 PRs were merged in this session (#17–#36), including the research-preview
+release and the final results update.
 
 ## 3. Models trained
 
 | Model | Condition | Artifact | SHA-256 |
 |---|---|---|---|
 | E1 LoRA | Qwen3.5-0.8B, r=16, fp32 CPU, 683 examples, 86 steps | `runs/e1-lora/adapter_model.safetensors` | `7753c46c86d824ff036f97bf212fab0c8b241240f39a2a4fc20ca7522c0fd76b` |
+| E2 QLoRA | Qwen3.5-0.8B, NF4 4-bit, r=16, 683 examples, 86 steps | `runs/e2-qlora/adapter_model.safetensors` | `02e96fb805809651c67fc2892d221e46e0cfb65931c52fcbe8d7a985ae9d7188` |
 | E3 distilled student | Qwen3.5-0.8B, r=16, fp32 CPU, 24 examples, 12 steps | `runs/e3-distill/adapter_model.safetensors` | `851c6f7d8132c072eaba0f18ec238319283652148b93e1f3e62c61402882280c` |
 | GGUF Q8_0 (E1 merged) | llama.cpp quantisation | `models/e1-gguf/model-q8_0.gguf` | `9a29b290120e9621909d7cb04a2f8370914f912c91bc3b7247c05d3e0a312a01` |
 | GGUF Q4_K_M (E1 merged) | llama.cpp quantisation | `models/e1-gguf/model-q4_k_m.gguf` | `7cd92fd5b916a12f22fdb5abbb17ffbaa02e5ba030558fcab09a444e51d56e46` |
@@ -63,7 +66,8 @@ Adapters and GGUF files are **not** committed or released.
 | Balanced synthesis | `cyberlite-syn-2.0.0-c7a2b7f426ce-rev1-balanced-f13f867d` | 7,418 / 462 / 407 | E1 training; 683 retained at 384 tokens |
 | Distillation pilot | `cyberlite-data-2.0.0-aae09ef08f18` | 24 / 2 / 0 | E3 training |
 | SecEval | pinned `205dab7b…` | 2,182 eval-only | Primary benchmark |
-| Held-out suites | v1 frozen | 55 each; 20-item prefixes used | Secondary evaluation |
+| Held-out suites | v1 frozen | 55 each, full suites | Secondary evaluation |
+| Ablation benchmark | SecEval first 500 IDs | 500 | Rank/sequence ablations |
 
 ## 5. Benchmark results
 
@@ -73,9 +77,13 @@ Adapters and GGUF files are **not** committed or released.
 |---|---:|---:|---:|
 | E0 instruct | 0.3465 | 0.3273–0.3650 | — |
 | E1 LoRA | **0.4528** | 0.4317–0.4739 | **+10.63 pp** |
+| E2 QLoRA | 0.4349 | 0.4143–0.4560 | +8.84 pp |
 | E3 distilled | 0.3859 | 0.3653–0.4065 | +3.94 pp |
 
 E1 vs E0 paired CI [8.94, 12.37], McNemar p < 1e-30 (312 vs 80 discordant).
+E2 vs E1: −1.79 pp, CI [−3.16, −0.41], McNemar p=0.012; accuracy retention
+96.1% passes H2's accuracy component, but the retention subset drops
+0.3373→0.3059 (−3.14 pp), so H2 fails overall.
 E3 vs E1: −6.69 pp, CI [−8.34, −5.04], McNemar p < 1e-10.
 
 Subsets: E1 single-answer 0.6945, multi-answer 0.1243. E3 0.6404 / 0.0400.
@@ -103,21 +111,33 @@ saturated and is a regression signal only.
 
 Q4_K_M is a measured quality regression, not parity.
 
-### Retrieval pilot (8 items, negative)
+### Ablations (500-item SecEval subset)
+
+| Run | Rank | Seq | SecEval-500 | vs E1 |
+|---|---:|---:|---:|---:|
+| E1 | 16 | 384 | **0.458** | — |
+| Rank 8 | 8 | 384 | 0.430 | −0.028 [−0.054, −0.004] |
+| Rank 32 | 32 | 384 | 0.414 | −0.044 [−0.076, −0.012] |
+| Sequence 256 | 16 | 256 | 0.446 | −0.012 [−0.042, 0.016] |
+
+Rank 16 is best; sequence 256 is near-non-inferior at 36 rather than 86 steps.
+
+### Grounded-QA retrieval (10 items, negative)
 
 | Condition | Token F1 | Proxy | Citation coverage |
 |---|---:|---:|---:|
-| Closed book | 0.292 | 0.871 | — |
-| RAG top-5 | 0.296 | 0.923 | 0.375 |
-| Reverse order | 0.324 | 0.923 | 0.125 |
+| Closed book | 0.448 | 0.464 | — |
+| RAG top-5 | 0.441 | 0.467 | 0.20 |
+| Reverse order | 0.456 | 0.400 | 0.20 |
 
-No grounding improvement; H3 is not supported at this scale.
+H3's +5-point F1 and 95% citation thresholds are not met.
 
 ## 6. Training and inference resources
 
 | Run | Steps | Wall | Peak RSS | VRAM | Tokens/s |
 |---|---:|---:|---:|---:|---:|
 | E1 LoRA | 86 | 6,589 s | 7.19 GiB | 0 | 40.1 |
+| E2 QLoRA | 86 | 5,359 s | 5.33 GiB | 0 | — |
 | E3 student | 12 | 528 s | 6.45 GiB | 0 | 69.8 |
 
 E1 inference: load 5.56 s; 5.36/4.47 tok/s at 128/512-token prompts; 5.54 GiB
@@ -127,15 +147,19 @@ RSS. API: 5.68/5.44/4.76 tok/s at 29/82/225 prompt tokens.
 
 - E1 exceeds the pre-registered 10-point MCQ threshold on SecEval.
 - E1 improves every SecEval topic (+7.1 to +14.6 points).
-- Held-out gains are positive but only the logs/IR interval excludes zero.
+- All three full held-out E1−E0 intervals exclude zero.
+- E2 QLoRA retains 96.1% SecEval accuracy but fails H2's general-retention
+  component (−3.14 points on the retention subset).
 - E3 beats the base model but is clearly worse than E1 at pilot scale; H4 fails.
-- RAG does not improve token F1 or the lexical grounding proxy at n=8.
+- Rank 16 is the best tested rank; sequence 256 is near-non-inferior.
+- Grounded-QA RAG does not meet H3; citations are low.
 - Q8_0 preserves probe quality; Q4_K_M does not.
 
 ## 8. Failed and negative experiments
 
-- **E2 QLoRA:** bitsandbytes 4-bit loads on CPU (~25 s), but 16-token generation
-  exceeded 400 s and timed out. No 4-bit training or CUDA result is claimed.
+- **E2 QLoRA:** training succeeds on CPU, but 4-bit *inference* remains
+  impractical (16 tokens exceeded 400 s). H2 fails its general-retention
+  component despite 96.1% accuracy retention.
 - **E3 distillation:** +3.94 pp over base but −6.69 pp versus E1; H4 fails at 24
   examples.
 - **RAG:** negative at n=8.
@@ -152,14 +176,14 @@ RSS. API: 5.68/5.44/4.76 tok/s at 29/82/225 prompt tokens.
 
 ## 10. Release
 
-- Version: `v0.1.0-research-preview`.
+- Version: `v0.1.1-research-preview`.
 - Paper: `paper/main.tex` with CI-built PDF; results include E0/E1/E3, Q4/Q8, and
   the negative RAG/E3 findings.
 - Reproducibility archive: `dist/cyberlite-0.1.0.tar.gz` with a SHA-256 manifest;
   excludes weights, raw data, SecEval items, and caches.
 - Release notes: `docs/release-notes.md`.
-- Final repository commit: `bee69db` (tag `v0.1.0-research-preview`).
-- Release: https://github.com/braydos-h/CyberLite/releases/tag/v0.1.0-research-preview
+- Final repository commit: `663142a` (tag `v0.1.1-research-preview`).
+- Release: https://github.com/braydos-h/CyberLite/releases/tag/v0.1.1-research-preview
 
 ## 11. Remaining verified limitations (not completion claims)
 
@@ -169,10 +193,10 @@ RSS. API: 5.68/5.44/4.76 tok/s at 29/82/225 prompt tokens.
 - Human quality/safety review is incomplete (automated checks cover 8,287/8,287
   records; that is not human review).
 - No external pre-registration.
-- E2 QLoRA is blocked on CPU.
+- E2 4-bit CPU *inference* is impractical; training works.
 - E3 is a 24-example pilot, not matched compute.
 - RAG is a negative 8-item pilot.
-- Held-out results use 20-item prefixes.
+- Held-out results now use full 55-item suites; ablations use 500-item subsets.
 - CyberSecEval remains licence-gated and unmeasured.
 - General-retention/catastrophic-forgetting is not measured.
 - The 4/6/8/12/16 GB VRAM targets are untested because no GPU exists.
@@ -180,10 +204,11 @@ RSS. API: 5.68/5.44/4.76 tok/s at 29/82/225 prompt tokens.
 ## 12. Honest completion statement
 
 This session completed the locally achievable engineering and scientific work
-that could be executed on the CPU-only host: real E1 and E3 training, full
-SecEval evaluation, paired statistics, held-out baselines, GGUF conversion and
-quantisation measurements, retrieval and distillation ablations, a local
-protocol freeze, full automated review coverage, paper results, and a reproducible
-release. It did **not** complete the GPU/QLoRA matrix, human review, external
-pre-registration, CyberSecEval, or general-retention testing. Those are recorded
-as blockers, not as passes.
+that could be executed on the CPU-only host: real E1, E2 QLoRA, and E3 training;
+full SecEval and full 55-item held-out evaluation; rank/sequence ablations;
+grounded-QA retrieval ablations; paired statistics; GGUF conversion and
+quantisation measurements; a local protocol freeze; full automated review
+coverage; paper results; and a reproducible release. It did **not** complete the
+GPU/VRAM matrix, human review, external pre-registration, CyberSecEval, or a
+validated general-capability benchmark beyond the 10-item retention subset.
+Those remain blockers, not passes.

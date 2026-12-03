@@ -1,4 +1,4 @@
-# CyberLite v0.1.0 research preview
+# CyberLite v0.1.1 research preview
 
 **Release date:** 2026-12-02
 
@@ -17,14 +17,18 @@ research-ready or production-ready model release.
 | E1 − E0 | **+10.63 pp** (paired 95% CI 8.94–12.37; McNemar p < 1e-30) |
 | E1 single-answer / multi-answer | 0.6945 / 0.1243 |
 | E1 held-out token F1, full 55 items | factual 0.320, vulnerability 0.315, logs/IR 0.329 (all CIs exclude zero) |
+| E2 held-out token F1 | factual 0.335, vulnerability 0.308, logs/IR 0.318 |
+| Rank / sequence ablations | rank 16 best; rank 8 −2.8 pp, rank 32 −4.4 pp; sequence 256 −1.2 pp (CI includes zero) |
 | E1 training | 86 steps, 683 examples, 1 h 50 m, 7.19 GiB RSS, 0 GB VRAM |
+| E2 QLoRA training | 86 steps, 683 examples, 1 h 29 m, 5.33 GiB RSS |
+| E2 QLoRA SecEval | **0.4349** (96.1% of E1; H2 retention component fails) |
 | E1 CPU inference | 5.36 / 4.47 tok/s at 128 / 512-token prompts; 5.54 GiB RSS |
 | GGUF Q8_0 | probe 23/24; 29.6 gen tok/s; 775 MB |
 | GGUF Q4_K_M | probe **19/24**; 42.2 gen tok/s; 510 MB |
 | E3 distillation pilot | full SecEval **0.3859**; held-out F1 0.301/0.280/0.279; below E1 |
 | Grounded-QA RAG (n=10) | closed-book F1 0.448 vs top-5 0.441; reverse 0.456; citation coverage 20%; H3 not met |
 
-**The E1 and E3 runs are exploratory** (`research_claim=false`): fp32 CPU,
+**The E1, E2, and E3 runs are exploratory** (`research_claim=false`): fp32 CPU,
 bounded subsets, no human review, no external pre-registration. They must not be
 cited as research-ready results.
 
@@ -62,8 +66,8 @@ Full training and evaluation require the local datasets described in
 ## Known blockers
 
 - No CUDA device; no VRAM or GPU measurement.
-- QLoRA via bitsandbytes is not viable on this CPU (4-bit load works, generation
-  timed out).
+- QLoRA training works on CPU, but 4-bit CPU inference is impractical and H2's
+  general-retention component fails.
 - Human quality/safety review is incomplete.
 - The protocol is not externally pre-registered.
 - CyberSecEval remains licence-gated and unmeasured.

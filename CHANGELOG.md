@@ -26,6 +26,9 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Release `v0.1.1-research-preview`: full 55-item held-out results, matched
+  CPU QLoRA, rank/sequence ablations, grounded-QA retrieval ablation, updated
+  paper, and a rebuilt reproducibility archive/PDF.
 - Matched CPU 4-bit QLoRA run: bitsandbytes NF4, 86 steps, 683 examples, 1 h 29 m,
   5.33 GiB RSS. Full SecEval **0.4349** retains **96.1%** of E1 (passing H2's
   accuracy component; paired −1.79 pp, CI −3.16 to −0.41). Held-out generation
