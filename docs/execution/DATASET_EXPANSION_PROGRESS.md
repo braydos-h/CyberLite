@@ -165,3 +165,21 @@ finalized pipeline and registry; do not overwrite v2 evidence.
 - Current checks: Ruff lint and format, mypy (58 source files), repository
   validation and progress-check passed; 349 non-integration tests passed,
   one was deselected and two dependency warnings were emitted.
+
+After commit `59ddf2b`, offline rebuilds of KEV v3 and NIST guidance v2 to
+separate temporary output and report directories reproduced the exact SHA-256
+of each train, validation, test and quarantine file. This verifies the cached
+inputs, evaluation files, registry and current pipeline together on this host;
+it does not establish that the historical v2 KEV or baseline master can be
+reproduced, or that the data is ready for training. Commands:
+
+```bash
+python scripts/prepare_dataset.py --config configs/dataset_cisa_kev_v3.yaml --offline \
+  --out /tmp/cyberlite-rebuild-kev-v3 --manifest-dir /tmp/cyberlite-rebuild-kev-v3-report
+python scripts/prepare_dataset.py --config configs/dataset_nist_guidance_v2.yaml --offline \
+  --out /tmp/cyberlite-rebuild-nist-v2 --manifest-dir /tmp/cyberlite-rebuild-nist-v2-report
+sha256sum data/processed/cisa-kev-v3/{train,validation,test,quarantine}.jsonl \
+  /tmp/cyberlite-rebuild-kev-v3/{train,validation,test,quarantine}.jsonl
+sha256sum data/processed/nist-guidance-v2/{train,validation,test,quarantine}.jsonl \
+  /tmp/cyberlite-rebuild-nist-v2/{train,validation,test,quarantine}.jsonl
+```

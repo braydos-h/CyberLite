@@ -16,6 +16,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Docs
 
+- Record exact offline split and quarantine hash reproduction for the CISA KEV v3 and NIST guidance v2 pilots.
+
 - Record an independent, hash-bound AI technical review of the 20 OpenSSF
   Scorecard v2 training records, including source-link and accuracy gaps.
 
