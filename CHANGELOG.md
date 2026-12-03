@@ -16,6 +16,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Docs
 
+- Record a hash-bound ten-record AI review of NIST guidance, including duplicate-boilerplate and technical-context findings.
+
 - Record exact offline split and quarantine hash reproduction for the CISA KEV v3 and NIST guidance v2 pilots.
 
 - Record an independent, hash-bound AI technical review of the 20 OpenSSF

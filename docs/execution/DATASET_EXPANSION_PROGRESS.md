@@ -233,3 +233,11 @@ technical quality, CyberSecEval and independent review remain open. See
 After adding the count-only OASST1 screen, Ruff lint and format, mypy,
 repository validation and progress-check passed; 354 non-integration tests
 passed, one was deselected and two dependency warnings were emitted.
+
+A coordinating AI reviewer, separate from the NIST adapter author but involved
+in the broader work, reviewed ten NIST v2 train records across ten families.
+The limited sample recommended four as source excerpts and six for revision;
+common policy boilerplate, exercise scope and authentication caveats need work.
+The hash-bound rubric ledger is `docs/reviews/nist-guidance-v2-sample-ai.json`.
+This convenience sample is not representative, is not human review, and has
+not been applied to the dataset.
