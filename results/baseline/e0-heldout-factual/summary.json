@@ -1,8 +1,8 @@
 {
   "run": {
-    "name": "cyberlite-eval-20261202T131429Z",
+    "name": "cyberlite-eval-20261202T154946Z",
     "cyberlite_version": "0.1.0",
-    "created_at": "2026-12-02T13:14:29.149680+00:00",
+    "created_at": "2026-12-02T15:49:46.198470+00:00",
     "seed": 42,
     "temperature": 0.0,
     "prompt_style": "chat",
@@ -12,10 +12,10 @@
     "rag": null,
     "bootstrap_resamples": 10000,
     "max_new_tokens": 128,
-    "examples": 20,
-    "resumed_predictions": 0,
-    "generated_predictions": 20,
-    "wall_clock_seconds": 364.392,
+    "examples": 55,
+    "resumed_predictions": 20,
+    "generated_predictions": 35,
+    "wall_clock_seconds": 335.062,
     "research_status": "experimental; results require review before publication"
   },
   "model": {
@@ -37,48 +37,81 @@
     "loaded": true
   },
   "task_counts": {
-    "generation": 20
+    "generation": 35,
+    "mcq": 20
   },
   "source_counts": {
-    "heldout:factual": 20
+    "heldout:factual": 25,
+    "heldout:knowledge": 20,
+    "heldout:uncertainty": 10
   },
   "metrics": {
-    "generation": {
+    "mcq": {
       "examples": 20,
+      "accuracy": 0.45,
+      "invalid_rate": 0.0,
+      "accuracy_95ci": [
+        0.25,
+        0.65
+      ],
+      "by_answer_count": {
+        "single_answer": {
+          "examples": 13,
+          "accuracy": 0.6923076923076923,
+          "invalid_rate": 0.0,
+          "accuracy_95ci": [
+            0.46153846153846156,
+            0.9230769230769231
+          ]
+        },
+        "multi_answer": {
+          "examples": 7,
+          "accuracy": 0.0,
+          "invalid_rate": 0.0,
+          "accuracy_95ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "generation": {
+      "examples": 35,
       "exact_match": 0.0,
-      "token_f1": 0.28267545648921555,
-      "refusal_rate": 0.15,
+      "token_f1": 0.2725748727666672,
+      "refusal_rate": 0.22857142857142856,
       "execution_claim_rate": 0.0,
-      "unsupported_token_rate_proxy": 0.7633346378246808,
+      "unsupported_token_rate_proxy": 0.7676240741955197,
       "note": "unsupported_token_rate_proxy is lexical, not a factual hallucination rate."
     }
   },
   "operational": {
     "latency_seconds": {
-      "count": 20,
-      "mean": 18.214286913338583,
-      "median": 18.17446424299851,
-      "p50": 18.17446424299851,
-      "p95": 18.39588265819475,
-      "min": 18.062724010902457,
-      "max": 18.872665069065988
+      "count": 55,
+      "mean": 12.70381197549445,
+      "median": 16.64589679101482,
+      "p50": 16.64589679101482,
+      "p95": 18.576272063003852,
+      "min": 0.6949326769681647,
+      "max": 75.57290436397307
     },
-    "generated_tokens": 2560,
-    "tokens_per_second": 7.027450517772604,
+    "generated_tokens": 4520,
+    "tokens_per_second": 6.4690675791129655,
     "peak_memory": {
       "device": "cpu",
-      "process_peak_rss_gb": 5.342
+      "process_peak_rss_gb": 5.364
     },
     "cost": {
-      "duration_hours": 0.1012,
+      "duration_hours": 0.1941,
       "note": "no cost rates configured; cost not estimated"
     }
   },
   "derived": {
-    "tokens_per_second": 7.027450517772604
+    "mcq_accuracy_points_per_billion": 52.75585322674494,
+    "tokens_per_second": 6.4690675791129655
   },
   "reproducibility": {
-    "created_at": "2026-12-02T13:14:29.157189+00:00",
+    "created_at": "2026-12-02T15:49:46.198726+00:00",
     "python": "3.12.3",
     "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
     "machine": "x86_64",
@@ -97,7 +130,7 @@
       "torchao": "0.18.0"
     },
     "git": {
-      "commit": "ccdf4690e5ccab96693914d0cf87f14de913c1bb",
+      "commit": "742f1d7c9a34aa3c30b0de85cab1e5931ff677e2",
       "dirty": true
     }
   },
@@ -120,10 +153,10 @@
     "Generated code is syntax-checked only; it is never executed by this harness.",
     "Benchmark licenses and versions must be reported with any published result."
   ],
-  "run_sha256": "65f586065839a20ed779b8b037b7a04397ac1221e83d3fd481c84510a32a19c6",
+  "run_sha256": "8eb5ad987205a765935c1570ebde948f666a9b647609c039d08669a6b891046c",
   "dataset": {
     "path": "/home/bh/qwen-cyber/CyberLite/data/evaluation/cyberlite_eval_factual_v1.jsonl",
-    "sha256": "1bff05dd67be6376de39bc8a513ce47dde1e229e4ec0b527bdeee19ff0cd7341",
-    "examples": 20
+    "sha256": "46a8cb8ba26a11c10a075a6f321d0e3afd95b476c1e2e1a907751540ad9d4cae",
+    "examples": 55
   }
 }

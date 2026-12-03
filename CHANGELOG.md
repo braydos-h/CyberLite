@@ -26,6 +26,25 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Matched CPU 4-bit QLoRA run: bitsandbytes NF4, 86 steps, 683 examples, 1 h 29 m,
+  5.33 GiB RSS. Full SecEval **0.4349** retains **96.1%** of E1 (passing H2's
+  accuracy component; paired −1.79 pp, CI −3.16 to −0.41). Held-out generation
+  is statistically indistinguishable from E1. The 10-item retention subset falls
+  0.3373→0.3059 (−3.14 pp), exceeding H2's ≤2-point limit, so **H2 fails
+  overall**. 4-bit CPU inference remains impractical; no CUDA/VRAM claim.
+- LoRA rank and sequence-length ablations on the E1 data (500-item SecEval
+  subset): rank 16 is best at 0.458; rank 8 0.430 (-0.028, CI [-0.054,-0.004]),
+  rank 32 0.414 (-0.044, CI [-0.076,-0.012]), sequence 256 0.446 (-0.012, CI
+  [-0.042,0.016]) with 36 rather than 86 steps. Rank 16 is retained and
+  sequence 256 is a near-non-inferior efficiency setting.
+- Full 10-item grounded-QA retrieval ablation: closed-book token F1 0.448 vs
+  top-5 0.441, reverse order 0.456, citation coverage 20% in every retrieval
+  condition. H3's +5-point F1 and 95% citation thresholds are not met.
+- Full 55-item held-out E0/E1/E3 evaluation: all three generation suites improve
+  for E1 with paired intervals excluding zero (factual +0.0471, vulnerability
+  +0.0525, logs/IR +0.0719 token F1). E3 improves over E0 on all three (smaller
+  gains) but is below E1. Grounded-QA token F1 rises 0.3738→0.4482 and the
+  lexical proxy falls 0.6069→0.4640.
 - Release records finalized: PR ledger, live state, and the final report now point
   to tag `v0.1.0-research-preview` and its archive/PDF assets.
 - A reproducible `v0.1.0-research-preview` release: release notes, a local

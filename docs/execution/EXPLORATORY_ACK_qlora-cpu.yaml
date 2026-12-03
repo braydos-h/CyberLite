@@ -1,0 +1,13 @@
+schema_version: 1
+scope: local-only
+signer: CyberLite autonomous agent (not a human reviewer)
+signed_at: '2026-12-02'
+dataset_version: cyberlite-syn-2.0.0-c7a2b7f426ce-rev1-balanced-f13f867d
+config_fingerprint: 90f4ccc6b65e3420e0679179f3170f1ae1e811ccdc158131483330477fcef97d
+acknowledged_blockers:
+- manual_review_pending
+- preregistration_not_external
+research_claim: false
+rationale: Exploratory CPU 4-bit bitsandbytes QLoRA matched to E1. The one-step probe
+  completed; checkpoint reload and generation quality must be measured before any
+  parity claim. Human review and external pre-registration remain missing.

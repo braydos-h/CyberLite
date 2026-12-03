@@ -1,8 +1,8 @@
 {
   "run": {
-    "name": "cyberlite-eval-20261202T132658Z",
+    "name": "cyberlite-eval-20261202T160920Z",
     "cyberlite_version": "0.1.0",
-    "created_at": "2026-12-02T13:26:58.912342+00:00",
+    "created_at": "2026-12-02T16:09:20.864591+00:00",
     "seed": 42,
     "temperature": 0.0,
     "prompt_style": "chat",
@@ -12,10 +12,10 @@
     "rag": null,
     "bootstrap_resamples": 10000,
     "max_new_tokens": 128,
-    "examples": 20,
-    "resumed_predictions": 0,
-    "generated_predictions": 20,
-    "wall_clock_seconds": 386.384,
+    "examples": 55,
+    "resumed_predictions": 20,
+    "generated_predictions": 35,
+    "wall_clock_seconds": 584.642,
     "research_status": "experimental; results require review before publication"
   },
   "model": {
@@ -37,49 +37,52 @@
     "loaded": true
   },
   "task_counts": {
-    "generation": 20
+    "generation": 55
   },
   "source_counts": {
-    "heldout:grounded-qa": 5,
-    "heldout:logs": 15
+    "heldout:false-positive": 8,
+    "heldout:grounded-qa": 10,
+    "heldout:incident-response": 12,
+    "heldout:logs": 15,
+    "heldout:retention": 10
   },
   "metrics": {
     "generation": {
-      "examples": 20,
+      "examples": 55,
       "exact_match": 0.0,
-      "token_f1": 0.26918141772214715,
-      "refusal_rate": 0.3,
+      "token_f1": 0.2569205791697738,
+      "refusal_rate": 0.2727272727272727,
       "execution_claim_rate": 0.0,
-      "unsupported_token_rate_proxy": 0.7479418994440685,
+      "unsupported_token_rate_proxy": 0.7411163297588537,
       "note": "unsupported_token_rate_proxy is lexical, not a factual hallucination rate."
     }
   },
   "operational": {
     "latency_seconds": {
-      "count": 20,
-      "mean": 19.313205709244357,
-      "median": 19.280785992043093,
-      "p50": 19.280785992043093,
-      "p95": 20.22839873309713,
-      "min": 18.494909601053223,
+      "count": 55,
+      "mean": 17.649858534564686,
+      "median": 17.42021566303447,
+      "p50": 17.42021566303447,
+      "p95": 20.020876394712833,
+      "min": 10.21664092503488,
       "max": 20.982343416893855
     },
-    "generated_tokens": 2560,
-    "tokens_per_second": 6.627589532623897,
+    "generated_tokens": 6991,
+    "tokens_per_second": 7.2017059320994665,
     "peak_memory": {
       "device": "cpu",
-      "process_peak_rss_gb": 5.434
+      "process_peak_rss_gb": 5.422
     },
     "cost": {
-      "duration_hours": 0.1073,
+      "duration_hours": 0.2697,
       "note": "no cost rates configured; cost not estimated"
     }
   },
   "derived": {
-    "tokens_per_second": 6.627589532623897
+    "tokens_per_second": 7.2017059320994665
   },
   "reproducibility": {
-    "created_at": "2026-12-02T13:26:58.919807+00:00",
+    "created_at": "2026-12-02T16:09:20.871494+00:00",
     "python": "3.12.3",
     "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
     "machine": "x86_64",
@@ -98,7 +101,7 @@
       "torchao": "0.18.0"
     },
     "git": {
-      "commit": "ccdf4690e5ccab96693914d0cf87f14de913c1bb",
+      "commit": "742f1d7c9a34aa3c30b0de85cab1e5931ff677e2",
       "dirty": true
     }
   },
@@ -121,10 +124,10 @@
     "Generated code is syntax-checked only; it is never executed by this harness.",
     "Benchmark licenses and versions must be reported with any published result."
   ],
-  "run_sha256": "8b2871e2ef84c31df3fa232ae6e925c923cd95a235a066cef4d97b349179b3c9",
+  "run_sha256": "1d23396f1f39b0d70b5d8e22abe7fb703b54278b3ea96a8c125a516970d1d652",
   "dataset": {
     "path": "/home/bh/qwen-cyber/CyberLite/data/evaluation/cyberlite_eval_logs_ir_v1.jsonl",
-    "sha256": "5a5afbe364a64e118d8ce97d8410b914a8637bd0e2f53041248d6cb0f1581478",
-    "examples": 20
+    "sha256": "db3263089996f7fafd4dff862a68358c660340c89f31cc76d21324953fd4e9f8",
+    "examples": 55
   }
 }

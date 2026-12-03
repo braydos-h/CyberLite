@@ -61,13 +61,24 @@ evidence that distillation cannot work with a larger, better-filtered corpus.
 
 Subsets: single-answer 0.6404 (n=1,257), multi-answer 0.0400 (n=925).
 
+## Held-out generation (full 55-item suites)
+
+| Suite | E0 token F1 | E3 token F1 | E3 − E0 [95% CI] |
+|---|---:|---:|---:|
+| Factual/knowledge | 0.2726 | 0.3010 | +0.0284 [0.0092, 0.0486] |
+| Vulnerability/secure code | 0.2622 | 0.2804 | +0.0181 [0.0009, 0.0363] |
+| Logs/IR/grounded QA | 0.2569 | 0.2789 | +0.0220 [0.0069, 0.0371] |
+
+E3 beats E0 on all three generation suites, but remains below E1 (see
+`results/e1-lora/README.md`). Grounded-QA subset: 0.3738 → 0.3773.
+
 ## What this does not establish
 
 - Not matched student compute or token budget: E1 used 683 examples and 86 steps;
   E3 used 24 examples and 12 steps.
 - The teacher corpus is tiny and was filtered aggressively; 14 of 40 generations
   were discarded for unclosed reasoning blocks.
-- No held-out generation evaluation was run for E3.
+- Held-out generation shows small gains over E0 but remains below E1.
 - No human review or external pre-registration.
 - No adapter or teacher corpus is released.
 

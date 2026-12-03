@@ -1,0 +1,35 @@
+{
+  "created_at": "2026-12-03T00:42:23.661355+00:00",
+  "baseline": "/home/bh/qwen-cyber/CyberLite/results/e1-lora/logs_ir/predictions.jsonl",
+  "condition": "/home/bh/qwen-cyber/CyberLite/results/e2-qlora/logs_ir/predictions.jsonl",
+  "examples": 55,
+  "tasks": {
+    "generation": {
+      "examples": 55,
+      "task": "generation",
+      "baseline_mean": 0.328854,
+      "condition_mean": 0.317913,
+      "difference": -0.010941,
+      "bootstrap": {
+        "n": 55,
+        "mean_difference": -0.010941,
+        "ci95_lower": -0.028274,
+        "ci95_upper": 0.007514,
+        "resamples": 10000,
+        "method": "paired percentile bootstrap"
+      }
+    }
+  },
+  "task": "generation",
+  "baseline_mean": 0.328854,
+  "condition_mean": 0.317913,
+  "difference": -0.010941,
+  "bootstrap": {
+    "n": 55,
+    "mean_difference": -0.010941,
+    "ci95_lower": -0.028274,
+    "ci95_upper": 0.007514,
+    "resamples": 10000,
+    "method": "paired percentile bootstrap"
+  }
+}

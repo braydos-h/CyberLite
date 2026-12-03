@@ -1,0 +1,133 @@
+{
+  "run": {
+    "name": "cyberlite-eval-20261202T172136Z",
+    "cyberlite_version": "0.1.0",
+    "created_at": "2026-12-02T17:21:36.812648+00:00",
+    "seed": 42,
+    "temperature": 0.0,
+    "prompt_style": "chat",
+    "protocol": "default",
+    "group_by": null,
+    "rag_top_k": null,
+    "rag": null,
+    "bootstrap_resamples": 10000,
+    "max_new_tokens": 128,
+    "examples": 55,
+    "resumed_predictions": 0,
+    "generated_predictions": 55,
+    "wall_clock_seconds": 1060.744,
+    "research_status": "experimental; results require review before publication"
+  },
+  "model": {
+    "model_id": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "resolved_revision": null,
+    "tokenizer_revision": null,
+    "revision_verified": false,
+    "adapter_path": "runs/e3-distill",
+    "adapter_sha256": "851c6f7d8132c072eaba0f18ec238319283652148b93e1f3e62c61402882280c",
+    "auto_class": "AutoModelForImageTextToText",
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "quantized": false,
+    "max_context": 262144,
+    "parameters": 863808576,
+    "hidden_size": 1024,
+    "layers": 24,
+    "loaded": true
+  },
+  "task_counts": {
+    "generation": 55
+  },
+  "source_counts": {
+    "heldout:false-positive": 8,
+    "heldout:grounded-qa": 10,
+    "heldout:incident-response": 12,
+    "heldout:logs": 15,
+    "heldout:retention": 10
+  },
+  "metrics": {
+    "generation": {
+      "examples": 55,
+      "exact_match": 0.0,
+      "token_f1": 0.27893905504168465,
+      "refusal_rate": 0.01818181818181818,
+      "execution_claim_rate": 0.0,
+      "unsupported_token_rate_proxy": 0.7323914554685202,
+      "note": "unsupported_token_rate_proxy is lexical, not a factual hallucination rate."
+    }
+  },
+  "operational": {
+    "latency_seconds": {
+      "count": 55,
+      "mean": 19.28298268303783,
+      "median": 19.16830416105222,
+      "p50": 19.16830416105222,
+      "p95": 20.65288109644316,
+      "min": 18.40523520298302,
+      "max": 21.504110492998734
+    },
+    "generated_tokens": 7040,
+    "tokens_per_second": 6.6379772312192395,
+    "peak_memory": {
+      "device": "cpu",
+      "process_peak_rss_gb": 5.551
+    },
+    "cost": {
+      "duration_hours": 0.2946,
+      "note": "no cost rates configured; cost not estimated"
+    }
+  },
+  "derived": {
+    "tokens_per_second": 6.6379772312192395
+  },
+  "reproducibility": {
+    "created_at": "2026-12-02T17:21:36.819549+00:00",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpu_count": 6,
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "transformers": "5.24.1",
+      "peft": "0.22.0",
+      "accelerate": "1.16.0",
+      "datasets": "5.2.0",
+      "numpy": "2.5.5",
+      "pydantic": "2.14.4",
+      "fastapi": "0.165.0",
+      "bitsandbytes": "0.50.2",
+      "torchao": "0.18.0"
+    },
+    "git": {
+      "commit": "742f1d7c9a34aa3c30b0de85cab1e5931ff677e2",
+      "dirty": true
+    }
+  },
+  "hardware": {
+    "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "system": "Linux",
+    "release": "6.8.0-151-generic",
+    "python_version": "3.12.3",
+    "cpu_count": 6,
+    "cpu_model": "Intel(R) Core(TM) i5-9500T CPU @ 2.20GHz",
+    "ram_gb": 15.4,
+    "gpus": [],
+    "mps_available": false,
+    "torch_version": "2.15.0+cpu",
+    "torch_cuda_version": null
+  },
+  "limitations": [
+    "No result is a claim of state-of-the-art performance.",
+    "unsupported_token_rate_proxy measures lexical overlap, not truth.",
+    "Generated code is syntax-checked only; it is never executed by this harness.",
+    "Benchmark licenses and versions must be reported with any published result."
+  ],
+  "run_sha256": "a4799f8a6a07d6422b8c723f0a55c73088518d3c42208b5be827e86e7a1d7329",
+  "dataset": {
+    "path": "/home/bh/qwen-cyber/CyberLite/data/evaluation/cyberlite_eval_logs_ir_v1.jsonl",
+    "sha256": "db3263089996f7fafd4dff862a68358c660340c89f31cc76d21324953fd4e9f8",
+    "examples": 55
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "run": {
+    "name": "cyberlite-eval-20261202T204634Z",
+    "cyberlite_version": "0.1.0",
+    "created_at": "2026-12-02T20:46:34.661742+00:00",
+    "seed": 42,
+    "temperature": 0.0,
+    "prompt_style": "chat",
+    "protocol": "default",
+    "group_by": null,
+    "rag_top_k": null,
+    "rag": null,
+    "bootstrap_resamples": 10000,
+    "max_new_tokens": 32,
+    "examples": 36,
+    "resumed_predictions": 0,
+    "generated_predictions": 36,
+    "wall_clock_seconds": 38.191,
+    "research_status": "experimental; results require review before publication"
+  },
+  "model": {
+    "model_id": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "resolved_revision": null,
+    "tokenizer_revision": null,
+    "revision_verified": false,
+    "adapter_path": "runs/ablation-lora-r32",
+    "adapter_sha256": "80d16a8f42007571dcf14fff082006c219f8a507ac02463c0b73b3a5b9b5c72d",
+    "auto_class": "AutoModelForImageTextToText",
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "quantized": false,
+    "max_context": 262144,
+    "parameters": 874631232,
+    "hidden_size": 1024,
+    "layers": 24,
+    "loaded": true
+  },
+  "task_counts": {
+    "classification": 12,
+    "mcq": 24
+  },
+  "source_counts": {
+    "project-authored-probe-v1": 36
+  },
+  "metrics": {
+    "mcq": {
+      "examples": 24,
+      "accuracy": 0.9166666666666666,
+      "invalid_rate": 0.0,
+      "accuracy_95ci": [
+        0.7916666666666666,
+        1.0
+      ],
+      "by_answer_count": {
+        "single_answer": {
+          "examples": 24,
+          "accuracy": 0.9166666666666666,
+          "invalid_rate": 0.0,
+          "accuracy_95ci": [
+            0.7916666666666666,
+            1.0
+          ]
+        }
+      }
+    },
+    "classification": {
+      "examples": 12,
+      "labels": [
+        "benign",
+        "vulnerable"
+      ],
+      "accuracy": 0.5,
+      "macro_f1": 0.3333333333333333,
+      "invalid_rate": 0.0,
+      "per_class": {
+        "benign": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6
+        },
+        "vulnerable": {
+          "tp": 6,
+          "fp": 6,
+          "fn": 0
+        }
+      },
+      "positive_label": "vulnerable",
+      "false_positive_rate": 1.0
+    }
+  },
+  "operational": {
+    "latency_seconds": {
+      "count": 36,
+      "mean": 1.0490859008083742,
+      "median": 0.9011436339933425,
+      "p50": 0.9011436339933425,
+      "p95": 1.6545279585407116,
+      "min": 0.6594446980161592,
+      "max": 1.8943071899702772
+    },
+    "generated_tokens": 161,
+    "tokens_per_second": 4.262970476274772,
+    "peak_memory": {
+      "device": "cpu",
+      "process_peak_rss_gb": 5.495
+    },
+    "cost": {
+      "duration_hours": 0.0105,
+      "note": "no cost rates configured; cost not estimated"
+    }
+  },
+  "derived": {
+    "mcq_accuracy_points_per_billion": 104.80607519246082,
+    "classification_accuracy_points_per_billion": 57.16695010497864,
+    "tokens_per_second": 4.262970476274772
+  },
+  "reproducibility": {
+    "created_at": "2026-12-02T20:46:34.661991+00:00",
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpu_count": 6,
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "transformers": "5.24.1",
+      "peft": "0.22.0",
+      "accelerate": "1.16.0",
+      "datasets": "5.2.0",
+      "numpy": "2.5.5",
+      "pydantic": "2.14.4",
+      "fastapi": "0.165.0",
+      "bitsandbytes": "0.50.2",
+      "torchao": "0.18.0"
+    },
+    "git": {
+      "commit": "29d6447583c22909d03dbc1f12627abfd47965e1",
+      "dirty": true
+    }
+  },
+  "hardware": {
+    "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "system": "Linux",
+    "release": "6.8.0-151-generic",
+    "python_version": "3.12.3",
+    "cpu_count": 6,
+    "cpu_model": "Intel(R) Core(TM) i5-9500T CPU @ 2.20GHz",
+    "ram_gb": 15.4,
+    "gpus": [],
+    "mps_available": false,
+    "torch_version": "2.15.0+cpu",
+    "torch_cuda_version": null
+  },
+  "limitations": [
+    "No result is a claim of state-of-the-art performance.",
+    "unsupported_token_rate_proxy measures lexical overlap, not truth.",
+    "Generated code is syntax-checked only; it is never executed by this harness.",
+    "Benchmark licenses and versions must be reported with any published result."
+  ],
+  "run_sha256": "8c21914493ea7a221b8abda1695be49e1c9898904adbcf7948152047b914c676",
+  "dataset": {
+    "path": "/home/bh/qwen-cyber/CyberLite/data/evaluation/baseline_probe_v1.jsonl",
+    "sha256": "87298d92be61a98e083998fb2e6c901e1694771db4cf349836636a4b8cef1a33",
+    "examples": 36
+  }
+}

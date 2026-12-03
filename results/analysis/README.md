@@ -14,6 +14,20 @@ completion use a paired percentile bootstrap over token F1.
 | `e3-vs-e0-seceval.json` | E0 vs E3 distilled pilot, full SecEval | 2,182 | +3.94 pp, 95% CI [2.84, 5.09], McNemar p < 1e-10 |
 | `e3-vs-e1-seceval.json` | E1 vs E3 distilled pilot, full SecEval | 2,182 | −6.69 pp, 95% CI [−8.34, −5.04], McNemar p < 1e-10 |
 
+## Full 55-item held-out comparisons
+
+`full-heldout-55.json` aggregates all three suites and the paired comparisons.
+Generation token-F1 differences (paired 95% CI):
+
+| Comparison | Factual | Vulnerability | Logs/IR |
+|---|---:|---:|---:|
+| E1 − E0 | +0.0471 [0.0168, 0.0759] | +0.0525 [0.0326, 0.0721] | +0.0719 [0.0488, 0.0940] |
+| E3 − E0 | +0.0284 [0.0092, 0.0486] | +0.0181 [0.0009, 0.0363] | +0.0220 [0.0069, 0.0371] |
+| E3 − E1 | −0.0187 [−0.0461, 0.0094] | −0.0344 [−0.0544, −0.0135] | −0.0499 [−0.0682, −0.0316] |
+
+All E1 − E0 and E3 − E0 intervals exclude zero. E3 − E1 excludes zero for
+vulnerability and logs/IR but includes zero for factual.
+
 ## Reproduction
 
 ```bash

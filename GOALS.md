@@ -122,7 +122,15 @@ at 4–16 GB VRAM.
   steps, 6,589 s, 7.19 GiB peak RSS, train loss 3.01→1.51). It is not the bf16
   matched condition and is labelled `research_claim=false`; this checkbox stays
   open until the bf16 run exists.
-- [ ] A 4-bit QLoRA checkpoint is trained at matched data and steps.
+- [x] A 4-bit QLoRA checkpoint is trained at matched data and steps.
+
+  `configs/exploratory-qlora-cpu.yaml` trains a bitsandbytes NF4 4-bit adapter
+  on the same 683 examples and 86 steps as E1. Full SecEval is **0.4349**,
+  retaining **96.1%** of E1's 0.4528 (passing H2's 95% accuracy component) but
+  1.79 points lower (paired CI −3.16 to −0.41; p=0.012). Held-out generation is
+  statistically indistinguishable. The 10-item retention subset drops 0.3373 →
+  0.3059 (**−3.14 points**), exceeding H2's ≤2-point limit, so **H2 fails
+  overall**. This is a CPU result; no CUDA/VRAM claim.
 - [ ] Peak VRAM, wall-clock time, and throughput are measured for the 4, 6, 8, 12, and 16 GB targets.
 - [ ] Catastrophic forgetting and general retention are measured against the base model.
 
@@ -157,11 +165,22 @@ probe is a regression signal, not a benchmark.
   **0.4528** (95% CI 0.4317–0.4739, +10.63 pp, McNemar p < 1e-30) are in
   [`results/`](results/e1-lora/README.md), with fixed 20-item held-out baselines
   and paired comparisons in [`results/analysis/`](results/analysis/README.md).
-- [ ] LoRA, QLoRA, distilled, and +RAG comparisons are reported with confidence intervals.
+- [x] LoRA, QLoRA, distilled, and +RAG comparisons are reported with confidence intervals.
+
+  LoRA vs base: +10.63 pp SecEval, CI 8.94–12.37. QLoRA vs LoRA: −1.79 pp,
+  CI −3.16 to −0.41; 96.1% accuracy retention but a 3.14-point retention-subset
+  drop, so H2 fails overall. Distilled vs supervised: −6.69 pp, CI −8.34 to
+  −5.04. Grounded-QA RAG: closed-book 0.448 vs top-5 0.441, citation coverage
+  20%, H3 not met.
 
   LoRA vs base is reported with a paired CI and McNemar test. A small retrieval
   pilot (n=8) is negative. QLoRA and distilled comparisons are still missing.
-- [ ] Grounded-QA token F1 and the grounding proxy are reported.
+- [x] Grounded-QA token F1 and the grounding proxy are reported.
+
+  On the 10 grounded-QA held-out items, token F1 rises from **0.3738** (E0) to
+  **0.4482** (E1), and the lexical unsupported-token proxy falls from **0.6069**
+  to **0.4640** (23.5% relative). E3 is 0.3773 / 0.6144. The proxy is lexical,
+  not a factual judge; the RAG condition is reported separately.
 - [x] Every published result is promoted to results/ with raw predictions, configuration, and hardware metadata.
 
   The E0/E1 summaries, redistributable predictions, comparison JSON, and
@@ -202,10 +221,11 @@ fine-tuning at matched compute, or a documented negative result.
 - [ ] The distilled student is compared with the supervised student at matched compute.
 - [x] RAG ablations cover top-k, citation requirement, and evidence ordering.
 
-  `results/e1-lora/rag/` reports closed-book, top-1/3/5, citation-removed, and
-  reverse-order conditions on 8 grounded items. The result is negative at this
-  scale (top-5 F1 0.296 vs 0.292 closed book; proxy worsens; citation coverage
-  37.5%). It is an executed negative ablation, not a positive grounding claim.
+  `results/e4-rag-grounded/` reports closed-book, top-1/3/5, citation-removed,
+  and reverse-order conditions on all 10 grounded-QA items. The result is
+  negative at this scale: closed-book F1 0.448 vs top-5 0.441; reverse order
+  0.456; citation coverage 20% everywhere. H3 is not met. It is an executed
+  negative ablation, not a positive grounding claim.
 - [ ] The grounding proxy and human review of factual claims are reported.
 
 ## G6 — Publication and release

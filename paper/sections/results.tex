@@ -91,12 +91,19 @@ API chat, 29/82/225 prompt tokens & 5.68 / 5.44 / 4.76 tokens/s \\
 
 \subsection{Remaining conditions}
 
-QLoRA, offline distillation, retrieval, quantisation parity, and larger-model
-controls are reported only when they execute. A bitsandbytes 4-bit CPU load
-succeeded, but 16-token generation did not complete within 400 s; no QLoRA or
-CUDA result is claimed. Held-out generation suites are scored on a fixed 20-item
-prefix for the first pass and are reported with their subset size, not
-presented as full-suite results.
+QLoRA was executed with the experimental bitsandbytes 4-bit CPU backend. A
+matched E2 adapter (683 examples, 86 steps, r=16) reaches **0.4349** on full
+SecEval, retaining **96.1%** of E1's accuracy and passing H2's 95% accuracy
+component. The paired difference is -1.79 points (95% CI -3.16 to -0.41;
+McNemar $p=0.012$), concentrated in multi-answer items (0.0778 vs 0.1243).
+Held-out generation is statistically indistinguishable from E1 (factual +0.015,
+vulnerability -0.006, logs/IR -0.011; all intervals include zero). However, the
+10-item retention subset falls from 0.3373 to 0.3059, a **3.14-point drop**
+against H2's $\leq$2-point limit. **H2 therefore fails its general-retention
+component**, even though it passes the accuracy-retention component. 4-bit CPU
+*inference* remains impractical (16 tokens did not finish within 400 s), so no
+CUDA/VRAM or deployment claim is made. Held-out generation suites are scored on all 55 items
+per suite; the vulnerability suite contains 54 generation items and 1 MCQ.
 
 The E3 distillation pilot used a local Qwen3.5-4B Q4\_K\_M teacher to generate
 40 defensive briefings; 26 survived reasoning-block cleanup and 24/2/0 were used
@@ -106,6 +113,12 @@ versus E1** (paired CI -8.3 to -5.0; McNemar $p<10^{-10}$). The
 matched-compute non-inferiority hypothesis (H4) therefore fails at this pilot
 scale. This is a negative result about a 24-example corpus, not evidence that
 distillation cannot work with a larger, better-filtered teacher corpus.
+
+On the 10 full grounded-QA items, the E1 closed-book token F1 is 0.448 with a
+lexical proxy of 0.464. Top-5 retrieval gives 0.441 / 0.467, and reverse evidence
+ordering gives 0.456 / 0.400, but citation coverage is only 20\% in every
+retrieval condition. H3's +5-point F1 and 95\% citation thresholds are not met;
+retrieval is neutral-to-slightly-negative at this scale.
 
 \begin{table}[t]
 \centering
@@ -118,14 +131,14 @@ measurements; dashes mean not measured under this condition.}
 \toprule
 Metric & Base & E1 LoRA & QLoRA & Distilled & +RAG \\
 \midrule
-SecEval accuracy & 0.346 & 0.453 & \pending{} & 0.386 & \pending{} \\
-SecEval 95\% CI & [0.327, 0.365] & [0.432, 0.474] & \pending{} & [0.365, 0.407] & \pending{} \\
-Held-out factual token F1 (20) & \pending{} & 0.314 & \pending{} & \pending{} & \pending{} \\
-Held-out vulnerability token F1 (19) & \pending{} & 0.301 & \pending{} & \pending{} & \pending{} \\
-Held-out logs/IR token F1 (20) & \pending{} & 0.342 & \pending{} & \pending{} & \pending{} \\
+SecEval accuracy & 0.346 & 0.453 & 0.435 & 0.386 & \pending{} \\
+SecEval 95\% CI & [0.327, 0.365] & [0.432, 0.474] & [0.414, 0.456] & [0.365, 0.407] & \pending{} \\
+Held-out factual token F1 (35) & 0.273 & 0.320 & \pending{} & 0.301 & \pending{} \\
+Held-out vulnerability token F1 (54) & 0.262 & 0.315 & \pending{} & 0.280 & \pending{} \\
+Held-out logs/IR token F1 (55) & 0.257 & 0.329 & \pending{} & 0.279 & \pending{} \\
 Vulnerability macro F1 & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
 Vulnerability FPR & 1.0 & 1.0 & \pending{} & \pending{} & \pending{} \\
-Grounded QA token F1 & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
+Grounded QA token F1 (10) & 0.374 & 0.448 & \pending{} & 0.377 & \pending{} \\
 General retention accuracy & \pending{} & \pending{} & \pending{} & \pending{} & \pending{} \\
 \bottomrule
 \end{tabular}

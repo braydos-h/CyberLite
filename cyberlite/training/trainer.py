@@ -110,10 +110,16 @@ def build_plan(config: ExperimentConfig, hardware: HardwareInfo) -> TrainingPlan
         for tier in (4, 6, 8, 12, 16)
     }
     warnings: list[str] = []
-    if bits < 16 and device != "cuda":
+    if bits < 16 and device != "cuda" and not config.quantization.allow_cpu_bitsandbytes:
         warnings.append(
             "This configuration requests bitsandbytes quantization, which requires CUDA "
-            "in this pipeline; the run will fail on the selected device."
+            "unless quantization.allow_cpu_bitsandbytes=true is set; the run will fail on "
+            "the selected device."
+        )
+    elif bits < 16 and device == "cpu":
+        warnings.append(
+            "Experimental bitsandbytes CPU quantized training; verify checkpoint reload and "
+            "generation quality before claiming QLoRA parity."
         )
     if config.model.attn_implementation == "flash_attention_2" and device != "cuda":
         warnings.append("flash_attention_2 requires a compatible CUDA GPU; use sdpa or eager.")
