@@ -59,6 +59,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Count-only OASST1 exploratory screening measures holdout, privacy and duplicate rejections while keeping all candidate conversations quarantined.
+
 - A quarantined OASST1 candidate audit records source terms, privacy flags, and upstream train/validation text overlap without exporting conversations.
 
 - Hash-bound literal source-field checks for the CISA and NIST pilot training splits, explicitly separate from technical review.

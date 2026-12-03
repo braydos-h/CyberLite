@@ -59,3 +59,23 @@ python scripts/audit_oasst_candidate.py \
   --validation data/raw/oasst1_research/validation.parquet \
   --out /tmp/oasst1-candidate-metadata-audit.json
 ```
+
+A subsequent **in-memory, count-only** exploratory screen of the 19,957
+metadata-filtered pairs removed 1,417 from trees with any train message matching
+an upstream validation message exactly after normalization, 23 for email
+patterns, 2,132 for existing quality, privacy or secret heuristics, seven exact
+duplicates and 131 SimHash near duplicates. The available local 13-gram and
+exact-CVE checks removed none of the surviving pairs. **16,247 remain after
+these heuristics; none is accepted or exported.** Thresholds can produce both
+false positives and false negatives. Local benchmark checks covered surviving
+pairs, not every message in each tree, and CyberSecEval was unavailable. Names,
+medical or contextual personal data, prompt injection, harmful content,
+technical accuracy, third-party rights and semantic overlap remain unresolved.
+The count-only, input-hash-bound report is `oasst1-candidate-screening.json`.
+
+```bash
+python scripts/screen_oasst_candidate.py \
+  --train data/raw/oasst1_research/train.parquet \
+  --validation data/raw/oasst1_research/validation.parquet \
+  --eval-dir data/evaluation --out /tmp/oasst1-candidate-screening.json
+```

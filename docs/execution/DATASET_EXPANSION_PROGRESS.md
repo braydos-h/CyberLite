@@ -221,3 +221,15 @@ selected upstream labels assessed at zero. This is only a preliminary metadata
 filter: pairs may share trees, the labels are incomplete, and none is approved
 or exported. Further privacy, technical, safety and benchmark checks are
 required before measuring an accepted count.
+
+An additional in-memory OASST1 diagnostic reports 16,247 pairs remaining after
+selected metadata, validation-text/tree, privacy/quality and dedup heuristics.
+It exports counts only; **zero records are accepted or exported**. Local
+benchmark screening covered surviving pairs rather than every source-tree
+message, and semantic leakage, contextual privacy, harmful content, rights,
+technical quality, CyberSecEval and independent review remain open. See
+`docs/reports/oasst1-candidate-review.md` for counts and reproducible commands.
+
+After adding the count-only OASST1 screen, Ruff lint and format, mypy,
+repository validation and progress-check passed; 354 non-integration tests
+passed, one was deselected and two dependency warnings were emitted.
