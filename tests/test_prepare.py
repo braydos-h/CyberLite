@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 from cyberlite.data.prepare import (
     PrepareOptions,
+    _clean_text_fields,
     prepare_records,
     run_prepare,
     write_prepared_dataset,
@@ -31,6 +32,15 @@ def test_prepare_rejects_license_and_secrets(tmp_path: Path) -> None:
     assert dataset.manifest["cleaning"]["redacted_secrets"] == 1
     assert any(item["reason"] == "license_not_allowed" for item in dataset.rejected)
     assert dataset.manifest["license_counts"].get("Proprietary") is None
+
+
+def test_redaction_metadata_includes_completion_fields(tmp_path: Path) -> None:
+    record = _record("Review AKIAIOSFODNN7EXAMPLE", "Rotate the exposed key.")
+    cleaned, stats = _clean_text_fields(record, PrepareOptions(out_dir=tmp_path))
+    assert stats["redactions"] == 1
+    assert cleaned.metadata["secrets_redacted"] == 1
+    assert cleaned.metadata["secret_kinds"] == ["aws_access_key"]
+    assert "AKIAIOSFODNN7EXAMPLE" not in cleaned.text_for_dedup()
 
 
 def test_prepare_deduplicates(tmp_path: Path) -> None:

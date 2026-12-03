@@ -158,3 +158,34 @@ def test_manpage_without_spdx_is_quarantined(tmp_path: Path, registry: SourceReg
 
     outcome = normalize_source_outcome(page, spec)
     assert outcome.records == []
+
+
+def test_markdown_opt_in_section_selection_and_source_question(
+    tmp_path: Path, registry: SourceRegistry
+) -> None:
+    from dataclasses import replace
+
+    path = tmp_path / "doc.md"
+    path.write_text(
+        "# Keep this\n\n"
+        + "Useful source material. " * 12
+        + "\n\n```sh\ngo vet ./...\n```\n\n"
+        + "# Exclude this\n\n"
+        + "Other source material. " * 12,
+        encoding="utf-8",
+    )
+    spec = replace(
+        registry.get("go_security_best_practices"),
+        options={
+            "include_headings": ["Keep this"],
+            "prompt_style": "source-section",
+        },
+    )
+    records = normalize_source(path, spec)
+    assert len(records) == 1
+    assert records[0].metadata["heading"] == "Keep this"
+    assert records[0].prompt == (
+        "What does Go Security Best Practices for Go Developers say about 'Keep this'?"
+    )
+    assert "go vet ./..." in records[0].response
+    assert records[0].license == "BSD-3-Clause"

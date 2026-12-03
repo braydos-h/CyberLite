@@ -127,9 +127,12 @@ def redact_secrets(
     pieces: list[str] = []
     cursor = 0
     for finding in findings:
-        pieces.append(text[cursor : finding.start])
-        pieces.append(replacement)
-        cursor = finding.end
+        if finding.start >= cursor:
+            pieces.append(text[cursor : finding.start])
+            pieces.append(replacement)
+        # Findings can overlap (e.g. an API key also flagged for entropy).
+        # Never move the cursor backwards, or part of a secret can reappear.
+        cursor = max(cursor, finding.end)
     pieces.append(text[cursor:])
     return "".join(pieces), findings
 

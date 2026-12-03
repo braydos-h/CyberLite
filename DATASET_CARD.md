@@ -163,7 +163,9 @@ project-authored capability-probe items. Neither is a validated benchmark.
 4. **Secret and PII handling.** Redaction of private keys, cloud keys, tokens,
    JWTs, connection-string passwords, and contextual high-entropy blobs.
    High-confidence PII and unredacted secrets are rejected; organizational NVD
-   contacts are excluded from the PII warning count.
+   contacts are excluded from the PII warning count. The quality gate screens
+   all training text, including prompts, chat turns, and fill-in-middle context;
+   these pattern-based checks cannot guarantee detection of all sensitive data.
 5. **License gate.** Per-record licenses are checked against the configured
    allowlist. Man-pages without an explicit SPDX identifier are quarantined.
 6. **Quality gate.** Empty/short/long responses, repeated lines, boilerplate,

@@ -17,6 +17,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--splits-dir", default="data/processed/synthesis-calibration")
     parser.add_argument("--config", default="configs/synthesis/mix.yaml")
+    parser.add_argument(
+        "--split",
+        choices=("all", "train", "validation", "test"),
+        default="all",
+        help="Choose a split; use train to measure the actual training mixture.",
+    )
     parser.add_argument("--out", default="data/manifests/synthesis-calibration/mix_plan.json")
     return parser
 
@@ -25,7 +31,8 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     config = yaml.safe_load(Path(args.config).read_text())
     records = []
-    for name in ("train", "validation", "test"):
+    split_names = ("train", "validation", "test") if args.split == "all" else (args.split,)
+    for name in split_names:
         path = Path(args.splits_dir) / f"{name}.jsonl"
         if path.exists():
             records.extend(load_records(path))
@@ -35,13 +42,23 @@ def main(argv: list[str] | None = None) -> int:
     by_family: dict[str, int] = defaultdict(int)
     by_domain: dict[str, int] = defaultdict(int)
     tokens_by_family: dict[str, int] = defaultdict(int)
+    tokens_by_source: dict[str, int] = defaultdict(int)
+    tokens_by_domain: dict[str, int] = defaultdict(int)
+    by_source: dict[str, int] = defaultdict(int)
+    token_records = 0
     for record in records:
         metadata = record.metadata or {}
         family = str(metadata.get("task_family") or record.task)
         domain = str(metadata.get("domain") or record.source)
         by_family[family] += 1
         by_domain[domain] += 1
-        tokens_by_family[family] += int(metadata.get("token_count") or 0)
+        by_source[record.source] += 1
+        count = metadata.get("token_count")
+        if isinstance(count, int) and not isinstance(count, bool) and count > 0:
+            token_records += 1
+            tokens_by_family[family] += count
+            tokens_by_domain[domain] += count
+            tokens_by_source[record.source] += count
 
     family_caps = config.get("max_share_by_task_family", {})
     domain_caps = config.get("max_share_by_domain", {})
@@ -83,10 +100,33 @@ def main(argv: list[str] | None = None) -> int:
                     "minimum": minimum,
                 }
             )
+    total_tokens = sum(tokens_by_family.values())
+
+    def token_shares(counts: dict[str, int]) -> dict[str, float]:
+        return (
+            {key: round(value / total_tokens, 4) for key, value in sorted(counts.items())}
+            if total_tokens
+            else {}
+        )
+
     plan: dict[str, Any] = {
         "config": args.config,
         "splits_dir": args.splits_dir,
         "records": total,
+        "split": args.split,
+        "source_counts": dict(sorted(by_source.items())),
+        "source_shares": {
+            source: round(count / total, 4) for source, count in sorted(by_source.items())
+        },
+        "token_coverage": {
+            "records_with_positive_count": token_records,
+            "records_missing_or_invalid": total - token_records,
+            "complete": token_records == total,
+        },
+        "recorded_tokens": total_tokens,
+        "token_shares_by_family": token_shares(tokens_by_family),
+        "token_shares_by_domain": token_shares(tokens_by_domain),
+        "token_shares_by_source": token_shares(tokens_by_source),
         "unique_domains": len(by_domain),
         "unique_task_families": len(by_family),
         "family_counts": dict(sorted(by_family.items())),
@@ -100,7 +140,7 @@ def main(argv: list[str] | None = None) -> int:
         "violations": violations,
         "policy_compliant": not violations,
         "curriculum": config.get("curriculum", {}),
-        "note": "Shares are record shares; caps are policy, not measured quality.",
+        "note": "Caps use record shares. Token shares cover only records with positive token_count metadata; counts may be estimates and exclude training-template overhead. Missing counts are not zero-length records.",
     }
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -157,6 +157,11 @@ def _clean_text_fields(record: Record, options: PrepareOptions) -> tuple[Record,
             {"role": message["role"], "content": clean(message["content"]) or ""}
             for message in record.messages
         ]
+    prompt = clean(record.prompt)
+    response = clean(record.response)
+    prefix = clean(record.prefix)
+    suffix = clean(record.suffix)
+    middle = clean(record.middle)
     metadata = dict(record.metadata)
     metadata["prepared_by"] = f"cyberlite-{__version__}"
     metadata.setdefault("source_version", "unversioned")
@@ -169,11 +174,11 @@ def _clean_text_fields(record: Record, options: PrepareOptions) -> tuple[Record,
         license=normalize_license(record.license),
         task=record.task,
         messages=messages,
-        prompt=clean(record.prompt),
-        response=clean(record.response),
-        prefix=clean(record.prefix),
-        suffix=clean(record.suffix),
-        middle=clean(record.middle),
+        prompt=prompt,
+        response=response,
+        prefix=prefix,
+        suffix=suffix,
+        middle=middle,
         url=record.url,
         split=record.split,
         metadata=metadata,

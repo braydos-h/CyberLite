@@ -380,3 +380,28 @@ sources:
     notes: >-
       License status depends on the teacher model. Review the teacher license before
       redistributing generated text; the preparation pipeline records provenance.
+
+  go_security_best_practices:
+    title: Go Security Best Practices for Go Developers
+    kind: markdown
+    license: BSD-3-Clause
+    homepage: https://go.dev/doc/security/best-practices
+    url: https://raw.githubusercontent.com/golang/website/0eef789c9f9a7cc074eab1b3fb2d96baea282546/_content/doc/security/best-practices.md
+    filename: best-practices.md
+    enabled: false
+    redistributable: true
+    revision: 0eef789c9f9a7cc074eab1b3fb2d96baea282546
+    license_url: https://github.com/golang/website/blob/0eef789c9f9a7cc074eab1b3fb2d96baea282546/LICENSE
+    terms_url: https://github.com/golang/website/blob/0eef789c9f9a7cc074eab1b3fb2d96baea282546/LICENSE
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      Retain the Go Authors' copyright notice, conditions and disclaimer when
+      redistributing; do not imply endorsement. Recheck third-party material.
+    citation: The Go Authors. Security Best Practices for Go Developers.
+    notes: >-
+      One pinned first-party page, not the linked resources. Public documentation
+      may overlap with programming benchmarks; lexical screening is incomplete.
+      Sections are source extracts, pending technical review and not a claim of
+      independence from benchmark questions.

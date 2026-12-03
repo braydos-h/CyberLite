@@ -1,0 +1,34 @@
+{
+  "disclaimer": "This report is a research aid, not legal advice. Public accessibility does not imply permission for unrestricted use. Verify upstream terms before redistributing derived text or a trained model.",
+  "licenses": [
+    {
+      "allowed_by_config": true,
+      "attribution_required": true,
+      "identifier": "BSD-3-Clause",
+      "license_url": "https://github.com/golang/website/blob/0eef789c9f9a7cc074eab1b3fb2d96baea282546/LICENSE",
+      "permitted_uses": [
+        "training",
+        "research",
+        "commercial-use",
+        "redistribution"
+      ],
+      "records": 2,
+      "redistribution": "Permitted with the copyright and permission notice.",
+      "restrictions": "Retain the notice; no endorsement.",
+      "source_records": {
+        "go_security_best_practices": 2
+      },
+      "source_redistribution_notes": "Retain the Go Authors' copyright notice, conditions and disclaimer when redistributing; do not imply endorsement. Recheck third-party material.",
+      "sources": [
+        "go_security_best_practices"
+      ],
+      "terms_url": "https://github.com/golang/website/blob/0eef789c9f9a7cc074eab1b3fb2d96baea282546/LICENSE",
+      "unresolved": []
+    }
+  ],
+  "redistribution_policy": "CyberLite commits manifests and reports only. Raw downloads, derived splits, and restricted benchmark items remain outside Git.",
+  "report": "source-license",
+  "schema_version": 1,
+  "unresolved_or_quarantined": [],
+  "unresolved_questions": []
+}
