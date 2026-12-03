@@ -278,3 +278,23 @@ remain incomplete.
 Following the email and truncation fixes, Ruff lint and formatting, mypy,
 repository validation and progress-check passed; 358 non-integration tests
 passed, one was deselected, and two dependency warnings were emitted.
+
+A new conservative prompt-override signature screen quarantines possible
+instruction-injection text, including benign quotations that match; it is not
+comprehensive poisoning detection. In OASST1 the second exploratory screen
+flagged three pairs and left 16,245 after the sequential heuristics. These are
+still unapproved and were not exported. Offline KEV v3 and NIST v2 rebuilds
+after the gate change reproduced all eight split and quarantine files exactly.
+
+The latest OASST1 count-only screen also quarantines low-confidence secret-like
+patterns. Eleven pairs were flagged at that stage; 16,242 remain after the
+sequential heuristics and are still unapproved and unexported. Response-only
+checks identify seven exact and 45 SimHash-near answer matches among those
+remaining, without adjudicating or removing them. The v2 and v3 reports capture
+intermediate uncommitted implementations and are not reproducible from current
+code; the v4 report binds the final script's input and benchmark hashes.
+
+Current full checks after the prompt-override and response diagnostics: Ruff
+lint and format, mypy, repository validation and progress-check passed; 365
+non-integration tests passed, one was deselected, and two dependency warnings
+were emitted.

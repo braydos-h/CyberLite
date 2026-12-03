@@ -72,7 +72,9 @@ labels its deterministic source-derived records with generation method,
 difficulty and automated-review status. It reports 1,810 input, 1,237 accepted
 (1,108 train, 69 validation, 60 test), 563 near-duplicate removals, six
 benchmark-identifier removals and four cross-split identifier removals.
-Independent review of v3 is pending. Its train split contains 240,857 measured
+A coordinating AI reviewer examined nine v3 train records and recommended
+revision for all nine as standalone advice; that small convenience sample is not
+human review or a dataset-level verdict. Its train split contains 240,857 measured
 Qwen canonical-text tokens; formatting and packing are excluded. Rebuild with
 `python scripts/prepare_dataset.py --config configs/dataset_cisa_kev_v3.yaml`
 only when creating a new version if the code, registry, inputs or evaluation

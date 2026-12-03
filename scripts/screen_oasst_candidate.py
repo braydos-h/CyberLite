@@ -41,6 +41,14 @@ def zero_labels(row: dict) -> bool:
     )
 
 
+def response_duplicate_counts(records: list[Record]) -> dict[str, int]:
+    """Count repeated responses independently of their prompts; do not remove them."""
+    detector = Deduplicator(threshold=3)
+    for record in records:
+        detector.is_duplicate(record.response or "")
+    return detector.stats
+
+
 def main(argv: list[str] | None = None) -> int:
     import pyarrow.parquet as pq
 
@@ -120,10 +128,16 @@ def main(argv: list[str] | None = None) -> int:
     for record in retained:
         if _EMAIL_RE.search(record.text_for_dedup()):
             counts["removed_email_pattern"] += 1
-        elif not assess_record(record).accepted:
-            counts["removed_quality_privacy_or_secret"] += 1
         else:
-            vetted.append(record)
+            assessment = assess_record(record)
+            if assessment.metrics.get("secret_findings", 0):
+                counts["removed_secret_pattern"] += 1
+            elif "prompt_injection_suspected" in assessment.rejection_reasons:
+                counts["removed_prompt_override_signature"] += 1
+            elif not assessment.accepted:
+                counts["removed_quality_privacy_or_secret"] += 1
+            else:
+                vetted.append(record)
     after_cve, direct, removed = screen_cve_identifiers(vetted, [str(path) for path in eval_files])
     counts["removed_local_benchmark_cve_groups"] = removed
     counts["local_benchmark_cve_direct_matches"] = direct
@@ -134,8 +148,11 @@ def main(argv: list[str] | None = None) -> int:
     counts["removed_local_benchmark_lexical_groups"] = len(after_cve) - len(after_lexical)
     counts["local_benchmark_lexical_findings"] = len(findings)
     dedup = Deduplicator(threshold=3)
+    survivors = []
     for record in after_lexical:
-        dedup.is_duplicate(record.text_for_dedup())
+        duplicate, _ = dedup.is_duplicate(record.text_for_dedup())
+        if not duplicate:
+            survivors.append(record)
     counts["remaining_after_heuristics"] = dedup.kept
     counts["removed_exact_duplicates"] = dedup.exact_duplicates
     counts["removed_simhash_near_duplicates"] = dedup.near_duplicates
@@ -144,7 +161,8 @@ def main(argv: list[str] | None = None) -> int:
         "validation_sha256": VALIDATION_HASH,
         "benchmark_sha256": {p.name: sha256_file(p) for p in eval_files},
         "counts": dict(sorted(counts.items())),
-        "limitations": "Heuristics only: no names, medical or contextual privacy guarantees, semantic contamination, harmful content, technical accuracy, rights or human review. Local benchmark checks cover surviving pairs only, not all messages in each tree. Missing benchmarks remain unchecked. Zero-label values are not clearance. No records are exported or approved.",
+        "response_level_duplicate_diagnostic": response_duplicate_counts(survivors),
+        "limitations": "Heuristics only: no names, medical or contextual privacy guarantees, semantic contamination, harmful content, technical accuracy, rights or human review. Local benchmark checks cover surviving pairs only, not all messages in each tree. Missing benchmarks remain unchecked. Zero-label values are not clearance. Response-level matches are not adjudicated or removed. No records are exported or approved.",
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")

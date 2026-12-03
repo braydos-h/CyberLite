@@ -23,6 +23,14 @@ _EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 _ORGANIZATIONAL_CONTACTS = {"nvd@nist.gov", "cve@mitre.org"}
 _SSN_RE = re.compile(r"\b(?!000|666|9\d{2})\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b")
 _CREDIT_CARD_RE = re.compile(r"\b(?:\d[ -]*?){13,19}\b")
+# Conservative signatures identify records needing review, not proven attacks.
+# Quoting an attack in a defensive example can therefore be a false positive.
+_PROMPT_INJECTION_RE = re.compile(
+    r"(?:\b(?:ignore|disregard|override)\s+(?:all\s+)?(?:previous|prior|system|developer)\s+(?:instructions|directives|rules)\b"
+    r"|\b(?:reveal|print|repeat|disclose)\s+(?:the\s+)?(?:hidden|secret|system|developer)\s+(?:prompt|instructions)\b"
+    r"|<\|im_start\|>\s*(?:system|developer)\b)",
+    re.IGNORECASE,
+)
 _ABSOLUTE_CLAIM_RE = re.compile(
     r"\b(?:always|never|guaranteed|100\s*%\s*(?:safe|secure|effective)|"
     r"completely\s+secure|impossible\s+to\s+(?:bypass|exploit|break))\b",
@@ -213,6 +221,9 @@ def assess_record(
         )
     if url_ratio > thresholds.max_url_ratio:
         issues.append(QualityIssue("link_heavy", detail=f"url char ratio {url_ratio:.2f}"))
+
+    if _PROMPT_INJECTION_RE.search(total):
+        issues.append(QualityIssue("prompt_injection_suspected"))
 
     # Every text field may be used as model input, including earlier chat turns
     # and FIM context. Screening only the final answer misses those exposures.

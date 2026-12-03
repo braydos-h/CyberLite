@@ -27,6 +27,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Security
 
+- Quarantine records matching conservative prompt-override and role-spoofing signatures, retaining explicit false-positive and coverage limitations.
+
 - Quarantine email-shaped personal-information candidates when PII rejection is enabled and narrow the organizational-contact exception to explicit known addresses.
 
 - Quarantine held-out CVE matches before quality and deduplication reporting,
@@ -64,6 +66,8 @@ Move entries into a versioned section only when a release is tagged.
   5-point safety gate).
 
 ### Added
+
+- Count response-only duplicate signals and quarantine lower-confidence secret patterns in the OASST1 diagnostic without exporting candidates.
 
 - A bounded response-level lexical similarity audit measures possible repeated answers without removing or exporting records.
 

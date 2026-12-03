@@ -79,3 +79,30 @@ python scripts/screen_oasst_candidate.py \
   --validation data/raw/oasst1_research/validation.parquet \
   --eval-dir data/evaluation --out /tmp/oasst1-candidate-screening.json
 ```
+
+A second count-only screen added conservative signatures for explicit prompt
+instruction overrides and role spoofing. It flagged three candidate pairs and
+left 16,245 after all sequential heuristics. One flagged pair was already
+rejected by another earlier quality check in the previous screen, so the final
+count fell by two. Signatures can flag benign quotations and miss attacks; the
+flags are not adjudicated. No records were exported or approved. The historical
+first report remains unchanged; the new report is
+`oasst1-candidate-screening-v2.json`.
+
+A further response-only diagnostic counted seven exact and 45 SimHash-near
+answer matches among the 16,245 candidates remaining after the previous
+heuristics. These are not adjudicated and were not removed. A subsequent,
+stricter diagnostic also quarantined all detected secret-like patterns,
+including lower-confidence entropy matches: 11 pairs were flagged at that stage
+and 16,242 remained after all pair-level heuristics. Eight of those 11 would
+already have failed another quality check; these are signatures, not confirmed
+secrets. The current `oasst1-candidate-screening-v4.json` additionally reports
+seven exact and 45 near response matches among those remaining, without removing
+or approving them. No conversation is exported.
+
+The v2 and v3 diagnostic reports document intermediate, uncommitted code states
+and cannot be assumed reproducible with the current script. The v4 report is
+bound to the input and benchmark hashes and the version of the script committed
+with it. All reports are exploratory counts, not dataset versions or evidence
+that contextual privacy, safety, factual accuracy, source rights, semantic
+contamination or human review have been resolved.
