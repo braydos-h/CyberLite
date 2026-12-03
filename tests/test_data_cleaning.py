@@ -38,6 +38,16 @@ def test_private_key_block_detected() -> None:
     assert any(finding.kind == "private_key" for finding in find_secrets(text))
 
 
+def test_overlapping_secret_findings_do_not_reveal_suffix() -> None:
+    # The API-key and entropy detectors both match this synthetic value.
+    value = "aB3dE5gH7jK9mN2pQ4sT6vW8xY0zABCD1234efgh5678"
+    text = f"api_key={value} trailing"
+    redacted, findings = redact_secrets(text)
+    assert len(findings) >= 2
+    assert value not in redacted
+    assert redacted == "[REDACTED_SECRET] trailing"
+
+
 def test_sha_like_hash_is_not_automatically_a_secret() -> None:
     text = "sha256: " + "a" * 64
     assert find_secrets(text) == []

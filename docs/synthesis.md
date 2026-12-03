@@ -136,3 +136,20 @@ independence.
 - Token counts are a length signal, not a difficulty or quality measure.
 - The build never executes generated code or commands. Syntax checks are
   parse-only and do not prove security.
+
+### Training mixture inspection
+
+Run the planner on the training split separately, writing to a new report path
+rather than overwriting a frozen report:
+
+```bash
+python scripts/plan_mixture.py --splits-dir data/processed/synthesis-production-balanced \
+  --split train --config configs/synthesis/mix.yaml --out /tmp/cyberlite-train-mix.json
+```
+
+The report includes source, domain and task-family shares by record count and
+by the recorded `token_count`. Token shares exclude records with missing or
+invalid counts; inspect `token_coverage` before interpreting them. Counts may
+be tokenizer estimates and do not account for chat-template or packing overhead.
+These statistics describe the selected split; they do not establish quality or
+prove an optimal mixture.

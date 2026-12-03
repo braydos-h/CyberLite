@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import pytest
 from cyberlite.data.config import QualityThresholds
 from cyberlite.data.quality import (
     HeuristicTokenCounter,
@@ -48,6 +49,44 @@ def test_pii_and_unredacted_secret_rejected() -> None:
     )
     assert not assessment.accepted
     assert {"pii_detected", "secret_not_redacted"} & set(assessment.rejection_reasons)
+
+
+@pytest.mark.parametrize("kind", ["completion", "chat", "fim"])
+def test_sensitive_training_context_is_screened(kind: str) -> None:
+    sensitive = "Example key AKIAIOSFODNN7EXAMPLE and identifier 123-45-6789"
+    answer = "Review access controls and rotate any exposed credentials immediately."
+    if kind == "completion":
+        record = _record(answer, prompt=sensitive)
+    elif kind == "chat":
+        record = Record(
+            id="",
+            source="unit",
+            license="Synthetic",
+            messages=[
+                {"role": "system", "content": sensitive},
+                {"role": "user", "content": "How should this be handled?"},
+                {"role": "assistant", "content": answer},
+            ],
+        )
+    else:
+        record = Record(
+            id="",
+            source="unit",
+            license="Synthetic",
+            prefix="Context: ",
+            suffix=sensitive,
+            middle=answer,
+        )
+    assessment = assess_record(record, QualityThresholds(min_response_chars=10))
+    assert {"pii_detected", "secret_not_redacted"} <= set(assessment.rejection_reasons)
+
+
+def test_slack_token_is_high_confidence_secret() -> None:
+    assessment = assess_record(
+        _record("Rotate this token: " + "xox" + "b-" + "1234567890-" + "abcdefghijklmnopqrstuvwx"),
+        QualityThresholds(min_response_chars=10),
+    )
+    assert "secret_not_redacted" in assessment.rejection_reasons
 
 
 def test_broken_metadata_is_reported() -> None:

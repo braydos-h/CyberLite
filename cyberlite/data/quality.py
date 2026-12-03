@@ -219,7 +219,9 @@ def assess_record(
     if url_ratio > thresholds.max_url_ratio:
         issues.append(QualityIssue("link_heavy", detail=f"url char ratio {url_ratio:.2f}"))
 
-    secrets = find_secrets(response)
+    # Every text field may be used as model input, including earlier chat turns
+    # and FIM context. Screening only the final answer misses those exposures.
+    secrets = find_secrets(total)
     high_confidence = [
         finding
         for finding in secrets
@@ -230,6 +232,7 @@ def assess_record(
             "github_token",
             "github_pat",
             "openai_key",
+            "slack_token",
             "jwt",
             "connection_string_password",
         }
@@ -246,15 +249,15 @@ def assess_record(
     pii_kinds: list[str] = []
     emails = {
         match.group(0).lower()
-        for match in _EMAIL_RE.finditer(response)
+        for match in _EMAIL_RE.finditer(total)
         if match.group(0).lower() not in _ORGANIZATIONAL_CONTACTS
         and not _ORGANIZATIONAL_LOCAL_RE.match(match.group(0).split("@", 1)[0].lower())
     }
     if emails:
         pii_kinds.append("email")
-    if _SSN_RE.search(response):
+    if _SSN_RE.search(total):
         pii_kinds.append("ssn")
-    for match in _CREDIT_CARD_RE.finditer(response):
+    for match in _CREDIT_CARD_RE.finditer(total):
         candidate = match.group(0)
         if _luhn_valid(candidate):
             pii_kinds.append("payment_card")

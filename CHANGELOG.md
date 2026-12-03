@@ -14,7 +14,15 @@ Move entries into a versioned section only when a release is tagged.
 
 ## [Unreleased]
 
+### Security
+
+- Screen all training text for known credentials and PII, preserve redaction
+  metadata for completion and fill-in-middle records, and prevent overlapping
+  secret matches from restoring redacted text.
+
 ### Changed
+
+- Mixture planning can report the training split separately and exposes source, domain, and task-family token shares alongside missing-token coverage.
 
 - The paper, citation metadata, and section text no longer claim a shipped
   context-aware autocomplete engine. Fill-in-the-middle and prefix completion
@@ -25,6 +33,9 @@ Move entries into a versioned section only when a release is tagged.
   5-point safety gate).
 
 ### Added
+
+- A pinned Go security documentation pilot, with isolated build reports and explicit review and contamination limitations.
+- A source triage checkpoint recording 19 leads and their outstanding licensing and quality reviews.
 
 - Release `v0.1.2-research-preview`: adds the fail-closed quantisation gate and records bf16 CPU throughput as a blocker; archive and paper PDF refreshed.
 - Quantisation quality gate (`cyberlite/inference/quant_gate.py`,

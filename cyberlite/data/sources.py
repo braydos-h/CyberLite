@@ -646,6 +646,9 @@ def normalize_markdown(path: str | Path, spec: SourceSpec) -> list[Record]:
     )
     records: list[Record] = []
     for section in sections:
+        included_headings = spec.options.get("include_headings")
+        if included_headings is not None and section.heading not in included_headings:
+            continue
         if len(section.body.strip()) < 120:
             continue
         task = _markdown_task(spec, section.heading, section.code_blocks)
@@ -666,6 +669,8 @@ def normalize_markdown(path: str | Path, spec: SourceSpec) -> list[Record]:
                 "defensive pattern demonstrated by its code examples and the conditions "
                 "under which it applies."
             )
+        if spec.options.get("prompt_style") == "source-section":
+            prompt = f"What does {spec.title} say about '{section.heading}'?"
         record = _record(
             spec,
             identifier=f"{document}#{section.anchor}",
