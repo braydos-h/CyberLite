@@ -1,4 +1,4 @@
-# CyberLite v0.1.1 research preview
+# CyberLite v0.1.2 research preview
 
 **Release date:** 2026-12-02
 
@@ -19,6 +19,7 @@ research-ready or production-ready model release.
 | E1 held-out token F1, full 55 items | factual 0.320, vulnerability 0.315, logs/IR 0.329 (all CIs exclude zero) |
 | E2 held-out token F1 | factual 0.335, vulnerability 0.308, logs/IR 0.318 |
 | Rank / sequence ablations | rank 16 best; rank 8 −2.8 pp, rank 32 −4.4 pp; sequence 256 −1.2 pp (CI includes zero) |
+| Quantisation gate | Q8_0 passes (0.958 vs 0.958); Q4_K_M fails (0.792, 82.7%); enforced in CI |
 | E1 training | 86 steps, 683 examples, 1 h 50 m, 7.19 GiB RSS, 0 GB VRAM |
 | E2 QLoRA training | 86 steps, 683 examples, 1 h 29 m, 5.33 GiB RSS |
 | E2 QLoRA SecEval | **0.4349** (96.1% of E1; H2 retention component fails) |
@@ -68,6 +69,8 @@ Full training and evaluation require the local datasets described in
 - No CUDA device; no VRAM or GPU measurement.
 - QLoRA training works on CPU, but 4-bit CPU inference is impractical and H2's
   general-retention component fails.
+- bf16 CPU training is blocked by throughput: 118 s per forward/backward implies
+  ~21 h for the matched 86-step run.
 - Human quality/safety review is incomplete.
 - The protocol is not externally pre-registered.
 - CyberSecEval remains licence-gated and unmeasured.

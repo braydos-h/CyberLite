@@ -26,6 +26,7 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Release `v0.1.2-research-preview`: adds the fail-closed quantisation gate and records bf16 CPU throughput as a blocker; archive and paper PDF refreshed.
 - Quantisation quality gate (`cyberlite/inference/quant_gate.py`,
   `scripts/quant_gate.py`): fail-closed ≥95% relative retention and ≤2-point
   absolute drop by default. Q8_0 passes the probe; Q4_K_M fails at 82.7%

@@ -9,7 +9,7 @@
 | Item | Start | End |
 |---|---|---|
 | Default branch | `e1bd9ca` | `9404df1` plus release PR |
-| GOALS milestones | 23/45 (51%) | 33/47 (70%) |
+| GOALS milestones | 23/45 (51%) | 34/47 (72%) |
 | Unit tests | 256 passed | 295 passed |
 | Research preflight | blocked on licences, review, preregistration | blocked on human review + external preregistration only |
 | Trained adapters | none | E1 LoRA, E2 QLoRA, E3 distilled student (local, unreleased) |
@@ -43,8 +43,11 @@ All changes went through branches and merged PRs; no direct push to `main`.
 | #34 | Release v0.1.0 research preview | `bee69db` |
 | #35 | Finalize release records | `742f1d7` |
 | #36 | Full 55-item held-out, CPU ablations, matched 4-bit QLoRA | `663142a` |
+| #37 | Release v0.1.1 records | `6f3ddc5` |
+| #38 | Mark the reproducibility archive complete | `c8b04a5` |
+| #39 | Quantisation gate and bf16 CPU blocker | `6a4b4e3` |
 
-20 PRs were merged in this session (#17–#36), including the research-preview
+23 PRs were merged in this session (#17–#39), including the research-preview
 release and the final results update.
 
 ## 3. Models trained
@@ -153,7 +156,10 @@ RSS. API: 5.68/5.44/4.76 tok/s at 29/82/225 prompt tokens.
 - E3 beats the base model but is clearly worse than E1 at pilot scale; H4 fails.
 - Rank 16 is the best tested rank; sequence 256 is near-non-inferior.
 - Grounded-QA RAG does not meet H3; citations are low.
-- Q8_0 preserves probe quality; Q4_K_M does not.
+- Q8_0 preserves probe quality; Q4_K_M does not, and the fail-closed quantisation
+  gate now enforces the policy in CI.
+- bf16 CPU training is blocked by throughput: 118 s per forward/backward implies
+  ~21 h for the matched 86-step run.
 
 ## 8. Failed and negative experiments
 
@@ -176,14 +182,14 @@ RSS. API: 5.68/5.44/4.76 tok/s at 29/82/225 prompt tokens.
 
 ## 10. Release
 
-- Version: `v0.1.1-research-preview`.
+- Version: `v0.1.2-research-preview`.
 - Paper: `paper/main.tex` with CI-built PDF; results include E0/E1/E3, Q4/Q8, and
   the negative RAG/E3 findings.
 - Reproducibility archive: `dist/cyberlite-0.1.0.tar.gz` with a SHA-256 manifest;
   excludes weights, raw data, SecEval items, and caches.
 - Release notes: `docs/release-notes.md`.
-- Final repository commit: `663142a` (tag `v0.1.1-research-preview`).
-- Release: https://github.com/braydos-h/CyberLite/releases/tag/v0.1.1-research-preview
+- Final repository commit: `6a4b4e3` (tag `v0.1.2-research-preview`).
+- Release: https://github.com/braydos-h/CyberLite/releases/tag/v0.1.2-research-preview
 
 ## 11. Remaining verified limitations (not completion claims)
 
