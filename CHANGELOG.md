@@ -14,6 +14,10 @@ Move entries into a versioned section only when a release is tagged.
 
 ## [Unreleased]
 
+### Added
+
+- Add a hash-bound, count-only audit for Go vulnerability database candidates and exact-CVE overlap with local benchmarks and the CISA pilot.
+
 ### Fixed
 
 - Reject FIFO and device entries in downloaded tar archives before extraction to prevent acquisition from creating special filesystem objects.

@@ -298,6 +298,17 @@ remove the need for size limits and dataset-content screening.
 After this change all required checks passed; 386 non-integration tests passed,
 one was deselected, and two dependency warnings were emitted.
 
+A pinned Go vulnerability database archive was acquired locally, not committed.
+The count-only audit found 4,885 candidate OSV entries, including 20 withdrawn,
+38 email-like matches, one exact-CVE benchmark overlap and six exact-CVE CISA
+overlaps. The publisher states CC BY 4.0 for database entries and identifies
+upstream sources; third-party notices, privacy, adapter design, full overlap and
+technical review remain open. Zero entries were exported or approved. Reproduce
+from `docs/reports/go-vulndb-candidate-review.md`.
+The candidate audit is reproducible and tested; Ruff lint/format, mypy,
+repository validation and progress-check passed, along with 387
+non-integration tests (one deselected, two dependency warnings).
+
 A new conservative prompt-override signature screen quarantines possible
 instruction-injection text, including benign quotations that match; it is not
 comprehensive poisoning detection. In OASST1 the second exploratory screen
