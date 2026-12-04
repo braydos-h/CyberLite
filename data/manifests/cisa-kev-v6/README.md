@@ -39,3 +39,8 @@ The new manifest does not inherit parent benchmark, license, privacy, technical
 or human-review approval. Source-specific 256-record smoke and 1,000-record
 development profiles are listed under `data/manifests/cisa-kev-v6-profiles/`;
 they are not balanced master datasets and do not bypass research gates.
+
+All nine records in the v3 AI review sample are present in v6 train with the
+same content hashes. The existing v3 ledger recommended revision for each as
+standalone advice. This hash correspondence does not apply decisions to v6 or
+satisfy the separate dataset-level, privacy or human-review gates.

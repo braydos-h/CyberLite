@@ -415,3 +415,7 @@ ten-record convenience sample, 19 of 634 train records have documented AI
 reviews: nine limited excerpt acceptances and ten revision recommendations.
 This is not human review, not representative and not applied to the corpus.
 See `docs/reviews/nist-guidance-v2-absolute-flags-ai.json`.
+
+All nine records from the KEV v3 AI review sample are present unchanged by
+content hash in v6 train. Their v3 recommendations remain relevant evidence,
+but have not been applied as v6 review status or promoted to human review.
