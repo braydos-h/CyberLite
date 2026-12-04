@@ -1,7 +1,7 @@
 # Dataset expansion checkpoint
 
-Status: in progress, 2026-12-03. Branch: `codex/dataset-quality-expansion`.
-Base commit: `1f1f353`.
+Status: in progress, 2026-12-04. Current branch: `codex/dataset-expansion-next`.
+The original expansion branch began at `1f1f353`; its PR was merged separately.
 
 ## Baseline and constraints
 
@@ -25,8 +25,9 @@ were absent; historical counts are not new measurements. No NVIDIA GPU is visibl
 
 ## Active work
 
-Independent source and quality reviews and an integration implementation are
-underway. Historical manifests and research gates must remain intact.
+The earlier source and quality agents have reached their usage limit; further
+independent agent review is unavailable in this session. Historical manifests
+and research gates must remain intact.
 
 ## Reproduction and continuation
 
@@ -278,6 +279,12 @@ remain incomplete.
 Following the email and truncation fixes, Ruff lint and formatting, mypy,
 repository validation and progress-check passed; 358 non-integration tests
 passed, one was deselected, and two dependency warnings were emitted.
+
+The OSV schema specification was assessed at pinned commit
+`513e3de15bd86e681d9eae40d43cc2ee686faaee`. Its root Apache-2.0 license and
+file hash were checked, but real vulnerability examples, contact details and
+third-party rights need review before ingestion. It remains unapproved and
+contributes zero training records; see `docs/reports/osv-schema-candidate-review.md`.
 
 A new conservative prompt-override signature screen quarantines possible
 instruction-injection text, including benign quotations that match; it is not

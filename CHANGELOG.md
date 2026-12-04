@@ -20,6 +20,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Docs
 
+- Record a pinned OSV schema source assessment, including embedded-example, contact and contamination concerns before any training use.
+
 - Record content-hash correspondence between the CISA v3 AI review sample and the later v6 training split.
 
 - Record a hash-bound AI review of all nine NIST training records flagged for absolute language, distinguishing qualifications from claims needing context.
