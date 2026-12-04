@@ -14,6 +14,10 @@ Move entries into a versioned section only when a release is tagged.
 
 ## [Unreleased]
 
+### Fixed
+
+- Bind applied reviews to the actual current record text, exclude author self-acceptance, and report only applicable reviews so stale metadata and unrelated ledgers cannot inflate review evidence.
+
 ### Docs
 
 - Record content-hash correspondence between the CISA v3 AI review sample and the later v6 training split.

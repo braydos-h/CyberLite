@@ -419,3 +419,11 @@ See `docs/reviews/nist-guidance-v2-absolute-flags-ai.json`.
 All nine records from the KEV v3 AI review sample are present unchanged by
 content hash in v6 train. Their v3 recommendations remain relevant evidence,
 but have not been applied as v6 review status or promoted to human review.
+
+Review application now recomputes the hash from current record text rather than
+trusting mutable metadata, excludes known author self-acceptance, retains negative
+self-review for quarantine, rejects duplicate IDs across splits, and summarizes
+only applicable reviews. Other independence is asserted rather than proven.
+No pilot review decisions were applied in this change. Ruff lint/format, mypy,
+repository validation and progress-check passed; 383 non-integration tests
+passed, one was deselected, and two dependency warnings were emitted.

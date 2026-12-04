@@ -14,6 +14,7 @@ import hashlib
 import json
 import shutil
 from collections import Counter
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -53,43 +54,54 @@ def main(argv: list[str] | None = None) -> int:
     if not files:
         raise SystemExit(f"no review files found in {reviews_dir}")
     ledgers = [load_review(path) for path in files]
-    items, summary = aggregate(ledgers)
-
     records: list[Record] = []
     split_of: dict[str, str] = {}
     for name in ("train", "validation", "test"):
         path = splits_dir / f"{name}.jsonl"
         if path.exists():
             for record in load_records(path):
+                if record.id in split_of:
+                    raise SystemExit(f"duplicate record id across splits: {record.id}")
                 records.append(record)
                 split_of[record.id] = name
     if not records:
         raise SystemExit(f"no records in {splits_dir}")
 
+    # Bind reviews to actual text, not a metadata hash that could be stale.
+    # Aggregate only eligible reviews so all report statistics describe what
+    # was applied, rather than stale or unrelated ledger entries.
+    by_id = {record.id: record for record in records}
+    stale_ids: set[str] = set()
+    self_review_ids: set[str] = set()
+    eligible_ledgers = []
+    for ledger in ledgers:
+        eligible = []
+        for review in ledger.items:
+            record = by_id.get(review.record_id)
+            if record is None:
+                continue
+            if not review.content_hash or review.content_hash != record.content_hash():
+                stale_ids.add(record.id)
+                continue
+            author = str(record.metadata.get("authoring_agent") or "")
+            if author and review.reviewer == author:
+                self_review_ids.add(record.id)
+                # A self-review cannot confer independent acceptance, but an
+                # author's own revision or quarantine finding remains useful.
+                if review.decision == "accept":
+                    continue
+            eligible.append(review)
+        if eligible:
+            eligible_ledgers.append(replace(ledger, items=eligible))
+    items, summary = aggregate(eligible_ledgers)
+
     quarantined: list[dict[str, object]] = []
     removed_ids: set[str] = set()
     reviewed = 0
-    stale_reviews = 0
-    independence_warnings: list[str] = []
     for record in records:
         item = items.get(record.id)
         if item is None:
             continue
-        current_hash = str((record.metadata or {}).get("content_hash") or "")
-        matching_reviews = [
-            review
-            for review in item.reviews
-            if review.content_hash and review.content_hash == current_hash
-        ]
-        if not matching_reviews:
-            stale_reviews += 1
-            continue
-        # Only reviews bound to the current content hash count. A matching ID
-        # alone is not evidence that a reviewer saw this text.
-        item.reviews = matching_reviews
-        authoring_agent = str((record.metadata or {}).get("authoring_agent") or "")
-        if authoring_agent and any(review.reviewer == authoring_agent for review in item.reviews):
-            independence_warnings.append(record.id)
         if item.decision == "accept":
             record.metadata.update(_review_metadata(item))
             reviewed += 1
@@ -128,12 +140,12 @@ def main(argv: list[str] | None = None) -> int:
             "source_grounding_average": round(
                 sum(item.source_grounding for item in items.values()) / max(1, len(items)), 3
             ),
-            "independence_warnings": independence_warnings[:50],
-            "stale_review_records": stale_reviews,
+            "independence_warnings": sorted(self_review_ids)[:50],
+            "stale_review_records": len(stale_ids),
         },
         "decisions": dict(sorted(Counter(item.decision for item in items.values()).items())),
         "quarantine": quarantined[:500],
-        "review_provenance": "A review is applied only when its content_hash matches the record's current content_hash.",
+        "review_provenance": "Reviews bind to the SHA-256 of current record text; known author self-acceptances are excluded, while negative self-reviews can quarantine. Other reviewer independence is asserted, not verified.",
         "human_review": {
             "completed": False,
             "reviewed_records": 0,
