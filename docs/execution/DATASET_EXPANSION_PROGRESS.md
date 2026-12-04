@@ -387,3 +387,22 @@ After enforcing the MinHash budget within collision buckets, the required
 checks passed again: Ruff lint/format, mypy, repository validation,
 progress-check, and 378 non-integration tests (one deselected, two dependency
 warnings).
+
+The research cross-split MinHash gate now compares only across retained splits,
+so within-split collision candidates do not exhaust its cross-split budget.
+Test remains higher priority than validation, and validation than train; a
+quarantined higher-split group is not indexed. The method is versioned in the
+derivative fingerprint and still fails on cap saturation. On the CISA v3 parent
+it compared 35,209 cross-split candidates instead of 193,452 all-split
+candidates, detected the same one train/validation match, and produced v6 with
+all split and quarantine files byte-identical to v5. The v6 content-and-method
+version is `minhash-isolated-fc4bb55d13882f63`; a separate rebuild matched all
+four files and the version. Combined v6/NIST checks found no cross-split matches
+under exact, SimHash, CVE-ID or MinHash checks; six local benchmark files showed
+no CISA v6 exact-CVE/13-gram matches. LSH is approximate and CyberSecEval,
+historical master overlap, human review and full technical review remain open.
+Single-source v6 smoke/development profiles are engineering artifacts only.
+
+After the cross-split-only MinHash change, Ruff lint/format, mypy (58 source
+files), repository validation and progress-check passed. The non-integration
+suite passed 381 tests with one deselected and two dependency warnings.

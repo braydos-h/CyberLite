@@ -56,6 +56,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Changed
 
+- Restrict research cross-split MinHash candidates to comparisons across splits, retaining held-out priority and fail-closed budget handling.
+
 - Compute MinHash signatures incrementally so a saturated candidate budget stops processing the rest of a corpus.
 
 - Preserve inline code syntax and provide opt-in documented link and heading handling for technical Markdown ingestion.

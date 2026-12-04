@@ -86,6 +86,7 @@ def main(argv: list[str] | None = None) -> int:
                 "files": {name: item["sha256"] for name, item in files.items()},
                 "threshold": args.threshold,
                 "max_pairs": args.max_pairs,
+                "screen_method": screening["method"],
             },
             sort_keys=True,
         ).encode()

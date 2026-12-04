@@ -269,13 +269,16 @@ See `docs/cisa-kev-source.md` and `docs/reports/cisa-kev-v2-dedup-analysis.md`.
 A later v5 view quarantines one training group after a MinHash cross-split
 match, leaving 1,236 records (1,107 train, 69 validation, 60 test); the held-out
 splits are unchanged. Approximate checks on v5 combined with NIST v2 found no
-cross-split matches, but missed semantic overlap remains possible. V5 is not
-human-reviewed or approved for training.
+cross-split matches, but missed semantic overlap remains possible. The
+subsequent v6 view has byte-identical records and quarantine, with a new
+cross-split-only screening method and content-and-method version. Neither view
+is human-reviewed or approved for training.
 
 A separate NIST guidance v2 pilot contains 718 automatically screened records
 (634 train, 45 validation, 39 test); nine absolute-claim warnings and broader
-technical review remain open after a ten-record AI sample review. Its train split has 113,377 measured Qwen
-canonical-text tokens, excluding template and packing overhead.
+technical review remain open after a ten-record AI sample review. Its train
+split has 113,377 measured Qwen canonical-text tokens, excluding template and
+packing overhead.
 
 Separate small Go, Kubernetes RBAC, OpenSSF Scorecard and Rust documentation
 pilots are exploratory.

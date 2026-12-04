@@ -103,3 +103,15 @@ CVE-ID or 13-gram matches for v5. These findings are approximate and omit
 CyberSecEval, the unavailable historical master and conceptual overlap. No
 human review or training approval is implied. Rebuild instructions and parent
 hashes are in `data/manifests/cisa-kev-v5/README.md`.
+
+## Cross-split-only v6 view
+
+The v6 derivative uses a revised MinHash screen that compares only across
+splits, so same-split near matches do not consume the cross-split candidate
+budget. It retains the v5 content exactly: 1,107 train, 69 validation, 60 test
+and one locally quarantined record. The method started all 1,237 parent
+records, compared 35,209 cross-split candidates and removed the same one
+training group; v5's all-pairs method considered 193,452 candidates. The
+content-and-method version changed, while all four split/quarantine hashes
+matched. See `data/manifests/cisa-kev-v6/README.md` for its reproducibility and
+remaining research blockers. V6 is not approved for training.
