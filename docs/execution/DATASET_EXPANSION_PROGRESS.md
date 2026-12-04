@@ -313,3 +313,46 @@ CVE identifiers in every pair, with identical source descriptions in two.
 They remain flagged rather than removed; similarity does not prove identical
 vulnerability facts. Record and source hashes are in
 `docs/reviews/cisa-kev-v3-near-pair-triage.json`; this is not human review.
+
+A later MinHash diagnostic showed the previous 100,000-candidate pass had
+stopped after 880 of 1,955 records; its cross-split zero was incomplete. With a
+2,000,000 cap (above all possible pairs), the full bounded pass found one
+CISA train/validation near match and no cross-source matches. A new v5 derivative
+quarantines the lower-priority training group, preserving held-out files. It has
+1,236 records (1,107 train, 69 validation, 60 test); the ignored local
+quarantine holds one record. A combined v5/NIST v2 recheck started all 1,954
+records without hitting its cap and found no cross-split exact, SimHash, CVE-ID
+or MinHash matches, with 11 same-split MinHash-near pairs. Six local benchmark
+files yielded zero CVE-ID or 13-gram matches. These are lexical checks only;
+CyberSecEval and the historical master remain unavailable. V5's train split
+has 240,653 measured Qwen canonical-text tokens, excluding templates/packing.
+A separate local rebuild reproduced all four split/quarantine files and the
+new content-addressed version. V5 has not passed human or full technical review
+and is not approved for training.
+
+Synthesis now fails when the MinHash candidate cap is reached instead of
+silently treating a partial pass as complete; the cap is configurable. A hit
+still indicates a resource/quality blocker, and MinHash can miss paraphrases
+without a cap hit. The previous v2 overlap report's cross-split zero must not
+be treated as conclusive because its cap status was not observable.
+
+The v5 derivative keeps the removed record in an ignored local quarantine file
+with a reason and records its hash in the text-free manifest. A separate
+count-only benchmark utility rechecked the view against the six available
+benchmark files. The v5 derivative and combined overlap reports can be rebuilt
+from the v3 parent and pinned data; the dataset still lacks human review and
+all-source contamination coverage.
+
+Created new v5-derived 256-record smoke and 1,000-record development training
+subsets with their full parent validation and test splits, preserving the v3
+profiles as historical artifacts. These single-source profiles are not balanced
+master data and do not inherit training approval.
+
+A literal comparison against the pinned catalog found the selected source
+fields present in all 1,107 v5 training records after NFKC/whitespace
+normalization. This is neither factual adjudication nor review; see
+`docs/reports/cisa-kev-v5-field-check.json`.
+
+After the MinHash cap and cross-split quarantine changes, Ruff lint/format,
+mypy, repository validation and progress-check passed; 374 non-integration
+tests passed, one was deselected and two dependency warnings were emitted.

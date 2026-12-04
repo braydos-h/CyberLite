@@ -29,6 +29,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Security
 
+- Fail synthesis builds when MinHash candidate limits are reached, and quarantine cross-split MinHash matches in a new hash-bound CISA view.
+
 - Quarantine records matching conservative prompt-override and role-spoofing signatures, retaining explicit false-positive and coverage limitations.
 
 - Quarantine email-shaped personal-information candidates when PII rejection is enabled and narrow the organizational-contact exception to explicit known addresses.
@@ -68,6 +70,8 @@ Move entries into a versioned section only when a release is tagged.
   5-point safety gate).
 
 ### Added
+
+- Count-only benchmark verification and a new CISA derivative retain quarantined records locally while preserving held-out splits.
 
 - An optional bounded MinHash overlap diagnostic reports cross-source and cross-split near-pair counts without exposing record text.
 

@@ -192,3 +192,10 @@ python scripts/measure_dataset_tokens.py \
 The script loads only a matching local snapshot and refuses a heuristic fallback
 or an existing output. Counts cover canonical record text; they exclude training
 templates and packing and do not indicate model quality.
+
+The synthesis MinHash candidate limit defaults to 5,000 and is configurable
+with `--semantic-max-pairs` or `semantic_max_pairs` in the build YAML. Reaching
+the cap now fails the build instead of reporting a partial pass as complete.
+A higher limit requires additional memory and CPU; a completed LSH pass is still
+approximate and cannot establish semantic independence. Use a new dataset
+version and paths after changing the limit or pipeline.

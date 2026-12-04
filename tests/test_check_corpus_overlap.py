@@ -49,5 +49,23 @@ def test_overlap_detected_without_exporting_identifiers(tmp_path: Path) -> None:
     assert report["minhash"]["cross_split_pairs"] == 1
     assert report["cross_split_findings_by_kind"]["exact"] == 1
     assert "CVE-2024-12345" not in text
+    capped = tmp_path / "capped.json"
+    assert (
+        main(
+            [
+                "--splits-dir",
+                str(sources[0]),
+                "--splits-dir",
+                str(sources[1]),
+                "--out",
+                str(capped),
+                "--minhash",
+                "--minhash-max-pairs",
+                "1",
+            ]
+        )
+        == 2
+    )
+    assert json.loads(capped.read_text())["minhash"]["candidate_cap_hit"] is True
     with pytest.raises(SystemExit, match="already exists"):
         main(["--splits-dir", str(sources[0]), "--out", str(out)])

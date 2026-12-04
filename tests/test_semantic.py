@@ -37,3 +37,68 @@ def test_unrelated_records_are_kept() -> None:
     first = _record("a", " ".join(f"alpha{index}" for index in range(60)))
     second = _record("b", " ".join(f"beta{index}" for index in range(60)))
     assert find_near_duplicates([first, second], threshold=0.8) == []
+
+
+def test_candidate_cap_is_reported_and_strict_dedup_fails() -> None:
+    import pytest
+
+    rows = [_record(str(i), "identical detailed security text " * 20) for i in range(4)]
+    stats: dict[str, int | bool] = {}
+    find_near_duplicates(rows, max_pairs=1, stats=stats)
+    assert stats["candidate_cap_hit"] is True
+    assert stats["records_started"] < len(rows)
+    with pytest.raises(ValueError, match="screen is incomplete"):
+        deduplicate_near(rows, max_pairs=1, require_complete=True)
+
+
+def test_synthesis_candidate_limit_is_configurable(tmp_path) -> None:
+    import pytest
+    from cyberlite.data.build_synthesis import BuildOptions
+    from scripts.synthesize_dataset import _resolve, build_parser
+
+    args = build_parser().parse_args(["--semantic-max-pairs", "1234"])
+    assert _resolve(args).semantic_max_pairs == 1234
+    options = BuildOptions(
+        packs_dir=tmp_path, out_dir=tmp_path, manifest_dir=tmp_path, semantic_max_pairs=0
+    )
+    with pytest.raises(ValueError, match="semantic_max_pairs"):
+        options.validate()
+
+
+def test_cross_split_minhash_preserves_heldout_and_quarantines_group() -> None:
+    from cyberlite.data.semantic import quarantine_cross_split_near
+
+    text = "a distinctive detailed security explanation " * 30
+    train = _record("train", text)
+    train.split = "train"
+    train.metadata["group"] = "g"
+    sibling = _record("sibling", "different content " * 40)
+    sibling.split = "train"
+    sibling.metadata["group"] = "g"
+    heldout = _record("heldout", text)
+    heldout.split = "validation"
+    splits = {"train": [train, sibling], "validation": [heldout], "test": []}
+    result, report = quarantine_cross_split_near(splits, max_pairs=100)
+    assert result["train"] == []
+    assert result["validation"] == [heldout]
+    assert report["cross_split_pairs"] == 1
+    assert report["removed_by_split"] == {"train": 2, "validation": 0, "test": 0}
+
+
+def test_cross_split_minhash_rejects_candidate_cap() -> None:
+    import pytest
+    from cyberlite.data.semantic import quarantine_cross_split_near
+
+    rows = [_record(str(i), "identical source text " * 20) for i in range(4)]
+    for row in rows:
+        row.split = "train"
+    with pytest.raises(ValueError, match="screen is incomplete"):
+        quarantine_cross_split_near({"train": rows, "validation": [], "test": []}, max_pairs=1)
+
+
+def test_cross_split_minhash_rejects_unknown_split() -> None:
+    import pytest
+    from cyberlite.data.semantic import quarantine_cross_split_near
+
+    with pytest.raises(ValueError, match="unknown dataset split"):
+        quarantine_cross_split_near({"holdout": [_record("h", "example text")]})

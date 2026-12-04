@@ -1,0 +1,10 @@
+{
+  "all_selected_fields_present": 1107,
+  "catalog_sha256": "c376a07bbfb5b1b9e59210b4836b47fa7bd3008671f74b925a62e5821538f69f",
+  "field_mismatch": 0,
+  "kind": "kev",
+  "limitations": "NFKC and whitespace-normalized literal field presence only; does not verify technical correctness, completeness, dates, source rights, privacy, leakage, or human review. Mismatches may reflect normalization or redaction.",
+  "missing_source_entry": 0,
+  "records": 1107,
+  "train_sha256": "6f4bdcdf5e07b9c83b75e8b8910ee74a9e50204003bcd27c15da9391a6c43bf3"
+}

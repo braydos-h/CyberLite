@@ -89,6 +89,7 @@ class BuildOptions:
     max_sequence_tokens: int = 1024
     dedup_threshold: int = 3
     semantic_threshold: float = 0.88
+    semantic_max_pairs: int = 5000
     contamination_n: int = 13
     contamination_threshold: float = 0.20
     min_response_chars: int = 60
@@ -109,6 +110,8 @@ class BuildOptions:
             raise ValueError("include_pilot requires pilot_dir")
         if not 0.0 <= self.semantic_threshold <= 1.0:
             raise ValueError("semantic_threshold must be between 0 and 1")
+        if self.semantic_max_pairs < 1:
+            raise ValueError("semantic_max_pairs must be positive")
 
 
 @dataclass
@@ -444,7 +447,12 @@ def _dedup(
             if response_key:
                 seen_responses[response_key] = record.id
             kept.append(record)
-    semantic_kept, semantic_pairs = deduplicate_near(kept, threshold=options.semantic_threshold)
+    semantic_kept, semantic_pairs = deduplicate_near(
+        kept,
+        threshold=options.semantic_threshold,
+        max_pairs=options.semantic_max_pairs,
+        require_complete=True,
+    )
     semantic_removed = {pair.right_id for pair in semantic_pairs}
     for pair in semantic_pairs:
         rejected.append(
@@ -463,6 +471,8 @@ def _dedup(
         "simhash_near_duplicates": deduplicator.near_duplicates,
         "semantic_near_duplicates": len(semantic_removed),
         "semantic_threshold": options.semantic_threshold,
+        "semantic_candidate_limit": options.semantic_max_pairs,
+        "semantic_candidate_cap_hit": False,
         "semantic_method": "word 5-shingle MinHash/LSH (lexical approximation)",
         "semantic_pairs": [pair.__dict__ for pair in semantic_pairs[:50]],
         "input": len(records),
@@ -750,6 +760,7 @@ def build(options: BuildOptions) -> BuildResult:
             "dedup_threshold": options.dedup_threshold,
             "split_seed": options.split_seed,
             "semantic_threshold": options.semantic_threshold,
+            "semantic_max_pairs": options.semantic_max_pairs,
             "contamination_n": options.contamination_n,
             "contamination_threshold": options.contamination_threshold,
             "tokenizer": options.tokenizer,

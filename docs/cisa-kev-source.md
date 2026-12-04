@@ -84,3 +84,22 @@ Version 3 source-specific smoke and development profiles can be generated with
 `create_data_profile.py` using the v3 split directory and manifest. Their
 text-free manifests are in `data/manifests/cisa-kev-v3-profiles/`; neither is a
 balanced or approved training mixture.
+
+## Cross-split MinHash-isolated v5 view
+
+An initial MinHash pass reached its 100,000 candidate-pair cap, making that
+pass incomplete. Raising the cap above the total possible pair count revealed
+one train/validation near match in v3. A new, content-addressed v5 view
+quarantines the entire lower-priority training group while retaining the
+validation and test splits byte-for-byte. It contains 1,236 records (1,107
+train, 69 validation, 60 test); the local ignored quarantine file contains one
+record. The v5 training split has 240,653 measured Qwen canonical-text tokens,
+excluding template and packing overhead.
+
+The v5 and NIST v2 combined diagnostic found no cross-split exact, SimHash,
+CVE-ID or MinHash matches; it found 11 same-split MinHash-near pairs, and the
+candidate cap was not hit. The six local benchmark files produced no detected
+CVE-ID or 13-gram matches for v5. These findings are approximate and omit
+CyberSecEval, the unavailable historical master and conceptual overlap. No
+human review or training approval is implied. Rebuild instructions and parent
+hashes are in `data/manifests/cisa-kev-v5/README.md`.

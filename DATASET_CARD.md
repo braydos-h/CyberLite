@@ -260,6 +260,11 @@ contains 1,237 automatically screened records (1,108 train, 69 validation,
 No human review is claimed. Cross-source leakage against the unavailable
 historical corpus and review against CyberSecEval remain open.
 See `docs/cisa-kev-source.md` and `docs/reports/cisa-kev-v2-dedup-analysis.md`.
+A later v5 view quarantines one training group after a MinHash cross-split
+match, leaving 1,236 records (1,107 train, 69 validation, 60 test); the held-out
+splits are unchanged. Approximate checks on v5 combined with NIST v2 found no
+cross-split matches, but missed semantic overlap remains possible. V5 is not
+human-reviewed or approved for training.
 
 A separate NIST guidance v2 pilot contains 718 automatically screened records
 (634 train, 45 validation, 39 test); nine absolute-claim warnings and broader

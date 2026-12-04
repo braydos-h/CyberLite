@@ -72,6 +72,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-sequence-tokens", type=int, default=None)
     parser.add_argument("--dedup-threshold", type=int, default=None)
     parser.add_argument("--semantic-threshold", type=float, default=None)
+    parser.add_argument(
+        "--semantic-max-pairs",
+        type=int,
+        default=None,
+        help="MinHash candidate cap; a hit fails the build",
+    )
     parser.add_argument("--contamination-n", type=int, default=None)
     parser.add_argument("--contamination-threshold", type=float, default=None)
     parser.add_argument("--force", action="store_true")
@@ -131,6 +137,7 @@ def _resolve(args: argparse.Namespace) -> BuildOptions:
         max_sequence_tokens=int(pick("max_sequence_tokens", 1024)),
         dedup_threshold=int(pick("dedup_threshold", 3)),
         semantic_threshold=float(pick("semantic_threshold", 0.88)),
+        semantic_max_pairs=int(pick("semantic_max_pairs", 5000)),
         contamination_n=int(pick("contamination_n", 13)),
         contamination_threshold=float(pick("contamination_threshold", 0.20)),
         force=args.force,

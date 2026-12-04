@@ -25,6 +25,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--splits-dir", action="append", required=True)
     parser.add_argument("--out", required=True)
     parser.add_argument(
+        "--minhash-max-pairs", type=int, default=100_000, help="Candidate-pair cap (1 to 2,000,000)"
+    )
+    parser.add_argument(
         "--minhash", action="store_true", help="Run an additional bounded MinHash lexical screen"
     )
     args = parser.parse_args(argv)
@@ -65,14 +68,21 @@ def main(argv: list[str] | None = None) -> int:
     all_records = [record for records in splits.values() for record in records]
     minhash_report = None
     if args.minhash:
+        if not 1 <= args.minhash_max_pairs <= 2_000_000:
+            raise SystemExit("MinHash candidate cap must be between 1 and 2,000,000")
         if len(all_records) > 5000:
             raise SystemExit("MinHash diagnostic is limited to 5,000 records")
         by_id = {record.id: record for record in all_records}
         if len(by_id) != len(all_records):
             raise SystemExit("MinHash diagnostic requires unique record IDs")
-        pairs = find_near_duplicates(all_records, threshold=0.8, max_pairs=100_000)
+        minhash_stats: dict[str, int | bool] = {}
+        pairs = find_near_duplicates(
+            all_records, threshold=0.8, max_pairs=args.minhash_max_pairs, stats=minhash_stats
+        )
         minhash_report = {
             "threshold": 0.8,
+            "candidate_limit": args.minhash_max_pairs,
+            **minhash_stats,
             "reported_pairs": len(pairs),
             "cross_source_pairs": sum(
                 by_id[p.left_id].source != by_id[p.right_id].source for p in pairs
@@ -80,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
             "cross_split_pairs": sum(
                 by_id[p.left_id].split != by_id[p.right_id].split for p in pairs
             ),
-            "limitations": "Approximate five-word-shingle MinHash/LSH with a 100,000 candidate-pair cap; saturation is not reported. Paraphrases and missed candidates are possible.",
+            "limitations": "Approximate five-word-shingle MinHash/LSH with a finite candidate-pair cap; a hit means the screen is incomplete. Paraphrases and missed LSH candidates are possible.",
         }
     report = {
         "inputs": inputs,
@@ -101,6 +111,9 @@ def main(argv: list[str] | None = None) -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"checked {len(all_records)} records from {len(dirs)} corpora; report: {out}")
+    if minhash_report and minhash_report["candidate_cap_hit"]:
+        print("MinHash candidate cap hit; diagnostic is incomplete")
+        return 2
     return 0
 
 
