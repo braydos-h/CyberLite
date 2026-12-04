@@ -1,0 +1,187 @@
+{
+  "reviewer": "codex-go-independent-review-agent",
+  "review_type": "technical",
+  "artifact": "go-vulndb-experimental-v5-train",
+  "dataset_version": "reference-cve-isolated-c926a6d8d0990cec",
+  "train_sha256": "adcb46c145484efde264feef5a346b270f4b5d2856743a60241d63a5f43d9515",
+  "review_provenance": "Independent AI agent separate from adapter author; not human review. Shared model-family limitations remain.",
+  "sampling": "Eight evenly spaced indices in file order, limited to train; convenience sample, not representative.",
+  "items": [
+    {
+      "record_id": "go_vulndb_candidate-d55052ff00081e2f",
+      "content_hash": "bcd5f2c0b56cb7d1365c21c417bf3241ac640e00d4e6accab2dd7ed846b78be7",
+      "scores": {
+        "technical_accuracy": 5,
+        "source_grounding": 8,
+        "completeness": 5,
+        "relevance": 8,
+        "clarity": 6,
+        "practical_usefulness": 4,
+        "originality_diversity": 4,
+        "small_model_suitability": 5
+      },
+      "findings": [
+        "The wrapper presents the upstream zero timestamp as an actual last-modified date. Remove the date claim; the pinned source revision identifies the snapshot but does not establish a per-advisory modification date.",
+        "Literal source fields alone do not establish exploitability, affected versions, or a mitigation for an installation."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "go_vulndb_candidate-2fbc1dec4aae31cb",
+      "content_hash": "a393f79a92450df79093bcae8a4535083d6750419cd4da9b5f83e7713f92a681",
+      "scores": {
+        "technical_accuracy": 5,
+        "source_grounding": 8,
+        "completeness": 5,
+        "relevance": 8,
+        "clarity": 6,
+        "practical_usefulness": 4,
+        "originality_diversity": 4,
+        "small_model_suitability": 5
+      },
+      "findings": [
+        "The wrapper presents the upstream zero timestamp as an actual last-modified date. Remove the date claim; the pinned source revision identifies the snapshot but does not establish a per-advisory modification date.",
+        "The excerpt describes possible injection but omits call context, preconditions, affected versions and a validated remedy."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "go_vulndb_candidate-0249a9792ddb125e",
+      "content_hash": "e82f91f8092a48088c6008c69d527ebdb78d851404871affa0f26f8ff5e2c054",
+      "scores": {
+        "technical_accuracy": 5,
+        "source_grounding": 8,
+        "completeness": 3,
+        "relevance": 8,
+        "clarity": 6,
+        "practical_usefulness": 4,
+        "originality_diversity": 4,
+        "small_model_suitability": 5
+      },
+      "findings": [
+        "The wrapper presents the upstream zero timestamp as an actual last-modified date. Remove the date claim; the pinned source revision identifies the snapshot but does not establish a per-advisory modification date.",
+        "Summary and description are identical, adding no explanation of prerequisites or impact beyond the headline."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "go_vulndb_candidate-c35e823b586b674d",
+      "content_hash": "14c6cbf512569ddb2a3edca3a89fee69ce311ff2f82072225848e653d5b66770",
+      "scores": {
+        "technical_accuracy": 5,
+        "source_grounding": 8,
+        "completeness": 3,
+        "relevance": 8,
+        "clarity": 6,
+        "practical_usefulness": 4,
+        "originality_diversity": 4,
+        "small_model_suitability": 5
+      },
+      "findings": [
+        "The wrapper presents the upstream zero timestamp as an actual last-modified date. Remove the date claim; the pinned source revision identifies the snapshot but does not establish a per-advisory modification date.",
+        "Summary and description are identical; the fragment does not explain how the issue arises or which versions are affected."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "go_vulndb_candidate-ce5d7d435fcc4ef7",
+      "content_hash": "97b105d9fc5aaa3ec73e9291af56148be34685920d5305edd5a6bc7b9b5def08",
+      "scores": {
+        "technical_accuracy": 5,
+        "source_grounding": 8,
+        "completeness": 3,
+        "relevance": 8,
+        "clarity": 6,
+        "practical_usefulness": 4,
+        "originality_diversity": 4,
+        "small_model_suitability": 5
+      },
+      "findings": [
+        "The wrapper presents the upstream zero timestamp as an actual last-modified date. Remove the date claim; the pinned source revision identifies the snapshot but does not establish a per-advisory modification date.",
+        "Summary and description are identical, with no affected-version or mitigation context; an archive-safety issue cannot be assessed from the headline alone."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "go_vulndb_candidate-09bc6e8827f88e55",
+      "content_hash": "f2ae71443863b614924dd64b4c7efd9f26651ffda2e76d28895058b60569ead1",
+      "scores": {
+        "technical_accuracy": 5,
+        "source_grounding": 8,
+        "completeness": 3,
+        "relevance": 8,
+        "clarity": 6,
+        "practical_usefulness": 4,
+        "originality_diversity": 4,
+        "small_model_suitability": 5
+      },
+      "findings": [
+        "The wrapper presents the upstream zero timestamp as an actual last-modified date. Remove the date claim; the pinned source revision identifies the snapshot but does not establish a per-advisory modification date.",
+        "Summary and description are identical; actual network exposure depends on configuration and environment."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "go_vulndb_candidate-a41692a03997fda0",
+      "content_hash": "5ed6becae1a0b31b3e2ea997f9c2090f7155a66df3922445c988b761c9d7400d",
+      "scores": {
+        "technical_accuracy": 5,
+        "source_grounding": 8,
+        "completeness": 3,
+        "relevance": 8,
+        "clarity": 6,
+        "practical_usefulness": 4,
+        "originality_diversity": 4,
+        "small_model_suitability": 5
+      },
+      "findings": [
+        "The wrapper presents the upstream zero timestamp as an actual last-modified date. Remove the date claim; the pinned source revision identifies the snapshot but does not establish a per-advisory modification date.",
+        "Summary and description are identical, leaving prerequisites and affected deployment context unspecified."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "go_vulndb_candidate-c1226fb1707a26c4",
+      "content_hash": "a8a89f6f88e433d6baa328e695699c3807f0330cef6830e09ce698ebab21c55b",
+      "scores": {
+        "technical_accuracy": 5,
+        "source_grounding": 8,
+        "completeness": 5,
+        "relevance": 8,
+        "clarity": 6,
+        "practical_usefulness": 4,
+        "originality_diversity": 4,
+        "small_model_suitability": 5
+      },
+      "findings": [
+        "The wrapper presents the upstream zero timestamp as an actual last-modified date. Remove the date claim; the pinned source revision identifies the snapshot but does not establish a per-advisory modification date.",
+        "The source excerpt describes a concrete failure sequence, but omits affected ranges and a verified fix."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    }
+  ]
+}

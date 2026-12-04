@@ -646,6 +646,96 @@ def normalize_cisa_kev(path: str | Path, spec: SourceSpec) -> list[Record]:
     return _apply_limit(records, spec)
 
 
+def normalize_go_vulndb(path: str | Path, spec: SourceSpec) -> list[Record]:
+    """Extract a dated Go advisory description without inferring fixed versions.
+
+    This is an experimental, unreviewed source extract. Aliases remain in
+    metadata for identifier screening; credits and linked material are not
+    copied. The preparation pipeline must still run its quality and held-out
+    screens, and its output is not evidence of training approval.
+    """
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        raise ValueError("Go vulnerability entry must be an object")
+    identifier = payload.get("id")
+    if not isinstance(identifier, str) or not re.fullmatch(r"GO-\d{4}-\d+", identifier):
+        raise ValueError("invalid Go vulnerability identifier")
+    if payload.get("withdrawn"):
+        return []
+    summary = payload.get("summary")
+    details = payload.get("details")
+    modified = payload.get("modified")
+    aliases = payload.get("aliases", [])
+    if (
+        not isinstance(summary, str)
+        or not summary.strip()
+        or not isinstance(details, str)
+        or not details.strip()
+        or not isinstance(modified, str)
+        or not modified.strip()
+        or not isinstance(aliases, list)
+        or any(
+            not isinstance(alias, str)
+            or not re.fullmatch(
+                r"(?:CVE-\d{4}-\d{4,}|GHSA-[23456789cfghjmpqrvwx]{4}(?:-[23456789cfghjmpqrvwx]{4}){2})",
+                alias,
+            )
+            for alias in aliases
+        )
+    ):
+        raise ValueError("invalid Go vulnerability description, date, or aliases")
+    is_placeholder_date = modified.startswith("0001-01-01")
+    source_date = (
+        "the source modification timestamp is a placeholder"
+        if is_placeholder_date
+        else f"source modification timestamp {modified}"
+    )
+    # The source frequently duplicates its summary verbatim in details. Keep
+    # both only when the summary contains information absent from the details.
+    summary_text = " ".join(summary.split())
+    details_text = " ".join(details.split())
+    summary_line = "" if summary_text in details_text else f"Summary: {summary}\n\n"
+    response = (
+        f"Go vulnerability database snapshot, {identifier}; {source_date}:\n\n"
+        f"{summary_line}Description: {details}\n\n"
+        "This is a dated source excerpt, not an assessment of a particular installation. "
+        "Affected package ranges and remediation are omitted; consult the current advisory "
+        "and evaluate each affected package and version before acting."
+    )
+    if len(normalize_text(response, max_chars=20_001)) > 20_000:
+        raise ValueError("Go vulnerability source excerpt exceeds response limit")
+    pinned_evidence = (
+        f"https://github.com/golang/vulndb/blob/{spec.revision}/data/osv/{identifier}.json"
+        if re.fullmatch(r"[0-9a-f]{40}", spec.revision)
+        else ""
+    )
+    record = _record(
+        spec,
+        identifier=identifier,
+        prompt=f"What does the Go vulnerability database snapshot describe for {identifier}?",
+        response=response,
+        task="vulnerability",
+        metadata={
+            "go_id": identifier,
+            "aliases": aliases,
+            "source_modified_raw": modified,
+            "source_modified_placeholder": is_placeholder_date,
+            "source_evidence": pinned_evidence,
+            "group": f"{spec.name}:{identifier}",
+            "origin": "source-derived",
+            "generation_method": "go-osv-description-extract-v2",
+            "task_family": "vulnerability-intelligence",
+            "difficulty": "intermediate",
+            "difficulty_method": "source-adapter-assigned",
+            "review_status": "pending-technical-review",
+            "human_reviewed": False,
+            "source_allowed_uses": ["research"],
+        },
+        url=f"https://pkg.go.dev/vuln/{identifier}",
+    )
+    return [record] if record else []
+
+
 def normalize_nist_control_guidance(path: str | Path, spec: SourceSpec) -> list[Record]:
     """Extract standalone NIST control guidance; never infer parameter values."""
     payload = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -966,6 +1056,7 @@ NORMALIZERS = {
     "cwe_xml": normalize_cwe_xml,
     "nvd_json": normalize_nvd_json,
     "cisa_kev": normalize_cisa_kev,
+    "go_vulndb": normalize_go_vulndb,
     "nist_control_guidance": normalize_nist_control_guidance,
     "jsonl": normalize_jsonl,
     "markdown": normalize_markdown,
@@ -1069,6 +1160,7 @@ def _directory_files(path: Path, spec: SourceSpec) -> list[Path]:
         "stix_attack": (".json",),
         "nvd_json": (".json",),
         "cisa_kev": (".json",),
+        "go_vulndb": (".json",),
         "nist_control_guidance": (".json",),
         "cwe_xml": (".xml",),
         "jsonl": (".jsonl",),

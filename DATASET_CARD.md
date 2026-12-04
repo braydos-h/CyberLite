@@ -45,6 +45,17 @@ The pipeline exists to make cybersecurity post-training data auditable:
 
 ## Composition
 
+### Go vulnerability experimental collection
+
+The research-only Go v8 derivative contains 2,820 automatically screened
+records, independently isolated from a CISA reference by exact CVE identifier.
+It is not part of the frozen master or approved for training. Two independent
+AI reviews found an upstream placeholder-date issue in the earlier v5 build,
+and remaining source, attribution and technical-quality questions in v6; the
+corrected derivative has evidence of potentially excessive SimHash filtering.
+Human review has not occurred. Details, counts and rebuild commands are in
+[`docs/go-vulndb-source.md`](docs/go-vulndb-source.md).
+
 ### Frozen `pilot-v2`
 
 | Source | Accepted records | Task categories |

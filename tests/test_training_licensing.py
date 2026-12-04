@@ -83,6 +83,26 @@ def test_prohibited_use_is_rejected() -> None:
     assert result.rejected[0].reason == "prohibited_use"
 
 
+@pytest.mark.parametrize("uses", [["research"], [], "training", None])
+def test_explicit_research_only_or_malformed_source_scope_is_rejected(uses) -> None:
+    result = _validate([_record("a", "Public-Domain", metadata={"source_allowed_uses": uses})])
+    assert not result.ok
+    assert result.rejected[0].reason == "prohibited_use"
+
+
+def test_explicit_training_source_scope_is_accepted() -> None:
+    result = _validate(
+        [_record("a", "Public-Domain", metadata={"source_allowed_uses": ["research", "training"]})]
+    )
+    assert result.ok
+
+
+def test_research_only_source_is_blocked_even_without_scope_metadata() -> None:
+    result = _validate([_record("a", "Public-Domain", source="go_vulndb_candidate")])
+    assert not result.ok
+    assert result.rejected[0].reason == "prohibited_use"
+
+
 def test_evaluation_only_license_and_metadata_are_rejected() -> None:
     license_result = _validate(
         [_record("a", "CC-BY-NC-SA-4.0")],

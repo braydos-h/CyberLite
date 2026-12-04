@@ -1,0 +1,49 @@
+{
+  "cross_split_cve_direct_matches": 0,
+  "cross_split_cve_records_affected": 0,
+  "cross_split_findings_by_kind": {},
+  "duplicate_record_ids": 0,
+  "global_deduplication": {
+    "exact_duplicates": 0,
+    "kept": 4534,
+    "near_duplicates": 0,
+    "near_duplicates_cross_source": 0
+  },
+  "inputs": [
+    {
+      "directory": "data/processed/go-vulndb-experimental-v5",
+      "files": {
+        "test": {
+          "records": 245,
+          "sha256": "bc528911a097224b816ba70805a231018453983e8dd748bfc54314cd775ecfeb"
+        },
+        "train": {
+          "records": 4050,
+          "sha256": "adcb46c145484efde264feef5a346b270f4b5d2856743a60241d63a5f43d9515"
+        },
+        "validation": {
+          "records": 239,
+          "sha256": "7edc03b838b1c03bf763d003def2c42ea7d3423d30742cf79ec4593c44aac535"
+        }
+      }
+    }
+  ],
+  "limitations": "Only supplied splits were checked. SimHash and CVE IDs do not detect all paraphrases or conceptual overlap; duplicate findings are not adjudicated. No benchmark or human review is implied.",
+  "minhash": {
+    "candidate_cap_hit": false,
+    "candidate_limit": 2000000,
+    "candidate_pairs": 1976920,
+    "cross_source_pairs": 0,
+    "cross_split_pairs": 0,
+    "input_records": 4534,
+    "limitations": "Approximate five-word-shingle MinHash/LSH with a finite candidate-pair cap; a hit means the screen is incomplete. Paraphrases and missed LSH candidates are possible.",
+    "records_started": 4534,
+    "reported_pairs": 2,
+    "threshold": 0.8
+  },
+  "split_counts": {
+    "test": 245,
+    "train": 4050,
+    "validation": 239
+  }
+}

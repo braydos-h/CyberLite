@@ -246,6 +246,18 @@ def build_license_report(
             entry["terms_url"] = source.terms_url
         if getattr(source, "redistribution_notes", ""):
             entry["source_redistribution_notes"] = source.redistribution_notes
+        source_uses = getattr(source, "allowed_uses", None)
+        if source_uses:
+            entry["permitted_uses"] = [
+                use for use in entry.get("permitted_uses", []) if use in source_uses
+            ]
+        if not getattr(source, "redistributable", False):
+            entry["permitted_uses"] = [
+                use for use in entry.get("permitted_uses", []) if use != "redistribution"
+            ]
+            entry["redistribution"] = (
+                "Restricted or unapproved for one or more sources; see source notes."
+            )
         if getattr(source, "unresolved", None):
             entry["unresolved"] = sorted(set(entry.get("unresolved", [])) | set(source.unresolved))
         entry.setdefault("source_records", {})
@@ -306,8 +318,8 @@ def render_license_markdown(report: dict[str, Any]) -> str:
             "",
             "## Unresolved licensing questions",
             "",
-            "The following identifiers have no positively reviewed permitted-use set and "
-            "must not be treated as cleared for redistribution:",
+            "The entries below identify unclear permissions or unresolved source-specific "
+            "questions. A listed use does not by itself clear every source for redistribution:",
             "",
         ]
     )

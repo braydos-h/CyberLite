@@ -1,0 +1,62 @@
+{
+  "input": "data/processed/go-vulndb-experimental-v5/train.jsonl",
+  "input_sha256": "adcb46c145484efde264feef5a346b270f4b5d2856743a60241d63a5f43d9515",
+  "length_distribution": {
+    "limitations": "Token counts are a length signal, not a quality measure. Truncation risk assumes the configured maximum sequence length and does not model the training collator or packing.",
+    "max_sequence_tokens": 2048,
+    "records": 4050,
+    "tokenizer": "Qwen/Qwen3.5-0.8B",
+    "tokens": {
+      "max": 585,
+      "mean": 172.45,
+      "min": 127,
+      "p50": 161,
+      "p90": 228,
+      "p95": 249,
+      "p99": 300
+    },
+    "truncation": {
+      "over_limit": 0,
+      "ratio": 0.0,
+      "risk": "low"
+    },
+    "truncation_by_limit": {
+      "1024": {
+        "over_limit": 0,
+        "ratio": 0.0
+      },
+      "2048": {
+        "over_limit": 0,
+        "ratio": 0.0
+      },
+      "4096": {
+        "over_limit": 0,
+        "ratio": 0.0
+      },
+      "512": {
+        "over_limit": 3,
+        "ratio": 0.0007
+      },
+      "8192": {
+        "over_limit": 0,
+        "ratio": 0.0
+      }
+    }
+  },
+  "limitations": "Canonical record text only; excludes training-template overhead and packing. Not a quality or readiness assessment.",
+  "records": 4050,
+  "source_token_shares": {
+    "go_vulndb_candidate": 1.0
+  },
+  "tokenizer": {
+    "estimated": false,
+    "kind": "transformers",
+    "local_only": true,
+    "name": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17"
+  },
+  "tokens_by_source": {
+    "go_vulndb_candidate": 698414
+  },
+  "total_tokens": 698414
+}

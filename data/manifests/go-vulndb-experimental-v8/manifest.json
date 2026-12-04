@@ -1,0 +1,46 @@
+{
+  "dataset_name": "go-vulndb-experimental-v6-minhash-isolated-reference-cve-isolated",
+  "dataset_version": "reference-cve-isolated-c118d2ff01ed5483",
+  "files": {
+    "quarantine": {
+      "bytes": 4490,
+      "path": "data/processed/go-vulndb-experimental-v8/quarantine.jsonl",
+      "records": 2,
+      "sha256": "60fbaa64cd3d55e15a4100a48bb4237db33c68ff932b3da551175af7511515a9"
+    },
+    "test": {
+      "bytes": 339668,
+      "path": "data/processed/go-vulndb-experimental-v8/test.jsonl",
+      "records": 158,
+      "sha256": "945ae580bbeacc01319fc0baf3d602436ea7096f8d0e4e51c3db3b8863d1da09"
+    },
+    "train": {
+      "bytes": 5444403,
+      "path": "data/processed/go-vulndb-experimental-v8/train.jsonl",
+      "records": 2531,
+      "sha256": "ea7c1807ec1479f06a264f745cedd82496544011f29ec477d2e14d351f08de3e"
+    },
+    "validation": {
+      "bytes": 280298,
+      "path": "data/processed/go-vulndb-experimental-v8/validation.jsonl",
+      "records": 131,
+      "sha256": "ca64a8f00e75b53e6d5e94a92075937630c6ce57fd712aa031a2fe979ae3b0e6"
+    }
+  },
+  "limitations": "Exact CVE IDs only; no semantic, license, privacy, benchmark or technical review implied. Reference records remain unchanged.",
+  "manual_review": {
+    "completed": false
+  },
+  "parent_dataset_version": "minhash-isolated-7679fc4f5bdde27d",
+  "parent_manifest_sha256": "966048c90beaac9c9a9b7803c8336dba4510220a63dbf644fb91e007a19950d5",
+  "reference_cve_screen": {
+    "direct_matches": 2,
+    "quarantined_records": 2
+  },
+  "reference_manifest_sha256": "08197874247aa4a85dc98163767fbe5c5388c2281eed3dbbe0850fbbab6245d0",
+  "split_counts": {
+    "test": 158,
+    "train": 2531,
+    "validation": 131
+  }
+}

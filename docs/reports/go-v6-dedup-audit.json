@@ -1,0 +1,29 @@
+{
+  "benchmark_file_count": 6,
+  "both_have_aliases_pairs": 2012,
+  "config_sha256": "80608b064f01c7a06a275358cee393b642c359cdbee02606041fb229ee3059a3",
+  "dedup_decisions_match_quarantine": true,
+  "description_word_set_jaccard": {
+    "bins": {
+      "0.25-<0.5": 197,
+      "0.5-<0.75": 204,
+      "0.75-1": 78,
+      "<0.25": 1534
+    },
+    "p10": 0.0541,
+    "p50": 0.1579,
+    "p90": 0.6349
+  },
+  "early_benchmark_quarantined": 1,
+  "effective_config_sha256": "0f9271080e5a5c1886e7e54d852a4fa3f81ecbe504373e6b39d10bf1f3bc5e89",
+  "exact_duplicates": 0,
+  "identical_source_descriptions": 27,
+  "limitations": "Counts describe heuristic comparisons, not a false-positive rate. Different aliases or low word overlap do not prove distinct vulnerabilities; matching aliases or descriptions do not prove equivalent training examples. No record was restored.",
+  "manifest_sha256": "d1e268d6b37cbdcb68ca792c3c095e8ed0036d62afeeb21c4392d71fa6dee927",
+  "near_duplicate_pairs": 2013,
+  "normalized_records": 4865,
+  "quarantine_sha256": "f0accdfe7e2012b748713f2fe9f5713b32bc230089c07cd415e338ef2425500a",
+  "registry_sha256": "a2e89aa0c1e9618730d3ef1e7ad981cc53faa531fe0f2fce92d3dfa8f141df20",
+  "shared_alias_pairs": 0,
+  "source_archive_sha256": "9964aa4f8950fd01b0835b21aa29d6ce16075aa13219afbb9d92197177474d93"
+}

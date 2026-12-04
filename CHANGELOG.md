@@ -16,11 +16,22 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Add a hash-bound audit of Go pilot SimHash decisions, exposing potential over-filtering without automatically restoring records.
+
+- Add a hash-verified, group-preserving derivative builder that quarantines candidate records sharing CVE identifiers with a reference corpus.
+
+- Add an experimental Go vulnerability description adapter that retains advisory aliases, excludes withdrawn entries and leaves remediation interpretation to later review.
+
 - Measure affected-package and version-range event coverage during Go vulnerability candidate assessment without inferring universal fixes.
 
 - Add a hash-bound, count-only audit for Go vulnerability database candidates and exact-CVE overlap with local benchmarks and the CISA pilot.
 
 ### Fixed
+
+- Identify placeholder Go advisory modification timestamps and avoid repeating summaries already present in descriptions.
+
+- Respect explicit source-use restrictions in license reports and prevent research-only records from passing training-license checks.
+- Clarify unresolved-license report wording so limited permitted uses do not imply redistribution clearance.
 
 - Reject FIFO and device entries in downloaded tar archives before extraction to prevent acquisition from creating special filesystem objects.
 
@@ -29,6 +40,10 @@ Move entries into a versioned section only when a release is tagged.
 - Bind applied reviews to the actual current record text, exclude author self-acceptance, and report only applicable reviews so stale metadata and unrelated ledgers cannot inflate review evidence.
 
 ### Docs
+
+- Document isolated Go advisory pilot versions, independent AI reviews, source restrictions, reproducibility and outstanding quality issues.
+
+- Record independent AI review of eight Go advisory training excerpts and source-wide timestamp, duplication and provenance findings; no human approval is implied.
 
 - Record a pinned OSV schema source assessment, including embedded-example, contact and contamination concerns before any training use.
 

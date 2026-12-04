@@ -313,6 +313,50 @@ fixed event and 1,010 with multiple affected-package objects. These counts do
 not establish a universally fixed version or source readiness; the original
 report remains preserved.
 
+## Go advisory integration checkpoint
+
+The disabled research-only source now has a pinned archive, a tested OSV
+description adapter and separate experimental manifests. V3 retained 4,538 of
+4,865 non-withdrawn normalized entries after automatic screening, but independent
+AI review found all sampled rows presented a zero timestamp as a real date;
+v1–v5 remain withheld. V6 corrects the timestamp, adds pinned per-entry
+evidence links and removes summary repetitions. It retained 2,822 after 2,043
+automatic quarantines; 2,013 were SimHash-near decisions and require an
+over-filtering audit. V7 quarantined zero records under cross-split MinHash;
+v8 removed two groups sharing CVEs with the CISA v6 reference and retains
+2,820 records (2,531 train, 131 validation, 158 test).
+
+An independent AI agent reviewed eight v6 training records: all need further
+revision or source review, and the wrapper should specify that **structured**
+affected-package ranges are omitted. No human review occurred. A separate AI
+source review identified unresolved upstream attribution, references and
+privacy issues. `docs/go-vulndb-source.md` records reproduction and limitations.
+The license report now intersects generic license guidance with source scope;
+the Go candidate is explicitly blocked for training, including older records
+without scope metadata. This source block and embedded metadata are local policy
+controls, not an independent legal finding.
+
+V8's train text measured 351,329 pinned Qwen tokens, excluding formatting and
+packing. The supplied Go, CISA and NIST views showed no exact/SimHash/CVE
+cross-split findings; combined bounded MinHash found 12 same-split pairs and no
+cross-source or cross-split pair among 4,774 records. Six locally available
+benchmarks showed no exact-CVE or 13-gram matches in v8. These checks are
+approximate and exclude the historical master and unavailable CyberSecEval.
+Offline rebuilds reproduced v6, v7 and v8 split/quarantine hashes in separate
+directories. No records were added to the historical master or approved for
+training.
+
+An independent AI audit reconstructed all 2,013 v6 near-duplicate decisions:
+1,534 pairs had source-description word-set Jaccard below 0.25, and none
+shared an alias. These indicators support investigation of over-filtering;
+they are not adjudicated false positives and no record was restored. See
+`docs/reports/go-v6-dedup-audit.md` for inputs and reproduction.
+
+After the source adapter, reference isolation, review and license policy
+changes, Ruff lint/format, mypy (58 source files), repository validation and
+progress-check passed. The non-integration suite passed 402 tests with one
+deselected and two dependency warnings.
+
 A new conservative prompt-override signature screen quarantines possible
 instruction-injection text, including benign quotations that match; it is not
 comprehensive poisoning detection. In OASST1 the second exploratory screen

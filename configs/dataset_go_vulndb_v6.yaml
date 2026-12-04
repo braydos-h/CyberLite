@@ -1,0 +1,47 @@
+schema_version: 1
+name: go-vulndb-experimental-v6
+version: "6.0.0"
+seed: 42
+out_dir: data/processed/go-vulndb-experimental-v6
+raw_dir: data/raw
+cache_dir: data/cache
+eval_dir: data/evaluation
+manifest_dir: data/manifests/go-vulndb-experimental-v6
+registry: data/sources.yaml
+offline: false
+download: true
+tokenizer: Qwen/Qwen3.5-0.8B
+tokenizer_local_only: true
+split:
+  train: 0.90
+  validation: 0.05
+  test: 0.05
+min_chars: 120
+max_chars: 200000
+dedup_threshold: 3
+contamination_n: 13
+contamination_threshold: 0.20
+contamination_group_quarantine: true
+group_splits: true
+verify_split_leakage: true
+allowed_licenses: [CC-BY-4.0]
+quality:
+  min_prompt_chars: 10
+  min_response_chars: 120
+  max_response_chars: 20000
+  min_total_chars: 120
+  max_total_chars: 200000
+  max_repeated_line_ratio: 0.35
+  min_unique_token_ratio: 0.20
+  max_url_ratio: 0.45
+  max_boilerplate_ratio: 0.50
+  max_navigation_line_ratio: 0.25
+  reject_pii: true
+  reject_unsupported_absolute_claims: false
+  max_sequence_tokens: 1024
+sources:
+  - name: go_vulndb_candidate
+    include: true
+    archive_url: https://codeload.github.com/golang/vulndb/tar.gz/d8a8b1ad05e834fdd40b66c80c618ec7a557ba53
+    revision: d8a8b1ad05e834fdd40b66c80c618ec7a557ba53
+    sha256: 9964aa4f8950fd01b0835b21aa29d6ce16075aa13219afbb9d92197177474d93

@@ -454,6 +454,37 @@ sources:
       assertions, not evidence that a specific asset remains affected. Existing
       CVE-based corpora require cross-source and cross-split identifier screening.
 
+  go_vulndb_candidate:
+    title: Go Vulnerability Database OSV entries (research candidate)
+    kind: go_vulndb
+    license: CC-BY-4.0
+    homepage: https://vuln.go.dev/
+    url: https://codeload.github.com/golang/vulndb/tar.gz/d8a8b1ad05e834fdd40b66c80c618ec7a557ba53
+    filename: golang-vulndb-d8a8b1ad.tar.gz
+    enabled: false
+    redistributable: false
+    revision: d8a8b1ad05e834fdd40b66c80c618ec7a557ba53
+    license_url: https://github.com/golang/vulndb/blob/d8a8b1ad05e834fdd40b66c80c618ec7a557ba53/data/LICENSE
+    terms_url: https://github.com/golang/vulndb/blob/d8a8b1ad05e834fdd40b66c80c618ec7a557ba53/data/NOTICES
+    attribution_required: true
+    commercial_use: null
+    allowed_uses: [research]
+    redistribution_notes: >-
+      The publisher licenses data entries under CC BY 4.0 and identifies CVE and
+      GitHub Advisory Database as upstream sources. Preserve applicable attribution,
+      license text, notices and modification disclosures. Third-party content and
+      downstream redistribution remain unresolved; this candidate is not approved.
+    unresolved:
+      - Review rights and notices for embedded third-party advisory descriptions.
+      - Screen privacy, harmful content, benchmark and cross-source overlap.
+      - Independently review technical accuracy and training suitability.
+    citation: The Go Authors. Go Vulnerability Database, pinned OSV entries.
+    options:
+      subdir: data/osv
+    notes: >-
+      Experimental source adapter produces dated descriptions without interpreting
+      affected ranges or remediation; do not use for training until all gates pass.
+
   rust_by_example_result:
     title: Rust by Example - Result
     kind: markdown
