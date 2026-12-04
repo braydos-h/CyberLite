@@ -131,7 +131,9 @@ metadata hash alone does not establish that a review matches. Known author
 self-acceptances are excluded, while negative self-reviews can quarantine a
 record. Other reviewer independence remains asserted provenance, not proven.
 The review report summarizes applicable reviews; stale and known self-review
-records are counted or flagged separately.
+records are counted or flagged separately. This legacy text hash does not bind
+message roles, source, license or other metadata; changes to those fields need
+separate review even when the text hash is unchanged.
 
 - The knowledge packs and reviews are AI-authored. AI review is not human
   review, and same-model-family reviewers can share blind spots.

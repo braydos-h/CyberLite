@@ -103,6 +103,7 @@ def main(argv: list[str] | None = None) -> int:
         if item is None:
             continue
         if item.decision == "accept":
+            record.metadata["content_hash"] = record.content_hash()
             record.metadata.update(_review_metadata(item))
             reviewed += 1
         elif item.decision in {"revise", "quarantine"}:

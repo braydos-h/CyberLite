@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from cyberlite.data.review import aggregate, load_review
-from cyberlite.data.schema import Record, write_jsonl
+from cyberlite.data.schema import Record, load_records, write_jsonl
 from scripts.apply_reviews import main as apply_reviews
 
 
@@ -183,6 +183,32 @@ def test_apply_binds_actual_text_and_reports_only_eligible_reviews(tmp_path: Pat
     report = json.loads((manifest / "review_report.json").read_text())
     assert report["applied"]["quarantined_records"] == 1
     assert report["decisions"] == {"revise": 1}
+
+    # Applying a valid independent acceptance also repairs stale stored metadata.
+    self_path.unlink()
+    stale_path.unlink()
+    valid_path = _write(reviews, "valid.json", "reviewer-new")
+    valid_payload = json.loads(valid_path.read_text())
+    valid_payload["items"][0]["content_hash"] = record.content_hash()
+    valid_path.write_text(json.dumps(valid_payload))
+    (manifest / "manifest.json").write_text(json.dumps({"dataset_version": "v1"}))
+    assert (
+        apply_reviews(
+            [
+                "--splits-dir",
+                str(splits),
+                "--manifest-dir",
+                str(manifest),
+                "--reviews-dir",
+                str(reviews),
+                "--apply",
+            ]
+        )
+        == 0
+    )
+    saved = load_records(splits / "train.jsonl")[0]
+    assert saved.metadata["content_hash"] == saved.content_hash()
+    assert saved.metadata["review_status"] == "ai-independently-reviewed"
 
 
 def test_apply_rejects_duplicate_ids_across_splits(tmp_path: Path) -> None:

@@ -16,6 +16,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Fixed
 
+- Refresh stored content hashes when applying a matching review so reviewed output cannot retain stale text metadata.
+
 - Bind applied reviews to the actual current record text, exclude author self-acceptance, and report only applicable reviews so stale metadata and unrelated ledgers cannot inflate review evidence.
 
 ### Docs

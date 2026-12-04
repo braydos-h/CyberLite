@@ -286,6 +286,11 @@ file hash were checked, but real vulnerability examples, contact details and
 third-party rights need review before ingestion. It remains unapproved and
 contributes zero training records; see `docs/reports/osv-schema-candidate-review.md`.
 
+When applying a valid review, the resulting record's stored content hash is now
+also refreshed from the text. A regression check verifies the applied output;
+no existing pilot artifacts were rewritten. The legacy text-only hash does not
+bind chat roles or provenance; those changes still need separate review.
+
 A new conservative prompt-override signature screen quarantines possible
 instruction-injection text, including benign quotations that match; it is not
 comprehensive poisoning detection. In OASST1 the second exploratory screen
