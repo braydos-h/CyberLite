@@ -63,6 +63,13 @@ def audit(archive: Path, expected_sha256: str, eval_files: list[Path], cisa: Pat
             if not isinstance(obj, dict):
                 raise ValueError("source entry is not a JSON object")
             ids = _identifiers(obj)
+            affected = obj.get("affected", [])
+            if not isinstance(affected, list) or any(not isinstance(a, dict) for a in affected):
+                raise ValueError("invalid affected array")
+            ranges = [r for package in affected for r in package.get("ranges", [])]
+            events = [event for item in ranges for event in item.get("events", [])]
+            if any(not isinstance(event, dict) for event in events):
+                raise ValueError("invalid range event")
             counts["entries"] += 1
             counts["uncompressed_bytes"] += member.size
             counts["missing_summary"] += not bool(obj.get("summary"))
@@ -73,6 +80,12 @@ def audit(archive: Path, expected_sha256: str, eval_files: list[Path], cisa: Pat
             counts["has_cve_identifier"] += bool(ids)
             counts["benchmark_cve_overlap"] += bool(ids & heldout)
             counts["cisa_cve_overlap"] += bool(ids & cisa_ids)
+            counts["multiple_affected_packages"] += len(affected) > 1
+            counts["has_fixed_event"] += any("fixed" in event for event in events)
+            counts["has_last_affected_event"] += any("last_affected" in event for event in events)
+            counts["has_limit_event"] += any("limit" in event for event in events)
+            counts["no_range_events"] += not bool(events)
+            counts["no_references"] += not bool(obj.get("references"))
     if not seen:
         raise ValueError("archive has no matching source entries")
     return {

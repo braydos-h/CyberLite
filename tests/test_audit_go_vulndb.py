@@ -13,7 +13,12 @@ from scripts.audit_go_vulndb import audit
 def test_audit_is_count_only_and_detects_identifier_overlap(tmp_path: Path) -> None:
     archive = tmp_path / "source.tar.gz"
     payload = json.dumps(
-        {"summary": "summary", "details": "details", "aliases": ["CVE-2024-1234"]}
+        {
+            "summary": "summary",
+            "details": "details",
+            "aliases": ["CVE-2024-1234"],
+            "affected": [{"ranges": [{"events": [{"fixed": "1.2.3"}]}]}, {}],
+        }
     ).encode()
     with tarfile.open(archive, "w:gz") as handle:
         entry = tarfile.TarInfo("vulndb-rev/data/osv/GO-2024-1.json")
@@ -33,6 +38,8 @@ def test_audit_is_count_only_and_detects_identifier_overlap(tmp_path: Path) -> N
     assert report["counts"]["entries"] == 1
     assert report["counts"]["benchmark_cve_overlap"] == 1
     assert report["counts"]["cisa_cve_overlap"] == 1
+    assert report["counts"]["has_fixed_event"] == 1
+    assert report["counts"]["multiple_affected_packages"] == 1
     assert "CVE-2024-1234" not in json.dumps(report)
     with pytest.raises(ValueError, match="SHA-256"):
         audit(archive, "0" * 64, [evaluation], cisa)

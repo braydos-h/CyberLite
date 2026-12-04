@@ -25,7 +25,12 @@ snapshot is quarantined research input, not an accepted training corpus.
   source or benchmark content was written in the report. These are
   candidate-level counts, not counts of distinct vulnerabilities. CyberSecEval
   and the historical master were unavailable; paraphrases and shared advisory
-  text are not detected. See `go-vulndb-candidate-counts.json` for input hashes.
+  text are not detected. See `go-vulndb-candidate-counts-v2.json` for input hashes.
+- A follow-up count found 4,090 entries with at least one `fixed` range event,
+  1,010 with multiple affected-package objects, and four without references.
+  A fixed event applies to its specific range and package; it does not establish
+  that a single version fixes every affected package or configuration. The
+  original count report remains unchanged as historical evidence.
 
 To reproduce, first obtain the archive at the URL above into the ignored raw
 directory, verify its SHA-256, and provide the same six benchmark files and CISA
@@ -36,7 +41,7 @@ python scripts/audit_go_vulndb.py \
   --archive data/raw/golang-vulndb-research/source.tar.gz \
   --sha256 9964aa4f8950fd01b0835b21aa29d6ce16075aa13219afbb9d92197177474d93 \
   --eval-dir data/evaluation --cisa-dir data/processed/cisa-kev-v6 \
-  --output docs/reports/go-vulndb-candidate-counts.json
+  --output docs/reports/go-vulndb-candidate-counts-v2.json
 ```
 
 The audit reads archive members without extraction and exports only counts.

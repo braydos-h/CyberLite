@@ -308,6 +308,10 @@ from `docs/reports/go-vulndb-candidate-review.md`.
 The candidate audit is reproducible and tested; Ruff lint/format, mypy,
 repository validation and progress-check passed, along with 387
 non-integration tests (one deselected, two dependency warnings).
+The v2 count-only report additionally finds 4,090 entries with at least one
+fixed event and 1,010 with multiple affected-package objects. These counts do
+not establish a universally fixed version or source readiness; the original
+report remains preserved.
 
 A new conservative prompt-override signature screen quarantines possible
 instruction-injection text, including benign quotations that match; it is not

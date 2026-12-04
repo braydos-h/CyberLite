@@ -16,6 +16,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Measure affected-package and version-range event coverage during Go vulnerability candidate assessment without inferring universal fixes.
+
 - Add a hash-bound, count-only audit for Go vulnerability database candidates and exact-CVE overlap with local benchmarks and the CISA pilot.
 
 ### Fixed
