@@ -291,6 +291,13 @@ also refreshed from the text. A regression check verifies the applied output;
 no existing pilot artifacts were rewritten. The legacy text-only hash does not
 bind chat roles or provenance; those changes still need separate review.
 
+Archive acquisition now rejects tar special files, including FIFO and device
+entries, during validation before extracting any member. This closes a local
+filesystem hazard; it does not verify the trustworthiness of ordinary files or
+remove the need for size limits and dataset-content screening.
+After this change all required checks passed; 386 non-integration tests passed,
+one was deselected, and two dependency warnings were emitted.
+
 A new conservative prompt-override signature screen quarantines possible
 instruction-injection text, including benign quotations that match; it is not
 comprehensive poisoning detection. In OASST1 the second exploratory screen
