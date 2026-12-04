@@ -374,3 +374,5 @@ Ruff lint/format, mypy (58 source files), repository validation and
 progress-check passed. The non-integration suite passed 377 tests with one
 deselected and two dependency warnings. The full test report was generated
 locally; no model was loaded or trained for this check.
+The v5 view was rebuilt again after incremental MinHash processing; train,
+validation, test and quarantine files remained byte-identical.
