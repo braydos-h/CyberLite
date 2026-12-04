@@ -376,3 +376,14 @@ deselected and two dependency warnings. The full test report was generated
 locally; no model was loaded or trained for this check.
 The v5 view was rebuilt again after incremental MinHash processing; train,
 validation, test and quarantine files remained byte-identical.
+
+A further MinHash resource fix enforces the candidate budget within each
+collision bucket, rather than checking only after the entire bucket. Focused
+regression tests cover saturation and the research gate; exceeding the budget
+still fails closed. The prior unsaturated 2,000,000-cap pilot checks did not
+reach this branch.
+
+After enforcing the MinHash budget within collision buckets, the required
+checks passed again: Ruff lint/format, mypy, repository validation,
+progress-check, and 378 non-integration tests (one deselected, two dependency
+warnings).

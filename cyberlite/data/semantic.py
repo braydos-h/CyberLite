@@ -113,6 +113,8 @@ def find_near_duplicates(
             for other in bucket:
                 if other != index:
                     candidate_pairs.add((min(other, index), max(other, index)))
+                if len(candidate_pairs) >= max_pairs:
+                    break
             bucket.append(index)
             if len(candidate_pairs) >= max_pairs:
                 break

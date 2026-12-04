@@ -121,3 +121,11 @@ def test_saturated_minhash_does_not_hash_remaining_records(monkeypatch) -> None:
     semantic.find_near_duplicates(rows, max_pairs=1, stats=stats)
     assert stats["candidate_cap_hit"] is True
     assert calls == 2
+
+
+def test_minhash_candidate_budget_is_not_exceeded_within_a_bucket() -> None:
+    rows = [_record(str(i), "identical source text " * 20) for i in range(10)]
+    stats: dict[str, int | bool] = {}
+    find_near_duplicates(rows, max_pairs=2, stats=stats)
+    assert stats["candidate_cap_hit"] is True
+    assert stats["candidate_pairs"] == 2

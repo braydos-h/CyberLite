@@ -237,6 +237,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Fixed
 
+- Enforce the MinHash candidate limit inside each bucket so a large collision bucket cannot exceed the configured budget.
+
 - Quarantine text fields exceeding the normalized size limit rather than silently truncating training records.
 
 - `scripts/compare_predictions.py` now groups mixed-task prediction files by
