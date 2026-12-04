@@ -67,6 +67,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- An optional bounded MinHash overlap diagnostic reports cross-source and cross-split near-pair counts without exposing record text.
+
 - Count response-only duplicate signals and quarantine lower-confidence secret patterns in the OASST1 diagnostic without exporting candidates.
 
 - A bounded response-level lexical similarity audit measures possible repeated answers without removing or exporting records.

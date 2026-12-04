@@ -30,12 +30,23 @@ def test_overlap_detected_without_exporting_identifiers(tmp_path: Path) -> None:
             write_jsonl(records, source / f"{split}.jsonl")
     out = tmp_path / "report.json"
     assert (
-        main(["--splits-dir", str(sources[0]), "--splits-dir", str(sources[1]), "--out", str(out)])
+        main(
+            [
+                "--splits-dir",
+                str(sources[0]),
+                "--splits-dir",
+                str(sources[1]),
+                "--out",
+                str(out),
+                "--minhash",
+            ]
+        )
         == 0
     )
     text = out.read_text()
     report = json.loads(text)
     assert report["cross_split_cve_direct_matches"] == 1
+    assert report["minhash"]["cross_split_pairs"] == 1
     assert report["cross_split_findings_by_kind"]["exact"] == 1
     assert "CVE-2024-12345" not in text
     with pytest.raises(SystemExit, match="already exists"):

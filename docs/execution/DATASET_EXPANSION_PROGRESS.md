@@ -298,3 +298,12 @@ Current full checks after the prompt-override and response diagnostics: Ruff
 lint and format, mypy, repository validation and progress-check passed; 365
 non-integration tests passed, one was deselected, and two dependency warnings
 were emitted.
+
+An additional bounded MinHash/LSH diagnostic over the same 1,955 records found
+four pairs at five-shingle Jaccard >= 0.80, all within the CISA train split;
+none crossed sources or splits. Manual spot inspection showed each pair has
+distinct CVE identifiers and overlapping descriptions. They are possible task
+redundancy, not adjudicated duplicate vulnerabilities, so no records were
+removed. Approximate candidate generation can miss pairs, uses a 100,000-pair
+cap without saturation reporting, and does not detect conceptual overlap. See
+`docs/reports/cisa-nist-overlap-v2.json`.
