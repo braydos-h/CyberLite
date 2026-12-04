@@ -406,3 +406,12 @@ Single-source v6 smoke/development profiles are engineering artifacts only.
 After the cross-split-only MinHash change, Ruff lint/format, mypy (58 source
 files), repository validation and progress-check passed. The non-integration
 suite passed 381 tests with one deselected and two dependency warnings.
+
+The coordinating AI reviewer examined all nine NIST v2 training records flagged
+for absolute language. Five are recommended as labeled source excerpts (several
+matches are “not always” or “no guarantee”); four need assumptions, design
+limits or current jurisdictional context. Combined with the earlier disjoint
+ten-record convenience sample, 19 of 634 train records have documented AI
+reviews: nine limited excerpt acceptances and ten revision recommendations.
+This is not human review, not representative and not applied to the corpus.
+See `docs/reviews/nist-guidance-v2-absolute-flags-ai.json`.

@@ -16,6 +16,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Docs
 
+- Record a hash-bound AI review of all nine NIST training records flagged for absolute language, distinguishing qualifications from claims needing context.
+
 - Record that the MinHash-isolated CISA view reproduces after incremental signature processing.
 
 - Record hash-bound AI triage of four similar CISA training-record pairs without collapsing distinct CVE identifiers.

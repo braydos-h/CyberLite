@@ -276,9 +276,10 @@ is human-reviewed or approved for training.
 
 A separate NIST guidance v2 pilot contains 718 automatically screened records
 (634 train, 45 validation, 39 test); nine absolute-claim warnings and broader
-technical review remain open after a ten-record AI sample review. Its train
-split has 113,377 measured Qwen canonical-text tokens, excluding template and
-packing overhead.
+technical review remain open after two targeted AI reviews covering 19 train
+records. Those ledgers recommend revision for ten records; neither review is
+human or representative. Its train split has 113,377 measured Qwen
+canonical-text tokens, excluding template and packing overhead.
 
 Separate small Go, Kubernetes RBAC, OpenSSF Scorecard and Rust documentation
 pilots are exploratory.

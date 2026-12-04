@@ -24,8 +24,9 @@ available. The Qwen tokenizer measured 113,377 canonical-text tokens across
 v2's train split, excluding training-template and packing overhead; see
 `docs/reports/nist-guidance-v2-train-token-measurement.json`.
 
-A coordinating AI reviewer examined ten v2 training records and recommended
-six for revision. Broader technical and actual human review, cross-source
+A coordinating AI reviewer examined ten v2 training records and all nine
+absolute-language flags; the two samples are disjoint. Ten of the 19 reviewed
+records were recommended for revision. Neither sample is human or representative. Broader technical and actual human review, cross-source
 leakage checks against the
 unavailable historical corpus, semantic contamination assessment, licensing
 checks, and currentness review are still required. This is an exploratory
