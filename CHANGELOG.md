@@ -29,6 +29,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Security
 
+- Require a bounded cross-split MinHash screen in research preflight and training integrity; a match or saturated candidate cap blocks verification.
+
 - Fail synthesis builds when MinHash candidate limits are reached, and quarantine cross-split MinHash matches in a new hash-bound CISA view.
 
 - Quarantine records matching conservative prompt-override and role-spoofing signatures, retaining explicit false-positive and coverage limitations.
@@ -51,6 +53,8 @@ Move entries into a versioned section only when a release is tagged.
   secret matches from restoring redacted text.
 
 ### Changed
+
+- Compute MinHash signatures incrementally so a saturated candidate budget stops processing the rest of a corpus.
 
 - Preserve inline code syntax and provide opt-in documented link and heading handling for technical Markdown ingestion.
 

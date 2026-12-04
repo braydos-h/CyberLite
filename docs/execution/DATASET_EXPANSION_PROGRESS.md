@@ -356,3 +356,21 @@ normalization. This is neither factual adjudication nor review; see
 After the MinHash cap and cross-split quarantine changes, Ruff lint/format,
 mypy, repository validation and progress-check passed; 374 non-integration
 tests passed, one was deselected and two dependency warnings were emitted.
+
+Research preflight and training integrity now run the bounded cross-split
+MinHash screen and fail on a match or candidate-cap hit. The cap is configurable
+via `data.minhash_max_pairs`; the similarity threshold remains fixed at 0.80.
+Direct verification of the local CISA v3 files reported one cross-split pair
+and blocked that gate; the v5 view reported zero cross-split pairs with no cap
+hit. This is not overall research readiness: benchmark, license, privacy,
+semantic contamination and human-review blockers remain.
+The MinHash implementation now computes signatures incrementally; when the
+candidate budget saturates, it does not hash the remaining corpus. This saves
+work on a failed bounded screen but does not make saturation a pass or remove
+LSH's inherent false negatives.
+
+After adding the mandatory research MinHash gate and lazy signature processing,
+Ruff lint/format, mypy (58 source files), repository validation and
+progress-check passed. The non-integration suite passed 377 tests with one
+deselected and two dependency warnings. The full test report was generated
+locally; no model was loaded or trained for this check.

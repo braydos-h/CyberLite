@@ -199,3 +199,11 @@ the cap now fails the build instead of reporting a partial pass as complete.
 A higher limit requires additional memory and CPU; a completed LSH pass is still
 approximate and cannot establish semantic independence. Use a new dataset
 version and paths after changing the limit or pipeline.
+
+Research preflight and training integrity also run a cross-split MinHash/LSH
+screen at 0.80 five-word-shingle Jaccard. Any cross-split match or candidate
+cap hit blocks verification; smoke runs remain harness-only. The candidate cap
+is configured by `data.minhash_max_pairs` (default 2,000,000). A higher cap
+can substantially increase CPU and memory use, and even an unsaturated LSH
+screen can miss paraphrases and conceptual overlap. A flagged dataset must be
+revised or quarantined as a new version; do not rewrite historical manifests.

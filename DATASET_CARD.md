@@ -179,11 +179,14 @@ project-authored capability-probe items. Neither is a validated benchmark.
 7. **Deduplication.** Exact normalized hash plus banded 64-bit SimHash, default
    Hamming threshold 3. Duplicates are removed globally; cross-source duplicates
    are counted.
-8. **Contamination screen.** 13-gram overlap against every local evaluation
-   JSONL. Records at or above 20% overlap are removed. Per-benchmark versions,
+8. **Contamination screen.** Exact CVE identifiers and 13-gram overlap against
+   locally available evaluation JSONL files. Records at or above 20% lexical
+   overlap and groups with matching identifiers are quarantined. Per-benchmark versions,
    licenses, hashes, item counts, and n-gram counts are recorded.
-9. **Splitting.** Deterministic group-aware hashing; 90/5/5 by default. Exact and
-   near-duplicate cross-split leakage is checked and quarantined.
+9. **Splitting.** Deterministic group-aware hashing; 90/5/5 by default. Exact,
+   SimHash and CVE-ID cross-split leakage is checked. Research preflight also
+   requires a bounded MinHash cross-split screen and fails on matches or a
+   saturated candidate cap; MinHash remains an approximate lexical check.
 10. **Token reporting.** Qwen3.5-0.8B tokenizer percentiles and truncation risk at
     512/1024/2048/4096/8192 tokens. If the tokenizer is unavailable, a
     character-based estimate is labeled as estimated.
@@ -191,6 +194,9 @@ project-authored capability-probe items. Neither is a validated benchmark.
     contamination, license, and audit reports are written without source text.
 
 ## Measured quality and leakage statistics
+
+The following table describes the frozen historical `pilot-v2` build, not the
+newer source pilots or their current screening rules.
 
 | Check | Result |
 |---|---|

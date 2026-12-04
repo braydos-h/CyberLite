@@ -208,6 +208,8 @@ class DataConfig(StrictModel):
     # before training. Missing evaluation files are reported, not silently
     # treated as a pass.
     require_contamination_screen: bool = True
+    # Research preflight fails if this bounded MinHash candidate cap is hit.
+    minhash_max_pairs: int = Field(default=2_000_000, ge=1)
 
     # --- Licensing ----------------------------------------------------------
     require_license: bool = True

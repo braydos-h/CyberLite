@@ -21,6 +21,7 @@ from cyberlite.data.contamination import (
 from cyberlite.data.identifier_screen import quarantine_cross_split_cves, screen_cve_identifiers
 from cyberlite.data.licensing import is_evaluation_only
 from cyberlite.data.schema import Record, load_records, sha256_file
+from cyberlite.data.semantic import quarantine_cross_split_near
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SPLITS = ("train", "validation", "test")
@@ -86,6 +87,7 @@ class DatasetIntegrityReport:
     duplicate_ids: list[dict[str, Any]] = field(default_factory=list)
     cross_split_leakage: list[dict[str, Any]] = field(default_factory=list)
     cve_cross_split: dict[str, int] = field(default_factory=dict)
+    minhash_cross_split: dict[str, Any] = field(default_factory=dict)
     evaluation_contamination: dict[str, Any] = field(default_factory=dict)
     issues: list[IntegrityIssue] = field(default_factory=list)
     records: dict[str, list[Record]] = field(default_factory=dict, repr=False)
@@ -138,6 +140,7 @@ class DatasetIntegrityReport:
             "cross_split_leakage": self.cross_split_leakage[:50],
             "cross_split_leakage_count": len(self.cross_split_leakage),
             "cve_cross_split": self.cve_cross_split,
+            "minhash_cross_split": self.minhash_cross_split,
             "evaluation_contamination": self.evaluation_contamination,
             "issues": [issue.to_dict() for issue in self.issues],
             "blockers": [issue.message for issue in self.errors],
@@ -260,6 +263,7 @@ def verify_dataset(
     contamination_n: int = 13,
     contamination_threshold: float = 0.2,
     dedup_threshold: int = 3,
+    minhash_max_pairs: int = 2_000_000,
     base_dir: str | Path | None = None,
 ) -> DatasetIntegrityReport:
     """Verify dataset files against a frozen manifest without modifying anything."""
@@ -557,6 +561,22 @@ def verify_dataset(
             f"{cve_direct} records share CVE identifiers across splits; "
             f"{cve_removed} records including groups would require quarantine",
         )
+    if profile != "smoke":
+        try:
+            if not any(all_records.values()):
+                raise ValueError("no records available to screen")
+            _, minhash_report = quarantine_cross_split_near(
+                all_records, threshold=0.8, max_pairs=minhash_max_pairs
+            )
+            report.minhash_cross_split = {"checked": True, **minhash_report}
+            if minhash_report["cross_split_pairs"]:
+                report.add(
+                    "minhash_cross_split_leakage",
+                    f"{minhash_report['cross_split_pairs']} lexical near-duplicate pairs cross split boundaries",
+                )
+        except ValueError as exc:
+            report.minhash_cross_split = {"checked": False}
+            report.add("minhash_screen_incomplete", f"cross-split MinHash screen failed: {exc}")
     leakage = cross_split_leakage(all_records, threshold=dedup_threshold)
     report.cross_split_leakage = [finding.to_dict() for finding in leakage]
     if leakage:

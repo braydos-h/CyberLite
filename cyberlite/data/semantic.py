@@ -98,13 +98,15 @@ def find_near_duplicates(
     if max_pairs < 1:
         raise ValueError("max_pairs must be positive")
     prepared: list[tuple[Record, set[int], tuple[int, ...]]] = []
-    for record in records:
-        values = shingles(record.text_for_dedup())
-        prepared.append((record, values, minhash_signature(values, count=count)))
     buckets: dict[tuple[int, int], list[int]] = {}
     candidate_pairs: set[tuple[int, int]] = set()
     records_started = 0
-    for index, (_, _, signature) in enumerate(prepared):
+    for index, record in enumerate(records):
+        # Compute signatures lazily so a saturated candidate budget does not
+        # process the remainder of a potentially very large corpus.
+        values = shingles(record.text_for_dedup())
+        signature = minhash_signature(values, count=count)
+        prepared.append((record, values, signature))
         records_started = index + 1
         for key in _bands(signature, bands, rows):
             bucket = buckets.setdefault(key, [])

@@ -284,6 +284,7 @@ def run_preflight(
             require_contamination_screen=config.data.require_contamination_screen,
             eval_dir=eval_dir,
             dedup_threshold=3,
+            minhash_max_pairs=config.data.minhash_max_pairs,
             base_dir=Path.cwd(),
         )
     except Exception as exc:

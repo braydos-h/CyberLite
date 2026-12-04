@@ -102,3 +102,22 @@ def test_cross_split_minhash_rejects_unknown_split() -> None:
 
     with pytest.raises(ValueError, match="unknown dataset split"):
         quarantine_cross_split_near({"holdout": [_record("h", "example text")]})
+
+
+def test_saturated_minhash_does_not_hash_remaining_records(monkeypatch) -> None:
+    from cyberlite.data import semantic
+
+    rows = [_record(str(i), "identical source text " * 20) for i in range(20)]
+    original = semantic.minhash_signature
+    calls = 0
+
+    def count_calls(values, *, count=64):
+        nonlocal calls
+        calls += 1
+        return original(values, count=count)
+
+    monkeypatch.setattr(semantic, "minhash_signature", count_calls)
+    stats: dict[str, int | bool] = {}
+    semantic.find_near_duplicates(rows, max_pairs=1, stats=stats)
+    assert stats["candidate_cap_hit"] is True
+    assert calls == 2
