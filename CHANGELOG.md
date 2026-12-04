@@ -16,6 +16,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Docs
 
+- Record hash-bound AI triage of four similar CISA training-record pairs without collapsing distinct CVE identifiers.
+
 - Record a hash-bound nine-record AI review of the current CISA KEV pilot and its applicability limitations.
 
 - Record a hash-bound ten-record AI review of NIST guidance, including duplicate-boilerplate and technical-context findings.

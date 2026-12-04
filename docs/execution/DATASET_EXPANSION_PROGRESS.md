@@ -307,3 +307,9 @@ redundancy, not adjudicated duplicate vulnerabilities, so no records were
 removed. Approximate candidate generation can miss pairs, uses a 100,000-pair
 cap without saturation reporting, and does not detect conceptual overlap. See
 `docs/reports/cisa-nist-overlap-v2.json`.
+
+AI-assisted triage of the four CISA v3 train-only MinHash pairs found distinct
+CVE identifiers in every pair, with identical source descriptions in two.
+They remain flagged rather than removed; similarity does not prove identical
+vulnerability facts. Record and source hashes are in
+`docs/reviews/cisa-kev-v3-near-pair-triage.json`; this is not human review.
