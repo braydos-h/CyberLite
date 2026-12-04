@@ -35,7 +35,7 @@ def test_go_advisory_extract_retains_aliases_and_scope(tmp_path: Path) -> None:
     assert record.metadata["aliases"] == ["CVE-2024-12345", "GHSA-2345-6789-cfgh"]
     assert record.metadata["review_status"] == "pending-technical-review"
     assert record.metadata["source_allowed_uses"] == ["research"]
-    assert "remediation are omitted" in record.response
+    assert "Structured affected-package ranges and remediation are omitted" in record.response
     assert "1.2.3" not in record.response
     assert "Excluded contact" not in json.dumps(record.to_dict())
     assert record.url.endswith("GO-2024-1234")

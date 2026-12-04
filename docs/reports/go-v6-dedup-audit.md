@@ -36,7 +36,8 @@ All six benchmark files must match the hashes in the supplied manifest; the
 SecEval file is evaluation-only and remains uncommitted. This analysis cannot
 cover unavailable benchmarks or establish semantic or cross-source isolation.
 
-Reproduce with the exact frozen inputs present locally:
+Reproduce from a separate checkout of commit `8278509` (later adapter changes
+alter the source text) with the exact frozen inputs present locally:
 
 ```bash
 python scripts/audit_go_vulndb_dedup.py \

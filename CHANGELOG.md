@@ -28,6 +28,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Fixed
 
+- Distinguish omitted structured affected ranges from version details that may appear in Go advisory prose.
+
 - Identify placeholder Go advisory modification timestamps and avoid repeating summaries already present in descriptions.
 
 - Respect explicit source-use restrictions in license reports and prevent research-only records from passing training-license checks.

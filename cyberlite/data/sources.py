@@ -699,7 +699,7 @@ def normalize_go_vulndb(path: str | Path, spec: SourceSpec) -> list[Record]:
         f"Go vulnerability database snapshot, {identifier}; {source_date}:\n\n"
         f"{summary_line}Description: {details}\n\n"
         "This is a dated source excerpt, not an assessment of a particular installation. "
-        "Affected package ranges and remediation are omitted; consult the current advisory "
+        "Structured affected-package ranges and remediation are omitted; consult the current advisory "
         "and evaluate each affected package and version before acting."
     )
     if len(normalize_text(response, max_chars=20_001)) > 20_000:

@@ -53,6 +53,8 @@ semantic independence, factual correctness, privacy, or training readiness.
 
 ## Reproduction in new paths
 
+Run these commands from a separate checkout of commit `8278509`, whose adapter
+created v6; later commits change the wording and produce a different dataset.
 Acquire the pinned archive and evaluation inputs as described in
 `docs/reports/go-vulndb-candidate-review.md`. Do not use `--force` on the frozen
 paths. With the cached archive and the six checked evaluation files available:

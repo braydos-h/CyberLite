@@ -352,6 +352,11 @@ shared an alias. These indicators support investigation of over-filtering;
 they are not adjudicated false positives and no record was restored. See
 `docs/reports/go-v6-dedup-audit.md` for inputs and reproduction.
 
+The next adapter revision changes the caveat to say structured affected-package
+ranges are omitted, as recommended by the v6 AI reviewer. Reproducing v6 and its
+dedup audit requires the adapter at commit `8278509`; later code changes the
+record text and must be built as a new version.
+
 After the source adapter, reference isolation, review and license policy
 changes, Ruff lint/format, mypy (58 source files), repository validation and
 progress-check passed. The non-integration suite passed 402 tests with one
