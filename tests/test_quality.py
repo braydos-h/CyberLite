@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import sys
+from types import SimpleNamespace
+
 import pytest
 from cyberlite.data.config import QualityThresholds
 from cyberlite.data.quality import (
@@ -146,6 +149,34 @@ def test_tokenizer_runtime_error_does_not_masquerade_as_measured() -> None:
 
     with pytest.raises(RuntimeError, match="refusing to label an estimate"):
         TransformersTokenCounter(BrokenTokenizer(), "test").count("text")
+
+
+def test_tokenizer_revision_is_forwarded_and_recorded(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: dict[str, object] = {}
+
+    class FakeTokenizer:
+        def __init__(self) -> None:
+            self.init_kwargs: dict[str, object] = {}
+
+        def __call__(self, text: str, *, add_special_tokens: bool = False) -> dict[str, list[int]]:
+            assert add_special_tokens is False
+            return {"input_ids": list(range(len(text.split())))}
+
+    def from_pretrained(model: str, **kwargs: object) -> FakeTokenizer:
+        calls["model"] = model
+        calls.update(kwargs)
+        return FakeTokenizer()
+
+    monkeypatch.setitem(
+        sys.modules,
+        "transformers",
+        SimpleNamespace(AutoTokenizer=SimpleNamespace(from_pretrained=from_pretrained)),
+    )
+    revision = "2fc06364715b967f1860aea9cf38778875588b17"
+    counter, info = load_token_counter("Qwen/Qwen3.5-0.8B", revision=revision)
+    assert calls["revision"] == revision
+    assert info["revision"] == revision
+    assert counter.count("defensive response") == 2
 
 
 def test_missing_token_ids_are_not_reported_as_zero() -> None:

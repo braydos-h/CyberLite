@@ -111,6 +111,7 @@ class PrepareOptions:
     smoke: bool = False
     quality: QualityThresholds = field(default_factory=QualityThresholds)
     tokenizer: str = ""
+    tokenizer_revision: str | None = None
     tokenizer_local_only: bool = True
     max_seq_len: int = 2048
     dataset_name: str = "cyberlite"
@@ -214,7 +215,11 @@ def _token_report(records: list[Record], options: PrepareOptions) -> dict[str, A
             "note": "Pass --tokenizer MODEL or set tokenizer in the dataset config.",
             "max_sequence_tokens": options.max_seq_len,
         }
-    counter, info = load_token_counter(options.tokenizer, local_only=options.tokenizer_local_only)
+    counter, info = load_token_counter(
+        options.tokenizer,
+        local_only=options.tokenizer_local_only,
+        revision=options.tokenizer_revision,
+    )
     report = token_length_report(records, counter, max_sequence_tokens=options.max_seq_len)
     report["tokenizer_info"] = info
     return report
@@ -526,7 +531,7 @@ def prepare_records(
             "completed": False,
             "reviewed_records": 0,
             "required": True,
-            "target_records": 200,
+            "target_records": min(200, len(output_records)),
             "note": (
                 "No human review has been recorded. Generate a review sample with "
                 "scripts/audit_dataset.py; do not mark this complete until reviewers "
@@ -1230,6 +1235,7 @@ def run_config_prepare(
         force=True,
         quality=config.quality,
         tokenizer=config.tokenizer,
+        tokenizer_revision=config.tokenizer_revision,
         tokenizer_local_only=config.tokenizer_local_only,
         max_seq_len=config.quality.max_sequence_tokens,
         dataset_name=config.name,

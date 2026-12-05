@@ -171,6 +171,7 @@ class DatasetConfig:
     offline: bool = False
     download: bool = False
     tokenizer: str = "Qwen/Qwen3.5-0.8B"
+    tokenizer_revision: str | None = None
     tokenizer_local_only: bool = True
     ratios: SplitRatios = field(default_factory=lambda: SplitRatios(0.9, 0.05, 0.05))
     allowed_licenses: list[str] = field(default_factory=lambda: list(DEFAULT_ALLOWED_LICENSES))
@@ -205,6 +206,7 @@ class DatasetConfig:
         "offline",
         "download",
         "tokenizer",
+        "tokenizer_revision",
         "tokenizer_local_only",
         "split",
         "ratios",
@@ -306,6 +308,9 @@ class DatasetConfig:
             offline=bool(payload.get("offline", False)),
             download=bool(payload.get("download", False)),
             tokenizer=str(payload.get("tokenizer", "Qwen/Qwen3.5-0.8B")),
+            tokenizer_revision=(
+                str(payload["tokenizer_revision"]) if payload.get("tokenizer_revision") else None
+            ),
             tokenizer_local_only=bool(payload.get("tokenizer_local_only", True)),
             ratios=ratios,
             allowed_licenses=list(allowed),
@@ -375,6 +380,9 @@ class DatasetConfig:
         """Return a stable representation used for the configuration hash."""
 
         payload = asdict(self)
+        # Preserve hashes for legacy configs that did not pin a tokenizer commit.
+        if self.tokenizer_revision is None:
+            payload.pop("tokenizer_revision")
         for key in (
             "config_path",
             "base_dir",

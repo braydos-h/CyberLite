@@ -589,3 +589,40 @@ sources:
       Pinned OSCAL guidance excerpt only; withdrawn controls, references,
       parameter substitutions, assessment procedures, and linked sources are
       excluded. Guidance is not the full control and needs source and technical review.
+
+  nist_800_61r3:
+    title: NIST SP 800-61 Rev. 3 Incident Response Community Profile
+    kind: nist_ir_profile_pdf
+    license: Public-Domain
+    homepage: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf
+    filename: NIST.SP.800-61r3.pdf
+    enabled: false
+    redistributable: true
+    revision: SP 800-61 Rev. 3 (2025-04-03)
+    license_url: https://www.nist.gov/itl/publications/nist-special-publication-800-series-general-information
+    terms_url: https://www.nist.gov/copyrights-disclaimers
+    attribution_required: false
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      NIST states that SP 800 publications are not subject to U.S. copyright and
+      requests attribution. Preserve the citation and do not imply endorsement.
+      This entry does not resolve non-U.S. rights or trained-model status.
+    unresolved:
+      - Human technical review of the extracted rows is pending.
+      - No review of model-derivative questions outside the United States is implied.
+      - Only text in the two CSF profile tables is extracted; figures and linked material are excluded.
+    citation: >-
+      Nelson A, Rekhi S, Souppaya M, Scarfone K (2025) Incident Response
+      Recommendations and Considerations for Cybersecurity Risk Management:
+      A CSF 2.0 Community Profile. NIST SP 800-61r3.
+      https://doi.org/10.6028/NIST.SP.800-61r3
+    notes: >-
+      Pinned by the official publication URL, PDF SHA-256, and pdftotext version.
+      The adapter extracts CSF profile table rows only and preserves the source
+      priority and source text. Lexical screening does not establish semantic
+      independence from incident-response evaluation material.
+    options:
+      pdf_sha256: e5593d6bb85daecec7e8d9549400c7b3473bcc3f06e469c82218073afa7fba2d
+      pdftotext_version: 25.03.0

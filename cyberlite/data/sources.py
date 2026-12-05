@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 from collections.abc import Iterable
@@ -23,7 +24,7 @@ from cyberlite.data.acquire import fetch_file
 from cyberlite.data.cleaning import normalize_license, normalize_text, strip_html
 from cyberlite.data.markdown import load_markdown_sections
 from cyberlite.data.nvd import NvdClient, NvdError
-from cyberlite.data.schema import Record, load_records
+from cyberlite.data.schema import Record, load_records, sha256_file
 from cyberlite.data.textdocs import parse_rfc, parse_roff
 from cyberlite.logging_utils import get_logger
 
@@ -878,6 +879,232 @@ def normalize_nist_control_guidance(path: str | Path, spec: SourceSpec) -> list[
     return _apply_limit(records, spec)
 
 
+@dataclass
+class _NistProfileRow:
+    table: str
+    element_id: str
+    description: str
+    priority: str
+    notes: str
+
+
+_NIST_CSF_ELEMENT = re.compile(r"^(?:GV|ID|PR|DE|RS|RC)(?:\.[A-Z]{2,3})?(?:-\d{2})?(?=\s|\()")
+_NIST_PRIORITY = re.compile(r"^(Low|Medium|High)\b", re.IGNORECASE)
+
+
+def _append_pdf_continuation(current: str, continuation: str) -> str:
+    """Join layout lines, preserving a hyphenated word split at the line end."""
+    left = current.rstrip()
+    right = continuation.strip()
+    if left.endswith("-") and right and (right[0].islower() or right[0].isdigit()):
+        return left + right
+    return f"{left} {right}" if left and right else left or right
+
+
+def _parse_nist_incident_response_tables(text: str) -> list[_NistProfileRow]:
+    """Reconstruct CSF profile rows from Poppler's fixed-layout text output."""
+    rows: list[_NistProfileRow] = []
+    current: dict[str, str] | None = None
+    table = ""
+    columns: tuple[int, int, int] | None = None
+    active = False
+    seen: set[tuple[str, str]] = set()
+
+    def flush() -> None:
+        nonlocal current
+        if current is None:
+            return
+        element_id = current["element_id"]
+        description = normalize_text(current["description"])
+        priority_match = _NIST_PRIORITY.match(current["priority"])
+        if not description or priority_match is None:
+            raise ValueError(f"incomplete NIST profile row: {element_id}")
+        key = (current["table"], element_id)
+        if key in seen:
+            raise ValueError(f"duplicate NIST profile row: {element_id}")
+        seen.add(key)
+        rows.append(
+            _NistProfileRow(
+                table=current["table"],
+                element_id=element_id,
+                description=description,
+                priority=priority_match.group(1).title(),
+                notes=normalize_text(current["notes"]),
+            )
+        )
+        current = None
+
+    for line in text.splitlines():
+        stripped = line.strip()
+        if re.search(r"Table 2\. CSF 2\.0 Community Profile", line):
+            flush()
+            table = "preparation-and-lessons-learned"
+            columns = None
+            active = False
+            continue
+        if re.search(r"Table 3\. CSF 2\.0 Community Profile", line):
+            flush()
+            table = "incident-response"
+            columns = None
+            active = False
+            continue
+        if re.match(r"Appendix [A-Z]\.", stripped) or stripped == "References":
+            flush()
+            table = ""
+            columns = None
+            active = False
+            continue
+        if stripped.startswith("3.2. Incident Response"):
+            flush()
+            columns = None
+            active = False
+            continue
+
+        if "CSF Element Description" in line and "Priority" in line:
+            description_start = line.find("CSF Element Description")
+            priority_start = line.find("Priority")
+            notes_start = line.find("Recommendations")
+            if table and min(description_start, priority_start, notes_start) >= 0:
+                columns = (description_start, priority_start, notes_start)
+                active = True
+            continue
+
+        if not active or not columns or not table or not stripped:
+            continue
+        if stripped.startswith(("NIST SP 800-61r3", "April 2025")) or stripped.isdigit():
+            continue
+
+        description_start, priority_start, notes_start = columns
+        leading = len(line) - len(line.lstrip())
+        candidate = _NIST_CSF_ELEMENT.match(line.lstrip()) if leading <= 5 else None
+        if candidate is not None:
+            flush()
+            identifier = candidate.group(0).strip()
+            description = line[description_start:priority_start].strip()
+            priority_field = line[priority_start:notes_start].strip()
+            priority_match = _NIST_PRIORITY.match(priority_field)
+            if priority_match is None:
+                raise ValueError(f"missing priority in NIST profile row: {identifier}")
+            current = {
+                "table": table,
+                "element_id": identifier,
+                "description": description,
+                "priority": priority_match.group(1),
+                "notes": line[notes_start:].strip(),
+            }
+            continue
+
+        if current is None:
+            continue
+        description_continuation = line[description_start:priority_start].strip()
+        if description_continuation:
+            current["description"] = _append_pdf_continuation(
+                current["description"], description_continuation
+            )
+        priority_continuation = line[priority_start:notes_start].strip()
+        if not current["priority"] and priority_continuation:
+            current["priority"] = priority_continuation
+        notes_continuation = line[notes_start:].strip()
+        if notes_continuation:
+            current["notes"] = _append_pdf_continuation(current["notes"], notes_continuation)
+
+    flush()
+    if not rows or not any(row.table == "preparation-and-lessons-learned" for row in rows):
+        raise ValueError("NIST SP 800-61 Rev. 3 CSF tables were not extracted")
+    if not any(row.table == "incident-response" for row in rows):
+        raise ValueError("NIST SP 800-61 Rev. 3 incident-response table was not extracted")
+    return rows
+
+
+def normalize_nist_incident_response_pdf(path: str | Path, spec: SourceSpec) -> list[Record]:
+    """Extract NIST SP 800-61 Rev. 3 CSF profile rows using a pinned Poppler tool."""
+    if spec.name != "nist_800_61r3":
+        raise ValueError("NIST incident-response PDF normalizer requires nist_800_61r3")
+    file_path = Path(path)
+    if file_path.suffix.lower() != ".pdf":
+        raise ValueError("NIST SP 800-61 Rev. 3 input must be a PDF")
+
+    expected_sha256 = str(spec.options.get("pdf_sha256", ""))
+    if not expected_sha256 or sha256_file(file_path) != expected_sha256:
+        raise ValueError("NIST SP 800-61 Rev. 3 PDF SHA-256 is missing or mismatched")
+
+    version_process = subprocess.run(
+        ["pdftotext", "-v"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=15,
+        check=False,
+    )
+    version_text = f"{version_process.stdout}\n{version_process.stderr}"
+    version_match = re.search(r"pdftotext version ([0-9.]+)", version_text, re.IGNORECASE)
+    expected_version = str(spec.options.get("pdftotext_version", ""))
+    if version_process.returncode != 0 or version_match is None:
+        raise ValueError("could not identify the pdftotext version")
+    extractor_version = version_match.group(1)
+    if not expected_version or extractor_version != expected_version:
+        raise ValueError("pdftotext version does not match the pinned source configuration")
+
+    extraction = subprocess.run(
+        ["pdftotext", "-layout", "-enc", "UTF-8", str(file_path), "-"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=120,
+        check=False,
+    )
+    if extraction.returncode != 0 or "NIST SP 800-61r3" not in extraction.stdout:
+        raise ValueError("pdftotext could not extract the pinned NIST publication")
+
+    records: list[Record] = []
+    for row in _parse_nist_incident_response_tables(extraction.stdout):
+        table_label = (
+            "Preparation and Lessons Learned"
+            if row.table == "preparation-and-lessons-learned"
+            else "Incident Response"
+        )
+        guidance = row.notes or "No row-specific recommendation, consideration, or note is listed."
+        response = (
+            f"{row.element_id} has {row.priority.lower()} priority in the NIST SP 800-61 Rev. 3 "
+            f"{table_label} profile.\n\n{row.description}\n\nSource guidance: {guidance}"
+        )
+        record = _record(
+            spec,
+            identifier=f"{row.table}:{row.element_id}",
+            prompt=(
+                f"What priority and guidance does NIST SP 800-61 Rev. 3 assign to "
+                f"CSF 2.0 element {row.element_id}?"
+            ),
+            response=response,
+            task="incident-response-guidance",
+            metadata={
+                "origin": "source-derived",
+                "generation_method": "deterministic-nist-800-61r3-table-row-v1",
+                "task_family": "incident-response-guidance",
+                "difficulty": "unclassified",
+                "difficulty_method": "not-calibrated-source-reference-card-v1",
+                "review_status": "automated-screened",
+                "human_reviewed": False,
+                "source_document": "NIST SP 800-61 Rev. 3",
+                "source_pdf_sha256": expected_sha256,
+                "pdf_extractor": "pdftotext-layout",
+                "pdf_extractor_version": extractor_version,
+                "profile_table": row.table,
+                "csf_element_id": row.element_id,
+                "priority": row.priority.lower(),
+                "group": f"{spec.name}:{row.table}:{row.element_id}",
+            },
+            url=spec.url,
+        )
+        if record:
+            records.append(record)
+    if not records:
+        raise ValueError("no NIST SP 800-61 Rev. 3 profile rows passed normalization")
+    return _apply_limit(records, spec)
+
+
 def normalize_nvd_pages(paths: Iterable[str | Path], spec: SourceSpec) -> list[Record]:
     records: list[Record] = []
     for path in paths:
@@ -1124,6 +1351,7 @@ NORMALIZERS = {
     "go_vulndb": normalize_go_vulndb,
     "dolly_context_free": normalize_dolly_context_free,
     "nist_control_guidance": normalize_nist_control_guidance,
+    "nist_ir_profile_pdf": normalize_nist_incident_response_pdf,
     "jsonl": normalize_jsonl,
     "markdown": normalize_markdown,
     "manpage": normalize_manpage,
@@ -1229,6 +1457,7 @@ def _directory_files(path: Path, spec: SourceSpec) -> list[Path]:
         "go_vulndb": (".json",),
         "dolly_context_free": (".jsonl",),
         "nist_control_guidance": (".json",),
+        "nist_ir_profile_pdf": (".pdf",),
         "cwe_xml": (".xml",),
         "jsonl": (".jsonl",),
         "markdown": (".md", ".markdown", ".rst", ".txt"),

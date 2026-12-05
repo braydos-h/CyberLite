@@ -71,6 +71,41 @@ attribution and share-alike obligations remain unresolved, and human review has
 not occurred. The source is blocked from training. See
 [`docs/reports/dolly15k-candidate-review.md`](docs/reports/dolly15k-candidate-review.md).
 
+### NIST SP 800-61 Rev. 3 incident response pilot
+
+The isolated `nist-incident-response-v1` collection contains 134 source-derived
+CSF 2.0 profile cards (91 preparation and lessons-learned rows, 43 incident
+response rows): 116 train, 6 validation and 12 test. It covers only the two
+profile tables, uses one direct lookup task family, and is not a broad incident
+response corpus or part of the balanced training view. Difficulty is marked
+`unclassified`; no curriculum level has been calibrated.
+
+The official 1,040,566-byte PDF is pinned by SHA-256
+`e5593d6bb85daecec7e8d9549400c7b3473bcc3f06e469c82218073afa7fba2d`; extraction
+uses Poppler `pdftotext` 25.03.0. The final build is
+`cyberlite-data-2.0.0-43949eb68d4a`. It accepted 134 records, rejected none,
+found no exact duplicates or split leaks, and suppressed no near duplicates.
+A separate full-pair SimHash report found one pair within two bits and two
+within three bits; the distinct CSF elements remain in the pilot. Six local
+evaluation indexes covering 277,950 13-grams produced zero lexical matches.
+That result does not rule out paraphrased or conceptual contamination.
+
+Token lengths were measured using the Qwen3.5-0.8B tokenizer at pinned revision
+`2fc06364715b967f1860aea9cf38778875588b17`: p50 116, p90 219, p95 264, p99
+313, maximum 328. No record exceeds the configured 1,024-token sequence limit.
+These lengths exclude training collator and packing overhead.
+
+NIST states SP 800 publications are not subject to U.S. copyright and requests
+attribution. The source remains disabled in implicit builds; non-U.S. rights and
+trained-model questions are unresolved. Human review has not occurred, and the
+pilot is not cleared for production training. An initial independent AI review
+found ten PDF line-wrap artifacts; the parser was corrected and a second AI
+review confirmed all ten fixes and found no new extraction issue. Neither
+report is human or legal approval. See the hash-bound reports:
+[`initial AI review`](docs/reviews/nist-incident-response-v1-independent-ai-review.md),
+[`corrected-build AI review`](docs/reviews/nist-incident-response-v1-rebuild-independent-ai-review.md),
+and [`deduplication shadow audit`](docs/reports/nist-800-61r3-dedup-shadow-v1.json).
+
 ### Frozen `pilot-v2`
 
 | Source | Accepted records | Task categories |

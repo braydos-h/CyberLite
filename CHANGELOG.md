@@ -16,6 +16,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Add an offline-reproducible NIST SP 800-61 Rev. 3 PDF adapter for its two CSF 2.0 profile tables and a text-free SimHash shadow audit.
+- Pin optional dataset token counting to the same immutable Qwen tokenizer revision used by the model baseline.
 - Add a research-only Dolly adapter and count-only source/response audits for an isolated context-free candidate.
 - Add a count-only provenance and content-risk audit for a pinned RustSec source candidate, exporting no advisory text.
 - Preserve pinned source and terms links on context-free Dolly records.
@@ -32,6 +34,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Fixed
 
+- Join PDF line-wrap hyphenation in the NIST profile extraction and mark its reference-card difficulty as unclassified.
+- Keep Public-Domain license summaries source-neutral instead of applying NVD attribution text to unrelated sources.
 - Distinguish omitted structured affected ranges from version details that may appear in Go advisory prose.
 
 - Identify placeholder Go advisory modification timestamps and avoid repeating summaries already present in descriptions.
@@ -47,6 +51,8 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Docs
 
+- Document the NIST incident-response pilot's measured coverage, Qwen token lengths, extraction correction, review status, and remaining licensing and human-review blockers.
+- Record hash-bound independent AI reviews of the initial and corrected NIST profile builds. Neither review is human or legal approval.
 - Record Dolly v3/v5 build evidence, train and response-level AI reviews, benchmark limits, and unresolved CC BY-SA attribution questions; keep the source quarantined.
 - Record an independent AI review of RustSec's mixed CC0/CC-BY provenance and block ingestion pending source-level attribution review.
 - Document sequential Go SimHash shadow comparisons as hypotheses, not duplicate adjudication.

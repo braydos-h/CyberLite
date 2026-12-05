@@ -656,3 +656,69 @@ python scripts/audit_rustsec_candidate.py \
   `pytest -m "not integration"` (412 passed, one deselected, two dependency
   warnings), repository validation (792 files), and progress-check (34/47,
   72%). No training or evaluation was run.
+
+### NIST SP 800-61 Rev. 3 incident response profile pilot
+
+- Acquired NIST SP 800-61 Rev. 3's official final PDF (1,040,566 bytes; SHA-256
+  `e5593d6bb85daecec7e8d9549400c7b3473bcc3f06e469c82218073afa7fba2d`). The
+  adapter verifies this hash and Poppler `pdftotext` version 25.03.0, then
+  extracts rows from Tables 2 and 3 only. The source is U.S. public-domain
+  material per NIST's publication guidance, which requests attribution. The
+  registry keeps the source disabled for implicit builds and records unresolved
+  non-U.S. and trained-model questions.
+- Final build `cyberlite-data-2.0.0-43949eb68d4a` contains 134 accepted rows:
+  91 preparation/lessons-learned elements and 43 incident-response elements;
+  train 116, validation 6, test 12. All are source-derived direct lookup cards
+  with one task family. Difficulty is `unclassified` because these source cards
+  have no calibrated difficulty rubric. This is a small isolated pilot, not a
+  broad incident-response collection or a balanced-master contribution.
+- Pinned Qwen3.5-0.8B tokenizer revision
+  `2fc06364715b967f1860aea9cf38778875588b17` produced measured token lengths:
+  p50 116, p90 219, p95 264, p99 313, max 328 (mean 136.87); none exceed 1,024.
+  These counts omit collator and packing overhead. The tokenizer-only files are
+  cached outside Git; no model weights were fetched for this task.
+- Automated screens accepted all 134, rejected none, redacted zero secrets,
+  removed zero exact or SimHash near duplicates, and reported zero cross-split
+  group violations/leaks. Six local evaluation indexes covering 277,950
+  13-grams had zero lexical matches. The report explicitly limits this to
+  lexical overlap; it does not establish semantic independence. No human review
+  is recorded (the review target is all 134 records).
+- A hash-bound independent AI review of the first build found ten PDF
+  line-wrap artifacts in records and assigned an uncalibrated `intermediate`
+  difficulty label. The extractor now joins hyphenated continuations, tests
+  cover split compounds and `[SP800-218]`, and the records are marked
+  `unclassified`. The old review remains bound to the initial build; a second
+  independent AI review of the corrected build confirmed all ten wrap fixes,
+  cross-walked all 134 rows without missing/extra keys or prompt/response
+  mismatches, and found no new extraction issue. That reviewer used the manifest
+  token counts and could not independently reload the tokenizer cache. Neither
+  AI review is human or legal review. The exact/SimHash shadow report found 0 non-exact pairs within
+  one bit, one within two bits, and two within three bits; distinct CSF elements
+  were retained.
+- Rebuild the source-derived split files and reports with the pinned PDF and
+  local tokenizer cache:
+
+```bash
+python scripts/prepare_dataset.py \
+  --config configs/dataset_nist_incident_response_v1.yaml --offline --force
+python scripts/audit_nist_profile_dedup.py
+```
+
+  The shadow report is `docs/reports/nist-800-61r3-dedup-shadow-v1.json`; the
+  initial-build review is
+  `docs/reviews/nist-incident-response-v1-independent-ai-review.md`; the
+  corrected-build AI review is
+  `docs/reviews/nist-incident-response-v1-rebuild-independent-ai-review.md`.
+  A separate offline rebuild to `/tmp/cyberlite-nist-v1-rebuild` reproduced the
+  train, validation, test, and empty quarantine SHA-256 values byte-for-byte.
+  The license and contamination reports also matched byte-for-byte; the quality
+  report differed only in split path strings because the rebuild output used a
+  temporary directory.
+  The corrected build remains a research pilot; human review, non-U.S./model
+  rights review, wider incident-response coverage, and training approval remain
+  open.
+- Required repository checks on this checkpoint passed: Ruff lint and format,
+  mypy (58 files), `pytest -m "not integration"` (420 passed, 1 deselected, 2
+  dependency warnings), repository validation (796 files), and
+  `make progress-check` (34/47 milestones, 72%). No model training or evaluation
+  was run.

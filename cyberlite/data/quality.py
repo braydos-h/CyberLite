@@ -356,7 +356,9 @@ def load_token_counter(
             revision=revision,
         )
         init_kwargs = getattr(tokenizer, "init_kwargs", {}) or {}
-        loaded_revision = str(init_kwargs.get("_commit_hash") or init_kwargs.get("revision") or "")
+        loaded_revision = str(
+            init_kwargs.get("_commit_hash") or init_kwargs.get("revision") or revision or ""
+        )
         return TransformersTokenCounter(tokenizer, model_or_path), {
             "name": model_or_path,
             "kind": "transformers",

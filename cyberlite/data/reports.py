@@ -33,9 +33,12 @@ LICENSE_GUIDANCE: dict[str, dict[str, Any]] = {
     "Public-Domain": {
         "permitted_uses": ["training", "research", "commercial-use", "redistribution"],
         "attribution_required": False,
-        "redistribution": "Generally permitted for U.S. Government works; NVD requests attribution.",
-        "restrictions": "Attribute NIST NVD. Do not imply NIST endorsement.",
-        "unresolved": [],
+        "redistribution": "Generally permitted for U.S. Government works; see source-specific notes.",
+        "restrictions": (
+            "Follow source-specific attribution and endorsement terms; public-domain status "
+            "does not settle rights in every jurisdiction or model terms."
+        ),
+        "unresolved": ["Verify source-specific territorial, third-party, and model terms."],
     },
     "CC-BY-SA-4.0": {
         "permitted_uses": ["training", "research"],
