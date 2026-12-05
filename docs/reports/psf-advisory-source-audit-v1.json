@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "source": "psf_advisory_database_candidate",
+  "source_revision": "888015b3259f27b08439109e29c6ea8d2eaf0c8a",
+  "license": "CC-BY-4.0",
+  "archive_sha256": "5c67064e207c59f4abcd751dff7d83173340fc6807adf5b4bc84ce4ff6931180",
+  "archive_bytes": 123879,
+  "archive_content_bytes": 540543,
+  "license_sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+  "license_bytes": 18657,
+  "readme_sha256": "5a737b33184be6fa308bb30593e102dbfd20fab5f93320f0032dd449b1e2b8bd",
+  "readme_bytes": 1310,
+  "advisory_files": 199,
+  "product_directory_counts": {
+    "python": 199
+  },
+  "duplicate_file_hashes": 0,
+  "withdrawn_records": 0,
+  "missing_fields": {
+    "summary": 80
+  },
+  "alias_prefix_counts": {
+    "CVE": 184,
+    "GHSA": 4
+  },
+  "invalid_aliases": 0,
+  "records_with_email_shaped_strings": 78,
+  "details_characters": {
+    "records": 199,
+    "p50": 319,
+    "p90": 724,
+    "maximum": 2478
+  },
+  "privacy_note": "Count only; contact values and source text are not emitted.",
+  "provenance_note": "The upstream README says historical advisory records were converted from CVE records; overlap and downstream rights require separate review."
+}

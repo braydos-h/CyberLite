@@ -1,0 +1,62 @@
+{
+  "input": "data/processed/falco-detection-engineering-v1/train.jsonl",
+  "input_sha256": "15acd0d091fa0bb53ae9ec8cc955df52d9c1515f078593d6bd21decfe14f387f",
+  "length_distribution": {
+    "limitations": "Token counts are a length signal, not a quality measure. Truncation risk assumes the configured maximum sequence length and does not model the training collator or packing.",
+    "max_sequence_tokens": 1024,
+    "records": 47,
+    "tokenizer": "Qwen/Qwen3.5-0.8B",
+    "tokens": {
+      "max": 768,
+      "mean": 362.02,
+      "min": 266,
+      "p50": 340,
+      "p90": 478,
+      "p95": 524,
+      "p99": 768
+    },
+    "truncation": {
+      "over_limit": 0,
+      "ratio": 0.0,
+      "risk": "low"
+    },
+    "truncation_by_limit": {
+      "1024": {
+        "over_limit": 0,
+        "ratio": 0.0
+      },
+      "2048": {
+        "over_limit": 0,
+        "ratio": 0.0
+      },
+      "4096": {
+        "over_limit": 0,
+        "ratio": 0.0
+      },
+      "512": {
+        "over_limit": 3,
+        "ratio": 0.0638
+      },
+      "8192": {
+        "over_limit": 0,
+        "ratio": 0.0
+      }
+    }
+  },
+  "limitations": "Canonical record text only; excludes training-template overhead and packing. Not a quality or readiness assessment.",
+  "records": 47,
+  "source_token_shares": {
+    "falco_rules": 1.0
+  },
+  "tokenizer": {
+    "estimated": false,
+    "kind": "transformers",
+    "local_only": true,
+    "name": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17"
+  },
+  "tokens_by_source": {
+    "falco_rules": 17015
+  },
+  "total_tokens": 17015
+}

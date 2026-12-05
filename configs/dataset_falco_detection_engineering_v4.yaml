@@ -1,0 +1,102 @@
+schema_version: 1
+name: falco-detection-engineering-v4
+version: 4.0.0
+seed: 42
+out_dir: data/processed/falco-detection-engineering-v4
+raw_dir: data/raw
+cache_dir: data/cache
+eval_dir: data/evaluation
+manifest_dir: data/manifests/falco-detection-engineering-v4
+registry: data/sources.yaml
+offline: false
+download: true
+tokenizer: Qwen/Qwen3.5-0.8B
+tokenizer_revision: 2fc06364715b967f1860aea9cf38778875588b17
+tokenizer_local_only: true
+split:
+  train: 0.9
+  validation: 0.05
+  test: 0.05
+min_chars: 120
+max_chars: 200000
+dedup_threshold: 1
+contamination_n: 13
+contamination_threshold: 0.2
+contamination_group_quarantine: true
+group_splits: true
+verify_split_leakage: true
+allowed_licenses:
+- Apache-2.0
+quality:
+  min_prompt_chars: 40
+  min_response_chars: 300
+  max_response_chars: 20000
+  min_total_chars: 350
+  max_total_chars: 200000
+  max_repeated_line_ratio: 0.35
+  min_unique_token_ratio: 0.2
+  max_url_ratio: 0.1
+  max_boilerplate_ratio: 0.5
+  max_navigation_line_ratio: 0.25
+  reject_pii: true
+  reject_unsupported_absolute_claims: false
+  max_sequence_tokens: 1024
+sources:
+- name: falco_rules
+  include: true
+  revision: e7b066bfbc8d81226ca5fa3e95ffd4dee38a2428
+  archive_url: https://codeload.github.com/falcosecurity/rules/tar.gz/e7b066bfbc8d81226ca5fa3e95ffd4dee38a2428
+  sha256: 9c67ddb1f438b51ccab6a35e8a3904178c0498093a2d430bf3bbc55550f75268
+  options:
+    subdir: rules
+    files:
+    - falco_rules.yaml
+    - falco-incubating_rules.yaml
+    archive_sha256: 9c67ddb1f438b51ccab6a35e8a3904178c0498093a2d430bf3bbc55550f75268
+    max_file_bytes: 1000000
+    max_rule_chars: 12000
+    include_maturity:
+    - maturity_stable
+    - maturity_incubating
+    card_text_version: 2
+    apply_review_holds: true
+    review_holds:
+      revision: e7b066bfbc8d81226ca5fa3e95ffd4dee38a2428
+      archive_sha256: 9c67ddb1f438b51ccab6a35e8a3904178c0498093a2d430bf3bbc55550f75268
+      reports:
+      - report: docs/reviews/falco-detection-engineering-v1-independent-ai-review.md
+        report_sha256: f9fc81ac3a9021a02901d01cdf272498ac8e79ab0f9e191afe43b26cd2096588
+        records:
+        - rule_file: falco-incubating_rules.yaml
+          rule_name: Launch Suspicious Network Tool on Host
+          reason_code: source_description_condition_conflict
+        - rule_file: falco_rules.yaml
+          rule_name: Contact K8S API Server From Container
+          reason_code: unsupported_attack_mapping
+        - rule_file: falco-incubating_rules.yaml
+          rule_name: Unexpected UDP Traffic
+          reason_code: unsupported_attack_mapping
+      - report: docs/reviews/falco-detection-engineering-v2-independent-ai-review.md
+        report_sha256: 1a71539c69e47e806c34140c3aa08593cee8f1ae514331767c7434a6260a6b5f
+        records:
+        - rule_file: falco-incubating_rules.yaml
+          rule_name: DB program spawned process
+          reason_code: unsupported_attack_mapping
+        - rule_file: falco_rules.yaml
+          rule_name: Run shell untrusted
+          reason_code: source_description_overclaim
+        - rule_file: falco-incubating_rules.yaml
+          rule_name: Backdoored library loaded into SSHD (CVE-2024-3094)
+          reason_code: condition_claim_mismatch
+        - rule_file: falco-incubating_rules.yaml
+          rule_name: BPF Program Not Profiled
+          reason_code: source_scope_requires_bounded_interpretation
+      - report: docs/reviews/falco-detection-engineering-v3-independent-ai-review.md
+        report_sha256: 955f71471cd2a56ad3254b2178215e7107a76b7f2e11d8770f0d40ce7b529307
+        records:
+        - rule_file: falco-incubating_rules.yaml
+          rule_name: Network Connection outside Local Subnet
+          reason_code: unsupported_attack_mapping
+        - rule_file: falco_rules.yaml
+          rule_name: Packet socket created in container
+          reason_code: source_scope_requires_bounded_interpretation

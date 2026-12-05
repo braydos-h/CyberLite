@@ -16,6 +16,19 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Add isolated PSF advisory and Splunk v13 profiles, with pinned provenance, source audits, and hash-bound review holds.
+- Document the current expansion checkpoint and training blockers in the README.
+- Add a pinned Falco runtime-rule normalizer, count-only archive/licensing audit, and isolated v1 training-profile export.
+- Add an offline-reproducible Falco source archive and cross-source overlap report against Splunk v7.
+- Add Falco v2 file-scoped runtime requirement metadata, direct dependency references, three hash-bound AI-review holds, and a new isolated export.
+- Add a pinned Splunk Security Content detection-rule adapter, text-free source audit, retained Apache-2.0 license copy, and isolated dataset profile.
+- Add count-only SimHash and MinHash overlap evidence for the Splunk detection engineering pilot.
+- Add a Splunk v8 profile with nine additional source-rule holds bound to the v7 AI review and a new source audit.
+- Add a Falco v3 profile with four further hash-bound AI-review holds and source-audit accounting for held rules.
+- Add a hash-bound AI-only review of the Falco v4 sample, documenting source correspondence, accumulated-hold checks, and two ATT&CK hold recommendations.
+- Add a Splunk v9 profile with seven further hash-bound ATT&CK mapping holds from the v8 review.
+- Add a Public-Domain NVD 2020-2025 vulnerability-intelligence profile with resumable date-range acquisition.
+- Add versioned Splunk v2-v8 review holds and reproducible source-audit configs.
 - Add an offline-reproducible NIST SP 800-61 Rev. 3 PDF adapter for its two CSF 2.0 profile tables and a text-free SimHash shadow audit.
 - Pin optional dataset token counting to the same immutable Qwen tokenizer revision used by the model baseline.
 - Add a research-only Dolly adapter and count-only source/response audits for an isolated context-free candidate.
@@ -34,6 +47,15 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Fixed
 
+- Preserve oversized NVD responses for the quality gate and render CVSS version and metric type explicitly; the corrected v4 dataset still requires a rebuild and review.
+
+- Count accepted licenses from exported splits, retain quality-passing pre-dedup counts separately, and emit one cross-split finding per unique record pair.
+- Preserve earlier Splunk review-hold sets in versioned configs when a later independent sample review adds new rule-level holds.
+- Filter Falco stable/incubating rule content with literal network, secret, PII, and schema screens while keeping Falco field references from triggering hostname false positives.
+- Label broad SimHash near-match counts with their threshold and describe them as unadjudicated candidates in dataset audits.
+- Parse Splunk macro references as single-line backtick tokens so Markdown fences do not become false macro metadata.
+- Preserve NFKC-changing security-rule characters as reversible Unicode escapes in the v6 source cards and report count-only source-wide transformation statistics.
+- Measure pinned tokenizer lengths directly from the tokenizer cache and let token reports state their sequence-length threshold.
 - Join PDF line-wrap hyphenation in the NIST profile extraction and mark its reference-card difficulty as unclassified.
 - Keep Public-Domain license summaries source-neutral instead of applying NVD attribution text to unrelated sources.
 - Distinguish omitted structured affected ranges from version details that may appear in Go advisory prose.
@@ -51,6 +73,21 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Docs
 
+- Document an independent AI review of the PSF advisory sample, source rights, and cross-source CVE overlap.
+- Record a hash-bound AI-only review of the NVD 2020–2025 v2 sample, confirming CVSSv2 and CPE reconstruction while flagging duplicate references, silent missing CWEs, and CVSS provenance gaps.
+- Record a hash-bound AI-only review of the NVD 2020–2025 v1 sample, including CVSS/CPE extraction defects, PII and dedup tradeoffs, and unresolved training gates.
+- Record an independent AI review of the Falco v6 collection, confirming 38 source-grounded accepted records and absence of twelve accumulated holds; no new high-confidence issue was found.
+- Record an independent AI review of the Falco v5 accepted collection, with source reconstruction, eleven inherited-hold checks, and a new ATT&CK mapping concern.
+- Record a hash-bound AI review of the corrected Splunk detection-engineering v2 sample, including mapping concerns and unresolved human-review gates.
+- Record the Splunk v3-v6 independent AI review findings, versioned 25-rule mapping holds, Markdown-fence macro fix, and NFKC source-fidelity correction; v7 review is in progress.
+- Record the hash-bound Splunk v8 AI-only review, 34 applied-hold absence checks, source-fidelity results, and seven additional high-confidence ATT&CK mapping conflicts.
+- Record the hash-bound Splunk v9 AI-only review, 41 accumulated-hold absence checks, and additional high-confidence ATT&CK mapping conflicts.
+- Record the hash-bound Splunk v10 AI-only review, 50 accumulated-hold absence checks, source reconstruction, six additional high-confidence ATT&CK mapping conflicts, and unresolved training-readiness limits.
+- Record the hash-bound Splunk v11 AI-only review, 56 accumulated-hold checks, all-split source reconstruction, five new high-confidence ATT&CK mapping conflicts, and unresolved identifier, review, and SPL-validation issues.
+- Record the hash-bound Splunk v12 AI-only review, 61 accumulated-hold checks, full source reconstruction, new ATT&CK mapping conflicts, and unresolved human-review and SPL-validation limits.
+- Record the Falco v2 AI review findings and v3 held-rule dispositions, plus the Splunk v8 AI review and v9 mapping-hold dispositions.
+- Document the Falco source license and pinned archive, 51-record v1 profile, excluded rule categories, stale upstream deprecated-rule path, token lengths, and cross-source overlap results.
+- Document the Splunk pilot's source filters, split/token counts, broader near-pair shadow findings, Apache-2.0 provenance, and pending review gates.
 - Document the NIST incident-response pilot's measured coverage, Qwen token lengths, extraction correction, review status, and remaining licensing and human-review blockers.
 - Record hash-bound independent AI reviews of the initial and corrected NIST profile builds. Neither review is human or legal approval.
 - Record Dolly v3/v5 build evidence, train and response-level AI reviews, benchmark limits, and unresolved CC BY-SA attribution questions; keep the source quarantined.

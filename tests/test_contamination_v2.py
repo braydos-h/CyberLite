@@ -124,10 +124,33 @@ def test_cross_split_exact_and_near_leakage() -> None:
         "test": [Record(id="e", source="s", license="Synthetic", prompt="q", response=text)],
     }
     findings = cross_split_leakage(splits, threshold=3)
-    assert any(item.kind == "exact" for item in findings)
+    assert len(findings) == 1
+    assert findings[0].kind == "exact"
     assert not cross_split_leakage(splits, threshold=0) or all(
         item.kind == "exact" for item in cross_split_leakage(splits, threshold=0)
     )
+
+
+def test_cross_split_near_leakage_emits_one_finding_per_pair() -> None:
+    response = "A stable sentence about authentication logging and verification. " * 6
+    splits = {
+        "train": [Record(id="t", source="s", license="Synthetic", prompt="q", response=response)],
+        "validation": [],
+        "test": [
+            Record(
+                id="e",
+                source="s",
+                license="Synthetic",
+                prompt="q",
+                response=response + " Additional context.",
+            )
+        ],
+    }
+
+    findings = cross_split_leakage(splits, threshold=3)
+
+    assert len(findings) == 1
+    assert findings[0].kind == "near"
 
 
 def test_screening_does_not_mutate_unrelated_records(tmp_path: Path) -> None:

@@ -1,0 +1,34 @@
+{
+  "disclaimer": "This report is a research aid, not legal advice. Public accessibility does not imply permission for unrestricted use. Verify upstream terms before redistributing derived text or a trained model.",
+  "licenses": [
+    {
+      "allowed_by_config": true,
+      "attribution_required": false,
+      "identifier": "CC0-1.0",
+      "license_url": "https://raw.githubusercontent.com/cisagov/bad-practices/fd26f25ccac916898fc918be0aa34345d7b26481/LICENSE",
+      "permitted_uses": [
+        "training",
+        "research",
+        "commercial-use",
+        "redistribution"
+      ],
+      "records": 3,
+      "redistribution": "Dedicated to the public domain.",
+      "restrictions": "None known.",
+      "source_records": {
+        "cisa_bad_practices": 3
+      },
+      "source_redistribution_notes": "The pinned repository README identifies the work as worldwide public domain and waives rights through CC0 1.0. The license text is retained as source evidence. Citation is included despite no attribution requirement.",
+      "sources": [
+        "cisa_bad_practices"
+      ],
+      "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "unresolved": []
+    }
+  ],
+  "redistribution_policy": "CyberLite commits manifests and reports only. Raw downloads, derived splits, and restricted benchmark items remain outside Git.",
+  "report": "source-license",
+  "schema_version": 1,
+  "unresolved_or_quarantined": [],
+  "unresolved_questions": []
+}

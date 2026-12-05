@@ -8,10 +8,13 @@ an offline rebuild can reuse exact cached inputs.
 
 from __future__ import annotations
 
+import ipaddress
 import json
 import re
 import subprocess
 import tempfile
+import unicodedata
+import uuid
 import xml.etree.ElementTree as ET
 from collections.abc import Iterable
 from dataclasses import dataclass, field
@@ -21,7 +24,13 @@ from typing import Any, ClassVar
 import yaml
 
 from cyberlite.data.acquire import fetch_file
-from cyberlite.data.cleaning import normalize_license, normalize_text, strip_html
+from cyberlite.data.cleaning import (
+    contains_pii_like,
+    find_secrets,
+    normalize_license,
+    normalize_text,
+    strip_html,
+)
 from cyberlite.data.markdown import load_markdown_sections
 from cyberlite.data.nvd import NvdClient, NvdError
 from cyberlite.data.schema import Record, load_records, sha256_file
@@ -32,6 +41,7 @@ logger = get_logger(__name__)
 
 SOURCE_REGISTRY_SCHEMA = 1
 TRANSFORMATION = "cyberlite-normalize-v2"
+_NVD_EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 
 _MANPAGE_TASK_HINTS: tuple[tuple[tuple[str, ...], str], ...] = (
     (
@@ -219,8 +229,9 @@ def _record(
     metadata: dict[str, Any] | None = None,
     url: str = "",
     license_id: str = "",
+    response_max_chars: int = 20_000,
 ) -> Record | None:
-    response = normalize_text(response, max_chars=20_000)
+    response = normalize_text(response, max_chars=response_max_chars)
     prompt = normalize_text(prompt, max_chars=4_000)
     if len(response) < 120:
         return None
@@ -433,6 +444,12 @@ def _english_description(descriptions: Iterable[dict[str, Any]]) -> str:
 
 def _nvd_metrics(metrics: dict[str, Any]) -> list[dict[str, Any]]:
     collected: list[dict[str, Any]] = []
+    version_by_metric = {
+        "cvssMetricV40": "4.0",
+        "cvssMetricV31": "3.1",
+        "cvssMetricV30": "3.0",
+        "cvssMetricV2": "2.0",
+    }
     for key in ("cvssMetricV40", "cvssMetricV31", "cvssMetricV30", "cvssMetricV2"):
         for metric in metrics.get(key, [])[:2]:
             if not isinstance(metric, dict):
@@ -440,37 +457,114 @@ def _nvd_metrics(metrics: dict[str, Any]) -> list[dict[str, Any]]:
             data = metric.get("cvssData", {}) or {}
             if not data:
                 continue
-            collected.append(
-                {
-                    "version": str(data.get("version", key.replace("cvssMetricV", ""))),
-                    "severity": str(data.get("baseSeverity", "UNKNOWN")),
-                    "score": data.get("baseScore"),
-                    "vector": str(data.get("vectorString", "")),
-                    "source": str(metric.get("source", "")),
-                    "type": str(metric.get("type", "")),
-                    "exploitability": metric.get("exploitabilityScore"),
-                    "impact": metric.get("impactScore"),
-                }
-            )
+            result = {
+                "version": str(data.get("version") or version_by_metric[key]),
+                # CVSS v2 stores severity on the metric wrapper; later
+                # versions expose it in cvssData. Preserve either form.
+                "severity": str(data.get("baseSeverity") or metric.get("baseSeverity", "UNKNOWN")),
+                "score": data.get("baseScore"),
+                "vector": str(data.get("vectorString", "")),
+                "type": str(metric.get("type", "")),
+                "exploitability": metric.get("exploitabilityScore"),
+                "impact": metric.get("impactScore"),
+            }
+            source = str(metric.get("source", ""))
+            if source and not _NVD_EMAIL_RE.search(source):
+                result["source"] = source
+            collected.append(result)
     return collected
 
 
-def _nvd_cpes(configurations: Any) -> list[str]:
+def _nvd_cpe_configuration(configurations: Any) -> tuple[list[str], list[dict[str, Any]], int]:
+    """Preserve CPE matching logic, non-vulnerable constraints, and version bounds."""
     cpes: list[str] = []
+    trees: list[dict[str, Any]] = []
+    term_count = 0
 
-    def walk(node: Any) -> None:
+    def walk(node: Any) -> dict[str, Any] | None:
+        nonlocal term_count
         if not isinstance(node, dict):
-            return
+            return None
+        raw_operator = str(node.get("operator", "UNSPECIFIED")).upper()
+        operator = raw_operator if raw_operator in {"AND", "OR"} else "UNSPECIFIED"
+        result: dict[str, Any] = {
+            "operator": operator,
+            "negate": bool(node.get("negate", False)),
+            "terms": [],
+            "children": [],
+        }
         for match in node.get("cpeMatch", []) or []:
-            if isinstance(match, dict) and match.get("vulnerable") and match.get("criteria"):
-                cpes.append(str(match["criteria"]))
+            if not isinstance(match, dict):
+                continue
+            criteria = match.get("criteria")
+            if not isinstance(criteria, str) or not criteria:
+                continue
+            term: dict[str, Any] = {
+                "criteria": criteria,
+                "vulnerable": match.get("vulnerable")
+                if isinstance(match.get("vulnerable"), bool)
+                else None,
+            }
+            for key in (
+                "versionStartIncluding",
+                "versionStartExcluding",
+                "versionEndIncluding",
+                "versionEndExcluding",
+            ):
+                value = match.get(key)
+                if isinstance(value, str) and value:
+                    term[key] = value
+            match_id = match.get("matchCriteriaId")
+            if isinstance(match_id, str) and match_id:
+                term["matchCriteriaId"] = match_id
+            result["terms"].append(term)
+            cpes.append(criteria)
+            term_count += 1
         for child in node.get("nodes", []) or []:
-            walk(child)
+            nested = walk(child)
+            if nested is not None:
+                result["children"].append(nested)
+        if result["terms"] or result["children"]:
+            return result
+        return None
 
     if isinstance(configurations, list):
         for item in configurations:
-            walk(item)
-    return sorted(set(cpes))
+            tree = walk(item)
+            if tree is not None:
+                trees.append(tree)
+    return cpes, trees, term_count
+
+
+def _render_nvd_cpe_configuration(tree: dict[str, Any], *, depth: int = 0) -> list[str]:
+    """Render the source expression without collapsing its boolean structure."""
+    prefix = "  " * depth
+    label = str(tree.get("operator", "UNSPECIFIED"))
+    if tree.get("negate"):
+        label = f"NOT {label}"
+    lines = [f"{prefix}{label}:"]
+    for term in tree.get("terms", []):
+        detail = f"CPE {term['criteria']}"
+        vulnerable = term.get("vulnerable")
+        detail += (
+            f"; vulnerable={str(vulnerable).lower() if vulnerable is not None else 'unspecified'}"
+        )
+        bounds = [
+            f"{key}={term[key]}"
+            for key in (
+                "versionStartIncluding",
+                "versionStartExcluding",
+                "versionEndIncluding",
+                "versionEndExcluding",
+            )
+            if key in term
+        ]
+        if bounds:
+            detail += "; " + ", ".join(bounds)
+        lines.append(f"{prefix}  - {detail}")
+    for child in tree.get("children", []):
+        lines.extend(_render_nvd_cpe_configuration(child, depth=depth + 1))
+    return lines
 
 
 def _normalize_nvd_page(payload: Any, spec: SourceSpec) -> list[Record]:
@@ -493,18 +587,31 @@ def _normalize_nvd_page(payload: Any, spec: SourceSpec) -> list[Record]:
             if status.lower() == "rejected":
                 continue
             scores = _nvd_metrics(cve.get("metrics", {}) or {})
+            weakness_entries = cve.get("weaknesses", []) or []
             weaknesses: list[str] = []
-            for weakness in cve.get("weaknesses", []) or []:
+            noninformative_weaknesses: list[str] = []
+            for weakness in weakness_entries:
                 for item in weakness.get("description", []) or []:
                     value = str(item.get("value", ""))
-                    if value and value not in {"NVD-CWE-noinfo", "NVD-CWE-Other"}:
+                    if value in {"NVD-CWE-noinfo", "NVD-CWE-Other"}:
+                        noninformative_weaknesses.append(value)
+                    elif value:
                         weaknesses.append(value)
-            references = [
+            raw_references = [
                 str(reference.get("url", ""))
                 for reference in cve.get("references", []) or []
                 if isinstance(reference, dict) and reference.get("url")
-            ][:5]
-            cpes = _nvd_cpes(cve.get("configurations", []))
+            ]
+            safe_references = [url for url in raw_references if not _NVD_EMAIL_RE.search(url)]
+            omitted_email_references = len(raw_references) - len(safe_references)
+            unique_references = list(dict.fromkeys(safe_references))
+            duplicate_references_removed = len(safe_references) - len(unique_references)
+            references = unique_references[:5]
+            omitted_reference_urls = len(unique_references) - len(references)
+            description, description_email_redactions = _NVD_EMAIL_RE.subn(
+                "[email omitted]", description
+            )
+            cpes, cpe_trees, cpe_count = _nvd_cpe_configuration(cve.get("configurations", []))
             published = str(cve.get("published", ""))
             modified = str(cve.get("lastModified", ""))
             body = [description]
@@ -517,8 +624,10 @@ def _normalize_nvd_page(payload: Any, spec: SourceSpec) -> list[Record]:
             if scores:
                 score_lines = []
                 for score in scores:
+                    metric_type = score.get("type") or "type not recorded"
                     line = (
-                        f"{score['severity']} CVSS {score['score']} ({score['vector']})"
+                        f"{score['severity']} CVSS version {score['version']} score "
+                        f"{score['score']} ({metric_type}; vector: {score['vector']})"
                     ).strip()
                     if score.get("source"):
                         line += f"; source: {score['source']}"
@@ -526,16 +635,53 @@ def _normalize_nvd_page(payload: Any, spec: SourceSpec) -> list[Record]:
                 body.append("Severity: " + "; ".join(score_lines))
             if weaknesses:
                 body.append("Weakness mapping: " + ", ".join(sorted(set(weaknesses))))
-            if cpes:
+            elif noninformative_weaknesses:
                 body.append(
-                    "Recorded CPE configurations:\n" + "\n".join(f"- {cpe}" for cpe in cpes[:8])
+                    "Weakness mapping: NVD supplies no informative CWE classification "
+                    "in this entry; its recorded values are non-informative placeholders."
+                )
+            elif weakness_entries:
+                body.append("Weakness mapping: the NVD entry has no usable CWE code.")
+            else:
+                body.append(
+                    "Weakness mapping: no CWE classification is recorded in this NVD entry."
+                )
+            if cpes:
+                rendered = [f"Configuration {index}:" for index, _ in enumerate(cpe_trees, start=1)]
+                for index, tree in enumerate(cpe_trees, start=1):
+                    rendered.extend(_render_nvd_cpe_configuration(tree, depth=1))
+                    if index < len(cpe_trees):
+                        rendered.append("")
+                body.append(
+                    "Recorded CPE configuration logic (including source operators, "
+                    "vulnerable flags, and version bounds):\n" + "\n".join(rendered)
                 )
             if references:
-                body.append("References:\n" + "\n".join(f"- {url}" for url in references))
-            if not scores and not weaknesses and not references:
                 body.append(
-                    "The NVD record contains a description and status but no CVSS score, "
-                    "CWE mapping, or reference in this page."
+                    f"References (showing {len(references)} of {len(unique_references)} unique URLs):\n"
+                    + "\n".join(f"- {url}" for url in references)
+                )
+            if duplicate_references_removed:
+                body.append(f"Removed {duplicate_references_removed} duplicate reference URL(s).")
+            if omitted_reference_urls:
+                body.append(
+                    f"Omitted {omitted_reference_urls} additional unique reference URL(s) "
+                    "from the response; consult the linked NVD record for the full list."
+                )
+            if omitted_email_references:
+                body.append(
+                    f"Omitted {omitted_email_references} reference URL(s) containing "
+                    "email-like contact data."
+                )
+            if (
+                not scores
+                and not weaknesses
+                and not weakness_entries
+                and not references
+                and not cpes
+            ):
+                body.append(
+                    "This NVD entry does not provide a CVSS score, CPE configuration, or reference."
                 )
             record = _record(
                 spec,
@@ -555,13 +701,35 @@ def _normalize_nvd_page(payload: Any, spec: SourceSpec) -> list[Record]:
                     "vuln_status": status,
                     "cvss": scores,
                     "weaknesses": sorted(set(weaknesses)),
+                    "noninformative_weaknesses": sorted(set(noninformative_weaknesses)),
+                    "weakness_mapping_status": (
+                        "mapped"
+                        if weaknesses
+                        else "noninformative"
+                        if noninformative_weaknesses
+                        else "unusable"
+                        if weakness_entries
+                        else "not-provided"
+                    ),
                     "references": references,
-                    "cpe_count": len(cpes),
-                    "cpe_configurations": cpes[:8],
+                    "reference_url_count_raw": len(raw_references),
+                    "duplicate_reference_urls_removed": duplicate_references_removed,
+                    "omitted_unique_reference_urls": omitted_reference_urls,
+                    "omitted_email_references": omitted_email_references,
+                    "description_email_redactions": description_email_redactions,
+                    "cpe_count": cpe_count,
+                    "cpe_configurations": cpes,
+                    "cpe_configuration_logic": cpe_trees,
                     "group": f"{spec.name}:{cve_id}",
                     "source_version": spec.revision or "nvd-api-2.0",
                 },
                 url=f"https://nvd.nist.gov/vuln/detail/{cve_id}",
+                # Preserve an over-limit marker for the quality gate. The
+                # default _record limit would silently cut large CPE matrices
+                # at 20,000 characters, allowing a partial accepted answer.
+                # NVD profiles cap accepted responses at 20,000, so this
+                # bounded overflow is quarantined by the configured gate.
+                response_max_chars=200_001,
             )
             if record:
                 records.append(record)
@@ -644,6 +812,106 @@ def normalize_cisa_kev(path: str | Path, spec: SourceSpec) -> list[Record]:
         )
         if record:
             records.append(record)
+    return _apply_limit(records, spec)
+
+
+def normalize_cisa_bad_practices(path: str | Path, spec: SourceSpec) -> list[Record]:
+    """Create source-grounded records from the three pinned CISA Bad Practices entries."""
+    source_path = Path(path)
+    expected_sha256 = spec.options.get("expected_sha256")
+    if expected_sha256 and sha256_file(source_path) != str(expected_sha256):
+        raise ValueError("CISA Bad Practices README hash does not match the registered pin")
+    text = source_path.read_text(encoding="utf-8")
+    lines = text.splitlines()
+    heading_index = next(
+        (
+            index
+            for index, line in enumerate(lines)
+            if line.strip().casefold() == "## bad practices ##"
+        ),
+        None,
+    )
+    if heading_index is None:
+        raise ValueError("CISA Bad Practices section is missing")
+
+    entries: list[str] = []
+    current: list[str] | None = None
+    for line in lines[heading_index + 1 :]:
+        if line.strip().startswith("While these practices"):
+            break
+        item = re.match(r"^\s*1\.\s+(.*)$", line)
+        if item:
+            if current:
+                entries.append(" ".join(" ".join(current).split()))
+            current = [item.group(1)]
+        elif current and line[:1].isspace() and line.strip():
+            current.append(line.strip())
+    if current:
+        entries.append(" ".join(" ".join(current).split()))
+
+    expected_count = int(spec.options.get("expected_item_count", 3))
+    if len(entries) != expected_count:
+        raise ValueError(
+            f"CISA Bad Practices entry count changed: expected {expected_count}, found {len(entries)}"
+        )
+
+    categories = (
+        ("unsupported-or-eol-software", ("unsupported", "end-of-life")),
+        ("known-or-default-credentials", ("password", "credential")),
+        ("single-factor-remote-admin-access", ("single-factor", "remote or administrative")),
+    )
+    records: list[Record] = []
+    for index, statement in enumerate(entries, start=1):
+        lowered = statement.casefold()
+        matches = [
+            category for category, terms in categories if all(term in lowered for term in terms)
+        ]
+        if len(matches) != 1:
+            raise ValueError(
+                f"CISA Bad Practices entry {index} does not match a supported category"
+            )
+        category = matches[0]
+        prompt = {
+            "unsupported-or-eol-software": (
+                "What unsupported-software practice does CISA list for critical infrastructure and National Critical Functions?"
+            ),
+            "known-or-default-credentials": (
+                "What password and credential practice does CISA list for critical infrastructure and National Critical Functions?"
+            ),
+            "single-factor-remote-admin-access": (
+                "What authentication practice does CISA flag for remote or administrative access to critical infrastructure systems?"
+            ),
+        }[category]
+        response = (
+            f'In its pinned Bad Practices catalog, CISA states: "{statement}"\n\n'
+            "CISA presents this as a general risk category for organizations supporting critical infrastructure and National Critical Functions; "
+            "the source describes internet-accessible technologies as an especially serious case. "
+            "This entry is not a finding about a particular system. Confirm the affected product or access path and current context before assigning remediation priority."
+        )
+        record = _record(
+            spec,
+            identifier=f"bad-practice-{index}",
+            prompt=prompt,
+            response=response,
+            task="security-fundamentals",
+            metadata={
+                "category": category,
+                "source_quote": statement,
+                "group": f"{spec.name}:bad-practice-{index}",
+                "origin": "source-derived",
+                "generation_method": "deterministic-source-grounded-template-v1",
+                "source_version": spec.revision,
+                "task_family": "security-fundamentals",
+                "difficulty": "foundational",
+                "difficulty_method": "source-adapter-assigned",
+                "review_status": "automated-screened",
+                "human_reviewed": False,
+            },
+            url=spec.homepage,
+        )
+        if record is None:
+            raise ValueError(f"CISA Bad Practices entry {index} did not satisfy record structure")
+        records.append(record)
     return _apply_limit(records, spec)
 
 
@@ -733,6 +1001,199 @@ def normalize_go_vulndb(path: str | Path, spec: SourceSpec) -> list[Record]:
             "source_allowed_uses": ["research"],
         },
         url=f"https://pkg.go.dev/vuln/{identifier}",
+    )
+    return [record] if record else []
+
+
+def normalize_psf_advisory(path: str | Path, spec: SourceSpec) -> list[Record]:
+    """Extract one pinned PSF OSV-format advisory as a bounded source card.
+
+    Contact-shaped text is redacted and reference URLs containing it are
+    omitted. Structured Git commit events are retained as source metadata,
+    never reinterpreted as released package versions or verified fixes.
+    """
+    if spec.name != "psf_advisory_database_candidate":
+        raise ValueError("PSF advisory normalizer requires psf_advisory_database_candidate")
+    if Path(path).suffix.lower() != ".json":
+        raise ValueError("PSF advisory input must be a JSON file")
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        raise ValueError("PSF advisory entry must be an object")
+    identifier = payload.get("id")
+    if not isinstance(identifier, str) or not re.fullmatch(r"PSF-\d{4}-\d+", identifier):
+        raise ValueError("invalid PSF advisory identifier")
+    if payload.get("withdrawn"):
+        return []
+
+    details = payload.get("details")
+    summary = payload.get("summary", "")
+    published = payload.get("published")
+    modified = payload.get("modified")
+    aliases = payload.get("aliases", [])
+    if (
+        not isinstance(details, str)
+        or not details.strip()
+        or not isinstance(summary, str)
+        or not isinstance(published, str)
+        or not published.strip()
+        or not isinstance(modified, str)
+        or not modified.strip()
+        or not isinstance(aliases, list)
+        or any(
+            not isinstance(alias, str)
+            or not re.fullmatch(
+                r"(?:CVE-\d{4}-\d{4,}|GHSA-[23456789cfghjmpqrvwx]{4}(?:-[23456789cfghjmpqrvwx]{4}){2})",
+                alias,
+            )
+            for alias in aliases
+        )
+    ):
+        raise ValueError("invalid PSF advisory description, timestamp, or aliases")
+
+    details, details_email_redactions = _NVD_EMAIL_RE.subn("[email omitted]", details)
+    summary, summary_email_redactions = _NVD_EMAIL_RE.subn("[email omitted]", summary)
+    aliases = sorted(set(aliases))
+    safe_references: list[str] = []
+    raw_references = payload.get("references", [])
+    if not isinstance(raw_references, list):
+        raise ValueError("PSF advisory references must be a list")
+    email_reference_count = 0
+    for reference in raw_references:
+        if not isinstance(reference, dict):
+            continue
+        url = reference.get("url")
+        if not isinstance(url, str) or not url:
+            continue
+        if _NVD_EMAIL_RE.search(url):
+            email_reference_count += 1
+        elif url.startswith(("https://", "http://")):
+            safe_references.append(url)
+    unique_references = list(dict.fromkeys(safe_references))
+    references = unique_references[:5]
+
+    affected = payload.get("affected", [])
+    if not isinstance(affected, list):
+        raise ValueError("PSF advisory affected field must be a list")
+    affected_lines: list[str] = []
+    affected_ranges: list[dict[str, Any]] = []
+    for item in affected:
+        if not isinstance(item, dict):
+            continue
+        for version_range in item.get("ranges", []) or []:
+            if not isinstance(version_range, dict):
+                continue
+            range_type = version_range.get("type")
+            repository = version_range.get("repo")
+            events = version_range.get("events", [])
+            if not isinstance(range_type, str) or not isinstance(events, list):
+                continue
+            event_labels: list[str] = []
+            safe_events: list[dict[str, str]] = []
+            for event in events[:30]:
+                if not isinstance(event, dict):
+                    continue
+                safe_event = {
+                    str(key): value
+                    for key, value in event.items()
+                    if key in {"introduced", "fixed", "last_affected", "limit"}
+                    and isinstance(value, str)
+                }
+                if safe_event:
+                    safe_events.append(safe_event)
+                    event_labels.extend(f"{key}={value}" for key, value in safe_event.items())
+            if isinstance(repository, str) and repository.startswith("https://"):
+                affected_lines.append(
+                    f"Repository {repository}; range type {range_type}; "
+                    + (
+                        "events " + ", ".join(event_labels)
+                        if event_labels
+                        else "no events recorded"
+                    )
+                )
+            else:
+                affected_lines.append(
+                    f"Range type {range_type}; "
+                    + (
+                        "events " + ", ".join(event_labels)
+                        if event_labels
+                        else "no events recorded"
+                    )
+                )
+            affected_ranges.append(
+                {
+                    "type": range_type,
+                    "repo": repository if isinstance(repository, str) else "",
+                    "events": safe_events,
+                }
+            )
+
+    body = [f"PSF Advisory Database record {identifier}, a dated source snapshot."]
+    if summary.strip():
+        body.append("Source summary: " + summary.strip())
+    else:
+        body.append("Source summary: not provided in this record.")
+    body.append("Source description: " + details.strip())
+    body.append(f"Published: {published}. Last modified: {modified}.")
+    body.append("Aliases: " + (", ".join(aliases) if aliases else "none recorded"))
+    body.append(
+        "Structured affected ranges: "
+        + ("\n".join(f"- {line}" for line in affected_lines) if affected_lines else "none recorded")
+    )
+    if references:
+        body.append(
+            f"References (showing {len(references)} of {len(unique_references)} unique safe URLs):\n"
+            + "\n".join(f"- {url}" for url in references)
+        )
+    omitted_urls = len(unique_references) - len(references)
+    if omitted_urls:
+        body.append(f"Omitted {omitted_urls} additional unique reference URLs.")
+    if email_reference_count:
+        body.append(f"Omitted {email_reference_count} reference URLs containing email-shaped data.")
+    body.append(
+        "This is a dated source extract, not current product status, a complete remediation, "
+        "or a verified security assessment. Git commit events are not released version ranges; "
+        "check current upstream guidance before applying them."
+    )
+
+    source_url = (
+        f"https://github.com/psf/advisory-database/blob/{spec.revision}/"
+        f"advisories/python/{Path(path).name}"
+    )
+    cve_aliases = [alias for alias in aliases if alias.startswith("CVE-")]
+    record = _record(
+        spec,
+        identifier=identifier,
+        prompt=(
+            f"What does the pinned Python Software Foundation advisory snapshot say about "
+            f"{identifier}" + (f" ({', '.join(cve_aliases)})?" if cve_aliases else "?")
+        ),
+        response="\n\n".join(body),
+        task="vulnerability",
+        metadata={
+            "psf_advisory_id": identifier,
+            "aliases": aliases,
+            "cve_aliases": cve_aliases,
+            "published": published,
+            "modified": modified,
+            "affected_ranges": affected_ranges,
+            "reference_url_count_raw": len(raw_references),
+            "duplicate_reference_urls_removed": len(safe_references) - len(unique_references),
+            "omitted_unique_reference_urls": omitted_urls,
+            "omitted_email_references": email_reference_count,
+            "description_email_redactions": details_email_redactions,
+            "summary_email_redactions": summary_email_redactions,
+            "source_archive_sha256": str(spec.options.get("archive_sha256", "")),
+            "group": f"{spec.name}:{cve_aliases[0] if cve_aliases else identifier}",
+            "origin": "source-derived",
+            "generation_method": "deterministic-psf-osv-advisory-card-v1",
+            "task_family": "vulnerability-intelligence",
+            "difficulty": "unclassified",
+            "difficulty_method": "not-calibrated-source-advisory-v1",
+            "review_status": "pending-technical-review",
+            "human_reviewed": False,
+            "source_allowed_uses": list(spec.allowed_uses),
+        },
+        url=source_url,
     )
     return [record] if record else []
 
@@ -890,6 +1351,21 @@ class _NistProfileRow:
 
 _NIST_CSF_ELEMENT = re.compile(r"^(?:GV|ID|PR|DE|RS|RC)(?:\.[A-Z]{2,3})?(?:-\d{2})?(?=\s|\()")
 _NIST_PRIORITY = re.compile(r"^(Low|Medium|High)\b", re.IGNORECASE)
+_SPLUNK_IPV4_LITERAL = re.compile(
+    r"\b(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)"
+    r"(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}\b"
+)
+_SPLUNK_URL_LITERAL = re.compile(r"https?://", re.IGNORECASE)
+_SPLUNK_COMMON_TLDS = (
+    "app|ai|au|biz|ca|cloud|cn|co|com|de|dev|edu|example|fr|gov|in|info|int|io|jp|live|"
+    "local|me|mil|name|net|onion|online|org|pro|ru|site|store|tech|top|tv|uk|us|xyz"
+)
+_SPLUNK_FQDN_LITERAL = re.compile(
+    rf"(?i)(?<![\w-])(?:\*\.)?(?:[a-z0-9-]+\.)+(?:{_SPLUNK_COMMON_TLDS})(?![\w-])"
+)
+_FALCO_EVENT_FIELD_REFERENCE = re.compile(
+    r"\b(?:fd|proc|evt|user|container|k8s|thread|syscall)\.[A-Za-z_][A-Za-z0-9_]*"
+)
 
 
 def _append_pdf_continuation(current: str, continuation: str) -> str:
@@ -899,6 +1375,169 @@ def _append_pdf_continuation(current: str, continuation: str) -> str:
     if left.endswith("-") and right and (right[0].islower() or right[0].isdigit()):
         return left + right
     return f"{left} {right}" if left and right else left or right
+
+
+def splunk_detection_rejection_reasons(
+    rule: dict[str, Any], *, max_search_chars: int = 4_000
+) -> list[str]:
+    """Return deterministic screens for production Splunk detections."""
+    if rule.get("status") != "production":
+        return ["status_not_production"]
+    search = rule.get("search")
+    if not isinstance(search, str) or not search.strip():
+        return ["missing_search"]
+
+    reasons: list[str] = []
+    try:
+        if not isinstance(rule.get("id"), str):
+            raise ValueError
+        if str(uuid.UUID(rule["id"])) != rule["id"].lower():
+            raise ValueError
+        if not isinstance(rule.get("type"), str) or not rule["type"].strip():
+            raise ValueError
+        if any(
+            not isinstance(rule.get(field_name), str) or not rule[field_name].strip()
+            for field_name in (
+                "name",
+                "description",
+                "how_to_implement",
+                "known_false_positives",
+            )
+        ):
+            raise ValueError
+        for field_name in (
+            "data_source",
+            "asset_type",
+            "product",
+            "category",
+            "security_domain",
+            "mitre_attack_id",
+        ):
+            values = _splunk_string_list(rule, field_name)
+            if field_name == "mitre_attack_id" and any(
+                not re.fullmatch(r"T\d{4}(?:\.\d{3})?", value) for value in values
+            ):
+                raise ValueError
+    except (ValueError, TypeError):
+        reasons.append("invalid_schema")
+    if len(search) > max_search_chars:
+        reasons.append("search_too_long")
+
+    fields = (
+        "name",
+        "description",
+        "search",
+        "how_to_implement",
+        "known_false_positives",
+        "data_source",
+        "asset_type",
+        "product",
+        "category",
+        "security_domain",
+        "mitre_attack_id",
+    )
+    text = "\n".join(str(rule.get(field, "")) for field in fields)
+    for match in _SPLUNK_IPV4_LITERAL.finditer(text):
+        try:
+            ipaddress.IPv4Address(match.group(0))
+        except ipaddress.AddressValueError:
+            continue
+        reasons.append("ipv4_literal")
+        break
+    if _SPLUNK_URL_LITERAL.search(text):
+        reasons.append("url_literal")
+    if _SPLUNK_FQDN_LITERAL.search(text):
+        reasons.append("common_tld_hostname_literal")
+
+    # Scan every source field, including fields not copied into the training record.
+    serialized = json.dumps(rule, ensure_ascii=False, sort_keys=True, default=str)
+    if find_secrets(serialized):
+        reasons.append("secret_pattern")
+    if contains_pii_like(serialized):
+        reasons.append("pii_email_pattern")
+    return reasons
+
+
+def _splunk_string_list(rule: dict[str, Any], field_name: str) -> list[str]:
+    value = rule.get(field_name)
+    if value is None:
+        return []
+    if isinstance(value, str):
+        return [value.strip()] if value.strip() else []
+    if not isinstance(value, list) or any(not isinstance(item, str) for item in value):
+        raise ValueError(f"Splunk detection field {field_name!r} must be text or a text list")
+    return [item.strip() for item in value if item.strip()]
+
+
+def _splunk_macro_references(search: str) -> list[str]:
+    """Extract single-line backtick macros without treating Markdown fences as tokens."""
+    return sorted(set(re.findall(r"(?<!`)`([^`\r\n]+)`(?!`)", search)))
+
+
+def _escape_nfkc_changed_codepoints(text: str) -> tuple[str, list[str]]:
+    """Make NFKC-changing source characters reversible in normalized text."""
+    escaped: list[str] = []
+    codepoints: set[str] = set()
+    for character in text:
+        if unicodedata.normalize("NFKC", character) == character:
+            escaped.append(character)
+            continue
+        codepoint = ord(character)
+        codepoints.add(f"U+{codepoint:04X}")
+        if codepoint <= 0xFFFF:
+            escaped.append(f"\\u{codepoint:04x}")
+        else:
+            escaped.append(f"\\U{codepoint:08x}")
+    return "".join(escaped), sorted(codepoints)
+
+
+def splunk_review_holds(spec: SourceSpec) -> dict[str, str]:
+    """Return hash-bound, source-specific review holds when explicitly enabled."""
+    if not bool(spec.options.get("apply_review_holds", False)):
+        return {}
+    holds = spec.options.get("review_holds")
+    if not isinstance(holds, dict):
+        raise ValueError("Splunk review holds must be a mapping")
+    if holds.get("revision") != spec.revision:
+        raise ValueError("Splunk review holds target a different source revision")
+    if holds.get("archive_sha256") != spec.options.get("archive_sha256"):
+        raise ValueError("Splunk review holds target a different source archive")
+    report_groups = holds.get("reports")
+    if report_groups is None:
+        report_groups = [holds]
+    if not isinstance(report_groups, list) or not report_groups:
+        raise ValueError("Splunk review holds require one or more report groups")
+    result: dict[str, str] = {}
+    for group in report_groups:
+        if not isinstance(group, dict):
+            raise ValueError("Splunk review-hold report groups must be mappings")
+        report = group.get("report")
+        report_sha256 = str(group.get("report_sha256", ""))
+        if not isinstance(report, str) or not report:
+            raise ValueError("Splunk review holds require a report path")
+        if not re.fullmatch(r"[0-9a-f]{64}", report_sha256):
+            raise ValueError("Splunk review holds require a hash-bound review report")
+        records = group.get("records")
+        if not isinstance(records, list):
+            raise ValueError("Splunk review holds require a record list")
+        for entry in records:
+            if not isinstance(entry, dict):
+                raise ValueError("Splunk review-hold entries must be mappings")
+            rule_id = entry.get("rule_id")
+            reason_code = entry.get("reason_code")
+            if not isinstance(rule_id, str) or not isinstance(reason_code, str):
+                raise ValueError("Splunk review-hold entries require rule_id and reason_code")
+            try:
+                if str(uuid.UUID(rule_id)) != rule_id.lower():
+                    raise ValueError
+            except ValueError as exc:
+                raise ValueError("Splunk review-hold rule IDs must be canonical UUIDs") from exc
+            if not re.fullmatch(r"[a-z0-9_]+", reason_code):
+                raise ValueError("Splunk review-hold reason codes must be lowercase identifiers")
+            if rule_id in result:
+                raise ValueError("Splunk review-hold rule IDs must be unique")
+            result[rule_id] = reason_code
+    return result
 
 
 def _parse_nist_incident_response_tables(text: str) -> list[_NistProfileRow]:
@@ -1102,6 +1741,494 @@ def normalize_nist_incident_response_pdf(path: str | Path, spec: SourceSpec) -> 
             records.append(record)
     if not records:
         raise ValueError("no NIST SP 800-61 Rev. 3 profile rows passed normalization")
+    return _apply_limit(records, spec)
+
+
+def normalize_splunk_security_content(path: str | Path, spec: SourceSpec) -> list[Record]:
+    """Convert one pinned, production Splunk detection YAML file into a source card."""
+    if spec.name != "splunk_security_content":
+        raise ValueError("Splunk YAML normalizer requires splunk_security_content")
+    file_path = Path(path)
+    if file_path.suffix.lower() not in {".yaml", ".yml"} or "detections" not in file_path.parts:
+        raise ValueError("Splunk Security Content input must be a YAML detection file")
+    if file_path.stat().st_size > int(spec.options.get("max_file_bytes", 250_000)):
+        raise ValueError("Splunk detection YAML exceeds the configured file-size limit")
+    card_text_version = int(spec.options.get("card_text_version", 1))
+    if card_text_version not in {1, 2}:
+        raise ValueError("Splunk card_text_version must be 1 or 2")
+
+    payload = yaml.safe_load(file_path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        raise ValueError("Splunk detection YAML must contain a mapping")
+    payload_rule_id = payload.get("id")
+    if isinstance(payload_rule_id, str) and payload_rule_id in splunk_review_holds(spec):
+        return []
+    reasons = splunk_detection_rejection_reasons(
+        payload,
+        max_search_chars=int(spec.options.get("max_search_chars", 4_000)),
+    )
+    if reasons:
+        return []
+
+    rule_id = payload.get("id")
+    if not isinstance(rule_id, str):
+        raise ValueError("Splunk detection is missing a rule ID")
+    try:
+        parsed_id = uuid.UUID(rule_id)
+    except ValueError as exc:
+        raise ValueError("Splunk detection rule ID is not a UUID") from exc
+    if str(parsed_id) != rule_id.lower():
+        raise ValueError("Splunk detection rule ID is not a canonical UUID")
+
+    string_fields = ("name", "description", "search", "how_to_implement", "known_false_positives")
+    values: dict[str, str] = {}
+    escaped_codepoints: dict[str, list[str]] = {}
+    preserve_nfkc_changes = bool(spec.options.get("preserve_nfkc_changed_characters", False))
+    for field_name in string_fields:
+        value = payload.get(field_name)
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"Splunk detection field {field_name!r} is missing")
+        if preserve_nfkc_changes:
+            value, codepoints = _escape_nfkc_changed_codepoints(value)
+            if codepoints:
+                escaped_codepoints[field_name] = codepoints
+        values[field_name] = normalize_text(value)
+    rule_type = payload.get("type")
+    if not isinstance(rule_type, str) or not rule_type.strip():
+        raise ValueError("Splunk detection type is missing")
+
+    list_fields = (
+        "data_source",
+        "asset_type",
+        "product",
+        "category",
+        "security_domain",
+        "mitre_attack_id",
+    )
+    items = {field_name: _splunk_string_list(payload, field_name) for field_name in list_fields}
+    attack_ids = items["mitre_attack_id"]
+    if any(not re.fullmatch(r"T\d{4}(?:\.\d{3})?", attack_id) for attack_id in attack_ids):
+        raise ValueError("Splunk detection has an invalid MITRE ATT&CK technique ID")
+
+    source_parts = file_path.parts
+    detection_index = source_parts.index("detections")
+    source_file = Path(*source_parts[detection_index:]).as_posix()
+    revision = spec.revision
+    evidence_url = (
+        f"https://github.com/splunk/security_content/blob/{revision}/{source_file}"
+        if re.fullmatch(r"[0-9a-f]{40}", revision)
+        else spec.homepage
+    )
+    macros = _splunk_macro_references(values["search"])
+    if card_text_version == 1:
+        false_positive_chunks = ["Documented false positives: " + values["known_false_positives"]]
+        attack_label = "MITRE ATT&CK mapping: "
+        prompt_tags = "MITRE mapping"
+        prompt_false_positive = "documented false-positive considerations"
+    else:
+        false_positive_chunks = [
+            "Source-reported false-positive notes (pinned upstream revision): "
+            + values["known_false_positives"],
+            (
+                "A statement that no false positives have been identified is an upstream status, "
+                "not a guarantee of zero false positives; validate and tune against the target "
+                "environment."
+            ),
+        ]
+        attack_label = "Upstream MITRE ATT&CK tags (not independently verified): "
+        prompt_tags = "source-provided ATT&CK tags"
+        prompt_false_positive = "false-positive considerations"
+    chunks = [
+        f"Detection: {values['name']} ({rule_type}; production status).",
+        f"Documented purpose: {values['description']}",
+        "Splunk search excerpt (not executed):\n" + values["search"],
+        "Required data sources: " + (", ".join(items["data_source"]) or "not specified"),
+        "Implementation guidance: " + values["how_to_implement"],
+        *false_positive_chunks,
+        attack_label + (", ".join(attack_ids) or "not specified"),
+        (
+            "Backtick macros are source references and are not expanded in this record. "
+            "Validate the macro definitions, data-model bindings, permissions, and query "
+            "syntax in the target Splunk deployment before use."
+        ),
+    ]
+    if escaped_codepoints:
+        chunks.append(
+            "Source-text preservation note: NFKC-changing characters are represented as "
+            "literal ASCII Unicode escape sequences so normalization does not collapse "
+            "distinct code points."
+        )
+    response = "\n\n".join(chunks)
+    if len(response) > 20_000:
+        raise ValueError("Splunk detection source card exceeds the response-length limit")
+    record = _record(
+        spec,
+        identifier=rule_id,
+        prompt=(
+            f"Explain the defensive behavior documented by Splunk detection "
+            f"{values['name']}. Describe its data source, {prompt_tags}, and "
+            f"{prompt_false_positive}. Do not infer coverage from a match."
+        ),
+        response=response,
+        task="detection-engineering",
+        metadata={
+            "origin": "source-derived",
+            "generation_method": f"deterministic-splunk-production-detection-card-v{card_text_version}",
+            "task_family": "defensive-detection-engineering",
+            "difficulty": "unclassified",
+            "difficulty_method": "not-calibrated-source-rule-v1",
+            "review_status": "automated-screened",
+            "human_reviewed": False,
+            "rule_id": rule_id,
+            "rule_name": values["name"],
+            "rule_type": rule_type,
+            "rule_status": "production",
+            "source_file": source_file,
+            "source_archive_sha256": str(spec.options.get("archive_sha256", "")),
+            "source_version": revision,
+            "product": items["product"],
+            "data_source": items["data_source"],
+            "asset_type": items["asset_type"],
+            "category": items["category"],
+            "security_domain": items["security_domain"],
+            "mitre_attack_id": attack_ids,
+            "macro_references_unexpanded": macros,
+            "macro_reference_parse_method": "single_line_single_backtick_v1",
+            "spl_syntax_verified": False,
+            "group": f"{spec.name}:{rule_id}",
+        },
+        url=evidence_url,
+    )
+    if record and preserve_nfkc_changes:
+        record.metadata["nfkc_changed_codepoints_escaped"] = escaped_codepoints
+        record.metadata["nfkc_escape_method"] = "unicode_escape_before_nfkc_v1"
+    if record and card_text_version == 2:
+        record.metadata["mitre_attack_verification"] = "upstream_tags_not_independently_verified"
+    return [record] if record else []
+
+
+def falco_rule_rejection_reasons(
+    rule: dict[str, Any], *, max_rule_chars: int = 12_000
+) -> list[str]:
+    """Return deterministic screens for one Falco detection rule."""
+    required = ("rule", "desc", "condition", "output", "priority")
+    reasons: list[str] = []
+    if any(not isinstance(rule.get(field), str) or not rule[field].strip() for field in required):
+        reasons.append("invalid_schema")
+    tags = rule.get("tags")
+    if not isinstance(tags, list) or any(not isinstance(tag, str) for tag in tags):
+        reasons.append("invalid_tags")
+    if "enabled" in rule and not isinstance(rule.get("enabled"), bool):
+        reasons.append("invalid_enabled_flag")
+    text_fields = [str(rule.get(field, "")) for field in required]
+    text = "\n".join([*text_fields, "\n".join(tags) if isinstance(tags, list) else ""])
+    if len(text) > max_rule_chars:
+        reasons.append("rule_too_long")
+    if _SPLUNK_IPV4_LITERAL.search(text):
+        reasons.append("ipv4_literal")
+    if _SPLUNK_URL_LITERAL.search(text):
+        reasons.append("url_literal")
+    hostname_scan_text = _FALCO_EVENT_FIELD_REFERENCE.sub("", text)
+    if _SPLUNK_FQDN_LITERAL.search(hostname_scan_text):
+        reasons.append("common_tld_hostname_literal")
+    serialized = json.dumps(rule, ensure_ascii=False, sort_keys=True, default=str)
+    if find_secrets(serialized):
+        reasons.append("secret_pattern")
+    if contains_pii_like(serialized):
+        reasons.append("pii_email_pattern")
+    return reasons
+
+
+def falco_review_holds(spec: SourceSpec) -> dict[str, str]:
+    """Return report-hash-bound Falco rule holds when explicitly enabled."""
+    if not bool(spec.options.get("apply_review_holds", False)):
+        return {}
+    holds = spec.options.get("review_holds")
+    if not isinstance(holds, dict):
+        raise ValueError("Falco review holds must be a mapping")
+    if holds.get("revision") != spec.revision:
+        raise ValueError("Falco review holds target a different source revision")
+    if holds.get("archive_sha256") != spec.options.get("archive_sha256"):
+        raise ValueError("Falco review holds target a different source archive")
+    report_groups = holds.get("reports")
+    if not isinstance(report_groups, list) or not report_groups:
+        raise ValueError("Falco review holds require one or more report groups")
+
+    root = Path(__file__).resolve().parents[2]
+    result: dict[str, str] = {}
+    for group in report_groups:
+        if not isinstance(group, dict):
+            raise ValueError("Falco review-hold report groups must be mappings")
+        report = group.get("report")
+        report_sha256 = str(group.get("report_sha256", ""))
+        if not isinstance(report, str) or not report:
+            raise ValueError("Falco review holds require a report path")
+        if not re.fullmatch(r"[0-9a-f]{64}", report_sha256):
+            raise ValueError("Falco review holds require a hash-bound review report")
+        report_path = (root / report).resolve()
+        if root not in report_path.parents or not report_path.is_file():
+            raise ValueError("hash-bound Falco AI review report is missing or outside repository")
+        if sha256_file(report_path) != report_sha256:
+            raise ValueError("Falco AI review report hash differs from its recorded value")
+        records = group.get("records")
+        if not isinstance(records, list):
+            raise ValueError("Falco review holds require a record list")
+        for entry in records:
+            if not isinstance(entry, dict):
+                raise ValueError("Falco review-hold entries must be mappings")
+            rule_file = entry.get("rule_file")
+            rule_name = entry.get("rule_name")
+            reason_code = entry.get("reason_code")
+            if (
+                not isinstance(rule_file, str)
+                or not rule_file
+                or Path(rule_file).name != rule_file
+                or not isinstance(rule_name, str)
+                or not rule_name.strip()
+                or not isinstance(reason_code, str)
+                or not re.fullmatch(r"[a-z0-9_]+", reason_code)
+            ):
+                raise ValueError(
+                    "Falco review-hold entries require rule_file, rule_name and reason_code"
+                )
+            identifier = f"{rule_file}:{rule_name}"
+            if identifier in result:
+                raise ValueError("Falco review-hold entries must be unique")
+            result[identifier] = reason_code
+    return result
+
+
+def _falco_source_requirements(file_path: Path, spec: SourceSpec) -> dict[str, Any]:
+    selected_files = spec.options.get("files", ["falco_rules.yaml", "falco-incubating_rules.yaml"])
+    if not isinstance(selected_files, list) or any(
+        not isinstance(value, str) for value in selected_files
+    ):
+        raise ValueError("Falco files option must be a list of file names")
+    engine_versions: set[str] = set()
+    plugin_versions: dict[str, set[str]] = {}
+    macro_names: set[str] = set()
+    list_names: set[str] = set()
+    paths = [file_path.parent / value for value in selected_files]
+    if file_path not in paths:
+        paths.append(file_path)
+    for path in paths:
+        if not path.is_file():
+            raise ValueError(f"selected Falco rule file is missing: {path.name}")
+        if path.stat().st_size > int(spec.options.get("max_file_bytes", 1_000_000)):
+            raise ValueError(
+                f"selected Falco rule file exceeds the configured size limit: {path.name}"
+            )
+        payload = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if not isinstance(payload, list):
+            raise ValueError(f"selected Falco rule file must contain a top-level list: {path.name}")
+        for item in payload:
+            if not isinstance(item, dict):
+                continue
+            engine_version = item.get("required_engine_version")
+            if engine_version is not None:
+                if not isinstance(engine_version, str) or not engine_version.strip():
+                    raise ValueError("Falco required_engine_version must be non-empty text")
+                engine_versions.add(engine_version.strip())
+            raw_plugins = item.get("required_plugin_versions", []) or []
+            if not isinstance(raw_plugins, list):
+                raise ValueError("Falco required_plugin_versions must be a list")
+            for plugin in raw_plugins:
+                if (
+                    not isinstance(plugin, dict)
+                    or not isinstance(plugin.get("name"), str)
+                    or not plugin["name"].strip()
+                    or not isinstance(plugin.get("version"), str)
+                    or not plugin["version"].strip()
+                ):
+                    raise ValueError(
+                        "Falco plugin requirements need non-empty name and version text"
+                    )
+                plugin_versions.setdefault(plugin["name"].strip(), set()).add(
+                    plugin["version"].strip()
+                )
+            if isinstance(item.get("macro"), str):
+                macro_names.add(item["macro"])
+            if isinstance(item.get("list"), str):
+                list_names.add(item["list"])
+    return {
+        "required_engine_versions": sorted(engine_versions),
+        "required_plugin_versions": {
+            name: sorted(versions) for name, versions in sorted(plugin_versions.items())
+        },
+        "macro_names": macro_names,
+        "list_names": list_names,
+    }
+
+
+def _falco_direct_references(condition: str, names: set[str]) -> list[str]:
+    return sorted(
+        name
+        for name in names
+        if re.search(
+            rf"(?<![A-Za-z0-9_]){re.escape(name)}(?![A-Za-z0-9_])",
+            condition,
+        )
+    )
+
+
+def normalize_falco_rules(path: str | Path, spec: SourceSpec) -> list[Record]:
+    """Convert selected stable and incubating Falco rules into source cards."""
+    if spec.name != "falco_rules":
+        raise ValueError("Falco rule normalizer requires falco_rules")
+    file_path = Path(path)
+    if file_path.suffix.lower() not in {".yaml", ".yml"} or "rules" not in file_path.parts:
+        raise ValueError("Falco rule input must be a YAML file under the rules directory")
+    if file_path.stat().st_size > int(spec.options.get("max_file_bytes", 1_000_000)):
+        raise ValueError("Falco rule YAML exceeds the configured file-size limit")
+    payload = yaml.safe_load(file_path.read_text(encoding="utf-8"))
+    if not isinstance(payload, list):
+        raise ValueError("Falco rule YAML must contain a top-level list")
+
+    hold_ids = falco_review_holds(spec)
+    card_text_version = int(spec.options.get("card_text_version", 1))
+    if card_text_version not in {1, 2}:
+        raise ValueError("Falco card_text_version must be 1 or 2")
+    requirements = (
+        _falco_source_requirements(file_path, spec)
+        if card_text_version == 2
+        else {
+            "required_engine_versions": [],
+            "required_plugin_versions": {},
+            "macro_names": set(),
+            "list_names": set(),
+        }
+    )
+    allowed_maturity_raw = spec.options.get("include_maturity", ["maturity_stable"])
+    if not isinstance(allowed_maturity_raw, list) or any(
+        not isinstance(value, str) for value in allowed_maturity_raw
+    ):
+        raise ValueError("Falco include_maturity must be a list of maturity tags")
+    allowed_maturity = set(allowed_maturity_raw)
+    max_rule_chars = int(spec.options.get("max_rule_chars", 12_000))
+    records: list[Record] = []
+    for item in payload:
+        if not isinstance(item, dict) or "rule" not in item:
+            continue
+        tags = item.get("tags")
+        if not isinstance(tags, list) or any(not isinstance(tag, str) for tag in tags):
+            continue
+        maturity = tags[0] if tags else ""
+        if maturity not in allowed_maturity or item.get("enabled", True) is False:
+            continue
+        if falco_rule_rejection_reasons(item, max_rule_chars=max_rule_chars):
+            continue
+
+        name = str(item["rule"]).strip()
+        description = str(item["desc"]).strip()
+        condition = str(item["condition"]).strip()
+        output = str(item["output"]).strip()
+        priority = str(item["priority"]).strip()
+        source_file = file_path.name
+        identifier = f"{source_file}:{name}"
+        if identifier in hold_ids:
+            continue
+        revision = spec.revision
+        source_url = f"https://github.com/falcosecurity/rules/blob/{revision}/rules/{source_file}"
+        macro_references = (
+            _falco_direct_references(condition, requirements["macro_names"])
+            if card_text_version == 2
+            else []
+        )
+        list_references = (
+            _falco_direct_references(condition, requirements["list_names"])
+            if card_text_version == 2
+            else []
+        )
+        engine_versions = requirements["required_engine_versions"]
+        plugin_versions = requirements["required_plugin_versions"]
+        engine_label = (
+            ", ".join(engine_versions) if engine_versions else "not declared in selected files"
+        )
+        plugin_label = (
+            ", ".join(
+                f"{name} {' / '.join(versions)}" for name, versions in plugin_versions.items()
+            )
+            or "not declared in selected files"
+        )
+        response_chunks = [
+            f"Source description: {description}",
+            f"Falco rule condition (source expression; not executed):\n{condition}",
+            f"Source output template: {output}",
+            f"Upstream priority: {priority}",
+            "Upstream maturity: " + maturity.removeprefix("maturity_"),
+            "Upstream tags (not independently verified): " + ", ".join(tags[1:]),
+        ]
+        if card_text_version == 2:
+            response_chunks.extend(
+                [
+                    "Selected Falco rule files declare engine versions: " + engine_label,
+                    "Selected Falco rule files declare plugin versions: " + plugin_label,
+                    "Direct macros referenced and defined in selected rule files (not expanded): "
+                    + (", ".join(macro_references) or "none identified"),
+                    "Direct lists referenced and defined in selected rule files (not expanded): "
+                    + (", ".join(list_references) or "none identified"),
+                    "Dependency discovery is limited to direct name matches in selected rule files; "
+                    "definitions are not expanded and external or transitive dependencies may be missing.",
+                ]
+            )
+            response_chunks.append(
+                "A matching event is a detection signal, not confirmation of malicious activity; validate "
+                "the source event, local exceptions, and surrounding context before triage."
+            )
+        else:
+            response_chunks.append(
+                "Macros, lists, engine/plugin versions, and rule interactions are not expanded "
+                "in this record. A matching event is a detection signal, not confirmation of "
+                "malicious activity; validate the source event, local exceptions, and surrounding "
+                "context before triage."
+            )
+        response = "\n\n".join(response_chunks)
+        metadata: dict[str, Any] = {
+            "origin": "source-derived",
+            "generation_method": f"deterministic-falco-rule-card-v{card_text_version}",
+            "task_family": "defensive-detection-engineering",
+            "difficulty": "unclassified",
+            "difficulty_method": "not-calibrated-source-rule-v1",
+            "review_status": "automated-screened",
+            "human_reviewed": False,
+            "rule_name": name,
+            "rule_file": source_file,
+            "source_archive_sha256": str(spec.options.get("archive_sha256", "")),
+            "source_version": revision,
+            "maturity": maturity,
+            "priority": priority,
+            "enabled_upstream": bool(item.get("enabled", True)),
+            "upstream_tags": tags,
+            "attack_tag_verification": "upstream_tags_not_independently_verified",
+            "falco_condition_executed": False,
+            "group": f"{spec.name}:{source_file}:{name}",
+        }
+        if card_text_version == 2:
+            metadata.update(
+                {
+                    "selected_files_required_engine_versions": engine_versions,
+                    "selected_files_required_plugin_versions": plugin_versions,
+                    "runtime_requirement_scope": "selected_rule_files_in_dataset_config",
+                    "macro_references_unexpanded": macro_references,
+                    "list_references_unexpanded": list_references,
+                    "dependency_reference_scope": "direct_references_in_selected_rule_files_v1",
+                }
+            )
+        record = _record(
+            spec,
+            identifier=identifier,
+            prompt=(
+                f"Explain the defensive intent of the Falco rule {name}. Based only on its "
+                "source description and condition, summarize the behavior it detects, the "
+                "configuration dependencies to validate, and how an alert should be triaged."
+            ),
+            response=response,
+            task="detection-engineering",
+            metadata=metadata,
+            url=source_url,
+        )
+        if record:
+            records.append(record)
     return _apply_limit(records, spec)
 
 
@@ -1348,10 +2475,14 @@ NORMALIZERS = {
     "cwe_xml": normalize_cwe_xml,
     "nvd_json": normalize_nvd_json,
     "cisa_kev": normalize_cisa_kev,
+    "cisa_bad_practices": normalize_cisa_bad_practices,
     "go_vulndb": normalize_go_vulndb,
     "dolly_context_free": normalize_dolly_context_free,
     "nist_control_guidance": normalize_nist_control_guidance,
     "nist_ir_profile_pdf": normalize_nist_incident_response_pdf,
+    "psf_osv": normalize_psf_advisory,
+    "yaml_rules": normalize_splunk_security_content,
+    "falco_rules": normalize_falco_rules,
     "jsonl": normalize_jsonl,
     "markdown": normalize_markdown,
     "manpage": normalize_manpage,
@@ -1454,10 +2585,13 @@ def _directory_files(path: Path, spec: SourceSpec) -> list[Path]:
         "stix_attack": (".json",),
         "nvd_json": (".json",),
         "cisa_kev": (".json",),
+        "psf_osv": (".json",),
         "go_vulndb": (".json",),
         "dolly_context_free": (".jsonl",),
         "nist_control_guidance": (".json",),
         "nist_ir_profile_pdf": (".pdf",),
+        "yaml_rules": (".yaml", ".yml"),
+        "falco_rules": (".yaml", ".yml"),
         "cwe_xml": (".xml",),
         "jsonl": (".jsonl",),
         "markdown": (".md", ".markdown", ".rst", ".txt"),

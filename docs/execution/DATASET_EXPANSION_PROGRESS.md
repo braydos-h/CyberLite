@@ -25,9 +25,16 @@ were absent; historical counts are not new measurements. No NVIDIA GPU is visibl
 
 ## Active work
 
-The earlier source and quality agents have reached their usage limit; further
-independent agent review is unavailable in this session. Historical manifests
-and research gates must remain intact.
+Falco v6 and Splunk v12 are the latest isolated detection-engineering profiles;
+Falco v6 review is complete and the Splunk v12 independent AI review is
+underway. NVD v1/v2 evidence is frozen; the NVD v2 AI review is complete, and
+v3 has rebuilt the same cached pages with CVSS/CPE, reference, and CWE adapter
+fixes. Its full audit and token measurement are running, and independent
+technical review is underway. The PSF Python advisory profile is built and
+independently reviewed; its historical CVE source rights and cross-split
+overlap with NVD remain unresolved. CISA Bad Practices is independently
+AI-reviewed. No human review is evidenced; the balanced historical master
+remains unchanged.
 
 ## Reproduction and continuation
 
@@ -40,9 +47,16 @@ and research gates must remain intact.
 
 ## Remaining blockers
 
-No evidence yet supports the 100,000-record target, 25 source integrations,
-human review, matched training, or semantic benchmark decontamination. Dataset
-access, licensing, review capacity, and available compute constrain progress.
+NVD v3 contains 156,970 automatically accepted records in one isolated profile,
+so it exceeds the numeric 100,000-record threshold. The full v3 audit and
+independent technical review are still running; this is not yet a globally
+deduplicated, human-reviewed, training-approved corpus, and the broader domain
+mixture remains narrow. The target of 25 suitable integrated sources is not
+met. The registry lists 50 distinct external source keys, not 50 independent
+publishers; 21 external keys have nonzero local manifest counts, including
+exploratory profiles. No human review, matched training, or semantic benchmark
+decontamination is evidenced. Source rights, review capacity, and the lack of a
+visible NVIDIA GPU constrain progress.
 
 ## Checkpoint: implemented and measured
 
@@ -722,3 +736,601 @@ python scripts/audit_nist_profile_dedup.py
   dependency warnings), repository validation (796 files), and
   `make progress-check` (34/47 milestones, 72%). No model training or evaluation
   was run.
+
+## Checkpoint — Splunk detection engineering
+
+Pinned Splunk Security Content commit
+`689e177da0c31da9154b51d3dbdd2af40462a03c` (archive SHA-256
+`c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e`). The
+root Apache-2.0 license was copied verbatim to
+`data/licenses/splunk-security-content-689e177-LICENSE` and hash-checked against
+the archive. The snapshot contains no NOTICE file. The source remains disabled
+for implicit builds; the versioned recipe opts in explicitly.
+
+- The source audit parsed 2,229 YAML rules with no parse errors (2,114
+  production, 99 experimental, 16 deprecated). Production-only deterministic
+  screens accepted 1,513 rules and excluded 601. Overlapping exclusions include
+  571 common-TLD hostname literals, 498 URLs, 28 IPv4 literals, ten long
+  searches and 115 nonproduction records. The common-TLD check is not a public
+  suffix list; PII and secret checks are not complete privacy review.
+- Dataset version `cyberlite-data-2.0.0-f318e0347c9a` contains 1,476 accepted
+  records (1,325/73/78) and 37 quarantined. Five benchmark CVE identifiers,
+  four cross-split CVE identifiers, 26 one-bit SimHash near-duplicates, one PII
+  candidate and one prompt-injection-like source string account for the
+  rejections. Exact duplicates, secret redactions, configured one-bit leakage,
+  and source provenance gaps are zero.
+- A broader SimHash shadow found 104 unique cross-split candidate pairs at two
+  or three bits; these have not been adjudicated and do not constitute a
+  confirmed duplicate rate. MinHash covered 69,971 candidate pairs without
+  hitting its cap and reported one same-split candidate at 0.8 similarity, with
+  zero cross-split candidates. The available 13-gram evaluation index covered
+  277,950 n-grams and found zero matches. Semantic contamination is unresolved.
+- The Qwen3.5-0.8B tokenizer revision
+  `2fc06364715b967f1860aea9cf38778875588b17` measured 782,634 canonical-text
+  train tokens; 23 train examples exceed 1,024 tokens. This excludes template
+  and packing overhead. Accepted records are endpoint-heavy and all share the
+  `detection-engineering` task family.
+- The completed independent AI review of a hash-bound 40-record sample found
+  four unsupported ATT&CK mappings and recommended qualifying upstream
+  false-positive statements. These findings led to versioned holds and wording
+  changes in v2/v3; see
+  `docs/reviews/splunk-detection-engineering-v1-independent-ai-review.md`.
+  No human review has been completed. SPL is never executed, macros are
+  unexpanded, syntax is unverified, and vendor-specific technical correctness
+  remains under review. No training readiness is claimed.
+
+Rebuild and audit commands:
+
+```bash
+python scripts/prepare_dataset.py --config configs/dataset_splunk_detection_engineering_v1.yaml --force
+python scripts/audit_splunk_candidate.py --archive data/cache/archives/splunk-security-content-689e177.tar.gz --sha256 c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e --revision 689e177da0c31da9154b51d3dbdd2af40462a03c --out docs/reports/splunk-security-content-source-audit.json
+python scripts/audit_dataset.py --dataset data/processed/splunk-detection-engineering-v1 --review-out data/processed/splunk-detection-engineering-v1/review_samples.jsonl --review-size 40 --seed 42 --max-seq-len 1024
+python scripts/check_corpus_overlap.py --splits-dir data/processed/splunk-detection-engineering-v1 --minhash --out /tmp/splunk-overlap.json
+python scripts/measure_dataset_tokens.py --input data/processed/splunk-detection-engineering-v1/train.jsonl --revision 2fc06364715b967f1860aea9cf38778875588b17 --max-seq-len 1024 --out /tmp/splunk-train-tokens.json
+```
+
+The archive and derived splits are ignored. The source audit, license copy,
+manifest, and count-only reports are safe repository artifacts. The completed
+The v1, v2, v3 and v5 independent AI reviews identified 22 source-rule mapping
+concerns and led to the v6 holds below. The v4 follow-up verified the macro
+metadata parser fix; v5 also found lossy NFKC normalization, now addressed in
+v6. The v6 review is in progress. Human review, training/license approval, and
+cross-source near-duplicate checks against the missing historical corpus remain
+open.
+
+## Checkpoint — Splunk detection engineering v3
+
+V3 is a frozen intermediate; v5 is the current isolated Splunk pilot. Its recipe is
+`configs/dataset_splunk_detection_engineering_v3.yaml`; source commit
+`689e177da0c31da9154b51d3dbdd2af40462a03c` is pinned by archive SHA-256
+`c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e`. The
+archive's Apache-2.0 license text is retained and hash-checked at
+`data/licenses/splunk-security-content-689e177-LICENSE`.
+
+- The source audit parsed 2,229 YAML rules with no parse errors (2,114
+  production, 99 experimental, 16 deprecated). Deterministic screens select
+  1,513 production rules. Nine source rules flagged by two independent AI
+  sample reviews are held before normalization, leaving 1,504 pipeline inputs.
+  Hold reasons and report hashes are recorded in the v3 source audit and config.
+- Dataset version `cyberlite-data-2.0.0-dbc824898c90` contains 1,471 accepted
+  records (1,320 train, 70 validation, 81 test). The pipeline rejects 33 more:
+  five evaluation-CVE matches, four cross-split CVE matches, 22 configured
+  near-duplicates, one PII finding and one prompt-injection-like string. These
+  pipeline rejections are separate from the nine source-level review holds.
+  Final exported license count is 1,471 Apache-2.0; quality-passing pre-dedup
+  count is 1,497.
+- V3 card wording labels ATT&CK tags as unverified upstream metadata and
+  qualifies source “no false positives” statements. The collection contains
+  332 distinct upstream ATT&CK IDs; 1,457 records carry at least one tag. These
+  labels remain only partially spot-checked and are not high-confidence truth.
+  All 1,471 records remain unclassified for difficulty and belong to one task
+  family. Endpoint-domain records number 1,215.
+- Train canonical text contains 841,352 pinned Qwen tokens; p50 634, p90 791,
+  p95 907, p99 1,141, max 1,696. Thirty train records exceed 1,024 tokens.
+  Counts exclude chat-template and packing overhead.
+- Exact duplicate count is zero and configured one-bit cross-split leakage is
+  zero. Broader SimHash found 80 cross-split candidate pairs at two or three
+  bits. MinHash reports six corpus candidates and zero cross-split candidates;
+  these were not adjudicated. Six local evaluation indexes totaling 277,950
+  13-grams found zero lexical matches. Conceptual and historical-master overlap
+  remain unresolved.
+- The v1 review flagged four source rules; v2 review flagged five additional
+  sampled rules across four mapping concerns. V3 held those nine as whole
+  rules. V3 review added six mapping concerns; v5 holds all six additional
+  whole rules. The v4 review confirmed that corrected parsing removed the
+  Markdown-fence false macro metadata across its 40 sampled records. No human
+  review is complete; the manifest requires 200 records. No training approval
+  is implied.
+- SPL was not executed, macros were not expanded, and SPL syntax was not
+  validated. The search excerpts are source-derived and inert. Attribution and
+  legal review remain open; no deployment effectiveness is established.
+
+Reproduce v3 from cached inputs and its versioned review-hold config:
+
+```bash
+.venv/bin/python scripts/audit_splunk_candidate.py \
+  --archive data/cache/archives/splunk-security-content-689e177.tar.gz \
+  --sha256 c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e \
+  --revision 689e177da0c31da9154b51d3dbdd2af40462a03c \
+  --apply-review-holds \
+  --review-holds-config configs/dataset_splunk_detection_engineering_v3.yaml \
+  --out /tmp/splunk-source-audit-v3.json
+.venv/bin/python scripts/prepare_dataset.py \
+  --config configs/dataset_splunk_detection_engineering_v3.yaml --offline --force
+.venv/bin/python scripts/audit_dataset.py \
+  --dataset data/processed/splunk-detection-engineering-v3 \
+  --review-out data/processed/splunk-detection-engineering-v3/review_samples.jsonl \
+  --review-size 40 --seed 42 --max-seq-len 1024
+.venv/bin/python scripts/check_corpus_overlap.py \
+  --splits-dir data/processed/splunk-detection-engineering-v3 \
+  --minhash --out /tmp/splunk-overlap-v3.json
+.venv/bin/python scripts/measure_dataset_tokens.py \
+  --input data/processed/splunk-detection-engineering-v3/train.jsonl \
+  --revision 2fc06364715b967f1860aea9cf38778875588b17 \
+  --max-seq-len 1024 --out /tmp/splunk-train-tokens-v3.json
+```
+
+The v1/v2 reports and manifests are preserved. The v3 sample, manifest, source
+audit and reports are hash-bound; raw archive and processed splits remain
+ignored. A rebuild in the project virtual environment produced tokenizer-backed
+quality lengths and the split hashes recorded by the manifest. This isolated
+source remains far below overall record and source-diversity targets.
+
+## Continuation — Splunk v4 normalization and v5 mapping review
+
+V3's independent AI review report
+`docs/reviews/splunk-detection-engineering-v3-independent-ai-review.md`
+(SHA-256 `81d892b77e78cd42e02df7dab4a3fba8f68e4ea0630f8b201414f209fdc7e31d`)
+identified that triple-backtick explanatory blocks were misparsed as macro
+references in one record. It also identified six rules whose ATT&CK mappings
+were weak or depended on unexpanded macro context. V4 changed the parser to
+single-line, single-backtick tokens and added a regression test. Its focused AI
+follow-up report
+`docs/reviews/splunk-detection-engineering-v4-independent-ai-review.md`
+(SHA-256 `3072a49550a52d5d4ac74f95888dc2e3c304f81bbb6bf05688be9cf244b2a3df`)
+verified the parser output and sample/source correspondence for all 40 rows.
+V4 did not yet hold the six mapping concerns.
+
+V5 preserves the v4 parser fix and adds six record-level holds. Its source
+config binds the 15 total holds to the v1, v2 and v3 AI reports. V5 build
+`cyberlite-data-2.0.0-95b729ca067c` contains 1,465 accepted records (1,315
+train, 69 validation, 81 test) from 1,498 pipeline inputs after source-level
+holds. Thirty-three records are rejected by benchmark-ID, cross-split CVE,
+near-duplicate, PII and prompt-injection screens. Exported license counts are
+1,465 Apache-2.0; quality-passing pre-dedup count is 1,491.
+
+- The full v5 collection has 331 distinct upstream ATT&CK IDs; 1,451 records
+  carry at least one. Remaining mappings are not exhaustively verified.
+  Domain counts include 1,210 endpoint records and 98 threat-domain records;
+  task count remains 1,465 `detection-engineering`; all difficulty values are
+  unclassified.
+- Train canonical text contains 838,108 pinned Qwen tokens (p50 634, p90 791,
+  p95 907, p99 1,141, maximum 1,696); 30/1,315 train records exceed 1,024.
+  Template and packing overhead are excluded.
+- Exact duplicates and configured one-bit cross-split findings are zero.
+  Broader checks report 80 cross-split SimHash candidates, 163 total broad
+  SimHash near candidates, six MinHash candidates, and zero cross-split MinHash
+  candidates. These have not been adjudicated. Six local evaluation indexes
+  with 277,950 total 13-grams produced zero matches. Semantic overlap and the
+  missing historical master remain unresolved.
+- The v5 40-record independent AI review is complete at
+  `docs/reviews/splunk-detection-engineering-v5-independent-ai-review.md`
+  (SHA-256 `478f0ffbdd753a896da03779d7af3e8e6ebb45cf1e2db6b5e5d5e4bed348e458`).
+  It found a source-text fidelity issue from NFKC and seven additional sampled
+  mapping concerns. V6 escapes the affected codepoints and holds all seven
+  rules. Human review remains zero against the 200-record gate.
+
+Rebuild v5 with its three hash-bound review reports and cached archive:
+
+```bash
+.venv/bin/python scripts/audit_splunk_candidate.py \
+  --archive data/cache/archives/splunk-security-content-689e177.tar.gz \
+  --sha256 c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e \
+  --revision 689e177da0c31da9154b51d3dbdd2af40462a03c \
+  --apply-review-holds \
+  --review-holds-config configs/dataset_splunk_detection_engineering_v5.yaml \
+  --out /tmp/splunk-source-audit-v5.json
+.venv/bin/python scripts/prepare_dataset.py \
+  --config configs/dataset_splunk_detection_engineering_v5.yaml --offline --force
+.venv/bin/python scripts/audit_dataset.py \
+  --dataset data/processed/splunk-detection-engineering-v5 \
+  --review-out data/processed/splunk-detection-engineering-v5/review_samples.jsonl \
+  --review-size 40 --seed 42 --max-seq-len 1024
+.venv/bin/python scripts/check_corpus_overlap.py \
+  --splits-dir data/processed/splunk-detection-engineering-v5 \
+  --minhash --out /tmp/splunk-overlap-v5.json
+.venv/bin/python scripts/measure_dataset_tokens.py \
+  --input data/processed/splunk-detection-engineering-v5/train.jsonl \
+  --revision 2fc06364715b967f1860aea9cf38778875588b17 \
+  --max-seq-len 1024 --out /tmp/splunk-train-tokens-v5.json
+```
+
+## Reviewed snapshot — Splunk detection engineering v6
+
+V5's hash-bound independent AI report found that NFKC converted the
+superscript-obfuscated string `/ᵖᵃckᵃge` to `/package`, removing the source
+behavior distinction. It also raised seven additional ATT&CK mapping concerns
+across sampled records. V6 introduces an opt-in normalizer that escapes
+single-codepoint NFKC-changing characters before the general cleaner and adds
+count-only source-wide NFKC reporting. V6's regression test verifies the
+source-preserving form `\u1d56\u1d43` and the corresponding codepoint metadata.
+This is a reversible representation; it does not validate command behavior.
+
+- Source audit `docs/reports/splunk-security-content-source-audit-v6.json`
+  parsed 2,229 YAML rules, with zero parse errors. Deterministic screens select
+  1,513 production rules; 22 source holds from four hash-bound AI reports leave
+  1,491 pipeline inputs. Count-only Unicode audit finds NFKC-changing
+  codepoints in five production source rules, four eligible after holds. Across
+  the selected fields it measures U+00B5 (9 occurrences), U+2011 (3), U+1D43
+  (2), and U+1D56 (1). It exports no source text; it does not account for
+  multi-codepoint composition.
+- Dataset `cyberlite-data-2.0.0-9cd4664829b2` contains 1,458 accepted records
+  (1,308 train, 69 validation, 81 test) and 33 pipeline rejections (five
+  evaluation-CVE, four cross-split CVE, 22 configured near-duplicate, one PII,
+  one prompt-injection-like). Final license count: 1,458 Apache-2.0; quality
+  accepted pre-dedup: 1,484.
+- The train split contains 834,167 pinned Qwen tokens; p50 634, p90 792, p95
+  907, p99 1,141, max 1,696. Thirty of 1,308 train rows exceed 1,024 tokens.
+  Templates and packing are excluded. There are 330 distinct upstream ATT&CK
+  IDs and 1,444 records with tags. The collection is still one source and one
+  task family; all difficulty labels remain unclassified.
+- Exact duplicates and configured one-bit cross-split findings are zero.
+  Broader SimHash reports 80 cross-split candidate pairs and 160 broad near
+  records; MinHash reports six corpus candidates with none cross-split. These
+  are not adjudicated. Six local evaluation indexes covering 277,950 13-grams
+  produce zero lexical matches. Semantic and historical-master overlap remain
+  unknown.
+- The v6 independent AI review is complete at
+  `docs/reviews/splunk-detection-engineering-v6-independent-ai-review.md`
+  (SHA-256 `832d44bae2b170447e33360b09d14ed76d07c6562797209618e75d9bd4c7966e`).
+  It confirmed the 22 earlier holds and the parser and NFKC fixes, then found
+  three additional mapping concerns still accepted in v6: T1587.003 on root
+  certificate installation, T1543.003 on `cldapi.dll` loading, and T1588.002 on
+  NirSoft utility execution. V7 applies these three new holds. Human review
+  remains zero against a 200-record gate.
+- V6 artifact hashes: sample
+  `1b4c062a4fad2e32ced1ee754ceb0b31f521b7361c06f5e227b2f18061b06530`, manifest
+  `fe489922b15820b39a98dee0d7a638219feb0ab9c92d2b5b52420d4b00df300a`, source
+  audit `1c10ebca7b5fb716b1383121b86c35cdb30928fc1a80ff2aa55e28fc90887577`,
+  overlap `7c8f2399cec14f04eaf203bf313b57b41dff3b8cdb101b1123d24bbc56e546aa`,
+  train-token report
+  `02dd488f9ebe77ec92776a955a85d11fec9900ecc188d3355503a2a3854edcf2`.
+  No model training, benchmark evaluation, or production deployment was run.
+- The source registry used by v1-v6 is preserved at
+  `data/registry_snapshots/sources-518da6c845d7.yaml` (SHA-256
+  `518da6c845d7de9cc57d7a31f0c2a4fbcee764447ea36298764a4fcf0de6f79d`). The
+  current registry includes the separately reviewed Falco source; the v6
+  replay config uses the frozen pre-Falco registry so source input hashes stay
+  tied to the historical snapshot.
+
+Reproduce v6 from the cached pinned archive:
+
+```bash
+.venv/bin/python scripts/audit_splunk_candidate.py \
+  --archive data/cache/archives/splunk-security-content-689e177.tar.gz \
+  --sha256 c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e \
+  --revision 689e177da0c31da9154b51d3dbdd2af40462a03c \
+  --apply-review-holds \
+  --review-holds-config configs/dataset_splunk_detection_engineering_v6_repro.yaml \
+  --out /tmp/splunk-source-audit-v6.json
+.venv/bin/python scripts/prepare_dataset.py \
+  --config configs/dataset_splunk_detection_engineering_v6_repro.yaml \
+  --offline --force --out /tmp/cyberlite-splunk-v6-rebuild \
+  --manifest-dir /tmp/cyberlite-splunk-v6-rebuild-manifest
+.venv/bin/python scripts/audit_dataset.py \
+  --dataset /tmp/cyberlite-splunk-v6-rebuild \
+  --review-out /tmp/cyberlite-splunk-v6-rebuild/review_samples.jsonl \
+  --review-size 40 --seed 42 --max-seq-len 1024
+.venv/bin/python scripts/check_corpus_overlap.py \
+  --splits-dir /tmp/cyberlite-splunk-v6-rebuild \
+  --minhash --out /tmp/splunk-overlap-v6.json
+.venv/bin/python scripts/measure_dataset_tokens.py \
+  --input /tmp/cyberlite-splunk-v6-rebuild/train.jsonl \
+  --revision 2fc06364715b967f1860aea9cf38778875588b17 \
+  --max-seq-len 1024 --out /tmp/splunk-train-tokens-v6.json
+```
+
+Validation after the v6 implementation: `ruff check cyberlite scripts tests`
+passed; Ruff format check passed for 187 files; mypy passed for 58 source files;
+the non-integration suite passed 437 tests (one deselected, two dependency
+warnings); repository validation passed for 809 files; `make progress-check`
+passed (34/47 milestones, 72%). Training preflight using
+`configs/lora_synthesis.yaml` failed because the registered balanced-master
+train/validation/test files and cross-split MinHash inputs are absent; human
+review and external preregistration remain pending. No training was run.
+
+## Current checkpoint — Splunk v7 and Falco v1
+
+### Splunk v7
+
+V7 carries the 22 prior source holds plus the three mapping concerns found in
+the v6 independent AI review. The v7 source audit registers and applies 25
+holds, leaving 1,488 pipeline inputs from 1,513 deterministic candidates.
+V7's dataset version is `cyberlite-data-2.0.0-084517dab989`: 1,455 accepted
+records (1,307 train, 68 validation, 80 test), 33 pipeline rejections, all
+Apache-2.0. It contains 329 distinct upstream ATT&CK IDs and 1,441 tagged
+records. ATT&CK coverage is not exhaustive or independently verified.
+
+V7 train canonical text contains 833,243 pinned Qwen tokens (p50 634, p90
+791, p95 907, p99 1,141, max 1,696); 30/1,307 train examples exceed 1,024.
+The exact and configured one-bit duplicate/leakage checks return zero. A broad
+SimHash screen reports 80 cross-split candidates; MinHash reports six corpus
+candidates, none cross-split. The candidates are not adjudicated. Six local
+evaluation indexes with 277,950 13-grams report zero lexical matches; semantic
+and historical-master overlap remain open.
+
+V7 report hashes: sample
+`8a86e201868fa0af5a2ea429735856d3c3865938d7b3ecaecdd83e2aa66e81f1`, manifest
+`64f3ffe178ab9df78136a78097203723be9a3510697045c5c08fecd91a383d08`, source
+audit `069a6fc9022da52b2c1a4201c2a085c00c9b2ea4f774ce79cbc12d6e1054e9b6`,
+overlap `ab070ef995ce55088903f92261ac46e21ad46da766ca9026e7d64a8a321adfa1`,
+tokens `6b4e22441bf6602eea99cf1150ab0564136c7cfdbb3c48d42c8ce3fd0a094ffb`,
+and config `3a35c9334cc0fd4c8df091f44481331b93641494687a598b4492376c47059962`.
+Independent AI review is in progress; human review remains zero against 200.
+
+### Falco v1
+
+The pinned Falco archive at commit `e7b066bfbc8d81226ca5fa3e95ffd4dee38a2428`
+is 278,689 bytes (SHA-256
+`9c67ddb1f438b51ccab6a35e8a3904178c0498093a2d430bf3bbc55550f75268`). The
+root Apache-2.0 license is retained and its digest is recorded. The audit
+counts 25 stable, 32 incubating, 39 sandbox, and four deprecated rules. It
+selects 57 enabled stable/incubating candidates; literal network screens leave
+51. The isolated profile accepts all 51 (47 train, 2 validation, 2 test) and
+rejects none. Train tokens: 17,015, all under 1,024.
+
+A combined Falco/Splunk v7 overlap check reports zero exact cross-source
+duplicates, zero cross-source SimHash near matches, and zero cross-source
+MinHash candidates. It reports 81 broad cross-split SimHash pairs across both
+collections and six MinHash candidates, none cross-split; neither candidate
+set is adjudicated. An offline rebuild to `/tmp` reproduced Falco v1's train,
+validation, test, and empty quarantine SHA-256 files exactly. The Falco
+independent AI review is in progress; human review remains zero, and runtime
+conditions, dependencies, and ATT&CK tags remain unverified.
+
+Falco report hashes: sample
+`03c163ef8f9f6a5bf3b1bac173134e51bad70cf4bf303e68678569f89267bb8c`, manifest
+`82ca2aae6770fea4bd0021c354953b48c979585694837f695fff51dcfebffa5b`, source
+audit `f8f1ddbf5de5efbd8f6d81394ef1918a47d4a632dcac7f51fe9d744c8e7a139b`,
+overlap `a8552e0f5d54f60d99fe2a75a391a2c06508a608cd9032100377f6639238bcb7`,
+tokens `c5bfa84265709d1da20179667c2bf290975b08a2479f04f903aea7484a656934`, and
+config `9df97e07efdd7cadbfae15b9c25a7a37982138300b3d558d54aa5dfa89917aed`.
+
+The Falco source audit found an upstream registry path mismatch for the
+deprecated rules file (`rules/` in the registry versus `archive/` in the
+snapshot). The deprecated file is excluded. All four audited rule files carry
+Apache-2.0 SPDX headers, and the root license is pinned. This mismatch remains
+disclosed in the source audit.
+
+### Rebuild commands
+
+```bash
+.venv/bin/python scripts/audit_splunk_candidate.py \
+  --archive data/cache/archives/splunk-security-content-689e177.tar.gz \
+  --sha256 c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e \
+  --revision 689e177da0c31da9154b51d3dbdd2af40462a03c \
+  --apply-review-holds \
+  --review-holds-config configs/dataset_splunk_detection_engineering_v7.yaml \
+  --out /tmp/splunk-source-audit-v7.json
+.venv/bin/python scripts/prepare_dataset.py \
+  --config configs/dataset_splunk_detection_engineering_v7.yaml --offline --force
+.venv/bin/python scripts/audit_falco_candidate.py \
+  --archive data/cache/archives/falco-rules-e7b066bf.tar.gz \
+  --sha256 9c67ddb1f438b51ccab6a35e8a3904178c0498093a2d430bf3bbc55550f75268 \
+  --revision e7b066bfbc8d81226ca5fa3e95ffd4dee38a2428 \
+  --out /tmp/falco-source-audit-v1.json
+.venv/bin/python scripts/prepare_dataset.py \
+  --config configs/dataset_falco_detection_engineering_v1.yaml --offline --force
+```
+
+## Current checkpoint — Falco v2, Splunk v8, NVD history
+
+### Falco v2
+
+Falco v2 applies three report-hash-bound holds from the v1 AI review. Its
+count-only source audit yields 57 enabled stable/incubating candidates, six
+deterministic literal-network exclusions, 51 candidates after source screens,
+and 48 after review holds. The build rejects one record at the configured
+one-bit SimHash threshold and accepts 47 (43 train, 2 validation, 2 test).
+Exact duplicates are zero; the dataset audit reports six broader threshold-3
+SimHash near candidates, not adjudicated duplicates. Train text contains
+19,480 canonical-text Qwen tokens (p50 427, p90 562, p95 625, p99 983, max
+983), with zero records over 1,024. Runtime engine/plugin requirements are
+reported at selected-rule-file scope; direct macro/list references are listed
+but not expanded. Conditions were not executed.
+
+The v1 source review's within-corpus duplicate-count discrepancy is resolved
+by a separate post-hoc, text-free audit report. It confirms five threshold-3
+near candidates on 51 records while keeping exact duplicates separate; the
+frozen v1 manifest and split hashes are unchanged.
+
+V2 sample SHA-256 `457a465b8d4f928ef36efc275a9dee4636279ba99058372faec08a44f7cb5a43`,
+manifest `97cfa60f5b2c886604c3d2e4bd491b7fdf6d15726e453737b32cc7a80931336a`,
+source audit `e009e9357d2f4bb9b0ee18c52566839ec084f951089f02e395f41b29d4b31069`,
+token report `7fe9520eb8b342e1f2423dca7e3ee3ec02bbc7736e0f9bd0afa650364cba399b`,
+and config `8337cfa00cd027bf84385366e4313013e713ead38a721712b0c07dc865d685b0`.
+An independent AI review of the new 40-record sample is in progress. Human
+review remains zero.
+
+### Splunk v8
+
+V8 carries 25 earlier holds and nine more from its v7 review, for 34
+hash-bound holds. The source audit records 1,513 production candidates and
+1,479 inputs after holds. The pipeline rejects 33 records and accepts 1,446
+(1,299 train, 68 validation, 79 test). Train text has 827,986 pinned Qwen
+tokens; 30 of 1,299 train examples exceed 1,024 tokens. The dataset audit
+reports 157 broad threshold-3 SimHash candidate records; they are not
+adjudicated. Its independent 40-record AI review is in progress; no human
+review is recorded.
+
+V8 sample SHA-256 `7357a26df00e059592ae437944de945501e4362fcbb3da9d8d3853412caa58d3`,
+manifest `c02e418c09e78302361e82f7db0b97bc94c5f0f7cdf076b29f4860d742a524a4`,
+source audit `76ee8799c271532e2a2fb6507033374f1d079fb2c5a41115c121a4a7d2b3d4cf`,
+token report `3fe5bc6ebc5d15944591c504d0382123aab5ce50c55cf9fb7309b954ec730196`,
+and config `561ae8d0ba627b0d4bb49a136e1a16111e0ef564b2ab8bf50bfa9c8731acbfed`.
+
+### Combined overlap
+
+The Falco v2/Splunk v8 lexical screen covers 1,493 records, found no duplicate
+IDs, exact duplicates, cross-source SimHash near matches, cross-source MinHash
+pairs, or cross-split MinHash pairs. It reports 76 broader cross-split SimHash
+findings and six MinHash candidates; these are not adjudicated. The report is
+[`falco-splunk-cross-source-overlap-v3.json`](../reports/falco-splunk-cross-source-overlap-v3.json),
+SHA-256 `5dbd7acb3f4185c590edc6a0c2188abea1051896aa6b84deadfe992265667562`.
+
+### NVD historical collection in progress
+
+The new profile `configs/dataset_nvd_history_v1.yaml` uses the registered
+Public-Domain NVD API 2.0 source, a 2020-01-01 through 2025-12-31 publication
+window, 2,000-record pages, no record cap, and a 1,024-token screen. All 19
+120-day ranges have completed: 189,228 API entries across 104 cached pages,
+with zero incomplete or truncated ranges. The full normalization and quality
+build is still running, so this is an acquired-source count, not an accepted
+training-record count. It uses the resumable cache and should be re-run without
+`--force` to continue if the process exits before finishing:
+
+```bash
+.venv/bin/python scripts/prepare_dataset.py --config configs/dataset_nvd_history_v1.yaml
+```
+
+After acquisition, audit the dataset, measure Qwen-token lengths, check
+evaluation contamination and overlap, and record accepted counts before
+deciding whether this is suitable for a larger vulnerability-intelligence
+profile. The 100,000-record objective and training readiness remain unproven;
+no training was run.
+
+## Current checkpoint — 2026-12-05
+
+### Dataset profiles and review
+
+- **NVD 2020–2025 v1:** 76,220 accepted (68,565 train, 3,801 validation,
+  3,854 test), 104,243 rejected. Rejections include 101,951 quality failures,
+  1,960 one-bit near-duplicate removals, 321 cross-split CVE removals, and 11
+  evaluation-CVE exclusions. The 40-record independent AI review reconstructed
+  all sampled records and found CVSSv2 severity omissions, lost CPE bounds and
+  AND logic, reference duplication/truncation, and silently absent CWE detail.
+  It is not human review. See
+  `docs/reviews/nvd-vulnerability-intelligence-2020-2025-v1-independent-ai-review.md`.
+- **NVD v2:** `configs/dataset_nvd_history_v2.yaml` adds contact email omission,
+  CVSSv2 metric-wrapper severity, and source-preserving CPE operators, nested
+  logic, vulnerable flags, and version bounds. The offline build accepted
+  156,664 of 180,463 normalized records (140,913 train, 7,877 validation,
+  7,874 test); it rejected 9,813 quality, 13,528 near-duplicate, 447
+  cross-split-CVE and 11 evaluation-CVE records. Audit SHA-256
+  `b1e0a8e78102fec2e0f8aa1811cd62f719645270879a610e63b1c8a50d6f7132` reports
+  zero exact duplicates, zero strict cross-split findings, zero group split
+  violations, and zero 13-gram matches across six local evaluation indexes
+  (277,950 indexed n-grams). It also reports 20,298 threshold-3 SimHash
+  candidates, unadjudicated, and no human review. The pinned train split has
+  72,164,512 Qwen tokens (p50 447, p90 732, p95 918, p99 1,574, max 9,264;
+  5,038 records exceed 1,024). Its separate 40-record AI technical review
+  confirmed CVSSv2/CPE fixes and found duplicate references, silent missing
+  CWE cases, and unclear CVSS source/version context. No human review is
+  claimed. The v2 manifest pins the earlier
+  source registry hash; exact registry bytes are preserved in
+  `data/registry_snapshots/sources-c30f3d2fdcec.yaml`.
+- **NVD v3:** `configs/dataset_nvd_history_v3.yaml` preserves v2 as frozen and
+  rebuilds the cached NVD pages with the current normalizer, which deduplicates
+  reference URLs, bounds displayed references, and explains absent or
+  non-informative CWE values while retaining the v2 CVSSv2/CPE/contact fixes.
+  Offline build accepted 156,970 records (141,188 train, 7,873 validation,
+  7,909 test) and rejected 23,493 of 180,463 inputs. Full audit and Qwen token
+  measurement are running; independent AI review is underway. Human review is
+  still zero.
+- **Falco v6:** 38 accepted (35 train, 2 validation, 1 test), one near-duplicate
+  rejected, and 12 accumulated hash-bound review holds. The independent AI
+  review reconstructed all 38 accepted rows and found no new high-confidence
+  issue. Train text has 15,568 pinned Qwen tokens. Review SHA-256
+  `74cd73e8a1aad8487066f1b094c50f9681cd748234624963720a8a194e7f3143`.
+- **Splunk v11:** 1,424 accepted (1,280 train, 65 validation, 79 test), 33
+  rejected, and 56 accumulated source-rule holds. Rejections: 22 duplicate,
+  five benchmark identifier overlap, four cross-split CVE overlap, and two
+  quality. Train text has 815,663 pinned Qwen tokens. Its independent AI review
+  reconstructed the accepted sample and found five additional high-confidence
+  ATT&CK mapping conflicts, which are held in v12.
+- **Splunk v12:** 1,419 accepted (1,275 train, 65 validation, 79 test), 33
+  rejected, with 61 accumulated source-rule holds. Audit reports zero exact
+  duplicates, zero cross-split leakage, zero group-split violations, and 154
+  threshold-3 SimHash candidates still unadjudicated. Train text measures
+  812,213 pinned Qwen tokens. The independent v12 AI review found seven further mapping conflicts, held
+  in v13; SPL execution and human review have not occurred.
+- **Falco v6 + Splunk v11 lexical overlap:** 1,462 records, zero duplicate IDs
+  and exact duplicates, 158 threshold-3 SimHash near candidates (zero observed
+  cross-source), 76 broad cross-split SimHash findings, and six MinHash pairs
+  with no cross-split pair. These are approximate, unadjudicated findings.
+- **Falco v6 + Splunk v12 lexical overlap:** 1,457 records; the new v9
+  pairwise diagnostic reports zero exact and cross-source near matches and 76
+  broad cross-split SimHash candidates. These remain unadjudicated.
+- **PSF Python advisories v1:** 194 accepted (176 train, 11 validation, 7
+  test), five rejected (four CVE split conflicts, one duplicate), and 103,309
+  measured Qwen train tokens. Its independent 40-record AI review reconstructed
+  all sample records. Rights for historical CVE-derived text are unresolved.
+  Count-only overlap with NVD v3 finds 60 shared CVEs and 14 matched pairs
+  across different splits; these collections must not be combined pending
+  identifier regrouping, rights review, and re-audit. The report contains no
+  CVE identifiers or text.
+- **CISA Bad Practices v1:** three CC0 source-derived records, all train; zero
+  rejects and 439 measured Qwen tokens. The independent AI review confirms the
+  three pinned quotations and scope, but no human review is claimed. The v1
+  manifest's canonical config SHA is `c83f0483c3f94f5a312a1d793673550777b5117fe1523ee9111311b1ee2a61d3`;
+  it matches `configs/dataset_cisa_bad_practices_v1_effective.yaml`. Raw YAML
+  SHA is a different hash domain. Review:
+  `docs/reports/cisa-bad-practices-v1-independent-ai-review.md`.
+
+The profiles summarized above are isolated version artifacts and must not be
+summed into a globally deduplicated or training-approved corpus. NVD v3 and PSF overlap each other and have unresolved
+cross-split CVE pairs. Detection and vulnerability records may also overlap
+conceptually. License-specific training decisions and semantic contamination
+are not resolved by the listed local audits.
+
+### Source research
+
+`docs/reports/source-candidate-research-2026-12.md` records 50 distinct external
+source keys after excluding internal sources and duplicate registry keys. This
+is not 50 independent publishers. Twenty-one external keys have positive
+counts in local manifests, but some are experimental and unresolved. The goal
+of 25 suitable integrated sources is not met. PSF and CISA Bad Practices are
+separate profiles; the PSF source is not cleared for combined training.
+
+### Reproduction commands
+
+```bash
+.venv/bin/python scripts/prepare_dataset.py --config configs/dataset_nvd_history_v2.yaml --offline --force
+.venv/bin/python scripts/prepare_dataset.py --config configs/dataset_nvd_history_v3.yaml --offline --force
+.venv/bin/python scripts/audit_dataset.py --dataset data/processed/nvd-vulnerability-intelligence-2020-2025-v3 --out docs/reports/nvd-vulnerability-intelligence-2020-2025-v3-audit --review-out data/processed/nvd-vulnerability-intelligence-2020-2025-v3/review_samples.jsonl --review-size 40 --seed 42 --max-seq-len 1024
+.venv/bin/python scripts/audit_dataset.py --dataset data/processed/nvd-vulnerability-intelligence-2020-2025-v2 --out docs/reports/nvd-vulnerability-intelligence-2020-2025-v2-audit --review-out data/processed/nvd-vulnerability-intelligence-2020-2025-v2/review_samples.jsonl --review-size 40 --seed 42 --max-seq-len 1024
+.venv/bin/python scripts/prepare_dataset.py --config configs/dataset_falco_detection_engineering_v6.yaml --offline --force
+.venv/bin/python scripts/prepare_dataset.py --config configs/dataset_splunk_detection_engineering_v11.yaml --offline --force
+.venv/bin/python scripts/prepare_dataset.py --config configs/dataset_splunk_detection_engineering_v12.yaml --offline --force
+.venv/bin/python scripts/prepare_dataset.py --config configs/dataset_psf_python_vulnerability_v1.yaml --offline --force
+.venv/bin/python scripts/check_corpus_overlap.py --splits-dir data/processed/falco-detection-engineering-v6 --splits-dir data/processed/splunk-detection-engineering-v12 --out docs/reports/falco-splunk-cross-source-overlap-v9.json
+.venv/bin/python scripts/audit_cve_cross_source_overlap.py --left data/processed/psf-python-vulnerability-intelligence-v1 --right data/processed/nvd-vulnerability-intelligence-2020-2025-v3 --out docs/reports/psf-nvd-cross-source-cve-overlap-v2.json
+.venv/bin/python scripts/prepare_dataset.py --config configs/dataset_cisa_bad_practices_v1_effective.yaml --force
+```
+
+The CISA effective config reproduces the manifest's canonical config hash and
+enables acquisition of the pinned 4,495-byte README; the source SHA is checked
+by the adapter. Large raw source caches remain untracked. No training or model
+evaluation has run because independent human review, license disposition,
+cross-source checks, and training readiness are incomplete.
+
+## Final handoff — 2026-12-05
+
+NVD v3 audit completed with 156,970 accepted records; train canonical text
+measured 72,827,428 Qwen tokens. Independent AI review identified 53 accepted
+responses silently truncated at 20,000 characters and CVSS version/type omitted
+from answers. The adapter now exposes oversized NVD responses to the quality
+gate and prints CVSS version and metric type. Rebuild v4 from the pinned cache
+after the final code change, then audit and review it before training:
+
+```bash
+.venv/bin/python scripts/prepare_dataset.py --config configs/dataset_nvd_history_v4.yaml --offline --force
+```
+
+Splunk v12 independent AI review found seven additional mapping conflicts.
+The v13 configuration holds those rules; its isolated build accepted 1,412
+records (1,269 train, 65 validation, 78 test), rejecting 33. Its audit and
+independent review remain pending. Falco v6/Splunk v12 overlap found 76 broad
+cross-split SimHash candidates; these are not adjudicated. PSF/NVD v3 has 14
+cross-split matched CVE pairs. Do not combine these profiles until reconciled.
+No human review, training, or model evaluation was performed.

@@ -1,0 +1,55 @@
+schema_version: 1
+name: falco-detection-engineering-v1
+version: "1.0.0"
+seed: 42
+out_dir: data/processed/falco-detection-engineering-v1
+raw_dir: data/raw
+cache_dir: data/cache
+eval_dir: data/evaluation
+manifest_dir: data/manifests/falco-detection-engineering-v1
+registry: data/sources.yaml
+offline: false
+download: true
+tokenizer: Qwen/Qwen3.5-0.8B
+tokenizer_revision: 2fc06364715b967f1860aea9cf38778875588b17
+tokenizer_local_only: true
+split:
+  train: 0.90
+  validation: 0.05
+  test: 0.05
+min_chars: 120
+max_chars: 200000
+dedup_threshold: 1
+contamination_n: 13
+contamination_threshold: 0.20
+contamination_group_quarantine: true
+group_splits: true
+verify_split_leakage: true
+allowed_licenses: [Apache-2.0]
+quality:
+  min_prompt_chars: 40
+  min_response_chars: 300
+  max_response_chars: 20000
+  min_total_chars: 350
+  max_total_chars: 200000
+  max_repeated_line_ratio: 0.35
+  min_unique_token_ratio: 0.20
+  max_url_ratio: 0.10
+  max_boilerplate_ratio: 0.50
+  max_navigation_line_ratio: 0.25
+  reject_pii: true
+  reject_unsupported_absolute_claims: false
+  max_sequence_tokens: 1024
+sources:
+  - name: falco_rules
+    include: true
+    revision: e7b066bfbc8d81226ca5fa3e95ffd4dee38a2428
+    archive_url: https://codeload.github.com/falcosecurity/rules/tar.gz/e7b066bfbc8d81226ca5fa3e95ffd4dee38a2428
+    sha256: 9c67ddb1f438b51ccab6a35e8a3904178c0498093a2d430bf3bbc55550f75268
+    options:
+      subdir: rules
+      files: [falco_rules.yaml, falco-incubating_rules.yaml]
+      archive_sha256: 9c67ddb1f438b51ccab6a35e8a3904178c0498093a2d430bf3bbc55550f75268
+      max_file_bytes: 1000000
+      max_rule_chars: 12000
+      include_maturity: [maturity_stable, maturity_incubating]

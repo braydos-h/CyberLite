@@ -89,6 +89,12 @@ REQUIRED_PROVENANCE: dict[str, tuple[str, ...]] = {
     "openssh_docs": ("manpage",),
     "netfilter_nftables": ("manpage",),
     "owasp_cheatsheets": ("document",),
+    "splunk_security_content": (
+        "rule_id",
+        "source_file",
+        "source_archive_sha256",
+    ),
+    "falco_rules": ("rule_name", "rule_file", "source_archive_sha256"),
 }
 
 
@@ -282,7 +288,7 @@ def prepare_records(
 
     rejected: list[dict[str, Any]] = []
     cleaned: list[Record] = []
-    license_counts: dict[str, int] = {}
+    quality_accepted_license_counts: dict[str, int] = {}
     redaction_count = 0
     quality_assessments: list[QualityAssessment] = []
     warning_by_source: dict[str, dict[str, int]] = {}
@@ -341,7 +347,9 @@ def prepare_records(
             rejected.append({"reason": "too_short", "source": record.source, "id": record.id})
             continue
         cleaned.append(record)
-        license_counts[record.license] = license_counts.get(record.license, 0) + 1
+        quality_accepted_license_counts[record.license] = (
+            quality_accepted_license_counts.get(record.license, 0) + 1
+        )
 
     deduplicator = Deduplicator(threshold=options.dedup_threshold)
     unique: list[Record] = []
@@ -486,6 +494,10 @@ def prepare_records(
             task_counts[record.task] = task_counts.get(record.task, 0) + 1
             output_records.append(record)
 
+    license_counts: dict[str, int] = {}
+    for record in output_records:
+        license_counts[record.license] = license_counts.get(record.license, 0) + 1
+
     split_counts = _split_counts(splits)
     token_report = _token_report(output_records, options)
     quality_stats = quality_summary(quality_assessments)
@@ -511,6 +523,7 @@ def prepare_records(
         "source_counts": dict(sorted(source_counts.items())),
         "task_counts": dict(sorted(task_counts.items())),
         "license_counts": dict(sorted(license_counts.items())),
+        "quality_accepted_license_counts": dict(sorted(quality_accepted_license_counts.items())),
         "sources": source_inputs or [],
         "source_errors": source_errors or [],
         "cleaning": {

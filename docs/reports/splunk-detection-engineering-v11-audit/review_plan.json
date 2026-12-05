@@ -1,0 +1,53 @@
+{
+  "sample_ids": [
+    "splunk_security_content-02ba3b0df8bb3c44",
+    "splunk_security_content-032b860de12d5445",
+    "splunk_security_content-080a6a08ec9312ce",
+    "splunk_security_content-086ef4a71fc43ce3",
+    "splunk_security_content-14ae285a798e398a",
+    "splunk_security_content-194db9d88c63f444",
+    "splunk_security_content-1a6d24f85ea34206",
+    "splunk_security_content-1bd61d8208cad1d4",
+    "splunk_security_content-24107eff8f0a645b",
+    "splunk_security_content-28977c6ae7ded778",
+    "splunk_security_content-2db6b9d48ffefe8f",
+    "splunk_security_content-2e856c323eccd4bc",
+    "splunk_security_content-447d92e64e94d9ba",
+    "splunk_security_content-47158c1b5d3b16d7",
+    "splunk_security_content-4edfa16c595ebf2a",
+    "splunk_security_content-5ab318807280da2d",
+    "splunk_security_content-63c4792b8e7e7c9b",
+    "splunk_security_content-761c2e0089937f8c",
+    "splunk_security_content-784c980c53e5881b",
+    "splunk_security_content-89921e952657e1b5",
+    "splunk_security_content-91d89de0d3358018",
+    "splunk_security_content-95094ff3e48d3fe1",
+    "splunk_security_content-9808d1ef5ba4c22f",
+    "splunk_security_content-9e20e282046e7205",
+    "splunk_security_content-a1c7ce241e3c8e88",
+    "splunk_security_content-a3d74a39491ebebf",
+    "splunk_security_content-a4afed3652fae926",
+    "splunk_security_content-a684769ecffac951",
+    "splunk_security_content-b5c2d0bc49923c84",
+    "splunk_security_content-bd5e4848fb62127d",
+    "splunk_security_content-d47919a70f5acf5a",
+    "splunk_security_content-d5fb208f7d5e1157",
+    "splunk_security_content-e03b4220f0a986ee",
+    "splunk_security_content-e17442f5a503a0ca",
+    "splunk_security_content-e758c505a493cb08",
+    "splunk_security_content-e8aac4037e6e6363",
+    "splunk_security_content-ef32fcc52bcaaec1",
+    "splunk_security_content-f3869f6d96b24b7e",
+    "splunk_security_content-f70c90ddfbc41311",
+    "splunk_security_content-fd08caf4a4d8ea7c"
+  ],
+  "seed": 42,
+  "selected": 40,
+  "strata": {
+    "splunk_security_content/detection-engineering": {
+      "available": 1424,
+      "selected": 40
+    }
+  },
+  "target": 40
+}

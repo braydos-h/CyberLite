@@ -1,0 +1,50 @@
+schema_version: 1
+name: cisa-bad-practices-v1
+version: 1.0.0
+seed: 42
+out_dir: data/processed/cisa-bad-practices-v1
+raw_dir: data/raw
+cache_dir: data/cache
+eval_dir: data/evaluation
+manifest_dir: data/manifests/cisa-bad-practices-v1
+registry: data/sources.yaml
+offline: false
+download: false
+tokenizer: Qwen/Qwen3.5-0.8B
+tokenizer_revision: 2fc06364715b967f1860aea9cf38778875588b17
+tokenizer_local_only: true
+split:
+  train: 0.8
+  validation: 0.1
+  test: 0.1
+min_chars: 120
+max_chars: 20000
+dedup_threshold: 1
+contamination_n: 13
+contamination_threshold: 0.2
+contamination_group_quarantine: true
+group_splits: true
+verify_split_leakage: true
+allowed_licenses:
+  - CC0-1.0
+quality:
+  min_prompt_chars: 40
+  min_response_chars: 250
+  max_response_chars: 20000
+  min_total_chars: 350
+  max_total_chars: 25000
+  max_repeated_line_ratio: 0.35
+  min_unique_token_ratio: 0.2
+  max_url_ratio: 0.1
+  max_boilerplate_ratio: 0.5
+  max_navigation_line_ratio: 0.25
+  reject_pii: true
+  reject_unsupported_absolute_claims: false
+  max_sequence_tokens: 512
+sources:
+  - name: cisa_bad_practices
+    include: true
+    revision: fd26f25ccac916898fc918be0aa34345d7b26481
+    options:
+      expected_sha256: f8ee9f4c6f45e2112c415fef7b98f514d0a0823ead60305b861936084e91c6a1
+      expected_item_count: 3

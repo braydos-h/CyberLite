@@ -105,6 +105,13 @@ The default workflow uses **no paid APIs**, downloads **no datasets unless a
 pinned dataset configuration explicitly enables acquisition**, and never
 executes generated commands.
 
+Dataset expansion is tracked in the [dataset card](DATASET_CARD.md) and
+[implementation checkpoint](docs/execution/DATASET_EXPANSION_PROGRESS.md).
+The isolated NVD 2020–2025 v3 build contains 156,970 automatically screened
+records, but independent review found truncated responses and missing CVSS
+context. A corrected v4 rebuild, human review, cross-source leakage checks,
+and licensing decisions remain open before training.
+
 ## Architecture
 
 ```mermaid

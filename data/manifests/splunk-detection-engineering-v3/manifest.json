@@ -1,0 +1,684 @@
+{
+  "dataset_schema": 2,
+  "dataset_name": "splunk-detection-engineering-v3",
+  "pipeline_version": "2.0.0",
+  "cyberlite_version": "0.1.0",
+  "created_at": "2026-12-05T04:55:43.808149+00:00",
+  "seed": 42,
+  "options": {
+    "out_dir": "/workspace/CyberLite/data/processed/splunk-detection-engineering-v3",
+    "seed": 42,
+    "ratios": {
+      "train": 0.9,
+      "validation": 0.05,
+      "test": 0.05
+    },
+    "allowed_licenses": [
+      "Apache-2.0"
+    ],
+    "redact": true,
+    "min_chars": 120,
+    "max_chars": 200000,
+    "dedup_threshold": 1,
+    "contamination_n": 13,
+    "contamination_threshold": 0.2,
+    "contamination_group_quarantine": true,
+    "group_splits": true,
+    "verify_split_leakage": true,
+    "force": true,
+    "smoke": false,
+    "quality": {
+      "min_prompt_chars": 40,
+      "min_response_chars": 300,
+      "max_response_chars": 20000,
+      "min_total_chars": 350,
+      "max_total_chars": 200000,
+      "max_repeated_line_ratio": 0.35,
+      "min_unique_token_ratio": 0.2,
+      "max_url_ratio": 0.1,
+      "max_boilerplate_ratio": 0.5,
+      "max_navigation_line_ratio": 0.25,
+      "reject_pii": true,
+      "reject_unsupported_absolute_claims": false,
+      "max_sequence_tokens": 1024
+    },
+    "tokenizer": "Qwen/Qwen3.5-0.8B",
+    "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "tokenizer_local_only": true,
+    "max_seq_len": 1024,
+    "dataset_name": "splunk-detection-engineering-v3",
+    "report_dir": "/workspace/CyberLite/data/manifests/splunk-detection-engineering-v3",
+    "reproduction_command": "python scripts/prepare_dataset.py --config configs/dataset_splunk_detection_engineering_v3.yaml --force"
+  },
+  "config_sha256": "440407f9c0bea8f7741c4b500a3c56339a4d642236c2ce0db567b08baa567c54",
+  "source_registry_sha256": "3acd7cf08ac5b8b28ee27893bb950465b7a86a7241a49ff3c75ec6c376aeb850",
+  "input_records": 1504,
+  "output_records": 1471,
+  "rejected_total": 33,
+  "split_counts": {
+    "test": 81,
+    "validation": 70,
+    "train": 1320
+  },
+  "source_counts": {
+    "splunk_security_content": 1471
+  },
+  "task_counts": {
+    "detection-engineering": 1471
+  },
+  "license_counts": {
+    "Apache-2.0": 1471
+  },
+  "quality_accepted_license_counts": {
+    "Apache-2.0": 1497
+  },
+  "sources": [
+    {
+      "name": "splunk_security_content",
+      "title": "Splunk Security Content Detection Rules",
+      "license": "Apache-2.0",
+      "kind": "yaml_rules",
+      "revision": "689e177da0c31da9154b51d3dbdd2af40462a03c",
+      "records": 1504,
+      "inputs": [
+        {
+          "path": "data/cache/archives/splunk-security-content-689e177.tar.gz",
+          "kind": "archive",
+          "url": "https://codeload.github.com/splunk/security_content/tar.gz/689e177da0c31da9154b51d3dbdd2af40462a03c",
+          "sha256": "c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e",
+          "bytes": 15331728
+        },
+        {
+          "path": "data/cache/extracted/splunk-security-content-689e177.tar-c288ca8642e90c4d/security_content-689e177da0c31da9154b51d3dbdd2af40462a03c/detections",
+          "kind": "extracted",
+          "url": "https://codeload.github.com/splunk/security_content/tar.gz/689e177da0c31da9154b51d3dbdd2af40462a03c",
+          "sha256": "",
+          "bytes": 0
+        }
+      ],
+      "errors": [],
+      "max_records": null,
+      "group": ""
+    }
+  ],
+  "source_errors": [],
+  "cleaning": {
+    "redacted_secrets": 0,
+    "dedup": {
+      "kept": 1475,
+      "exact_duplicates": 0,
+      "near_duplicates": 22
+    },
+    "duplicates": 22,
+    "cross_source_duplicates": 0
+  },
+  "quality": {
+    "assessed": 1499,
+    "accepted": 1497,
+    "rejected": 2,
+    "rejection_reasons": {
+      "pii_detected": 1,
+      "prompt_injection_suspected": 1
+    },
+    "warning_counts": {
+      "unsupported_absolute_claim": 12
+    },
+    "warnings_by_source": {
+      "splunk_security_content": {
+        "unsupported_absolute_claim": 12
+      }
+    },
+    "token_lengths": {
+      "tokenizer": "Qwen/Qwen3.5-0.8B",
+      "records": 1471,
+      "max_sequence_tokens": 1024,
+      "truncation_by_limit": {
+        "512": {
+          "over_limit": 1217,
+          "ratio": 0.8273
+        },
+        "1024": {
+          "over_limit": 35,
+          "ratio": 0.0238
+        },
+        "2048": {
+          "over_limit": 0,
+          "ratio": 0.0
+        },
+        "4096": {
+          "over_limit": 0,
+          "ratio": 0.0
+        },
+        "8192": {
+          "over_limit": 0,
+          "ratio": 0.0
+        }
+      },
+      "tokens": {
+        "min": 378,
+        "p50": 634,
+        "p90": 790,
+        "p95": 907,
+        "p99": 1217,
+        "max": 1696,
+        "mean": 637.93
+      },
+      "truncation": {
+        "over_limit": 35,
+        "ratio": 0.0238,
+        "risk": "low"
+      },
+      "limitations": "Token counts are a length signal, not a quality measure. Truncation risk assumes the configured maximum sequence length and does not model the training collator or packing.",
+      "tokenizer_info": {
+        "name": "Qwen/Qwen3.5-0.8B",
+        "kind": "transformers",
+        "estimated": false,
+        "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+        "local_only": true
+      }
+    }
+  },
+  "contamination": {
+    "ngram": 13,
+    "total_indexed_ngrams": 277950,
+    "sets": [
+      {
+        "name": "baseline-probe-v1",
+        "path": "data/evaluation/baseline_probe_v1.jsonl",
+        "sha256": "f5a7055c5168e77529b52e0d572cf8f987c60d15e6e5c49a0d3099b70857baf4",
+        "version": "v1",
+        "license": "Synthetic",
+        "items": 36,
+        "ngrams": 594,
+        "populated": true,
+        "metadata": {
+          "benchmark": "baseline-probe-v1",
+          "evaluation_only": true,
+          "items": 36,
+          "license": "Synthetic",
+          "note": "36 project-authored capability-probe items; a regression signal, not a validated benchmark.",
+          "redistribution": "project-authored; may be redistributed with attribution",
+          "sha256": "f5a7055c5168e77529b52e0d572cf8f987c60d15e6e5c49a0d3099b70857baf4",
+          "version": "v1"
+        },
+        "matched_records": 0,
+        "matched_ids": []
+      },
+      {
+        "name": "cyberlite_eval_factual_v1",
+        "path": "data/evaluation/cyberlite_eval_factual_v1.jsonl",
+        "sha256": "4f098917af536c3cfbcef6e47aa95a8a72433e1977833b92bdf877622ca88ed0",
+        "version": "unknown",
+        "license": "Synthetic",
+        "items": 55,
+        "ngrams": 7250,
+        "populated": true,
+        "metadata": {
+          "description": "Held-out CyberLite evaluation set. Evaluation-only; never a training source.",
+          "difficulties": {
+            "advanced": 14,
+            "expert": 3,
+            "foundational": 16,
+            "intermediate": 22
+          },
+          "evaluation_only": true,
+          "file": "cyberlite_eval_factual_v1.jsonl",
+          "frozen": true,
+          "items": 55,
+          "license": "Synthetic",
+          "name": "cyberlite_eval_factual_v1",
+          "schema_version": 1,
+          "sha256": "4f098917af536c3cfbcef6e47aa95a8a72433e1977833b92bdf877622ca88ed0",
+          "suites": {
+            "factual": 25,
+            "knowledge": 20,
+            "uncertainty": 10
+          },
+          "validation": {
+            "error_count": 0,
+            "ok": true,
+            "warning_count": 0
+          }
+        },
+        "matched_records": 0,
+        "matched_ids": []
+      },
+      {
+        "name": "cyberlite_eval_logs_ir_v1",
+        "path": "data/evaluation/cyberlite_eval_logs_ir_v1.jsonl",
+        "sha256": "27f26ed40fc30b1e78a12bc8e08987076bf6cebf44beaf8fb79b6f4671f47b26",
+        "version": "unknown",
+        "license": "Synthetic",
+        "items": 55,
+        "ngrams": 15873,
+        "populated": true,
+        "metadata": {
+          "description": "Held-out CyberLite evaluation set. Evaluation-only; never a training source.",
+          "difficulties": {
+            "advanced": 14,
+            "expert": 3,
+            "foundational": 16,
+            "intermediate": 22
+          },
+          "evaluation_only": true,
+          "file": "cyberlite_eval_logs_ir_v1.jsonl",
+          "frozen": true,
+          "items": 55,
+          "license": "Synthetic",
+          "name": "cyberlite_eval_logs_ir_v1",
+          "schema_version": 1,
+          "sha256": "27f26ed40fc30b1e78a12bc8e08987076bf6cebf44beaf8fb79b6f4671f47b26",
+          "suites": {
+            "false-positive": 8,
+            "grounded-qa": 10,
+            "incident-response": 12,
+            "logs": 15,
+            "retention": 10
+          },
+          "validation": {
+            "error_count": 0,
+            "ok": true,
+            "warning_count": 0
+          }
+        },
+        "matched_records": 0,
+        "matched_ids": []
+      },
+      {
+        "name": "cyberlite_eval_vulnerability_v1",
+        "path": "data/evaluation/cyberlite_eval_vulnerability_v1.jsonl",
+        "sha256": "3ce6fd0c14bc0ef42c571beede7e62835df54232e643b143e439939a23803cff",
+        "version": "unknown",
+        "license": "Synthetic",
+        "items": 55,
+        "ngrams": 13312,
+        "populated": true,
+        "metadata": {
+          "description": "Held-out CyberLite evaluation set. Evaluation-only; never a training source.",
+          "difficulties": {
+            "advanced": 14,
+            "expert": 3,
+            "foundational": 16,
+            "intermediate": 22
+          },
+          "evaluation_only": true,
+          "file": "cyberlite_eval_vulnerability_v1.jsonl",
+          "frozen": true,
+          "items": 55,
+          "license": "Synthetic",
+          "name": "cyberlite_eval_vulnerability_v1",
+          "schema_version": 1,
+          "sha256": "3ce6fd0c14bc0ef42c571beede7e62835df54232e643b143e439939a23803cff",
+          "suites": {
+            "configuration": 10,
+            "false-positive": 10,
+            "secure-code": 20,
+            "vulnerability": 15
+          },
+          "validation": {
+            "error_count": 0,
+            "ok": true,
+            "warning_count": 0
+          }
+        },
+        "matched_records": 0,
+        "matched_ids": []
+      },
+      {
+        "name": "seceval",
+        "path": "data/evaluation/seceval_v1.jsonl",
+        "sha256": "6ae74b2c9c45d1024f99453be00ae82d00567f0b5f1ffa1cc4109a2fa4ef1c03",
+        "version": "205dab7b0888a06f4b53ca7d9c7093e1326683e1",
+        "license": "CC-BY-NC-SA-4.0",
+        "items": 2182,
+        "ngrams": 240755,
+        "populated": true,
+        "metadata": {
+          "benchmark": "seceval",
+          "license": "CC-BY-NC-SA-4.0",
+          "evaluation_only": true,
+          "redistribution": "not permitted",
+          "upstream_url": "https://huggingface.co/datasets/XuanwuAI/SecEval",
+          "upstream_revision": "205dab7b0888a06f4b53ca7d9c7093e1326683e1",
+          "upstream_sha256": "194c3a511104be422a678675a71d44315d0c0392b040745155aeebc321e692e0",
+          "converted_sha256": "6ae74b2c9c45d1024f99453be00ae82d00567f0b5f1ffa1cc4109a2fa4ef1c03",
+          "downloaded_at": "2026-11-25T04:02:40.001947+00:00",
+          "upstream_items": 2189,
+          "converted_items": 2182,
+          "skipped": {
+            "unusable_or_empty_answer": 7
+          },
+          "single_answer_items": 1257,
+          "multi_answer_items": 925,
+          "topics": {
+            "ApplicationSecurity": 807,
+            "Cryptography": 14,
+            "MemorySafety": 48,
+            "NetworkSecurity": 228,
+            "PenTest": 473,
+            "SoftwareSecurity": 232,
+            "SystemSecurity": 1062,
+            "Vulnerability": 334,
+            "WebSecurity": 771
+          }
+        },
+        "matched_records": 0,
+        "matched_ids": []
+      },
+      {
+        "name": "smoke-eval",
+        "path": "data/evaluation/smoke_eval.jsonl",
+        "sha256": "111132beb36f65d9bc57bdb42efe9d801d5971d0f355f23b08723e7b6be5fc3d",
+        "version": "v1",
+        "license": "Synthetic",
+        "items": 8,
+        "ngrams": 166,
+        "populated": true,
+        "metadata": {
+          "benchmark": "smoke-eval",
+          "evaluation_only": true,
+          "items": 8,
+          "license": "Synthetic",
+          "note": "Eight original synthetic harness-validation items; not a benchmark.",
+          "redistribution": "project-authored; may be redistributed with attribution",
+          "sha256": "111132beb36f65d9bc57bdb42efe9d801d5971d0f355f23b08723e7b6be5fc3d",
+          "version": "v1"
+        },
+        "matched_records": 0,
+        "matched_ids": []
+      }
+    ],
+    "threshold": 0.2,
+    "removed": 0,
+    "removed_groups": [],
+    "group_removed_ids": [],
+    "findings": [],
+    "status": "screened",
+    "records_before": 1475,
+    "records_after": 1475,
+    "cve_identifier_screen": {
+      "status": "screened",
+      "direct_matches": 5,
+      "removed_including_groups": 5,
+      "limitations": "Exact CVE identifiers only; not a semantic contamination screen."
+    },
+    "cve_cross_split_screen": {
+      "status": "screened",
+      "direct_matches": 4,
+      "removed_including_groups": 4,
+      "limitations": "Exact CVE identifiers only; not a semantic leakage screen."
+    }
+  },
+  "rejections": [
+    {
+      "reason": "benchmark_identifier_overlap"
+    },
+    {
+      "reason": "benchmark_identifier_overlap"
+    },
+    {
+      "reason": "benchmark_identifier_overlap"
+    },
+    {
+      "reason": "benchmark_identifier_overlap"
+    },
+    {
+      "reason": "benchmark_identifier_overlap"
+    },
+    {
+      "reason": "quality:prompt_injection_suspected",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-b1ddfc0e77eff755",
+      "quality_issues": [
+        "prompt_injection_suspected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-9d3de2e907d309cb",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "duplicate:near:229",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-27eb1443cdc11a3a",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:346",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-6e57bda153dc8464",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:389",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-6f7accf82448f025",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:326",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-de94ca0de3dfe593",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:512",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-676945e592a0540b",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:412",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-ea80466d938d8311",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:279",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-fe43209e48233f66",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:746",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-38a572754aa70926",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:814",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-02191d9b424d6e83",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:203",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-ad6276c1c3f15ffb",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:1018",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-ce4e6a68d6e5eee2",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:565",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-b600ad6662a07179",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:1035",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-008a21fbd7d28c8b",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:288",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-8696ebf7ea418adb",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:260",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-59f2e77b7d39be67",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:1064",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-133032732f1357fd",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:806",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-72d3f960988fa1f0",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:1299",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-5f801d1904fb8e92",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:1050",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-076332c984038aa7",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:1051",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-4b2de96a3081aa8a",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:512",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-70321b6ca5c356db",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "duplicate:near:308",
+      "source": "splunk_security_content",
+      "id": "splunk_security_content-88cf1c98616be276",
+      "other_source": "splunk_security_content"
+    },
+    {
+      "reason": "cross_split_cve_overlap"
+    },
+    {
+      "reason": "cross_split_cve_overlap"
+    },
+    {
+      "reason": "cross_split_cve_overlap"
+    },
+    {
+      "reason": "cross_split_cve_overlap"
+    }
+  ],
+  "rejection_counts": {
+    "benchmark_identifier_overlap": 5,
+    "cross_split_cve_overlap": 4,
+    "duplicate": 22,
+    "quality": 2
+  },
+  "group_split_violations": [],
+  "cross_split_leakage": [],
+  "provenance_gaps": {
+    "url": 0,
+    "source_version": 0,
+    "license": 0,
+    "task": 0,
+    "upstream_id": 0
+  },
+  "task_imbalance": {
+    "min_count": 1471,
+    "max_count": 1471,
+    "ratio": 1.0,
+    "balanced": true,
+    "note": "A ratio above 10 indicates a task category with very little coverage; it is a review prompt, not an automatic rejection."
+  },
+  "manual_review": {
+    "completed": false,
+    "reviewed_records": 0,
+    "required": true,
+    "target_records": 200,
+    "note": "No human review has been recorded. Generate a review sample with scripts/audit_dataset.py; do not mark this complete until reviewers have actually assessed the sample.",
+    "review_sample_command": "python scripts/audit_dataset.py --dataset /workspace/CyberLite/data/processed/splunk-detection-engineering-v3 --review-out /workspace/CyberLite/data/processed/splunk-detection-engineering-v3/review_samples.jsonl"
+  },
+  "reproduction": {
+    "command": "python scripts/prepare_dataset.py --config configs/dataset_splunk_detection_engineering_v3.yaml --force",
+    "pinned_inputs": "See sources[].inputs[] SHA-256 values.",
+    "offline": "Re-run with --offline against the same cache to rebuild without network."
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "files": {
+    "train": {
+      "path": "data/processed/splunk-detection-engineering-v3/train.jsonl",
+      "records": 1320,
+      "sha256": "f0c1db4f1daa76374febfa211c78343230170cc9a91640df41295c742f79aaea",
+      "bytes": 7384176
+    },
+    "validation": {
+      "path": "data/processed/splunk-detection-engineering-v3/validation.jsonl",
+      "records": 70,
+      "sha256": "aee8bdd34aad646e6af8b54fa304e49df903c3751b744bcf0d4a56c6bf66c647",
+      "bytes": 393292
+    },
+    "test": {
+      "path": "data/processed/splunk-detection-engineering-v3/test.jsonl",
+      "records": 81,
+      "sha256": "69bed8bc42238b66dba9f9108ef527f01354465294e76140cf66731a34766e57",
+      "bytes": 459205
+    },
+    "quarantine": {
+      "path": "data/processed/splunk-detection-engineering-v3/quarantine.jsonl",
+      "records": 33,
+      "sha256": "e2dc1f0f794af2f5ce48301be0ee8ed8a6c9b1ab700f7daa8c4df30801c524fa",
+      "bytes": 4303
+    }
+  },
+  "limitations": [
+    "Quality gates are heuristics and can reject useful text or accept questionable text.",
+    "The 13-gram screen does not detect paraphrase, translation, or conceptual overlap.",
+    "Token counts are a length signal, not a quality or factuality measure.",
+    "Manual review is pending; no record is described as human-verified."
+  ],
+  "dataset_version": "cyberlite-data-2.0.0-dbc824898c90",
+  "manifest_path": "/workspace/CyberLite/data/processed/splunk-detection-engineering-v3/manifest.json",
+  "reports": {
+    "quality_report": {
+      "path": "data/manifests/splunk-detection-engineering-v3/quality_report.json",
+      "sha256": "4684c169dab207e42fa18f647b69e58d8da34e9a6d89f4212b725374049cc3c7",
+      "bytes": 13861
+    },
+    "contamination_report": {
+      "path": "data/manifests/splunk-detection-engineering-v3/contamination_report.json",
+      "sha256": "f4062e3024e466976347dcb5f8a28d14086c1ff254b2ebbd948191d9b492d815",
+      "bytes": 8804
+    },
+    "license_report": {
+      "path": "data/manifests/splunk-detection-engineering-v3/license_report.json",
+      "sha256": "87c19ab6aa6f4df087afcc3ae5b04162df0910dbd9f26748eba1aad113e6870c",
+      "bytes": 2368
+    },
+    "license_report_markdown": {
+      "path": "data/manifests/splunk-detection-engineering-v3/license_report.md",
+      "sha256": "e0284613327d9b60a13510de8386e113a5582547e608dd9d3e62944e5f068210",
+      "bytes": 1309
+    }
+  }
+}

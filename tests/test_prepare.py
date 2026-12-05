@@ -49,6 +49,8 @@ def test_prepare_deduplicates(tmp_path: Path) -> None:
     records = [_record("q", text), _record("q", text)]
     dataset = prepare_records(records, PrepareOptions(out_dir=tmp_path, smoke=True))
     assert dataset.manifest["output_records"] == 1
+    assert dataset.manifest["license_counts"] == {"Synthetic": 1}
+    assert dataset.manifest["quality_accepted_license_counts"] == {"Synthetic": 2}
     assert dataset.manifest["cleaning"]["dedup"]["exact_duplicates"] == 1
 
 

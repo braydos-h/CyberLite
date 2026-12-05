@@ -16,7 +16,6 @@ from pathlib import Path
 
 from cyberlite.data.quality import TokenCounter, load_token_counter, token_length_report
 from cyberlite.data.schema import load_records, sha256_file
-from huggingface_hub import snapshot_download
 
 
 class CanonicalTextCounter:
@@ -36,6 +35,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", required=True, help="New report path")
     parser.add_argument("--tokenizer", default="Qwen/Qwen3.5-0.8B")
     parser.add_argument("--revision", required=True, help="Immutable tokenizer revision")
+    parser.add_argument(
+        "--max-seq-len", type=int, default=2048, help="Report truncation risk at this token limit"
+    )
     args = parser.parse_args(argv)
     out = Path(args.out)
     if out.exists():
@@ -43,17 +45,11 @@ def main(argv: list[str] | None = None) -> int:
     records = load_records(args.input)
     if not records:
         raise SystemExit("input split is empty")
-    try:
-        snapshot = Path(
-            snapshot_download(args.tokenizer, revision=args.revision, local_files_only=True)
-        )
-    except Exception as exc:
-        raise SystemExit("requested tokenizer revision is not available in local cache") from exc
-    if snapshot.name != args.revision:
-        raise SystemExit("tokenizer snapshot does not match the requested immutable revision")
-    counter, info = load_token_counter(str(snapshot), local_only=True)
-    if info["estimated"]:
+    counter, info = load_token_counter(args.tokenizer, local_only=True, revision=args.revision)
+    if info.get("estimated"):
         raise SystemExit("requested tokenizer revision is not available in local cache")
+    if info.get("revision") != args.revision:
+        raise SystemExit("tokenizer snapshot does not match the requested immutable revision")
     info.update({"name": args.tokenizer, "revision": args.revision})
     tokens: Counter[str] = Counter()
     for record in records:
@@ -71,7 +67,11 @@ def main(argv: list[str] | None = None) -> int:
         }
         if total
         else {},
-        "length_distribution": token_length_report(records, CanonicalTextCounter(counter)),
+        "length_distribution": token_length_report(
+            records,
+            CanonicalTextCounter(counter),
+            max_sequence_tokens=args.max_seq_len,
+        ),
         "limitations": "Canonical record text only; excludes training-template overhead and packing. Not a quality or readiness assessment.",
     }
     report["length_distribution"]["tokenizer"] = args.tokenizer
