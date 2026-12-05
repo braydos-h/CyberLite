@@ -405,3 +405,433 @@ sources:
       may overlap with programming benchmarks; lexical screening is incomplete.
       Sections are source extracts, pending technical review and not a claim of
       independence from benchmark questions.
+
+  kubernetes_rbac_practices:
+    title: Kubernetes RBAC Good Practices
+    kind: markdown
+    license: CC-BY-4.0
+    homepage: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+    url: https://raw.githubusercontent.com/kubernetes/website/1ad3951a91f073a5ac0037ede662bebdc054774b/content/en/docs/concepts/security/rbac-good-practices.md
+    filename: rbac-good-practices.md
+    enabled: false
+    redistributable: true
+    revision: 1ad3951a91f073a5ac0037ede662bebdc054774b
+    license_url: https://github.com/kubernetes/website/blob/1ad3951a91f073a5ac0037ede662bebdc054774b/LICENSE
+    terms_url: https://kubernetes.io/docs/contribute/about/cc-by-4.0/
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      CC BY 4.0 requires attribution, a license link, and indication of changes.
+      Check excluded third-party material and do not suggest endorsement.
+    citation: Kubernetes Authors. Role Based Access Control Good Practices.
+    notes: >-
+      One pinned documentation page; output is source extraction pending review.
+      Screen against local benchmarks and check for benchmark and source overlap;
+      lexical screening alone cannot establish independence.
+
+  cisa_kev:
+    title: CISA Known Exploited Vulnerabilities Catalog
+    kind: cisa_kev
+    license: CC0-1.0
+    homepage: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    url: https://raw.githubusercontent.com/cisagov/kev-data/cba9bd5ebbcdf6e914d9398f08009795aca87dec/known_exploited_vulnerabilities.json
+    filename: known_exploited_vulnerabilities.json
+    enabled: false
+    redistributable: true
+    revision: cba9bd5ebbcdf6e914d9398f08009795aca87dec
+    license_url: https://github.com/cisagov/kev-data/blob/cba9bd5ebbcdf6e914d9398f08009795aca87dec/LICENSE
+    terms_url: https://github.com/cisagov/kev-data/blob/cba9bd5ebbcdf6e914d9398f08009795aca87dec/LICENSE
+    attribution_required: false
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      The KEV database is CC0 1.0; third-party websites linked by it have their
+      own terms and are not ingested. Do not use CISA or DHS marks or imply endorsement.
+    citation: CISA. Known Exploited Vulnerabilities Catalog.
+    notes: >-
+      Pin commit and file SHA-256. Descriptions and dates are historical catalog
+      assertions, not evidence that a specific asset remains affected. Existing
+      CVE-based corpora require cross-source and cross-split identifier screening.
+
+  dolly15k_candidate:
+    title: Databricks Dolly 15k context-free instruction candidate
+    kind: dolly_context_free
+    license: CC-BY-SA-3.0
+    homepage: https://huggingface.co/datasets/databricks/databricks-dolly-15k
+    url: https://huggingface.co/datasets/databricks/databricks-dolly-15k/resolve/bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a/databricks-dolly-15k.jsonl
+    filename: databricks-dolly-15k.jsonl
+    enabled: false
+    redistributable: false
+    revision: bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/legalcode
+    terms_url: https://huggingface.co/datasets/databricks/databricks-dolly-15k/blob/bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a/README.md
+    attribution_required: true
+    commercial_use: null
+    allowed_uses: [research]
+    redistribution_notes: >-
+      Publisher states CC BY-SA 3.0; attribution, share-alike and downstream
+      model and data redistribution require source-specific review. Wikipedia
+      context is excluded in this pilot, but that does not establish rights or
+      factual independence of the remaining examples.
+    unresolved:
+      - Review share-alike, attribution and derivative model obligations.
+      - Review privacy, factual accuracy and benchmark overlap.
+      - Obtain independent technical and actual human review before training.
+    citation: Databricks. databricks-dolly-15k, pinned dataset revision.
+    notes: >-
+      Context-free categories are isolated research candidates. Publisher-reported
+      human authorship is not independent human technical review.
+
+  go_vulndb_candidate:
+    title: Go Vulnerability Database OSV entries (research candidate)
+    kind: go_vulndb
+    license: CC-BY-4.0
+    homepage: https://vuln.go.dev/
+    url: https://codeload.github.com/golang/vulndb/tar.gz/d8a8b1ad05e834fdd40b66c80c618ec7a557ba53
+    filename: golang-vulndb-d8a8b1ad.tar.gz
+    enabled: false
+    redistributable: false
+    revision: d8a8b1ad05e834fdd40b66c80c618ec7a557ba53
+    license_url: https://github.com/golang/vulndb/blob/d8a8b1ad05e834fdd40b66c80c618ec7a557ba53/data/LICENSE
+    terms_url: https://github.com/golang/vulndb/blob/d8a8b1ad05e834fdd40b66c80c618ec7a557ba53/data/NOTICES
+    attribution_required: true
+    commercial_use: null
+    allowed_uses: [research]
+    redistribution_notes: >-
+      The publisher licenses data entries under CC BY 4.0 and identifies CVE and
+      GitHub Advisory Database as upstream sources. Preserve applicable attribution,
+      license text, notices and modification disclosures. Third-party content and
+      downstream redistribution remain unresolved; this candidate is not approved.
+    unresolved:
+      - Review rights and notices for embedded third-party advisory descriptions.
+      - Screen privacy, harmful content, benchmark and cross-source overlap.
+      - Independently review technical accuracy and training suitability.
+    citation: The Go Authors. Go Vulnerability Database, pinned OSV entries.
+    options:
+      subdir: data/osv
+    notes: >-
+      Experimental source adapter produces dated descriptions without interpreting
+      affected ranges or remediation; do not use for training until all gates pass.
+
+  rust_by_example_result:
+    title: Rust by Example - Result
+    kind: markdown
+    license: MIT
+    homepage: https://doc.rust-lang.org/rust-by-example/error/result.html
+    url: https://raw.githubusercontent.com/rust-lang/rust-by-example/dcc14f912bf8790792a2df082eddc82ab2539229/src/error/result.md
+    filename: result.md
+    enabled: false
+    redistributable: true
+    revision: dcc14f912bf8790792a2df082eddc82ab2539229
+    license_url: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/LICENSE-MIT
+    terms_url: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/README.md#license
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      Rust by Example is dual MIT OR Apache-2.0; this source selects MIT.
+      Retain copyright and permission notices in copies or substantial portions.
+    citation: The Rust Project Developers. Rust by Example, Result.
+    notes: >-
+      Only the pinned first-party Result page is in scope. Contains a deliberate
+      panic demonstration that must retain its explanation; do not execute its
+      code. Public programming documentation may overlap benchmarks, and local
+      lexical screening cannot establish benchmark independence. AI and human
+      review remain pending.
+
+  openssf_scorecard_checks:
+    title: OpenSSF Scorecard Check Documentation
+    kind: markdown
+    license: Apache-2.0
+    homepage: https://github.com/ossf/scorecard/blob/4c48271472229429091d1e65621856a377c13982/docs/checks.md
+    url: https://raw.githubusercontent.com/ossf/scorecard/4c48271472229429091d1e65621856a377c13982/docs/checks.md
+    filename: checks.md
+    enabled: false
+    redistributable: true
+    revision: 4c48271472229429091d1e65621856a377c13982
+    license_url: https://github.com/ossf/scorecard/blob/4c48271472229429091d1e65621856a377c13982/LICENSE
+    terms_url: https://github.com/ossf/scorecard/blob/4c48271472229429091d1e65621856a377c13982/LICENSE
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      Apache 2.0 applies to the repository; retain the licence and any applicable
+      NOTICE and identify modifications. Linked third-party content is not acquired.
+    citation: Open Source Security Foundation. Scorecard Check Documentation.
+    notes: >-
+      Only the pinned generated checks.md page is acquired. Tool-specific scoring,
+      vendor references, and remediation advice can change. The source is not a
+      benchmark; lexical checks alone cannot prove independence from benchmarks.
+      Preserve source version and review sections and omitted links before use.
+
+  nist_800_53_guidance:
+    title: NIST SP 800-53 Rev 5.2.0 Control Guidance
+    kind: nist_control_guidance
+    license: CC0-1.0
+    homepage: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    url: https://raw.githubusercontent.com/usnistgov/oscal-content/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog-min.json
+    filename: NIST_SP-800-53_rev5_catalog-min.json
+    enabled: false
+    redistributable: true
+    revision: f0de6d8d8c059d374f15e0ae07508d82e370fc1d
+    license_url: https://github.com/usnistgov/oscal-content/blob/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/LICENSE.md
+    terms_url: https://github.com/usnistgov/oscal-content/blob/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/LICENSE.md
+    attribution_required: false
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      NIST identifies this repository as US government work and dedicates it
+      under CC0 1.0 worldwide. Do not imply NIST endorsement; linked external
+      sources are not acquired or licensed by this entry.
+    citation: NIST. Security and Privacy Controls for Information Systems and Organizations, SP 800-53 Rev. 5.
+    notes: >-
+      Pinned OSCAL guidance excerpt only; withdrawn controls, references,
+      parameter substitutions, assessment procedures, and linked sources are
+      excluded. Guidance is not the full control and needs source and technical review.
+
+  nist_800_61r3:
+    title: NIST SP 800-61 Rev. 3 Incident Response Community Profile
+    kind: nist_ir_profile_pdf
+    license: Public-Domain
+    homepage: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf
+    filename: NIST.SP.800-61r3.pdf
+    enabled: false
+    redistributable: true
+    revision: SP 800-61 Rev. 3 (2025-04-03)
+    license_url: https://www.nist.gov/itl/publications/nist-special-publication-800-series-general-information
+    terms_url: https://www.nist.gov/copyrights-disclaimers
+    attribution_required: false
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      NIST states that SP 800 publications are not subject to U.S. copyright and
+      requests attribution. Preserve the citation and do not imply endorsement.
+      This entry does not resolve non-U.S. rights or trained-model status.
+    unresolved:
+      - Human technical review of the extracted rows is pending.
+      - No review of model-derivative questions outside the United States is implied.
+      - Only text in the two CSF profile tables is extracted; figures and linked material are excluded.
+    citation: >-
+      Nelson A, Rekhi S, Souppaya M, Scarfone K (2025) Incident Response
+      Recommendations and Considerations for Cybersecurity Risk Management:
+      A CSF 2.0 Community Profile. NIST SP 800-61r3.
+      https://doi.org/10.6028/NIST.SP.800-61r3
+    notes: >-
+      Pinned by the official publication URL, PDF SHA-256, and pdftotext version.
+      The adapter extracts CSF profile table rows only and preserves the source
+      priority and source text. Lexical screening does not establish semantic
+      independence from incident-response evaluation material.
+    options:
+      pdf_sha256: e5593d6bb85daecec7e8d9549400c7b3473bcc3f06e469c82218073afa7fba2d
+      pdftotext_version: 25.03.0
+
+  splunk_security_content:
+    title: Splunk Security Content Detection Rules
+    kind: yaml_rules
+    license: Apache-2.0
+    homepage: https://github.com/splunk/security_content
+    url: https://codeload.github.com/splunk/security_content/tar.gz/689e177da0c31da9154b51d3dbdd2af40462a03c
+    filename: splunk-security-content-689e177.tar.gz
+    enabled: false
+    redistributable: true
+    revision: 689e177da0c31da9154b51d3dbdd2af40462a03c
+    license_url: https://github.com/splunk/security_content/blob/689e177da0c31da9154b51d3dbdd2af40462a03c/LICENSE
+    terms_url: https://github.com/splunk/security_content/blob/689e177da0c31da9154b51d3dbdd2af40462a03c/LICENSE
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      Apache License 2.0. Retain the pinned root LICENSE and mark modified files;
+      the pinned snapshot has no NOTICE file. Do not use Splunk marks to imply
+      endorsement. The exact pinned license text is retained at
+      data/licenses/splunk-security-content-689e177-LICENSE.
+    unresolved:
+      - Vendor-specific searches may not generalize to other SIEM products.
+      - Backtick macros are not expanded and SPL syntax is not executed or verified.
+      - Twenty-two source rules with questionable ATT&CK mappings are held from v6 using four hash-bound AI reports; a separate v4 AI follow-up verified the macro-parser fix. None is human review.
+      - Independent human technical review is pending.
+    citation: >-
+      Splunk. Splunk Security Content, commit
+      689e177da0c31da9154b51d3dbdd2af40462a03c.
+      https://github.com/splunk/security_content
+    notes: >-
+      Pinned archive SHA-256 c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e
+      (15,331,728 bytes). The normalizer selects production detection YAML only,
+      screens literal network indicators, PII, secrets, and long queries, and
+      retains source paths and ATT&CK mappings. Candidate report records the
+      exact exclusions; no queries are executed.
+    options:
+      subdir: detections
+      archive_sha256: c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e
+      max_file_bytes: 250000
+      max_search_chars: 4000
+      review_holds:
+        revision: 689e177da0c31da9154b51d3dbdd2af40462a03c
+        archive_sha256: c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e
+        reports:
+          - report: docs/reviews/splunk-detection-engineering-v1-independent-ai-review.md
+            report_sha256: d3de6054fe86e32c4d7ec0192186244e35be554d9e74dbb62c69d7198d45d771
+            records:
+              - rule_id: 121b0b11-f8ac-4ed6-a132-3800ca4fc07a
+                reason_code: unsupported_attack_mapping
+              - rule_id: 54dc1265-2f74-4b6d-b30d-49eb506a31b3
+                reason_code: unsupported_attack_mapping
+              - rule_id: 7b83f666-900c-11ec-a2d9-acde48001122
+                reason_code: unsupported_attack_mapping
+              - rule_id: 386dd914-16e5-400b-9bf6-25572cc4415a
+                reason_code: unsupported_attack_mapping
+          - report: docs/reviews/splunk-detection-engineering-v2-independent-ai-review.md
+            report_sha256: 09f63b8106de35b3c7b1972987936bec3128a22ba9ecb45f297e9336a51c4852
+            records:
+              - rule_id: b49b6ef4-57cd-4d42-bd7e-64e00f11cc87
+                reason_code: unsupported_attack_mapping
+              - rule_id: bb1481fd-23c0-4195-b6a0-94d746c9637c
+                reason_code: unsupported_attack_mapping
+              - rule_id: a2b1f1ef-221f-4187-b2a4-d4b08ec745f4
+                reason_code: unsupported_attack_mapping
+              - rule_id: 7ac0fced-9eae-4381-a748-90dcd1aa9393
+                reason_code: unsupported_attack_mapping
+              - rule_id: f1926fc8-f98d-473c-b4f4-465645b8e66a
+                reason_code: unsupported_attack_mapping
+          - report: docs/reviews/splunk-detection-engineering-v3-independent-ai-review.md
+            report_sha256: 81d892b77e78cd42e02df7dab4a3fba8f68e4ea0630f8b201414f209fdc7e31d
+            records:
+              - rule_id: 40925f12-4709-11ec-bb43-acde48001122
+                reason_code: unsupported_attack_mapping
+              - rule_id: 95f8acd6-978e-42d6-99c1-85baacdd2b46
+                reason_code: unsupported_attack_mapping
+              - rule_id: 2f3a4092-548b-421c-9caa-84918e1787ef
+                reason_code: unsupported_attack_mapping
+              - rule_id: bca48629-7fa2-40d3-9e5d-807564504e28
+                reason_code: unsupported_attack_mapping
+              - rule_id: 18916468-9c04-11ec-bdc6-acde48001122
+                reason_code: unsupported_attack_mapping
+              - rule_id: 6ca919db-52f3-4c95-a4e9-7b189e8a043d
+                reason_code: unsupported_attack_mapping
+          - report: docs/reviews/splunk-detection-engineering-v5-independent-ai-review.md
+            report_sha256: 478f0ffbdd753a896da03779d7af3e8e6ebb45cf1e2db6b5e5d5e4bed348e458
+            records:
+              - rule_id: e2b36208-a364-11eb-8909-acde48001122
+                reason_code: unsupported_attack_mapping
+              - rule_id: a19b354d-0d7f-47f3-8ea6-1a7c36434968
+                reason_code: unsupported_attack_mapping
+              - rule_id: 88103f56-8f5c-411f-a87f-71bee776f140
+                reason_code: unsupported_attack_mapping
+              - rule_id: 15d905f6-da6b-11eb-ab82-acde48001122
+                reason_code: unsupported_attack_mapping
+              - rule_id: 7cfec906-2697-43f7-898b-83634a051d9a
+                reason_code: unsupported_attack_mapping
+              - rule_id: 0e4d46b1-22bd-4f0e-8337-ca6f60ad4bea
+                reason_code: unsupported_attack_mapping
+              - rule_id: 980648f3-f4cc-4d56-86cf-0d6e7aa5d34e
+                reason_code: weak_attack_mapping_candidate
+
+  falco_rules:
+    title: Falco runtime security detection rules
+    kind: falco_rules
+    license: Apache-2.0
+    homepage: https://github.com/falcosecurity/rules
+    url: https://codeload.github.com/falcosecurity/rules/tar.gz/e7b066bfbc8d81226ca5fa3e95ffd4dee38a2428
+    filename: falco-rules-e7b066bf.tar.gz
+    enabled: false
+    redistributable: true
+    revision: e7b066bfbc8d81226ca5fa3e95ffd4dee38a2428
+    license_url: https://github.com/falcosecurity/rules/blob/e7b066bfbc8d81226ca5fa3e95ffd4dee38a2428/LICENSE
+    terms_url: https://github.com/falcosecurity/rules/blob/e7b066bfbc8d81226ca5fa3e95ffd4dee38a2428/CONTRIBUTING.md
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      Apache License 2.0. Retain the pinned root LICENSE and attribution, and do
+      not use Falco or CNCF marks to imply endorsement. The pinned archive and
+      exact license text are retained as source evidence.
+    unresolved:
+      - Falco expressions, macros, lists, engine/plugin dependencies, and rule interactions are not executed or validated.
+      - Upstream ATT&CK tags are not independently checked for this pilot.
+      - Independent technical and human review is pending; no record is approved for the balanced master.
+    citation: >-
+      The Falco Authors. Falco Rules, commit
+      e7b066bfbc8d81226ca5fa3e95ffd4dee38a2428.
+      https://github.com/falcosecurity/rules
+    notes: >-
+      Pin is the repository main commit observed on 2026-12-05. The 278,689-byte
+      archive SHA-256 is 9c67ddb1f438b51ccab6a35e8a3904178c0498093a2d430bf3bbc55550f75268.
+      Only stable and incubating enabled rules are eligible; sandbox,
+      deprecated, archived application rules, macros, and lists are excluded.
+    options:
+      subdir: rules
+      archive_sha256: 9c67ddb1f438b51ccab6a35e8a3904178c0498093a2d430bf3bbc55550f75268
+      max_file_bytes: 1000000
+      max_rule_chars: 12000
+      include_maturity: [maturity_stable, maturity_incubating]
+
+  cisa_bad_practices:
+    title: CISA Bad Practices
+    kind: cisa_bad_practices
+    license: CC0-1.0
+    homepage: https://github.com/cisagov/bad-practices
+    url: https://raw.githubusercontent.com/cisagov/bad-practices/fd26f25ccac916898fc918be0aa34345d7b26481/README.md
+    filename: cisa-bad-practices-README.md
+    enabled: false
+    redistributable: true
+    revision: fd26f25ccac916898fc918be0aa34345d7b26481
+    license_url: https://raw.githubusercontent.com/cisagov/bad-practices/fd26f25ccac916898fc918be0aa34345d7b26481/LICENSE
+    terms_url: https://creativecommons.org/publicdomain/zero/1.0/
+    attribution_required: false
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      The pinned repository README identifies the work as worldwide public
+      domain and waives rights through CC0 1.0. The license text is retained as
+      source evidence. Citation is included despite no attribution requirement.
+    unresolved: []
+    citation: >-
+      Cybersecurity and Infrastructure Security Agency. Bad Practices, commit
+      fd26f25ccac916898fc918be0aa34345d7b26481.
+      https://github.com/cisagov/bad-practices
+    notes: >-
+      Pinned README SHA-256 f8ee9f4c6f45e2112c415fef7b98f514d0a0823ead60305b861936084e91c6a1
+      (4,495 bytes); pinned LICENSE SHA-256
+      36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673
+      (6,555 bytes), verified 2026-12-05. The normalizer extracts only the
+      three listed bad-practice paragraphs, preserving CISA's critical
+      infrastructure and National Critical Functions scope. This is a small
+      source profile, not a scale driver.
+    options:
+      expected_sha256: f8ee9f4c6f45e2112c415fef7b98f514d0a0823ead60305b861936084e91c6a1
+      expected_item_count: 3
+
+  psf_advisory_database_candidate:
+    title: Python Software Foundation Advisory Database
+    kind: psf_osv
+    license: CC-BY-4.0
+    homepage: https://github.com/psf/advisory-database
+    url: https://github.com/psf/advisory-database/tree/888015b3259f27b08439109e29c6ea8d2eaf0c8a
+    filename: psf-advisory-database-888015b.tar.gz
+    enabled: false
+    redistributable: true
+    revision: 888015b3259f27b08439109e29c6ea8d2eaf0c8a
+    license_url: https://github.com/psf/advisory-database/blob/888015b3259f27b08439109e29c6ea8d2eaf0c8a/LICENSE
+    terms_url: https://creativecommons.org/licenses/by/4.0/
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      CC BY 4.0 requires attribution and indication of changes. The repository
+      README says historical advisories were converted from CVE records; retain
+      that provenance and resolve any third-party rights before model training.
+    unresolved:
+      - Historical advisory text is converted from CVE records and may overlap NVD; source-level rights and provenance require additional review.
+      - Advisory descriptions and affected Git commit events are not independently verified or runtime-tested.
+      - Email-shaped mailing-list references are omitted; no human privacy or technical review is recorded.
+    citation: >-
+      Python Software Foundation. Advisory Database, commit
+      888015b3259f27b08439109e29c6ea8d2eaf0c8a.
+      https://github.com/psf/advisory-database
+    notes: >-
+      Pinned revision and CC BY 4.0 license checked 2026-12-05. The README
+      identifies the advisory files as OSV-format records and says historical
+      entries were converted from CVE records. This profile is source-isolated;
+      exact CVE overlap with NVD must be measured before combining sources.

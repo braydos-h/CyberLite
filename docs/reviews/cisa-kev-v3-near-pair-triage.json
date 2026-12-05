@@ -1,0 +1,66 @@
+{
+  "limitations": "AI-assisted descriptive triage, not human review or a determination that two CVEs are the same vulnerability. Approximate candidate generation may miss pairs; no records removed.",
+  "method": "5-word-shingle MinHash/LSH threshold 0.8, max 100000 candidate pairs; train split only",
+  "pairs": [
+    {
+      "decision": "review_required",
+      "description_exactly_equal": true,
+      "different_cve_identifiers": true,
+      "five_shingle_jaccard": 0.8561,
+      "left_content_hash": "973a80524aa86c1b02fa054567f1270461ccb679ea9e8d8ccbd0174ecd0f97e8",
+      "left_record_id": "cisa_kev-3f3d7fb3ae0eca51",
+      "reason": "Distinct CVE identifiers may represent different vulnerability facts even where descriptions repeat; independently verify before clustering, deletion or inclusion in a balanced mixture.",
+      "right_content_hash": "383929e36526628a86278c5511e8216d866c07650fb82164310c6a235b7d970d",
+      "right_record_id": "cisa_kev-80d8fc78ba8eba85",
+      "same_product": true,
+      "same_ransomware_status": true,
+      "same_vendor": true
+    },
+    {
+      "decision": "review_required",
+      "description_exactly_equal": true,
+      "different_cve_identifiers": true,
+      "five_shingle_jaccard": 0.8387,
+      "left_content_hash": "07ae73f8feb91b872f7c5881b77a9f718df1b8ec974dc25ae1715479396c09f5",
+      "left_record_id": "cisa_kev-1fd4d69f3816152f",
+      "reason": "Distinct CVE identifiers may represent different vulnerability facts even where descriptions repeat; independently verify before clustering, deletion or inclusion in a balanced mixture.",
+      "right_content_hash": "a596a519a73441b1043f386247b34bef8d353aaa76eef0c892241e437d5f09fb",
+      "right_record_id": "cisa_kev-857b0a3492b75f5a",
+      "same_product": true,
+      "same_ransomware_status": true,
+      "same_vendor": true
+    },
+    {
+      "decision": "review_required",
+      "description_exactly_equal": false,
+      "different_cve_identifiers": true,
+      "five_shingle_jaccard": 0.8361,
+      "left_content_hash": "60327e3b5a24d0509d702457f740e735092df67fba50ceeaed5871b61c68deae",
+      "left_record_id": "cisa_kev-b8519dbfab808602",
+      "reason": "Distinct CVE identifiers may represent different vulnerability facts even where descriptions repeat; independently verify before clustering, deletion or inclusion in a balanced mixture.",
+      "right_content_hash": "2ddb37745bac4072e709c79659c0f333de25f00dc78499f44318c12c2ab6c0e0",
+      "right_record_id": "cisa_kev-ebb98f8c3c4abbd7",
+      "same_product": true,
+      "same_ransomware_status": true,
+      "same_vendor": true
+    },
+    {
+      "decision": "review_required",
+      "description_exactly_equal": false,
+      "different_cve_identifiers": true,
+      "five_shingle_jaccard": 0.8054,
+      "left_content_hash": "6736972a2b3ec971d23d18766e570ea88b9acb3f02f586a7a14c85ce83dd0e1b",
+      "left_record_id": "cisa_kev-52a822bb151b01aa",
+      "reason": "Distinct CVE identifiers may represent different vulnerability facts even where descriptions repeat; independently verify before clustering, deletion or inclusion in a balanced mixture.",
+      "right_content_hash": "6059f7b44cc411f8780c48c3b88825797f4554500d9c43e5629945c905bee9b0",
+      "right_record_id": "cisa_kev-deaa66f50cf7ee02",
+      "same_product": true,
+      "same_ransomware_status": true,
+      "same_vendor": true
+    }
+  ],
+  "review_type": "pair-triage",
+  "reviewer": "codex-primary-ai",
+  "source_sha256": "c376a07bbfb5b1b9e59210b4836b47fa7bd3008671f74b925a62e5821538f69f",
+  "train_sha256": "2974d7e7d732b466fb6ed810c6f09157e0b0cf4448a26b39be826718fa74a96c"
+}

@@ -1,0 +1,72 @@
+{
+  "cross_split_cve_direct_matches": 1,
+  "cross_split_cve_records_affected": 1,
+  "cross_split_findings_by_kind": {},
+  "duplicate_record_ids": 0,
+  "global_deduplication": {
+    "exact_duplicates": 0,
+    "kept": 6492,
+    "near_duplicates": 0,
+    "near_duplicates_cross_source": 0
+  },
+  "inputs": [
+    {
+      "directory": "data/processed/go-vulndb-experimental-v2",
+      "files": {
+        "test": {
+          "records": 245,
+          "sha256": "bc528911a097224b816ba70805a231018453983e8dd748bfc54314cd775ecfeb"
+        },
+        "train": {
+          "records": 4053,
+          "sha256": "706b5f539fa7239ea2bfa6c0a6ebd2527b71908a2b6158e6d493fbebda2951a2"
+        },
+        "validation": {
+          "records": 240,
+          "sha256": "2108e103bf23f396bf55c2b1223342cc347c1be94f8f58aeb9d3705984d11a68"
+        }
+      }
+    },
+    {
+      "directory": "data/processed/cisa-kev-v6",
+      "files": {
+        "test": {
+          "records": 60,
+          "sha256": "69c5036df5e58816360e1769d9edbbaf26e37366b9699d1a55cefcc1d1bfd228"
+        },
+        "train": {
+          "records": 1107,
+          "sha256": "6f4bdcdf5e07b9c83b75e8b8910ee74a9e50204003bcd27c15da9391a6c43bf3"
+        },
+        "validation": {
+          "records": 69,
+          "sha256": "0d3a662b633f5436dc324a224146cda5e7d6282ec38e37667dd4800ff1d987cf"
+        }
+      }
+    },
+    {
+      "directory": "data/processed/nist-guidance-v2",
+      "files": {
+        "test": {
+          "records": 39,
+          "sha256": "69a59b9ead5268e02a881cc7abfdaebcda3ba9f561c53d3da91684e1aabc0ff5"
+        },
+        "train": {
+          "records": 634,
+          "sha256": "4ba239becbe26d050c2fdf325764c45502b838cc54e1a6d247e4c3fa8429ef0f"
+        },
+        "validation": {
+          "records": 45,
+          "sha256": "60ba405231a0247fb2982b532900bad2e3ef08229f6769ca74ee1155d8215839"
+        }
+      }
+    }
+  ],
+  "limitations": "Only supplied splits were checked. SimHash and CVE IDs do not detect all paraphrases or conceptual overlap; duplicate findings are not adjudicated. No benchmark or human review is implied.",
+  "minhash": null,
+  "split_counts": {
+    "test": 344,
+    "train": 5794,
+    "validation": 354
+  }
+}

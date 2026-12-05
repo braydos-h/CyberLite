@@ -1,0 +1,72 @@
+{
+  "report": "splunk-security-content-source-audit",
+  "schema_version": 1,
+  "publisher": "Splunk",
+  "repository": "https://github.com/splunk/security_content",
+  "revision": "689e177da0c31da9154b51d3dbdd2af40462a03c",
+  "archive_url": "https://codeload.github.com/splunk/security_content/tar.gz/689e177da0c31da9154b51d3dbdd2af40462a03c",
+  "archive_sha256": "c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e",
+  "archive_bytes": 15331728,
+  "archive_entries": 4449,
+  "unsafe_archive_entries": 0,
+  "license": {
+    "identifier": "Apache-2.0",
+    "license_file": "security_content-689e177da0c31da9154b51d3dbdd2af40462a03c/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "repository_copy": "data/licenses/splunk-security-content-689e177-LICENSE",
+    "repository_copy_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "notice_file_count": 0,
+    "allowed_uses": [
+      "training",
+      "research",
+      "commercial-use",
+      "redistribution"
+    ],
+    "attribution_and_notice": "Preserve the root LICENSE and mark modified files. The pinned archive contains no NOTICE file. Do not imply Splunk endorsement."
+  },
+  "detection_yaml": {
+    "candidate_files": 2229,
+    "candidate_bytes": 9667150,
+    "parsed_records": 2229,
+    "status_counts": {
+      "deprecated": 16,
+      "experimental": 99,
+      "production": 2114
+    },
+    "unique_rule_ids": 2229,
+    "duplicate_rule_ids": 0,
+    "mitre_mapping_counts": {
+      "deprecated:mapped": 15,
+      "deprecated:unmapped": 1,
+      "experimental:mapped": 86,
+      "experimental:unmapped": 13,
+      "production:mapped": 2097,
+      "production:unmapped": 17
+    },
+    "eligible_after_deterministic_screens": 1513,
+    "excluded_counts_with_overlap": {
+      "common_tld_hostname_literal": 571,
+      "ipv4_literal": 28,
+      "search_too_long": 10,
+      "status_not_production": 115,
+      "url_literal": 498
+    },
+    "filter_policy": {
+      "status": "production only",
+      "max_file_bytes": 250000,
+      "max_search_chars": 4000,
+      "rejects": [
+        "IPv4 literals",
+        "HTTP/HTTPS URL literals",
+        "common-TLD hostname literals",
+        "email-shaped PII",
+        "credential-like secret patterns",
+        "missing or malformed required rule fields"
+      ],
+      "limitations": "Network-literal and PII checks are deterministic pattern screens, not a complete privacy review; the common-TLD check is not a full public-suffix list."
+    },
+    "parse_errors": 0
+  },
+  "content_exported": false,
+  "training_approval": "not implied; separate human and technical review required"
+}

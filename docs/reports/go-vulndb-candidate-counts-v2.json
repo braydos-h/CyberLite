@@ -1,0 +1,62 @@
+{
+  "archive_sha256": "9964aa4f8950fd01b0835b21aa29d6ce16075aa13219afbb9d92197177474d93",
+  "benchmark_files": [
+    {
+      "path": "data/evaluation/baseline_probe_v1.jsonl",
+      "sha256": "f5a7055c5168e77529b52e0d572cf8f987c60d15e6e5c49a0d3099b70857baf4"
+    },
+    {
+      "path": "data/evaluation/cyberlite_eval_factual_v1.jsonl",
+      "sha256": "4f098917af536c3cfbcef6e47aa95a8a72433e1977833b92bdf877622ca88ed0"
+    },
+    {
+      "path": "data/evaluation/cyberlite_eval_logs_ir_v1.jsonl",
+      "sha256": "27f26ed40fc30b1e78a12bc8e08987076bf6cebf44beaf8fb79b6f4671f47b26"
+    },
+    {
+      "path": "data/evaluation/cyberlite_eval_vulnerability_v1.jsonl",
+      "sha256": "3ce6fd0c14bc0ef42c571beede7e62835df54232e643b143e439939a23803cff"
+    },
+    {
+      "path": "data/evaluation/seceval_v1.jsonl",
+      "sha256": "6ae74b2c9c45d1024f99453be00ae82d00567f0b5f1ffa1cc4109a2fa4ef1c03"
+    },
+    {
+      "path": "data/evaluation/smoke_eval.jsonl",
+      "sha256": "111132beb36f65d9bc57bdb42efe9d801d5971d0f355f23b08723e7b6be5fc3d"
+    }
+  ],
+  "cisa_files": [
+    {
+      "path": "data/processed/cisa-kev-v6/train.jsonl",
+      "sha256": "6f4bdcdf5e07b9c83b75e8b8910ee74a9e50204003bcd27c15da9391a6c43bf3"
+    },
+    {
+      "path": "data/processed/cisa-kev-v6/validation.jsonl",
+      "sha256": "0d3a662b633f5436dc324a224146cda5e7d6282ec38e37667dd4800ff1d987cf"
+    },
+    {
+      "path": "data/processed/cisa-kev-v6/test.jsonl",
+      "sha256": "69c5036df5e58816360e1769d9edbbaf26e37366b9699d1a55cefcc1d1bfd228"
+    }
+  ],
+  "counts": {
+    "benchmark_cve_overlap": 1,
+    "cisa_cve_overlap": 6,
+    "credits_present": 510,
+    "email_like": 38,
+    "entries": 4885,
+    "has_cve_identifier": 4443,
+    "has_fixed_event": 4090,
+    "has_last_affected_event": 0,
+    "has_limit_event": 0,
+    "missing_details": 0,
+    "missing_summary": 0,
+    "multiple_affected_packages": 1010,
+    "no_range_events": 0,
+    "no_references": 4,
+    "uncompressed_bytes": 9329252,
+    "withdrawn": 20
+  },
+  "limitations": "Candidate records only; no ingestion or approval. CVE exact matching and email patterns miss semantic overlap and other PII. Benchmark availability is incomplete. Fields can contain third-party material."
+}

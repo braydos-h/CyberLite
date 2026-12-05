@@ -1,0 +1,63 @@
+{
+  "cross_split_minhash": {
+    "candidate_cap_hit": false,
+    "candidate_limit": 2000000,
+    "candidate_pairs": 35209,
+    "cross_split_pairs": 1,
+    "input_records": 1237,
+    "limitations": "Approximate lexical MinHash/LSH can miss paraphrases and candidate pairs; group quarantine may remove distinct facts.",
+    "method": "cross-split-five-shingle-minhash-v2",
+    "records_started": 1237,
+    "removed_by_split": {
+      "test": 0,
+      "train": 1,
+      "validation": 0
+    },
+    "threshold": 0.8
+  },
+  "dataset_name": "cisa-kev-v3-minhash-isolated",
+  "dataset_version": "minhash-isolated-fc4bb55d13882f63",
+  "files": {
+    "quarantine": {
+      "bytes": 2082,
+      "path": "data/processed/cisa-kev-v6/quarantine.jsonl",
+      "records": 1,
+      "sha256": "9a890c68843e4b5746d80afe4abd298a1cb1f950fb401968a8746971a3a8ebff"
+    },
+    "test": {
+      "bytes": 123776,
+      "path": "data/processed/cisa-kev-v6/test.jsonl",
+      "records": 60,
+      "sha256": "69c5036df5e58816360e1769d9edbbaf26e37366b9699d1a55cefcc1d1bfd228"
+    },
+    "train": {
+      "bytes": 2289306,
+      "path": "data/processed/cisa-kev-v6/train.jsonl",
+      "records": 1107,
+      "sha256": "6f4bdcdf5e07b9c83b75e8b8910ee74a9e50204003bcd27c15da9391a6c43bf3"
+    },
+    "validation": {
+      "bytes": 143147,
+      "path": "data/processed/cisa-kev-v6/validation.jsonl",
+      "records": 69,
+      "sha256": "0d3a662b633f5436dc324a224146cda5e7d6282ec38e37667dd4800ff1d987cf"
+    }
+  },
+  "license_counts": {
+    "CC0-1.0": 1236
+  },
+  "limitations": "New derivative; MinHash is approximate. Rerun all benchmark, license, privacy and technical review gates. No training readiness is implied.",
+  "manual_review": {
+    "completed": false
+  },
+  "parent_dataset_version": "cyberlite-data-2.0.0-0360e5bcc074",
+  "parent_manifest_sha256": "1ab61ff5734933d41184e7f89c023ab09ece1395f7b7374831b575511a4eb5fe",
+  "source_counts": {
+    "cisa_kev": 1236
+  },
+  "split_counts": {
+    "test": 60,
+    "train": 1107,
+    "validation": 69
+  }
+}

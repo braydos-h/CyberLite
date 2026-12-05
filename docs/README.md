@@ -5,6 +5,7 @@
 | [architecture.md](architecture.md) | Qwen3.5 hybrid/multimodal checkpoint, loading path, LoRA targets, FIM |
 | [hardware.md](hardware.md) | 4/6/8/12/16 GB targets, CPU/MPS, memory estimates, measurement protocol |
 | [dataset.md](dataset.md) | Source registry, build config, NVD/normalizers, quality, dedup, contamination, audit, splits |
+| [falco-rules-source.md](falco-rules-source.md) | Pinned Falco rule source, Apache-2.0 evidence, normalization, quality and reproducible pilot build |
 | [synthesis.md](synthesis.md) | Curated knowledge packs, source-grounded derivation, staging, review, mixture, export |
 | [evaluation.md](evaluation.md) | Task schema, metrics, benchmark licenses, reporting checklist |
 | [inference.md](inference.md) | Engine, OpenAI-compatible API, streaming, quantization, offline mode |

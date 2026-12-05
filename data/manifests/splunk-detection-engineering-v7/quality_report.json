@@ -1,0 +1,448 @@
+{
+  "accepted": 1455,
+  "contamination": {
+    "cve_cross_split_screen": {
+      "direct_matches": 4,
+      "limitations": "Exact CVE identifiers only; not a semantic leakage screen.",
+      "removed_including_groups": 4,
+      "status": "screened"
+    },
+    "cve_identifier_screen": {
+      "direct_matches": 5,
+      "limitations": "Exact CVE identifiers only; not a semantic contamination screen.",
+      "removed_including_groups": 5,
+      "status": "screened"
+    },
+    "findings": [],
+    "group_removed_ids": [],
+    "ngram": 13,
+    "records_after": 1459,
+    "records_before": 1459,
+    "removed": 0,
+    "removed_groups": [],
+    "sets": [
+      {
+        "items": 36,
+        "license": "Synthetic",
+        "matched_ids": [],
+        "matched_records": 0,
+        "metadata": {
+          "benchmark": "baseline-probe-v1",
+          "evaluation_only": true,
+          "items": 36,
+          "license": "Synthetic",
+          "note": "36 project-authored capability-probe items; a regression signal, not a validated benchmark.",
+          "redistribution": "project-authored; may be redistributed with attribution",
+          "sha256": "f5a7055c5168e77529b52e0d572cf8f987c60d15e6e5c49a0d3099b70857baf4",
+          "version": "v1"
+        },
+        "name": "baseline-probe-v1",
+        "ngrams": 594,
+        "path": "data/evaluation/baseline_probe_v1.jsonl",
+        "populated": true,
+        "sha256": "f5a7055c5168e77529b52e0d572cf8f987c60d15e6e5c49a0d3099b70857baf4",
+        "version": "v1"
+      },
+      {
+        "items": 55,
+        "license": "Synthetic",
+        "matched_ids": [],
+        "matched_records": 0,
+        "metadata": {
+          "description": "Held-out CyberLite evaluation set. Evaluation-only; never a training source.",
+          "difficulties": {
+            "advanced": 14,
+            "expert": 3,
+            "foundational": 16,
+            "intermediate": 22
+          },
+          "evaluation_only": true,
+          "file": "cyberlite_eval_factual_v1.jsonl",
+          "frozen": true,
+          "items": 55,
+          "license": "Synthetic",
+          "name": "cyberlite_eval_factual_v1",
+          "schema_version": 1,
+          "sha256": "4f098917af536c3cfbcef6e47aa95a8a72433e1977833b92bdf877622ca88ed0",
+          "suites": {
+            "factual": 25,
+            "knowledge": 20,
+            "uncertainty": 10
+          },
+          "validation": {
+            "error_count": 0,
+            "ok": true,
+            "warning_count": 0
+          }
+        },
+        "name": "cyberlite_eval_factual_v1",
+        "ngrams": 7250,
+        "path": "data/evaluation/cyberlite_eval_factual_v1.jsonl",
+        "populated": true,
+        "sha256": "4f098917af536c3cfbcef6e47aa95a8a72433e1977833b92bdf877622ca88ed0",
+        "version": "unknown"
+      },
+      {
+        "items": 55,
+        "license": "Synthetic",
+        "matched_ids": [],
+        "matched_records": 0,
+        "metadata": {
+          "description": "Held-out CyberLite evaluation set. Evaluation-only; never a training source.",
+          "difficulties": {
+            "advanced": 14,
+            "expert": 3,
+            "foundational": 16,
+            "intermediate": 22
+          },
+          "evaluation_only": true,
+          "file": "cyberlite_eval_logs_ir_v1.jsonl",
+          "frozen": true,
+          "items": 55,
+          "license": "Synthetic",
+          "name": "cyberlite_eval_logs_ir_v1",
+          "schema_version": 1,
+          "sha256": "27f26ed40fc30b1e78a12bc8e08987076bf6cebf44beaf8fb79b6f4671f47b26",
+          "suites": {
+            "false-positive": 8,
+            "grounded-qa": 10,
+            "incident-response": 12,
+            "logs": 15,
+            "retention": 10
+          },
+          "validation": {
+            "error_count": 0,
+            "ok": true,
+            "warning_count": 0
+          }
+        },
+        "name": "cyberlite_eval_logs_ir_v1",
+        "ngrams": 15873,
+        "path": "data/evaluation/cyberlite_eval_logs_ir_v1.jsonl",
+        "populated": true,
+        "sha256": "27f26ed40fc30b1e78a12bc8e08987076bf6cebf44beaf8fb79b6f4671f47b26",
+        "version": "unknown"
+      },
+      {
+        "items": 55,
+        "license": "Synthetic",
+        "matched_ids": [],
+        "matched_records": 0,
+        "metadata": {
+          "description": "Held-out CyberLite evaluation set. Evaluation-only; never a training source.",
+          "difficulties": {
+            "advanced": 14,
+            "expert": 3,
+            "foundational": 16,
+            "intermediate": 22
+          },
+          "evaluation_only": true,
+          "file": "cyberlite_eval_vulnerability_v1.jsonl",
+          "frozen": true,
+          "items": 55,
+          "license": "Synthetic",
+          "name": "cyberlite_eval_vulnerability_v1",
+          "schema_version": 1,
+          "sha256": "3ce6fd0c14bc0ef42c571beede7e62835df54232e643b143e439939a23803cff",
+          "suites": {
+            "configuration": 10,
+            "false-positive": 10,
+            "secure-code": 20,
+            "vulnerability": 15
+          },
+          "validation": {
+            "error_count": 0,
+            "ok": true,
+            "warning_count": 0
+          }
+        },
+        "name": "cyberlite_eval_vulnerability_v1",
+        "ngrams": 13312,
+        "path": "data/evaluation/cyberlite_eval_vulnerability_v1.jsonl",
+        "populated": true,
+        "sha256": "3ce6fd0c14bc0ef42c571beede7e62835df54232e643b143e439939a23803cff",
+        "version": "unknown"
+      },
+      {
+        "items": 2182,
+        "license": "CC-BY-NC-SA-4.0",
+        "matched_ids": [],
+        "matched_records": 0,
+        "metadata": {
+          "benchmark": "seceval",
+          "converted_items": 2182,
+          "converted_sha256": "6ae74b2c9c45d1024f99453be00ae82d00567f0b5f1ffa1cc4109a2fa4ef1c03",
+          "downloaded_at": "2026-11-25T04:02:40.001947+00:00",
+          "evaluation_only": true,
+          "license": "CC-BY-NC-SA-4.0",
+          "multi_answer_items": 925,
+          "redistribution": "not permitted",
+          "single_answer_items": 1257,
+          "skipped": {
+            "unusable_or_empty_answer": 7
+          },
+          "topics": {
+            "ApplicationSecurity": 807,
+            "Cryptography": 14,
+            "MemorySafety": 48,
+            "NetworkSecurity": 228,
+            "PenTest": 473,
+            "SoftwareSecurity": 232,
+            "SystemSecurity": 1062,
+            "Vulnerability": 334,
+            "WebSecurity": 771
+          },
+          "upstream_items": 2189,
+          "upstream_revision": "205dab7b0888a06f4b53ca7d9c7093e1326683e1",
+          "upstream_sha256": "194c3a511104be422a678675a71d44315d0c0392b040745155aeebc321e692e0",
+          "upstream_url": "https://huggingface.co/datasets/XuanwuAI/SecEval"
+        },
+        "name": "seceval",
+        "ngrams": 240755,
+        "path": "data/evaluation/seceval_v1.jsonl",
+        "populated": true,
+        "sha256": "6ae74b2c9c45d1024f99453be00ae82d00567f0b5f1ffa1cc4109a2fa4ef1c03",
+        "version": "205dab7b0888a06f4b53ca7d9c7093e1326683e1"
+      },
+      {
+        "items": 8,
+        "license": "Synthetic",
+        "matched_ids": [],
+        "matched_records": 0,
+        "metadata": {
+          "benchmark": "smoke-eval",
+          "evaluation_only": true,
+          "items": 8,
+          "license": "Synthetic",
+          "note": "Eight original synthetic harness-validation items; not a benchmark.",
+          "redistribution": "project-authored; may be redistributed with attribution",
+          "sha256": "111132beb36f65d9bc57bdb42efe9d801d5971d0f355f23b08723e7b6be5fc3d",
+          "version": "v1"
+        },
+        "name": "smoke-eval",
+        "ngrams": 166,
+        "path": "data/evaluation/smoke_eval.jsonl",
+        "populated": true,
+        "sha256": "111132beb36f65d9bc57bdb42efe9d801d5971d0f355f23b08723e7b6be5fc3d",
+        "version": "v1"
+      }
+    ],
+    "status": "screened",
+    "threshold": 0.2,
+    "total_indexed_ngrams": 277950
+  },
+  "counts": {
+    "accepted_records": 1455,
+    "input_records": 1488,
+    "rejected_records": 33,
+    "splits": {
+      "test": 80,
+      "train": 1307,
+      "validation": 68
+    }
+  },
+  "cross_split_leakage": [],
+  "dataset_name": "splunk-detection-engineering-v7",
+  "dataset_version": "cyberlite-data-2.0.0-084517dab989",
+  "duplicate_rates": {
+    "cross_source_duplicates": 0,
+    "dedup": {
+      "exact_duplicates": 0,
+      "kept": 1459,
+      "near_duplicates": 22
+    },
+    "duplicates": 22,
+    "rate": 0.01478494623655914,
+    "redacted_secrets": 0
+  },
+  "files": {
+    "quarantine": {
+      "bytes": 4303,
+      "path": "data/processed/splunk-detection-engineering-v7/quarantine.jsonl",
+      "records": 33,
+      "sha256": "ba0799d61d6a99d0e83c2ab237c42fc31a08f1871da45c2fc1acd84f4e1a87bd"
+    },
+    "test": {
+      "bytes": 463023,
+      "path": "data/processed/splunk-detection-engineering-v7/test.jsonl",
+      "records": 80,
+      "sha256": "758f23bf864ead14e7efa4492fbf09b6934eeac4e6556c6bb5921c9f6cba3769"
+    },
+    "train": {
+      "bytes": 7491069,
+      "path": "data/processed/splunk-detection-engineering-v7/train.jsonl",
+      "records": 1307,
+      "sha256": "f197ddefd2ccc14dba9abfe68d8d9e3dcf1079282e7843c8ff5ccc71663999c3"
+    },
+    "validation": {
+      "bytes": 393530,
+      "path": "data/processed/splunk-detection-engineering-v7/validation.jsonl",
+      "records": 68,
+      "sha256": "15b4c981721e2ed36b027e2ed51809bc22fc300483d400c35d35773ff5916ad9"
+    }
+  },
+  "group_split_violations": [],
+  "license_distribution": {
+    "Apache-2.0": 1455
+  },
+  "limitations": [
+    "Quality gates are heuristics and can reject useful text or accept questionable text.",
+    "The 13-gram screen does not detect paraphrase, translation, or conceptual overlap.",
+    "Token counts are a length signal, not a quality or factuality measure.",
+    "Manual review is pending; no record is described as human-verified."
+  ],
+  "manual_review": {
+    "completed": false,
+    "note": "No human review has been recorded. Generate a review sample with scripts/audit_dataset.py; do not mark this complete until reviewers have actually assessed the sample.",
+    "required": true,
+    "reviewed_records": 0,
+    "target_records": 200
+  },
+  "missing_provenance": {
+    "license": 0,
+    "source_version": 0,
+    "task": 0,
+    "upstream_id": 0,
+    "url": 0
+  },
+  "pipeline_version": "2.0.0",
+  "quality_rejections": 2,
+  "quality_warnings": {
+    "accepted": 1481,
+    "assessed": 1483,
+    "rejected": 2,
+    "rejection_reasons": {
+      "pii_detected": 1,
+      "prompt_injection_suspected": 1
+    },
+    "token_lengths": {
+      "limitations": "Token counts are a length signal, not a quality measure. Truncation risk assumes the configured maximum sequence length and does not model the training collator or packing.",
+      "max_sequence_tokens": 1024,
+      "records": 1455,
+      "tokenizer": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_info": {
+        "estimated": false,
+        "kind": "transformers",
+        "local_only": true,
+        "name": "Qwen/Qwen3.5-0.8B",
+        "revision": "2fc06364715b967f1860aea9cf38778875588b17"
+      },
+      "tokens": {
+        "max": 1696,
+        "mean": 638.25,
+        "min": 378,
+        "p50": 634,
+        "p90": 790,
+        "p95": 907,
+        "p99": 1217
+      },
+      "truncation": {
+        "over_limit": 35,
+        "ratio": 0.0241,
+        "risk": "low"
+      },
+      "truncation_by_limit": {
+        "1024": {
+          "over_limit": 35,
+          "ratio": 0.0241
+        },
+        "2048": {
+          "over_limit": 0,
+          "ratio": 0.0
+        },
+        "4096": {
+          "over_limit": 0,
+          "ratio": 0.0
+        },
+        "512": {
+          "over_limit": 1205,
+          "ratio": 0.8282
+        },
+        "8192": {
+          "over_limit": 0,
+          "ratio": 0.0
+        }
+      }
+    },
+    "warning_counts": {
+      "unsupported_absolute_claim": 12
+    },
+    "warnings_by_source": {
+      "splunk_security_content": {
+        "unsupported_absolute_claim": 12
+      }
+    }
+  },
+  "rejected": 33,
+  "rejection_reasons": {
+    "benchmark_identifier_overlap": 5,
+    "cross_split_cve_overlap": 4,
+    "duplicate": 22,
+    "quality": 2
+  },
+  "report": "quality-and-audit",
+  "schema_version": 1,
+  "source_distribution": {
+    "splunk_security_content": 1455
+  },
+  "source_errors": [],
+  "task_distribution": {
+    "detection-engineering": 1455
+  },
+  "task_imbalance": {
+    "balanced": true,
+    "max_count": 1455,
+    "min_count": 1455,
+    "note": "A ratio above 10 indicates a task category with very little coverage; it is a review prompt, not an automatic rejection.",
+    "ratio": 1.0
+  },
+  "token_lengths": {
+    "limitations": "Token counts are a length signal, not a quality measure. Truncation risk assumes the configured maximum sequence length and does not model the training collator or packing.",
+    "max_sequence_tokens": 1024,
+    "records": 1455,
+    "tokenizer": "Qwen/Qwen3.5-0.8B",
+    "tokenizer_info": {
+      "estimated": false,
+      "kind": "transformers",
+      "local_only": true,
+      "name": "Qwen/Qwen3.5-0.8B",
+      "revision": "2fc06364715b967f1860aea9cf38778875588b17"
+    },
+    "tokens": {
+      "max": 1696,
+      "mean": 638.25,
+      "min": 378,
+      "p50": 634,
+      "p90": 790,
+      "p95": 907,
+      "p99": 1217
+    },
+    "truncation": {
+      "over_limit": 35,
+      "ratio": 0.0241,
+      "risk": "low"
+    },
+    "truncation_by_limit": {
+      "1024": {
+        "over_limit": 35,
+        "ratio": 0.0241
+      },
+      "2048": {
+        "over_limit": 0,
+        "ratio": 0.0
+      },
+      "4096": {
+        "over_limit": 0,
+        "ratio": 0.0
+      },
+      "512": {
+        "over_limit": 1205,
+        "ratio": 0.8282
+      },
+      "8192": {
+        "over_limit": 0,
+        "ratio": 0.0
+      }
+    }
+  }
+}

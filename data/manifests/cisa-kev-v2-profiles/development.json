@@ -1,0 +1,34 @@
+{
+  "dataset_name": "cyberlite-development-profile",
+  "dataset_version": "profile-c275399e29db9cef",
+  "files": {
+    "test": {
+      "path": "data/processed/cisa-kev-v2-development/test.jsonl",
+      "records": 60,
+      "sha256": "9edae8d6090a60e69881b320961fc1a66e856574cb910eefe1825cf042332377"
+    },
+    "train": {
+      "path": "data/processed/cisa-kev-v2-development/train.jsonl",
+      "records": 1000,
+      "sha256": "070a7f3bcc57337f318e94eb6f2ddc589987fd363b82f676ef0644170f147eb6"
+    },
+    "validation": {
+      "path": "data/processed/cisa-kev-v2-development/validation.jsonl",
+      "records": 69,
+      "sha256": "1b4f8b1b14780ef6862c132cd0401aa9e23eb6f80ffca70030d1cc84253d49aa"
+    }
+  },
+  "manual_review": {
+    "completed": false
+  },
+  "note": "Subset only; no new contamination, license, quality or human review is implied. Run all readiness gates.",
+  "parent_manifest_sha256": "40437561b528cef0768d77923b1268057346be09fef166340c9f7adf636481af",
+  "profile": "development",
+  "seed": 42,
+  "selection": "sha256(seed, record id, content hash)",
+  "split_counts": {
+    "test": 60,
+    "train": 1000,
+    "validation": 69
+  }
+}

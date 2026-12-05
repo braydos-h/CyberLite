@@ -1,0 +1,185 @@
+{
+  "description_jaccard": {
+    "bins": {
+      "0.25-<0.5": 61,
+      "0.5-<0.75": 46,
+      "0.75-1": 58,
+      "<0.25": 400
+    },
+    "p10": 0.0769,
+    "p50": 0.1739,
+    "p90": 0.75
+  },
+  "different_ransomware_status": 129,
+  "duplicate_pairs": 565,
+  "identical_descriptions": 29,
+  "limitations": "Word-set similarity and shared fields do not establish technical equivalence or label a decision false; review source context and held-out status before any reuse.",
+  "quarantine_decisions_match": true,
+  "raw_sha256": "c376a07bbfb5b1b9e59210b4836b47fa7bd3008671f74b925a62e5821538f69f",
+  "reconstructed_candidates": 1810,
+  "same_product": 121,
+  "same_vendor": 202,
+  "sample": [
+    {
+      "description_jaccard": 0.4444,
+      "identical_description": false,
+      "same_added_date": true,
+      "same_product": true,
+      "same_ransomware_status": true,
+      "same_vendor": true
+    },
+    {
+      "description_jaccard": 0.1429,
+      "identical_description": false,
+      "same_added_date": false,
+      "same_product": false,
+      "same_ransomware_status": true,
+      "same_vendor": false
+    },
+    {
+      "description_jaccard": 0.1136,
+      "identical_description": false,
+      "same_added_date": false,
+      "same_product": false,
+      "same_ransomware_status": false,
+      "same_vendor": false
+    },
+    {
+      "description_jaccard": 0.0513,
+      "identical_description": false,
+      "same_added_date": false,
+      "same_product": false,
+      "same_ransomware_status": true,
+      "same_vendor": false
+    },
+    {
+      "description_jaccard": 0.175,
+      "identical_description": false,
+      "same_added_date": false,
+      "same_product": false,
+      "same_ransomware_status": true,
+      "same_vendor": false
+    },
+    {
+      "description_jaccard": 0.1071,
+      "identical_description": false,
+      "same_added_date": false,
+      "same_product": false,
+      "same_ransomware_status": false,
+      "same_vendor": false
+    },
+    {
+      "description_jaccard": 0.1957,
+      "identical_description": false,
+      "same_added_date": false,
+      "same_product": false,
+      "same_ransomware_status": false,
+      "same_vendor": false
+    },
+    {
+      "description_jaccard": 0.1795,
+      "identical_description": false,
+      "same_added_date": false,
+      "same_product": false,
+      "same_ransomware_status": true,
+      "same_vendor": false
+    },
+    {
+      "description_jaccard": 0.1429,
+      "identical_description": false,
+      "same_added_date": false,
+      "same_product": false,
+      "same_ransomware_status": false,
+      "same_vendor": false
+    },
+    {
+      "description_jaccard": 1.0,
+      "identical_description": true,
+      "same_added_date": true,
+      "same_product": true,
+      "same_ransomware_status": true,
+      "same_vendor": true
+    },
+    {
+      "description_jaccard": 0.04,
+      "identical_description": false,
+      "same_added_date": false,
+      "same_product": false,
+      "same_ransomware_status": true,
+      "same_vendor": false
+    },
+    {
+      "description_jaccard": 0.48,
+      "identical_description": false,
+      "same_added_date": false,
+      "same_product": false,
+      "same_ransomware_status": true,
+      "same_vendor": true
+    },
+    {
+      "description_jaccard": 0.0612,
+      "identical_description": false,
+      "same_added_date": false,
+      "same_product": false,
+      "same_ransomware_status": true,
+      "same_vendor": false
+    },
+    {
+      "description_jaccard": 1.0,
+      "identical_description": true,
+      "same_added_date": true,
+      "same_product": true,
+      "same_ransomware_status": true,
+      "same_vendor": true
+    },
+    {
+      "description_jaccard": 0.0769,
+      "identical_description": false,
+      "same_added_date": false,
+      "same_product": false,
+      "same_ransomware_status": false,
+      "same_vendor": true
+    },
+    {
+      "description_jaccard": 0.0698,
+      "identical_description": false,
+      "same_added_date": false,
+      "same_product": false,
+      "same_ransomware_status": true,
+      "same_vendor": false
+    },
+    {
+      "description_jaccard": 0.125,
+      "identical_description": false,
+      "same_added_date": false,
+      "same_product": false,
+      "same_ransomware_status": true,
+      "same_vendor": false
+    },
+    {
+      "description_jaccard": 0.1522,
+      "identical_description": false,
+      "same_added_date": true,
+      "same_product": false,
+      "same_ransomware_status": true,
+      "same_vendor": true
+    },
+    {
+      "description_jaccard": 0.125,
+      "identical_description": false,
+      "same_added_date": false,
+      "same_product": false,
+      "same_ransomware_status": true,
+      "same_vendor": false
+    },
+    {
+      "description_jaccard": 0.1351,
+      "identical_description": false,
+      "same_added_date": false,
+      "same_product": false,
+      "same_ransomware_status": true,
+      "same_vendor": false
+    }
+  ],
+  "sample_method": "20 evenly spaced near-duplicate decisions in upstream catalog order"
+}

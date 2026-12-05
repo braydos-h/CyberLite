@@ -1,0 +1,47 @@
+{
+  "disclaimer": "This report is a research aid, not legal advice. Public accessibility does not imply permission for unrestricted use. Verify upstream terms before redistributing derived text or a trained model.",
+  "licenses": [
+    {
+      "allowed_by_config": true,
+      "attribution_required": true,
+      "identifier": "Apache-2.0",
+      "license_url": "https://github.com/falcosecurity/rules/blob/e7b066bfbc8d81226ca5fa3e95ffd4dee38a2428/LICENSE",
+      "permitted_uses": [
+        "training",
+        "research",
+        "commercial-use",
+        "redistribution"
+      ],
+      "records": 39,
+      "redistribution": "Permitted with notices and license text.",
+      "restrictions": "Retain notices; state changes.",
+      "source_records": {
+        "falco_rules": 40
+      },
+      "source_redistribution_notes": "Apache License 2.0. Retain the pinned root LICENSE and attribution, and do not use Falco or CNCF marks to imply endorsement. The pinned archive and exact license text are retained as source evidence.",
+      "sources": [
+        "falco_rules"
+      ],
+      "terms_url": "https://github.com/falcosecurity/rules/blob/e7b066bfbc8d81226ca5fa3e95ffd4dee38a2428/CONTRIBUTING.md",
+      "unresolved": [
+        "Falco expressions, macros, lists, engine/plugin dependencies, and rule interactions are not executed or validated.",
+        "Independent technical and human review is pending; no record is approved for the balanced master.",
+        "Upstream ATT&CK tags are not independently checked for this pilot."
+      ]
+    }
+  ],
+  "redistribution_policy": "CyberLite commits manifests and reports only. Raw downloads, derived splits, and restricted benchmark items remain outside Git.",
+  "report": "source-license",
+  "schema_version": 1,
+  "unresolved_or_quarantined": [],
+  "unresolved_questions": [
+    {
+      "license": "Apache-2.0",
+      "questions": [
+        "Falco expressions, macros, lists, engine/plugin dependencies, and rule interactions are not executed or validated.",
+        "Independent technical and human review is pending; no record is approved for the balanced master.",
+        "Upstream ATT&CK tags are not independently checked for this pilot."
+      ]
+    }
+  ]
+}

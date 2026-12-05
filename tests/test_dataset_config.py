@@ -60,6 +60,25 @@ def test_config_hash_ignores_output_paths(tmp_path: Path) -> None:
     assert first.sha256() == second.sha256()
 
 
+def test_tokenizer_revision_is_explicit_and_hash_bound(tmp_path: Path) -> None:
+    path = _write_config(
+        tmp_path / "configs" / "build.yaml",
+        "tokenizer_revision: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    )
+    config = DatasetConfig.load(path)
+    assert config.tokenizer_revision == "a" * 40
+    path.write_text(path.read_text(encoding="utf-8").replace("a" * 40, "b" * 40))
+    changed = DatasetConfig.load(path)
+    assert config.sha256() != changed.sha256()
+
+
+def test_unpinned_tokenizer_revision_does_not_change_legacy_config_hash(
+    tmp_path: Path,
+) -> None:
+    config = DatasetConfig.load(_write_config(tmp_path / "configs" / "build.yaml"))
+    assert "tokenizer_revision" not in config.canonical()
+
+
 def test_include_and_exclude_conflict(tmp_path: Path) -> None:
     config = DatasetConfig.load(_write_config(tmp_path / "configs" / "build.yaml"))
     config.include_sources = ["alpha"]

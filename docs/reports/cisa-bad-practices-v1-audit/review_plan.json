@@ -1,0 +1,12 @@
+{
+  "sample_ids": [
+    "cisa_bad_practices-026f9d92d6d8c505",
+    "cisa_bad_practices-6459cf1c59455630",
+    "cisa_bad_practices-f3034611817fd79b"
+  ],
+  "selected": 3,
+  "strata": {
+    "cisa_bad_practices/security-fundamentals": 3
+  },
+  "target": 3
+}

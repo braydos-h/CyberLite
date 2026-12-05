@@ -200,6 +200,8 @@ def _safe_members_tar(archive: tarfile.TarFile, destination: Path) -> list[tarfi
     members: list[tarfile.TarInfo] = []
     root = destination.resolve()
     for member in archive.getmembers():
+        if not (member.isfile() or member.isdir() or member.issym() or member.islnk()):
+            raise AcquisitionError(f"unsupported special file in archive: {member.name}")
         target = (destination / member.name).resolve()
         if root not in target.parents and target != root:
             raise AcquisitionError(f"unsafe path in archive: {member.name}")

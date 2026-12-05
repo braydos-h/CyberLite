@@ -1,0 +1,34 @@
+{
+  "disclaimer": "This report is a research aid, not legal advice. Public accessibility does not imply permission for unrestricted use. Verify upstream terms before redistributing derived text or a trained model.",
+  "licenses": [
+    {
+      "allowed_by_config": true,
+      "attribution_required": false,
+      "identifier": "CC0-1.0",
+      "license_url": "https://github.com/cisagov/kev-data/blob/cba9bd5ebbcdf6e914d9398f08009795aca87dec/LICENSE",
+      "permitted_uses": [
+        "training",
+        "research",
+        "commercial-use",
+        "redistribution"
+      ],
+      "records": 1237,
+      "redistribution": "Dedicated to the public domain.",
+      "restrictions": "None known.",
+      "source_records": {
+        "cisa_kev": 1810
+      },
+      "source_redistribution_notes": "The KEV database is CC0 1.0; third-party websites linked by it have their own terms and are not ingested. Do not use CISA or DHS marks or imply endorsement.",
+      "sources": [
+        "cisa_kev"
+      ],
+      "terms_url": "https://github.com/cisagov/kev-data/blob/cba9bd5ebbcdf6e914d9398f08009795aca87dec/LICENSE",
+      "unresolved": []
+    }
+  ],
+  "redistribution_policy": "CyberLite commits manifests and reports only. Raw downloads, derived splits, and restricted benchmark items remain outside Git.",
+  "report": "source-license",
+  "schema_version": 1,
+  "unresolved_or_quarantined": [],
+  "unresolved_questions": []
+}

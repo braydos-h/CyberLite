@@ -1,0 +1,200 @@
+{
+  "reviewer": "codex-primary-separate-from-source-adapter-author",
+  "review_type": "technical",
+  "artifact": "nist-guidance-v2-train-absolute-claim-flags",
+  "dataset_version": "cyberlite-data-2.0.0-c8a32b608149",
+  "train_sha256": "4ba239becbe26d050c2fdf325764c45502b838cc54e1a6d247e4c3fa8429ef0f",
+  "review_provenance": "Coordinating AI agent; separate from adapter author but involved in the project. Not human review.",
+  "sampling": "all train records flagged by the unsupported_absolute_claim heuristic at this code revision",
+  "items": [
+    {
+      "record_id": "nist_800_53_guidance-72d6a95737051d40",
+      "content_hash": "3f32e6f6e7c48731cb5248340c723bce27915f4223828e95f2a330a9e01c8f80",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 7,
+        "relevance": 9,
+        "clarity": 7,
+        "practical_usefulness": 6,
+        "originality_diversity": 6,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "A linear pipeline alone does not establish non-bypassability or invocation on every path; explain the required architecture, enforcement and fail-closed assumptions rather than presenting the source phrasing as an unconditional guarantee."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "nist_800_53_guidance-7d0d1e2ac2ec4dde",
+      "content_hash": "cfe1710928b201f84ec1c9871335d7e9e8e66ee2ce50d7c1f87d3d5759571e08",
+      "scores": {
+        "technical_accuracy": 9,
+        "source_grounding": 10,
+        "completeness": 8,
+        "relevance": 9,
+        "clarity": 9,
+        "practical_usefulness": 8,
+        "originality_diversity": 7,
+        "small_model_suitability": 8
+      },
+      "findings": [
+        "The phrase is \u201cnot always an optimal implementation choice,\u201d a qualification rather than an unconditional claim; the decision/enforcement distinction is coherent within the labeled source excerpt."
+      ],
+      "decision": "accept",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "nist_800_53_guidance-e845c693abe07077",
+      "content_hash": "276a02816eec17c3e33ced5266c93e237e72f26e5bb0878392c05002c0d5df3a",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 7,
+        "relevance": 9,
+        "clarity": 7,
+        "practical_usefulness": 6,
+        "originality_diversity": 6,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "Always-invoked and tamper-proof are reference-monitor design properties, not proof a deployed system is invulnerable; explicitly distinguish the ideal requirement from verified implementation assurance."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "nist_800_53_guidance-65a745129d628ec3",
+      "content_hash": "d5a536281a2ac1923e5c4b53a6785c03f016eae036b1f0468e452baf6f459d44",
+      "scores": {
+        "technical_accuracy": 9,
+        "source_grounding": 10,
+        "completeness": 8,
+        "relevance": 9,
+        "clarity": 9,
+        "practical_usefulness": 8,
+        "originality_diversity": 7,
+        "small_model_suitability": 8
+      },
+      "findings": [
+        "The match is \u201cdo not always,\u201d describing separation of functions rather than an absolute guarantee. The excerpt retains the source context and timestamp-granularity caveat."
+      ],
+      "decision": "accept",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "nist_800_53_guidance-2651df892e5168b9",
+      "content_hash": "71e10cc5c2ed18f9f680b510235d7dce252bc85a8c9062e5810f90a384ed6fb2",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 7,
+        "relevance": 9,
+        "clarity": 7,
+        "practical_usefulness": 6,
+        "originality_diversity": 6,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "The statement about a US telecommunications priority program is time- and jurisdiction-specific. Verify current FCC/DHS rules and enrollment conditions before presenting it as current advice."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "nist_800_53_guidance-ee7ae928d4ca508c",
+      "content_hash": "b90e260d0a1375185648b0940a07aafda2cffc26c91d16ec01cb0775dda37f6a",
+      "scores": {
+        "technical_accuracy": 9,
+        "source_grounding": 10,
+        "completeness": 8,
+        "relevance": 9,
+        "clarity": 9,
+        "practical_usefulness": 8,
+        "originality_diversity": 7,
+        "small_model_suitability": 8
+      },
+      "findings": [
+        "The match is \u201cmay not always be possible,\u201d a limitation on exit interviews; it does not assert that termination controls always work. Employment decisions still require organizational policy and legal context."
+      ],
+      "decision": "accept",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "nist_800_53_guidance-caf72c56093fa1b7",
+      "content_hash": "ab93dc4d31100622d4847585a4876f78fa7b64ad214b24a6c1f0f7f8030f4840",
+      "scores": {
+        "technical_accuracy": 9,
+        "source_grounding": 10,
+        "completeness": 8,
+        "relevance": 9,
+        "clarity": 9,
+        "practical_usefulness": 8,
+        "originality_diversity": 7,
+        "small_model_suitability": 8
+      },
+      "findings": [
+        "The text explicitly says there is no guarantee behavior will always be secure, which is a caveat rather than a guarantee. It is accurately labeled as an excerpt."
+      ],
+      "decision": "accept",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "nist_800_53_guidance-88dedaa709babcd2",
+      "content_hash": "f219d6ce45cdc2417d9c667caff220c73d463dd0dfb670face952de08ce85887",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 7,
+        "relevance": 9,
+        "clarity": 7,
+        "practical_usefulness": 6,
+        "originality_diversity": 6,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "The source discusses a design ideal and pre-verified configurations; avoid interpreting \u201cguaranteed\u201d as an unconditional assurance for real implementations without stated assumptions and verification evidence."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "nist_800_53_guidance-9cfa2320c8f8d9e1",
+      "content_hash": "abbffd153351358641041d29aeeef83825ba19fa0bda8d60473b39d0312cb392",
+      "scores": {
+        "technical_accuracy": 9,
+        "source_grounding": 10,
+        "completeness": 8,
+        "relevance": 9,
+        "clarity": 9,
+        "practical_usefulness": 8,
+        "originality_diversity": 7,
+        "small_model_suitability": 8
+      },
+      "findings": [
+        "The match is \u201cnot always intuitively obvious,\u201d a caveat about usability and documentation rather than an unsupported universal security claim."
+      ],
+      "decision": "accept",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    }
+  ]
+}

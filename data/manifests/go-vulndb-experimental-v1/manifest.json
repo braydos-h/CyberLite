@@ -1,0 +1,2491 @@
+{
+  "dataset_schema": 2,
+  "dataset_name": "go-vulndb-experimental-v1",
+  "pipeline_version": "2.0.0",
+  "cyberlite_version": "0.1.0",
+  "created_at": "2026-12-04T05:48:48.892250+00:00",
+  "seed": 42,
+  "options": {
+    "out_dir": "/workspace/CyberLite/data/processed/go-vulndb-experimental-v1",
+    "seed": 42,
+    "ratios": {
+      "train": 0.9,
+      "validation": 0.05,
+      "test": 0.05
+    },
+    "allowed_licenses": [
+      "CC-BY-4.0"
+    ],
+    "redact": true,
+    "min_chars": 120,
+    "max_chars": 200000,
+    "dedup_threshold": 3,
+    "contamination_n": 13,
+    "contamination_threshold": 0.2,
+    "contamination_group_quarantine": true,
+    "group_splits": true,
+    "verify_split_leakage": true,
+    "force": true,
+    "smoke": false,
+    "quality": {
+      "min_prompt_chars": 10,
+      "min_response_chars": 120,
+      "max_response_chars": 20000,
+      "min_total_chars": 120,
+      "max_total_chars": 200000,
+      "max_repeated_line_ratio": 0.35,
+      "min_unique_token_ratio": 0.2,
+      "max_url_ratio": 0.45,
+      "max_boilerplate_ratio": 0.5,
+      "max_navigation_line_ratio": 0.25,
+      "reject_pii": true,
+      "reject_unsupported_absolute_claims": false,
+      "max_sequence_tokens": 1024
+    },
+    "tokenizer": "Qwen/Qwen3.5-0.8B",
+    "tokenizer_local_only": true,
+    "max_seq_len": 1024,
+    "dataset_name": "go-vulndb-experimental-v1",
+    "report_dir": "/workspace/CyberLite/data/manifests/go-vulndb-experimental-v1",
+    "reproduction_command": "python scripts/prepare_dataset.py --config configs/dataset_go_vulndb_v1.yaml --force"
+  },
+  "config_sha256": "6287cba2fcb849e7d803cd99923b2d2d028dfc0d8ae201449b992c19ffacdafe",
+  "source_registry_sha256": "a2e89aa0c1e9618730d3ef1e7ad981cc53faa531fe0f2fce92d3dfa8f141df20",
+  "input_records": 4865,
+  "output_records": 4538,
+  "rejected_total": 327,
+  "split_counts": {
+    "test": 245,
+    "validation": 240,
+    "train": 4053
+  },
+  "source_counts": {
+    "go_vulndb_candidate": 4538
+  },
+  "task_counts": {
+    "vulnerability": 4538
+  },
+  "license_counts": {
+    "CC-BY-4.0": 4838
+  },
+  "sources": [
+    {
+      "name": "go_vulndb_candidate",
+      "title": "Go Vulnerability Database OSV entries (research candidate)",
+      "license": "CC-BY-4.0",
+      "kind": "go_vulndb",
+      "revision": "d8a8b1ad05e834fdd40b66c80c618ec7a557ba53",
+      "records": 4865,
+      "inputs": [
+        {
+          "path": "data/cache/archives/golang-vulndb-d8a8b1ad.tar.gz",
+          "kind": "archive",
+          "url": "https://codeload.github.com/golang/vulndb/tar.gz/d8a8b1ad05e834fdd40b66c80c618ec7a557ba53",
+          "sha256": "9964aa4f8950fd01b0835b21aa29d6ce16075aa13219afbb9d92197177474d93",
+          "bytes": 18746609
+        },
+        {
+          "path": "data/cache/extracted/golang-vulndb-d8a8b1ad.tar-9964aa4f8950fd01/vulndb-d8a8b1ad05e834fdd40b66c80c618ec7a557ba53/data/osv",
+          "kind": "extracted",
+          "url": "https://codeload.github.com/golang/vulndb/tar.gz/d8a8b1ad05e834fdd40b66c80c618ec7a557ba53",
+          "sha256": "",
+          "bytes": 0
+        }
+      ],
+      "errors": [],
+      "max_records": null,
+      "group": ""
+    }
+  ],
+  "source_errors": [],
+  "cleaning": {
+    "redacted_secrets": 0,
+    "dedup": {
+      "kept": 4546,
+      "exact_duplicates": 0,
+      "near_duplicates": 292
+    },
+    "duplicates": 292,
+    "cross_source_duplicates": 0
+  },
+  "quality": {
+    "assessed": 4864,
+    "accepted": 4838,
+    "rejected": 26,
+    "rejection_reasons": {
+      "pii_detected": 26
+    },
+    "warning_counts": {
+      "unsupported_absolute_claim": 26
+    },
+    "warnings_by_source": {
+      "go_vulndb_candidate": {
+        "unsupported_absolute_claim": 26
+      }
+    },
+    "token_lengths": {
+      "tokenizer": "heuristic(chars/4)",
+      "records": 4538,
+      "max_sequence_tokens": 1024,
+      "truncation_by_limit": {
+        "512": {
+          "over_limit": 4,
+          "ratio": 0.0009
+        },
+        "1024": {
+          "over_limit": 0,
+          "ratio": 0.0
+        },
+        "2048": {
+          "over_limit": 0,
+          "ratio": 0.0
+        },
+        "4096": {
+          "over_limit": 0,
+          "ratio": 0.0
+        },
+        "8192": {
+          "over_limit": 0,
+          "ratio": 0.0
+        }
+      },
+      "tokens": {
+        "min": 121,
+        "p50": 164,
+        "p90": 244,
+        "p95": 261,
+        "p99": 306,
+        "max": 716,
+        "mean": 176.79
+      },
+      "truncation": {
+        "over_limit": 0,
+        "ratio": 0.0,
+        "risk": "low"
+      },
+      "limitations": "Token counts are a length signal, not a quality measure. Truncation risk assumes the configured maximum sequence length and does not model the training collator or packing.",
+      "tokenizer_info": {
+        "name": "heuristic(chars/4)",
+        "kind": "heuristic",
+        "estimated": true,
+        "error": "We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nCheck your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.",
+        "local_only": true
+      }
+    }
+  },
+  "contamination": {
+    "ngram": 13,
+    "total_indexed_ngrams": 277950,
+    "sets": [
+      {
+        "name": "baseline-probe-v1",
+        "path": "data/evaluation/baseline_probe_v1.jsonl",
+        "sha256": "f5a7055c5168e77529b52e0d572cf8f987c60d15e6e5c49a0d3099b70857baf4",
+        "version": "v1",
+        "license": "Synthetic",
+        "items": 36,
+        "ngrams": 594,
+        "populated": true,
+        "metadata": {
+          "benchmark": "baseline-probe-v1",
+          "evaluation_only": true,
+          "items": 36,
+          "license": "Synthetic",
+          "note": "36 project-authored capability-probe items; a regression signal, not a validated benchmark.",
+          "redistribution": "project-authored; may be redistributed with attribution",
+          "sha256": "f5a7055c5168e77529b52e0d572cf8f987c60d15e6e5c49a0d3099b70857baf4",
+          "version": "v1"
+        },
+        "matched_records": 0,
+        "matched_ids": []
+      },
+      {
+        "name": "cyberlite_eval_factual_v1",
+        "path": "data/evaluation/cyberlite_eval_factual_v1.jsonl",
+        "sha256": "4f098917af536c3cfbcef6e47aa95a8a72433e1977833b92bdf877622ca88ed0",
+        "version": "unknown",
+        "license": "Synthetic",
+        "items": 55,
+        "ngrams": 7250,
+        "populated": true,
+        "metadata": {
+          "description": "Held-out CyberLite evaluation set. Evaluation-only; never a training source.",
+          "difficulties": {
+            "advanced": 14,
+            "expert": 3,
+            "foundational": 16,
+            "intermediate": 22
+          },
+          "evaluation_only": true,
+          "file": "cyberlite_eval_factual_v1.jsonl",
+          "frozen": true,
+          "items": 55,
+          "license": "Synthetic",
+          "name": "cyberlite_eval_factual_v1",
+          "schema_version": 1,
+          "sha256": "4f098917af536c3cfbcef6e47aa95a8a72433e1977833b92bdf877622ca88ed0",
+          "suites": {
+            "factual": 25,
+            "knowledge": 20,
+            "uncertainty": 10
+          },
+          "validation": {
+            "error_count": 0,
+            "ok": true,
+            "warning_count": 0
+          }
+        },
+        "matched_records": 0,
+        "matched_ids": []
+      },
+      {
+        "name": "cyberlite_eval_logs_ir_v1",
+        "path": "data/evaluation/cyberlite_eval_logs_ir_v1.jsonl",
+        "sha256": "27f26ed40fc30b1e78a12bc8e08987076bf6cebf44beaf8fb79b6f4671f47b26",
+        "version": "unknown",
+        "license": "Synthetic",
+        "items": 55,
+        "ngrams": 15873,
+        "populated": true,
+        "metadata": {
+          "description": "Held-out CyberLite evaluation set. Evaluation-only; never a training source.",
+          "difficulties": {
+            "advanced": 14,
+            "expert": 3,
+            "foundational": 16,
+            "intermediate": 22
+          },
+          "evaluation_only": true,
+          "file": "cyberlite_eval_logs_ir_v1.jsonl",
+          "frozen": true,
+          "items": 55,
+          "license": "Synthetic",
+          "name": "cyberlite_eval_logs_ir_v1",
+          "schema_version": 1,
+          "sha256": "27f26ed40fc30b1e78a12bc8e08987076bf6cebf44beaf8fb79b6f4671f47b26",
+          "suites": {
+            "false-positive": 8,
+            "grounded-qa": 10,
+            "incident-response": 12,
+            "logs": 15,
+            "retention": 10
+          },
+          "validation": {
+            "error_count": 0,
+            "ok": true,
+            "warning_count": 0
+          }
+        },
+        "matched_records": 0,
+        "matched_ids": []
+      },
+      {
+        "name": "cyberlite_eval_vulnerability_v1",
+        "path": "data/evaluation/cyberlite_eval_vulnerability_v1.jsonl",
+        "sha256": "3ce6fd0c14bc0ef42c571beede7e62835df54232e643b143e439939a23803cff",
+        "version": "unknown",
+        "license": "Synthetic",
+        "items": 55,
+        "ngrams": 13312,
+        "populated": true,
+        "metadata": {
+          "description": "Held-out CyberLite evaluation set. Evaluation-only; never a training source.",
+          "difficulties": {
+            "advanced": 14,
+            "expert": 3,
+            "foundational": 16,
+            "intermediate": 22
+          },
+          "evaluation_only": true,
+          "file": "cyberlite_eval_vulnerability_v1.jsonl",
+          "frozen": true,
+          "items": 55,
+          "license": "Synthetic",
+          "name": "cyberlite_eval_vulnerability_v1",
+          "schema_version": 1,
+          "sha256": "3ce6fd0c14bc0ef42c571beede7e62835df54232e643b143e439939a23803cff",
+          "suites": {
+            "configuration": 10,
+            "false-positive": 10,
+            "secure-code": 20,
+            "vulnerability": 15
+          },
+          "validation": {
+            "error_count": 0,
+            "ok": true,
+            "warning_count": 0
+          }
+        },
+        "matched_records": 0,
+        "matched_ids": []
+      },
+      {
+        "name": "seceval",
+        "path": "data/evaluation/seceval_v1.jsonl",
+        "sha256": "6ae74b2c9c45d1024f99453be00ae82d00567f0b5f1ffa1cc4109a2fa4ef1c03",
+        "version": "205dab7b0888a06f4b53ca7d9c7093e1326683e1",
+        "license": "CC-BY-NC-SA-4.0",
+        "items": 2182,
+        "ngrams": 240755,
+        "populated": true,
+        "metadata": {
+          "benchmark": "seceval",
+          "license": "CC-BY-NC-SA-4.0",
+          "evaluation_only": true,
+          "redistribution": "not permitted",
+          "upstream_url": "https://huggingface.co/datasets/XuanwuAI/SecEval",
+          "upstream_revision": "205dab7b0888a06f4b53ca7d9c7093e1326683e1",
+          "upstream_sha256": "194c3a511104be422a678675a71d44315d0c0392b040745155aeebc321e692e0",
+          "converted_sha256": "6ae74b2c9c45d1024f99453be00ae82d00567f0b5f1ffa1cc4109a2fa4ef1c03",
+          "downloaded_at": "2026-11-25T04:02:40.001947+00:00",
+          "upstream_items": 2189,
+          "converted_items": 2182,
+          "skipped": {
+            "unusable_or_empty_answer": 7
+          },
+          "single_answer_items": 1257,
+          "multi_answer_items": 925,
+          "topics": {
+            "ApplicationSecurity": 807,
+            "Cryptography": 14,
+            "MemorySafety": 48,
+            "NetworkSecurity": 228,
+            "PenTest": 473,
+            "SoftwareSecurity": 232,
+            "SystemSecurity": 1062,
+            "Vulnerability": 334,
+            "WebSecurity": 771
+          }
+        },
+        "matched_records": 0,
+        "matched_ids": []
+      },
+      {
+        "name": "smoke-eval",
+        "path": "data/evaluation/smoke_eval.jsonl",
+        "sha256": "111132beb36f65d9bc57bdb42efe9d801d5971d0f355f23b08723e7b6be5fc3d",
+        "version": "v1",
+        "license": "Synthetic",
+        "items": 8,
+        "ngrams": 166,
+        "populated": true,
+        "metadata": {
+          "benchmark": "smoke-eval",
+          "evaluation_only": true,
+          "items": 8,
+          "license": "Synthetic",
+          "note": "Eight original synthetic harness-validation items; not a benchmark.",
+          "redistribution": "project-authored; may be redistributed with attribution",
+          "sha256": "111132beb36f65d9bc57bdb42efe9d801d5971d0f355f23b08723e7b6be5fc3d",
+          "version": "v1"
+        },
+        "matched_records": 0,
+        "matched_ids": []
+      }
+    ],
+    "threshold": 0.2,
+    "removed": 0,
+    "removed_groups": [],
+    "group_removed_ids": [],
+    "findings": [],
+    "status": "screened",
+    "records_before": 4546,
+    "records_after": 4546,
+    "cve_identifier_screen": {
+      "status": "screened",
+      "direct_matches": 1,
+      "removed_including_groups": 1,
+      "limitations": "Exact CVE identifiers only; not a semantic contamination screen."
+    },
+    "cve_cross_split_screen": {
+      "status": "screened",
+      "direct_matches": 8,
+      "removed_including_groups": 8,
+      "limitations": "Exact CVE identifiers only; not a semantic leakage screen."
+    }
+  },
+  "rejections": [
+    {
+      "reason": "benchmark_identifier_overlap"
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-1c188fd7fab85382",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-9486083aa9453aa3",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-106d32ae57fd1c87",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-2eb860ce959615d2",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-e7d6482cf9775eb8",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-cf50fc5e98b7034d",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-879f0693bea15ae2",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-d31fd7d6c1c12201",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-e5b1f5a8a1d11075",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-2576b2aad2402716",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-917791c683ac493a",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-db930c89b667df6c",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-c13f41822f0da7c4",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-986a1359c0556759",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-5e858e765ef1356e",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-436f9ad11f9fc995",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-32c8ae7ef3331b39",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-6643656a1bbcae46",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-0ed92210f60912d2",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-7877e8f2f921f1fe",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-703e6588880e3137",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-2c806ef731f7ecde",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-7bfe90b11dea9417",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-42c00b20b3eda0f7",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-6da4b0f818c46889",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "quality:pii_detected",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-e91a46e3eb192a4c",
+      "quality_issues": [
+        "pii_detected"
+      ]
+    },
+    {
+      "reason": "duplicate:near:3",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-ef51ba5cc78e3357",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:17",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-53b0f0bd6df71696",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:44",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-6b783212d86ebd4a",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:43",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-eac48bf81b3b2379",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:32",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-97fd41a0292aaa01",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:103",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-98161bfaa8a11c84",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:139",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-310573b56aa54e8e",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:228",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-5655ae283b73bdb4",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:308",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-03604f3ef35bddf7",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:149",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-125efd2ecaee9285",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:163",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-7354b03f4745802e",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:336",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-563e3cee3186ec8b",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:115",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-387c961ec0c81b25",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:349",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-8edfe618fcf08aba",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:324",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-5775aa262c082900",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:368",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-490dd299b39be0c5",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:336",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-08eff8af64e8d8b2",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:388",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-d242bdaf8d12af1c",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:336",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-a51b89a2e35ee3c9",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:378",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-c9f332a66857f8dc",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:352",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-838c1399c9a75faf",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:225",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-13debe2ab692a4d3",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:407",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-e9e8df3c377c5495",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:258",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-72f720408babadde",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:404",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-8c79f8226c3a73e8",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:451",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-babe52b4a38878ed",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:19",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-5bd2e2d3a062dd26",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:430",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-90c39ac410f9bc6d",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:465",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-80b2b916c88d373a",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:511",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-f3c220ef53df2450",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:565",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-dfeb028fdc6c6758",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:17",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-99315fd38b53bf8f",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:611",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-4ed3a4a6709c1dae",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:618",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-eea3829e475a1c0d",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:611",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-6aa7bb2784039283",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:624",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-db4d0ba21aa36558",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:612",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-a0faccfd292f11c3",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:626",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-299d72e041aa293e",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:612",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-d494e90d39ef6192",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:612",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-e8174fa2b658dc63",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:625",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-7a3072783cffef73",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:625",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-0aaf7546987ce122",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:625",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-550222aa7c07ac34",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:627",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-3cc3d4386a08b76b",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:625",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-013ea6880749bc93",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:629",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-6af5850e9248544d",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:612",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-678c429d52fdbca3",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:625",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-196752da0bee6921",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:625",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-ef58fc845290cc89",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:612",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-b8c856e4d5645f17",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:626",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-c6b029720ddcf60c",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:625",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-526d27b931da057f",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:623",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-9f1cafbb5bd460f3",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:611",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-5fc28b477c82e218",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:641",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-ff385cf56c8e71b1",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:641",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-6941eb8384cf9771",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:663",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-662d1e5e53adda44",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:674",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-db136e39104e6923",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:393",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-c5900cd7668bf9aa",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:674",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-517fee21bd57facd",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:702",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-5524e9eaeb0deeb3",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:674",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-73190a1fbc72aaf8",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:703",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-d9489b6b770f17ba",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:702",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-3578ee0e89060a38",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:705",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-ed03121745ff327d",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:725",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-a0e952ce69c55b8f",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:97",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-937717ecf7eb029f",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:726",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-d30a7ea3b9d2735f",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:545",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-97d6b46f6f0696b1",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:822",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-5ca887417b022614",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:265",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-0e901de2a737d59a",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:783",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-71c9ea75db05e999",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1013",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-04bf5cecb2f0c686",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1019",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-448a2843bcd0818f",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:438",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-78ae9b837f26bcd5",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:438",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-21612e38219e1ccd",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1057",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-22f409cdc747a90a",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:851",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-9795b5d1ca5d07f6",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1015",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-890a27a71215b54c",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1015",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-baba3bf9b3be31f3",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1013",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-bf20cc4a31c4f979",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1111",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-c4958129fe81884f",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:103",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-0c668f8aba88a90d",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:789",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-c43f9afdec3508ff",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1109",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-66ae08f870a0b4ab",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1107",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-446cd9750b4fe16d",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1182",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-62eab72eb9a06ee5",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:916",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-fae7093d189efd77",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:722",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-c1b37cac66d9a258",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:834",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-a90096e658479d68",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1209",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-6333bbbbb5658ed3",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1209",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-a04f53e16fe0e32c",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1209",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-06e96f1968f78ffc",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1209",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-111fbbe8c190f3d7",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:349",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-0e8c420d48e94ffa",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1243",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-5d0011d407205b51",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1185",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-377fc54ab67a2a2a",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1350",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-20e2b3c7fde05b84",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1368",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-b8ac97fd1113c8e7",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1373",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-30ec005e274e1a0b",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1081",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-70950e8285aa9402",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1106",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-542d5bbac18248d7",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1230",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-e6ee7fd9f79d8fb6",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:799",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-39a372b119d177eb",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1597",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-d944c65bd5a407cd",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:351",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-c5699859f1925e24",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:614",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-975af49214ef2908",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1654",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-3edc2e6837b02f73",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:31",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-30443efcd44899d1",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:800",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-9788bea6e943e718",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:307",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-de486d17df22dc2d",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1582",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-cc03bda4d4a2d811",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1763",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-b2f9087eaf8cff22",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1314",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-57f8a6f9887e0bbf",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1715",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-c8376eb17906d465",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1714",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-92b6649994b9e492",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1763",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-7b4512e0829287a4",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1647",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-d61996d8cd214206",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1077",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-bb9ca8616b4742e4",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:722",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-83928365bbff35fc",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1651",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-f02b4e59910a89ad",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1771",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-3f6f597c26ee9128",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1448",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-31727700786e326d",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1810",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-e782887b2178c1fe",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1735",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-b757e9d2f1925483",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1707",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-b302d52f951d7e70",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1189",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-de86c8b0a28767bc",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1391",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-263d78dd1ac61ed5",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1809",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-3762db3c50d949d4",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1544",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-a5935a12a1231743",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1884",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-a9dd0537b953e390",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:573",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-828d3ea6db9757cc",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1655",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-a505ebc3528e8f65",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1804",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-c86d928ff66b1c83",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1804",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-c8a452398edb99aa",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1593",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-6310b8c2ea615896",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:349",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-31824ae0c6a40408",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1809",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-c0a22b257af8135d",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1870",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-37ea01144deb416d",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:361",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-fea26442fe0267c5",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1977",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-1fe94e1859423874",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1977",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-f7a7e692c06e64b2",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1977",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-91ed749c312abb38",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1977",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-0ff4f1d35d54977e",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1980",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-397ac73077144ac5",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1980",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-ee3e9df91b94658e",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1707",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-4af06332c2594b1d",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1110",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-425429fe5a5a236e",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1752",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-6be8f296d9b36b96",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1015",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-09e36b52f90232aa",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1865",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-bdd52f7d452f2e1c",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:612",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-2afde2dd9c899c28",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:611",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-ccd5ef206a3ba2be",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1015",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-a8850150ec9a92bd",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2031",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-873e920710c2ff93",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2031",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-b45347ac5e3d9e62",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1717",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-c482e8ebdaeeb1af",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:614",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-eb8e945c6ca0db5c",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2068",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-08c2c8097aaae5b5",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1804",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-f7743d6d0cda3d0b",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1646",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-75d643d28bcbaf7c",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1109",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-ef738c76346827c6",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2004",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-4aee7c415b18fb8c",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1892",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-f33fe773854069d2",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1620",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-e09813a89f19cd96",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:626",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-bba1d2e0d8c4f65e",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1843",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-e16b7c5fd32ba99a",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1208",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-7031c3e5bbfd0608",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2048",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-f45790f5ae8b688f",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1013",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-54683183ef0040ef",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1032",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-3d7cc962f5f2d00e",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:614",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-9bb5848812983426",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1871",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-cf1107874161b4f4",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1655",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-023626650d1d81a7",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1717",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-39956fcdca4c8c46",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1752",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-180b08f84b9f3655",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:17",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-e7024e649f0dd4dd",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:618",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-76abf0a2e36878d1",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2268",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-1efdf5566050c5e0",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2003",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-20aecd8528e95f60",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:68",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-9374bb4b39a3f746",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1013",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-6b84e100946ed346",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2289",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-fc8b16cb13ed8bec",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2117",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-a0460fd17ff12e4d",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1655",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-6a9bfc321124c794",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2117",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-5fbda2130563b5a0",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1015",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-3a8f7fa8892159e9",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1682",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-a716e0f03903dc3a",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1108",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-f51b2a9ab23dd9f9",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2164",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-73a2e278c268ce27",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:585",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-ff245404ce48a1cb",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2183",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-5194445ec34bcb3b",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2001",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-dd5726eae90a41fe",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:716",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-cedef602e4b39472",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2001",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-48e1344164e1404a",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2445",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-7b6b0eab15d41940",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:264",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-ff473385b41580d7",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:264",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-99581b83c16fbbcc",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2216",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-bcbc22244faa3005",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2490",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-e7038080facbe709",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1111",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-3dd56394c4ac3fba",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:257",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-7152ecf2ebd9ada1",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2301",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-2d3ac6098e657248",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2355",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-676b72a4b6f7d4f2",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2572",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-bc11522a8f194d4c",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2475",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-81a9756c1bdbe158",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2473",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-cf60954694d111ad",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:89",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-7639d44c2e7fa2e9",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1111",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-856e58e2734c5950",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2490",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-31292ecca1f907a3",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2183",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-b181acdff7bf7c15",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2490",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-6da0638c8388bdcf",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2490",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-7aa2a20f8da777fe",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1545",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-028d848cb67d3d7e",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1870",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-3b663934ad1dc6ce",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2677",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-17a5aa3fb937afd0",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2701",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-a5caa68b9aa2e602",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1812",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-5280cae169666cab",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2726",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-5e3f14bff713a719",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2088",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-01d865e993f6ef47",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1643",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-78ec8276d6ff28c2",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2732",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-563cb83c257a4137",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1321",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-5ed198e558169643",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2719",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-ed58bd153564b297",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2617",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-bac6200396ad5a5b",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2277",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-92bfe97b258580bd",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1595",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-e4b337e8fb3bd6d1",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2838",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-920321c4347806de",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2434",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-e1bb0de534d3280b",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:564",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-81bb32e318380b50",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2320",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-b6f6cd2cfe164497",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2980",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-bac246149eec5919",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1974",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-bcfad9f3f9fa2f85",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:3016",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-57e640b291e17f58",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2216",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-2447aff5710c9dd5",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1233",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-e5a403356bc0fc12",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2474",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-f38ee02f31576c39",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2668",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-8a40819b86f6678e",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2958",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-cc1531473fde733a",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2445",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-a07c8a333e151e6b",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:641",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-34d494c57c318877",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:3100",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-1cee23e3786abb67",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:3230",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-72c8d564317df929",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2304",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-c94c7767b83b2f6b",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2100",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-c067244c8b38e9ac",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1829",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-d8d565c3177b621e",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1134",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-6911760027fdd1ca",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:593",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-ad234cad623e12e0",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1974",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-2fea97284326bd90",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2719",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-73bbf3a8ffed12ab",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2991",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-43a2a9ddf97bf39a",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:3323",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-a822e25d3ca69501",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2577",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-23251f33afc89348",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:3095",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-f8daa79fc08e4dbe",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2577",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-4a296aa648d099e0",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2183",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-1081b89c8f31b26c",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:3001",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-be02a508efd97162",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2475",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-139c76a366db220f",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1810",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-161a686e00418f61",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:3626",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-72eb0f0d2d0ec635",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:3626",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-1711b37b3421bdb3",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:3002",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-d3fdda9109797c8d",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1074",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-87bfdd1c6fbf029b",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:3380",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-55b12fc5e32060a4",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:3665",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-a4d3c50fb0de3648",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1879",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-4be63cf555f6cad5",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:389",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-b4f1c22b064a0f74",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1591",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-d0804679e2c3cccb",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:3773",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-983567ed824f3e04",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2374",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-2204645280945e3f",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:180",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-cadd1f9abeff6e6a",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:3826",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-6a5da031ba83f4bc",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1099",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-77f5605e77523caf",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:3904",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-8b9fb86881091664",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:428",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-e785cd616db6eba2",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2935",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-a750439858c7c3a9",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2184",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-1d8927226ed218e7",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2320",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-8102586b22792a77",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:3322",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-6d3d30da449372fe",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:4055",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-a98574fb6770c360",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2763",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-160357c8448e3629",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2314",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-c231cd28185d2ab5",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2321",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-e79796f78b299ed0",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1810",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-0cff72b4896637a9",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1377",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-c083281c2ebaed1a",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:3090",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-40ee1e1f9c0edb3a",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:611",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-16d96d39b4bb7760",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:423",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-118e8471987f8539",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:4345",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-842bba798c3a5ef1",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:2164",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-7dbeee583f3b6f37",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:1672",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-ee2b023301eb8c36",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "duplicate:near:4542",
+      "source": "go_vulndb_candidate",
+      "id": "go_vulndb_candidate-b5e8e1f70cad6e57",
+      "other_source": "go_vulndb_candidate"
+    },
+    {
+      "reason": "cross_split_cve_overlap"
+    },
+    {
+      "reason": "cross_split_cve_overlap"
+    },
+    {
+      "reason": "cross_split_cve_overlap"
+    },
+    {
+      "reason": "cross_split_cve_overlap"
+    },
+    {
+      "reason": "cross_split_cve_overlap"
+    },
+    {
+      "reason": "cross_split_cve_overlap"
+    },
+    {
+      "reason": "cross_split_cve_overlap"
+    },
+    {
+      "reason": "cross_split_cve_overlap"
+    }
+  ],
+  "rejection_counts": {
+    "benchmark_identifier_overlap": 1,
+    "cross_split_cve_overlap": 8,
+    "duplicate": 292,
+    "quality": 26
+  },
+  "group_split_violations": [],
+  "cross_split_leakage": [],
+  "provenance_gaps": {
+    "url": 0,
+    "source_version": 0,
+    "license": 0,
+    "task": 0,
+    "upstream_id": 0
+  },
+  "task_imbalance": {
+    "min_count": 4538,
+    "max_count": 4538,
+    "ratio": 1.0,
+    "balanced": true,
+    "note": "A ratio above 10 indicates a task category with very little coverage; it is a review prompt, not an automatic rejection."
+  },
+  "manual_review": {
+    "completed": false,
+    "reviewed_records": 0,
+    "required": true,
+    "target_records": 200,
+    "note": "No human review has been recorded. Generate a review sample with scripts/audit_dataset.py; do not mark this complete until reviewers have actually assessed the sample.",
+    "review_sample_command": "python scripts/audit_dataset.py --dataset /workspace/CyberLite/data/processed/go-vulndb-experimental-v1 --review-out /workspace/CyberLite/data/processed/go-vulndb-experimental-v1/review_samples.jsonl"
+  },
+  "reproduction": {
+    "command": "python scripts/prepare_dataset.py --config configs/dataset_go_vulndb_v1.yaml --force",
+    "pinned_inputs": "See sources[].inputs[] SHA-256 values.",
+    "offline": "Re-run with --offline against the same cache to rebuild without network."
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "files": {
+    "train": {
+      "path": "data/processed/go-vulndb-experimental-v1/train.jsonl",
+      "records": 4053,
+      "sha256": "6fb065f785d0464e602381974fa6c571d367b29345e68705bf1a3be77abcae14",
+      "bytes": 8121864
+    },
+    "validation": {
+      "path": "data/processed/go-vulndb-experimental-v1/validation.jsonl",
+      "records": 240,
+      "sha256": "43beefde6e8cd3aacd575323b1294e130083d071f0a8d9b0469e93edad5df4ab",
+      "bytes": 478523
+    },
+    "test": {
+      "path": "data/processed/go-vulndb-experimental-v1/test.jsonl",
+      "records": 245,
+      "sha256": "54c3c8f3d93ce900960aa32a9da37fc10e0c3c593d839d750a70dd7e84f3a1f9",
+      "bytes": 489832
+    },
+    "quarantine": {
+      "path": "data/processed/go-vulndb-experimental-v1/quarantine.jsonl",
+      "records": 327,
+      "sha256": "d99ba0fd6b155ce5bfd9b4fa62dd22e5743dee64e9d32789216a23235209a7ae",
+      "bytes": 48505
+    }
+  },
+  "limitations": [
+    "Quality gates are heuristics and can reject useful text or accept questionable text.",
+    "The 13-gram screen does not detect paraphrase, translation, or conceptual overlap.",
+    "Token counts are a length signal, not a quality or factuality measure.",
+    "Manual review is pending; no record is described as human-verified."
+  ],
+  "dataset_version": "cyberlite-data-2.0.0-912a6caad702",
+  "manifest_path": "/workspace/CyberLite/data/processed/go-vulndb-experimental-v1/manifest.json",
+  "reports": {
+    "quality_report": {
+      "path": "data/manifests/go-vulndb-experimental-v1/quality_report.json",
+      "sha256": "55be59e7c2cafe64a4e1ebd16a95652b08973c7cdf62cfcfc1b0f403f77db2ab",
+      "bytes": 14195
+    },
+    "contamination_report": {
+      "path": "data/manifests/go-vulndb-experimental-v1/contamination_report.json",
+      "sha256": "c3a73cb6859d7a92ce753c8ea53cb61a06b4643cd720a8da8cad0aaa2558d250",
+      "bytes": 8798
+    },
+    "license_report": {
+      "path": "data/manifests/go-vulndb-experimental-v1/license_report.json",
+      "sha256": "08e91b1282814f5ff1d632af8ff14ade18b7a061e48baeb7c07b86ceebb69b40",
+      "bytes": 2166
+    },
+    "license_report_markdown": {
+      "path": "data/manifests/go-vulndb-experimental-v1/license_report.md",
+      "sha256": "a742ae928fc47f63af801ba7e37a99fdc62eab63f6142139781d9640297969d5",
+      "bytes": 1149
+    }
+  }
+}

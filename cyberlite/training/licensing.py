@@ -22,6 +22,10 @@ from cyberlite.data.licensing import is_evaluation_only
 from cyberlite.data.reports import DEFAULT_GUIDANCE, LICENSE_GUIDANCE
 
 TRAINING_USE = "training"
+# Temporary explicit block until source-specific rights and quality review are
+# complete. It also covers experimental records built before scope metadata
+# was added. Do not remove solely because the generic SPDX identifier is allowed.
+RESEARCH_ONLY_SOURCES = frozenset({"go_vulndb_candidate", "dolly15k_candidate"})
 
 LicenseProfile = Literal["research", "smoke", "custom"]
 
@@ -154,6 +158,13 @@ def validate_training_licenses(
             rejection = ("evaluation_only", eval_detail)
         elif record_id in eval_ids:
             rejection = ("evaluation_only", "record identifier appears in a local evaluation file")
+        elif source in RESEARCH_ONLY_SOURCES:
+            rejection = ("prohibited_use", "source is restricted to research pending review")
+        elif "source_allowed_uses" in (getattr(record, "metadata", None) or {}) and (
+            not isinstance(record.metadata["source_allowed_uses"], list)
+            or TRAINING_USE not in record.metadata["source_allowed_uses"]
+        ):
+            rejection = ("prohibited_use", "source record does not permit training use")
         elif not license_id:
             if require_license:
                 rejection = ("missing_license", "record has no license identifier")

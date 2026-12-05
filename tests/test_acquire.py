@@ -106,3 +106,21 @@ def test_archive_path_traversal_rejected(tmp_path: Path) -> None:
 
     with pytest.raises(AcquisitionError, match="unsafe"):
         extract_archive(archive_source, tmp_path / "out")
+
+
+@pytest.mark.parametrize("kind", [tarfile.FIFOTYPE, tarfile.CHRTYPE, tarfile.BLKTYPE])
+def test_tar_special_files_rejected_before_extraction(tmp_path: Path, kind: bytes) -> None:
+    from cyberlite.data.acquire import extract_archive
+
+    archive = tmp_path / "special.tar"
+    with tarfile.open(archive, "w") as handle:
+        regular = tarfile.TarInfo("ordinary.txt")
+        regular.size = 4
+        handle.addfile(regular, io.BytesIO(b"safe"))
+        special = tarfile.TarInfo("special")
+        special.type = kind
+        handle.addfile(special)
+    destination = tmp_path / "out"
+    with pytest.raises(AcquisitionError, match="special file"):
+        extract_archive(archive, destination)
+    assert not (destination / "ordinary.txt").exists()

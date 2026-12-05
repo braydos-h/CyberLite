@@ -1,0 +1,34 @@
+{
+  "disclaimer": "This report is a research aid, not legal advice. Public accessibility does not imply permission for unrestricted use. Verify upstream terms before redistributing derived text or a trained model.",
+  "licenses": [
+    {
+      "allowed_by_config": true,
+      "attribution_required": false,
+      "identifier": "CC0-1.0",
+      "license_url": "https://github.com/usnistgov/oscal-content/blob/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/LICENSE.md",
+      "permitted_uses": [
+        "training",
+        "research",
+        "commercial-use",
+        "redistribution"
+      ],
+      "records": 718,
+      "redistribution": "Dedicated to the public domain.",
+      "restrictions": "None known.",
+      "source_records": {
+        "nist_800_53_guidance": 730
+      },
+      "source_redistribution_notes": "NIST identifies this repository as US government work and dedicates it under CC0 1.0 worldwide. Do not imply NIST endorsement; linked external sources are not acquired or licensed by this entry.",
+      "sources": [
+        "nist_800_53_guidance"
+      ],
+      "terms_url": "https://github.com/usnistgov/oscal-content/blob/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/LICENSE.md",
+      "unresolved": []
+    }
+  ],
+  "redistribution_policy": "CyberLite commits manifests and reports only. Raw downloads, derived splits, and restricted benchmark items remain outside Git.",
+  "report": "source-license",
+  "schema_version": 1,
+  "unresolved_or_quarantined": [],
+  "unresolved_questions": []
+}

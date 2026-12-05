@@ -1,0 +1,34 @@
+{
+  "disclaimer": "This report is a research aid, not legal advice. Public accessibility does not imply permission for unrestricted use. Verify upstream terms before redistributing derived text or a trained model.",
+  "licenses": [
+    {
+      "allowed_by_config": true,
+      "attribution_required": true,
+      "identifier": "Apache-2.0",
+      "license_url": "https://github.com/ossf/scorecard/blob/4c48271472229429091d1e65621856a377c13982/LICENSE",
+      "permitted_uses": [
+        "training",
+        "research",
+        "commercial-use",
+        "redistribution"
+      ],
+      "records": 19,
+      "redistribution": "Permitted with notices and license text.",
+      "restrictions": "Retain notices; state changes.",
+      "source_records": {
+        "openssf_scorecard_checks": 19
+      },
+      "source_redistribution_notes": "Apache 2.0 applies to the repository; retain the licence and any applicable NOTICE and identify modifications. Linked third-party content is not acquired.",
+      "sources": [
+        "openssf_scorecard_checks"
+      ],
+      "terms_url": "https://github.com/ossf/scorecard/blob/4c48271472229429091d1e65621856a377c13982/LICENSE",
+      "unresolved": []
+    }
+  ],
+  "redistribution_policy": "CyberLite commits manifests and reports only. Raw downloads, derived splits, and restricted benchmark items remain outside Git.",
+  "report": "source-license",
+  "schema_version": 1,
+  "unresolved_or_quarantined": [],
+  "unresolved_questions": []
+}

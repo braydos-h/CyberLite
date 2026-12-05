@@ -1,0 +1,187 @@
+{
+  "reviewer": "codex-go-independent-review-agent",
+  "review_type": "technical",
+  "artifact": "go-vulndb-experimental-v6-train",
+  "dataset_version": "cyberlite-data-2.0.0-8ce6b66b0388",
+  "train_sha256": "a36eccfa864d7999543f3b703c9b24cbeb391e6ab12cf7bfda3e7cd52b68d1a6",
+  "review_provenance": "Independent AI agent separate from adapter author; not human review. Shared model-family limitations remain.",
+  "sampling": "Eight evenly spaced indices in train-file order; a convenience sample, not representative.",
+  "items": [
+    {
+      "record_id": "go_vulndb_candidate-c72dc69d855dbbf3",
+      "content_hash": "57d15abedb87ef1b25b0867da21c2a38c88099bab575a69777d57e0770c1d6ff",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 7,
+        "relevance": 8,
+        "clarity": 7,
+        "practical_usefulness": 6,
+        "originality_diversity": 5,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "The source claim has not been independently confirmed against a vendor advisory and the extract is research-only; verify applicability and remediation before any training promotion.",
+        "The description supplies a concrete logging mechanism, but affected versions and vendor confirmation are required before operational advice."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "go_vulndb_candidate-1320ef3ad4a6f64a",
+      "content_hash": "d0fb6127644f15fe55577fb673ca9a35d331b762282692b8aa5bb5029f850e2d",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 4,
+        "relevance": 8,
+        "clarity": 7,
+        "practical_usefulness": 4,
+        "originality_diversity": 5,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "The source claim has not been independently confirmed against a vendor advisory and the extract is research-only; verify applicability and remediation before any training promotion.",
+        "The description is a headline only and does not provide the conditions, impact path or affected range needed for triage."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "go_vulndb_candidate-6e99e07830896528",
+      "content_hash": "38157c0207c985f57ed54fddae2bde751e2cbd51d77a8035416c2905fffb29fe",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 7,
+        "relevance": 8,
+        "clarity": 7,
+        "practical_usefulness": 6,
+        "originality_diversity": 5,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "The source claim has not been independently confirmed against a vendor advisory and the extract is research-only; verify applicability and remediation before any training promotion.",
+        "The description gives the mechanism but not a supported limit or complete affected range; do not invent a threshold or fix."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "go_vulndb_candidate-c35757cf7eec8281",
+      "content_hash": "e1d6b22da511375208534d8e3ac61abad7781ea3c989b5fbb65a276ce75d2fb6",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 7,
+        "relevance": 8,
+        "clarity": 7,
+        "practical_usefulness": 6,
+        "originality_diversity": 5,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "The source claim has not been independently confirmed against a vendor advisory and the extract is research-only; verify applicability and remediation before any training promotion.",
+        "The source description itself includes a specific affected release, while the wrapper says affected package ranges are omitted. Specify that structured range fields are omitted rather than implying no version appears anywhere."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "go_vulndb_candidate-4f4f9e844ac49883",
+      "content_hash": "fd7f3ff68daf04493d31c9085d79ce710c02f10098669d7523297c25753b8aad",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 4,
+        "relevance": 8,
+        "clarity": 7,
+        "practical_usefulness": 4,
+        "originality_diversity": 5,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "The source claim has not been independently confirmed against a vendor advisory and the extract is research-only; verify applicability and remediation before any training promotion.",
+        "The description is a headline and does not state deployment or authorization conditions needed to assess exposure."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "go_vulndb_candidate-46e5983759592066",
+      "content_hash": "2318f0ff738b4d8c84e6676582b164b39f3d9e484a7ab89576ed30bfab0dd375",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 4,
+        "relevance": 8,
+        "clarity": 7,
+        "practical_usefulness": 4,
+        "originality_diversity": 5,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "The source claim has not been independently confirmed against a vendor advisory and the extract is research-only; verify applicability and remediation before any training promotion.",
+        "The description is a headline; the precise address ranges, deployment conditions and mitigation require the linked primary advisory."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "go_vulndb_candidate-723f32a455f7d28d",
+      "content_hash": "13db59fcc1ed2505c5d4b558e746ec9163a1bc1416c25f4175a03f97002ae948",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 4,
+        "relevance": 8,
+        "clarity": 7,
+        "practical_usefulness": 4,
+        "originality_diversity": 5,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "The source claim has not been independently confirmed against a vendor advisory and the extract is research-only; verify applicability and remediation before any training promotion.",
+        "The description is a headline mentioning a related advisory; it lacks sufficient context to assess a particular deployment or remedy."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "go_vulndb_candidate-eff23864cb0695cd",
+      "content_hash": "500324fe9b8fa7baf232800c8a492cbcec51e6c61fee893b4d31910b199bc289",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 7,
+        "relevance": 8,
+        "clarity": 7,
+        "practical_usefulness": 6,
+        "originality_diversity": 5,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "The source claim has not been independently confirmed against a vendor advisory and the extract is research-only; verify applicability and remediation before any training promotion.",
+        "The description gives a concrete failure sequence but omits structured affected-package ranges and independently verified remediation."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    }
+  ]
+}

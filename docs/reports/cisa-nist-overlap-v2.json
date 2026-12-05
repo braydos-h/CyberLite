@@ -1,0 +1,61 @@
+{
+  "cross_split_cve_direct_matches": 0,
+  "cross_split_cve_records_affected": 0,
+  "cross_split_findings_by_kind": {},
+  "duplicate_record_ids": 0,
+  "global_deduplication": {
+    "exact_duplicates": 0,
+    "kept": 1955,
+    "near_duplicates": 0,
+    "near_duplicates_cross_source": 0
+  },
+  "inputs": [
+    {
+      "directory": "data/processed/cisa-kev-v3",
+      "files": {
+        "test": {
+          "records": 60,
+          "sha256": "69c5036df5e58816360e1769d9edbbaf26e37366b9699d1a55cefcc1d1bfd228"
+        },
+        "train": {
+          "records": 1108,
+          "sha256": "2974d7e7d732b466fb6ed810c6f09157e0b0cf4448a26b39be826718fa74a96c"
+        },
+        "validation": {
+          "records": 69,
+          "sha256": "0d3a662b633f5436dc324a224146cda5e7d6282ec38e37667dd4800ff1d987cf"
+        }
+      }
+    },
+    {
+      "directory": "data/processed/nist-guidance-v2",
+      "files": {
+        "test": {
+          "records": 39,
+          "sha256": "69a59b9ead5268e02a881cc7abfdaebcda3ba9f561c53d3da91684e1aabc0ff5"
+        },
+        "train": {
+          "records": 634,
+          "sha256": "4ba239becbe26d050c2fdf325764c45502b838cc54e1a6d247e4c3fa8429ef0f"
+        },
+        "validation": {
+          "records": 45,
+          "sha256": "60ba405231a0247fb2982b532900bad2e3ef08229f6769ca74ee1155d8215839"
+        }
+      }
+    }
+  ],
+  "limitations": "Only supplied splits were checked. SimHash and CVE IDs do not detect all paraphrases or conceptual overlap; duplicate findings are not adjudicated. No benchmark or human review is implied.",
+  "minhash": {
+    "cross_source_pairs": 0,
+    "cross_split_pairs": 0,
+    "limitations": "Approximate five-word-shingle MinHash/LSH with a 100,000 candidate-pair cap; saturation is not reported. Paraphrases and missed candidates are possible.",
+    "reported_pairs": 4,
+    "threshold": 0.8
+  },
+  "split_counts": {
+    "test": 99,
+    "train": 1742,
+    "validation": 114
+  }
+}

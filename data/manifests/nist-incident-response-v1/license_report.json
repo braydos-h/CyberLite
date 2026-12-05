@@ -1,0 +1,49 @@
+{
+  "disclaimer": "This report is a research aid, not legal advice. Public accessibility does not imply permission for unrestricted use. Verify upstream terms before redistributing derived text or a trained model.",
+  "licenses": [
+    {
+      "allowed_by_config": true,
+      "attribution_required": false,
+      "identifier": "Public-Domain",
+      "license_url": "https://www.nist.gov/itl/publications/nist-special-publication-800-series-general-information",
+      "permitted_uses": [
+        "training",
+        "research",
+        "commercial-use",
+        "redistribution"
+      ],
+      "records": 134,
+      "redistribution": "Generally permitted for U.S. Government works; see source-specific notes.",
+      "restrictions": "Follow source-specific attribution and endorsement terms; public-domain status does not settle rights in every jurisdiction or model terms.",
+      "source_records": {
+        "nist_800_61r3": 134
+      },
+      "source_redistribution_notes": "NIST states that SP 800 publications are not subject to U.S. copyright and requests attribution. Preserve the citation and do not imply endorsement. This entry does not resolve non-U.S. rights or trained-model status.",
+      "sources": [
+        "nist_800_61r3"
+      ],
+      "terms_url": "https://www.nist.gov/copyrights-disclaimers",
+      "unresolved": [
+        "Human technical review of the extracted rows is pending.",
+        "No review of model-derivative questions outside the United States is implied.",
+        "Only text in the two CSF profile tables is extracted; figures and linked material are excluded.",
+        "Verify source-specific territorial, third-party, and model terms."
+      ]
+    }
+  ],
+  "redistribution_policy": "CyberLite commits manifests and reports only. Raw downloads, derived splits, and restricted benchmark items remain outside Git.",
+  "report": "source-license",
+  "schema_version": 1,
+  "unresolved_or_quarantined": [],
+  "unresolved_questions": [
+    {
+      "license": "Public-Domain",
+      "questions": [
+        "Human technical review of the extracted rows is pending.",
+        "No review of model-derivative questions outside the United States is implied.",
+        "Only text in the two CSF profile tables is extracted; figures and linked material are excluded.",
+        "Verify source-specific territorial, third-party, and model terms."
+      ]
+    }
+  ]
+}

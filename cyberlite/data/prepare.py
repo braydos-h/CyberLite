@@ -49,6 +49,7 @@ from cyberlite.data.contamination import (
     check_contamination_v2,
     cross_split_leakage,
 )
+from cyberlite.data.identifier_screen import quarantine_cross_split_cves, screen_cve_identifiers
 from cyberlite.data.quality import (
     QualityAssessment,
     assess_record,
@@ -88,6 +89,12 @@ REQUIRED_PROVENANCE: dict[str, tuple[str, ...]] = {
     "openssh_docs": ("manpage",),
     "netfilter_nftables": ("manpage",),
     "owasp_cheatsheets": ("document",),
+    "splunk_security_content": (
+        "rule_id",
+        "source_file",
+        "source_archive_sha256",
+    ),
+    "falco_rules": ("rule_name", "rule_file", "source_archive_sha256"),
 }
 
 
@@ -110,6 +117,7 @@ class PrepareOptions:
     smoke: bool = False
     quality: QualityThresholds = field(default_factory=QualityThresholds)
     tokenizer: str = ""
+    tokenizer_revision: str | None = None
     tokenizer_local_only: bool = True
     max_seq_len: int = 2048
     dataset_name: str = "cyberlite"
@@ -144,7 +152,11 @@ def _clean_text_fields(record: Record, options: PrepareOptions) -> tuple[Record,
     def clean(value: str | None) -> str | None:
         if value is None:
             return None
-        cleaned = normalize_text(value, max_chars=options.max_chars)
+        # Probe one character beyond the bound so normalization cannot silently
+        # truncate a training field, including Unicode expansion under NFKC.
+        cleaned = normalize_text(value, max_chars=options.max_chars + 1)
+        if len(cleaned) > options.max_chars:
+            raise ValueError("normalized text exceeds max_chars; refusing truncation")
         if options.redact:
             cleaned, findings = redact_secrets(cleaned)
             stats["redactions"] += len(findings)
@@ -209,7 +221,11 @@ def _token_report(records: list[Record], options: PrepareOptions) -> dict[str, A
             "note": "Pass --tokenizer MODEL or set tokenizer in the dataset config.",
             "max_sequence_tokens": options.max_seq_len,
         }
-    counter, info = load_token_counter(options.tokenizer, local_only=options.tokenizer_local_only)
+    counter, info = load_token_counter(
+        options.tokenizer,
+        local_only=options.tokenizer_local_only,
+        revision=options.tokenizer_revision,
+    )
     report = token_length_report(records, counter, max_sequence_tokens=options.max_seq_len)
     report["tokenizer_info"] = info
     return report
@@ -272,12 +288,23 @@ def prepare_records(
 
     rejected: list[dict[str, Any]] = []
     cleaned: list[Record] = []
-    license_counts: dict[str, int] = {}
+    quality_accepted_license_counts: dict[str, int] = {}
     redaction_count = 0
     quality_assessments: list[QualityAssessment] = []
     warning_by_source: dict[str, dict[str, int]] = {}
 
-    for record in records:
+    active_eval_files = eval_files or []
+    early_direct_matches = early_removed_count = 0
+    screened_records = records
+    if active_eval_files:
+        screened_records, early_direct_matches, early_removed_count = screen_cve_identifiers(
+            records, active_eval_files
+        )
+        rejected.extend(
+            {"reason": "benchmark_identifier_overlap"} for _ in range(early_removed_count)
+        )
+
+    for record in screened_records:
         if not license_allowed(record.license, options.allowed_licenses):
             rejected.append(
                 {
@@ -320,11 +347,12 @@ def prepare_records(
             rejected.append({"reason": "too_short", "source": record.source, "id": record.id})
             continue
         cleaned.append(record)
-        license_counts[record.license] = license_counts.get(record.license, 0) + 1
+        quality_accepted_license_counts[record.license] = (
+            quality_accepted_license_counts.get(record.license, 0) + 1
+        )
 
     deduplicator = Deduplicator(threshold=options.dedup_threshold)
     unique: list[Record] = []
-    id_sources = {record.id: record.source for record in cleaned}
     exact_sources: dict[str, str] = {}
     cross_source_duplicates = 0
     for record in cleaned:
@@ -336,7 +364,11 @@ def prepare_records(
             if reason == "exact":
                 other_source = exact_sources.get(exact_key, "")
             elif reason.startswith("near:"):
-                other_source = id_sources.get(reason.split(":", 1)[1], "")
+                # Deduplicator reports a one-based position among kept records,
+                # not a record ID or a position in the original input.
+                position = int(reason.split(":", 1)[1])
+                if 1 <= position <= len(unique):
+                    other_source = unique[position - 1].source
             if other_source and other_source != record.source:
                 cross_source_duplicates += 1
             rejected.append(
@@ -365,10 +397,16 @@ def prepare_records(
         ),
     }
     benchmark_index: BenchmarkIndex | None = None
-    active_eval_files = eval_files or []
     if active_eval_files:
-        benchmark_index = build_benchmark_index(active_eval_files, n=options.contamination_n)
         before = len(unique)
+        unique, direct_matches, identifier_removed_count = screen_cve_identifiers(
+            unique, active_eval_files
+        )
+        # Do not serialize matched identifiers, benchmark content, or record IDs.
+        rejected.extend(
+            {"reason": "benchmark_identifier_overlap"} for _ in range(identifier_removed_count)
+        )
+        benchmark_index = build_benchmark_index(active_eval_files, n=options.contamination_n)
         id_to_record = {record.id: record for record in unique}
         unique, contamination_findings, contamination_report = check_contamination_v2(
             unique,
@@ -402,11 +440,31 @@ def prepare_records(
         contamination_report["records_before"] = before
         contamination_report["records_after"] = len(unique)
 
+        contamination_report["cve_identifier_screen"] = {
+            "status": "screened",
+            "direct_matches": early_direct_matches + direct_matches,
+            "removed_including_groups": early_removed_count + identifier_removed_count,
+            "limitations": "Exact CVE identifiers only; not a semantic contamination screen.",
+        }
+
     leaks: list[dict[str, Any]] = []
     if options.group_splits:
         splits = split_records(unique, options.ratios, options.seed)
     else:
         splits = split_records(unique, options.ratios, options.seed, group_key=lambda item: item.id)
+    if options.smoke:
+        # Populate smoke splits before leakage screening, not after it.
+        for name in ("validation", "test"):
+            if not splits[name] and len(splits["train"]) > 2:
+                splits[name].append(splits["train"].pop())
+    splits, cve_cross_split_matches, cve_cross_split_removed = quarantine_cross_split_cves(splits)
+    contamination_report["cve_cross_split_screen"] = {
+        "status": "screened",
+        "direct_matches": cve_cross_split_matches,
+        "removed_including_groups": cve_cross_split_removed,
+        "limitations": "Exact CVE identifiers only; not a semantic leakage screen.",
+    }
+    rejected.extend({"reason": "cross_split_cve_overlap"} for _ in range(cve_cross_split_removed))
     group_violations = group_split_violations(splits)
     if options.verify_split_leakage:
         leak_findings = cross_split_leakage(splits, threshold=options.dedup_threshold)
@@ -427,12 +485,6 @@ def prepare_records(
             for split_name, items in splits.items():
                 splits[split_name] = [item for item in items if item.id not in removed_ids]
             group_violations = group_split_violations(splits)
-    if options.smoke:
-        # Guarantee non-empty evaluation splits for pipeline validation only.
-        for name in ("validation", "test"):
-            if not splits[name] and len(splits["train"]) > 2:
-                splits[name].append(splits["train"].pop())
-
     source_counts: dict[str, int] = {}
     task_counts: dict[str, int] = {}
     output_records: list[Record] = []
@@ -441,6 +493,10 @@ def prepare_records(
             source_counts[record.source] = source_counts.get(record.source, 0) + 1
             task_counts[record.task] = task_counts.get(record.task, 0) + 1
             output_records.append(record)
+
+    license_counts: dict[str, int] = {}
+    for record in output_records:
+        license_counts[record.license] = license_counts.get(record.license, 0) + 1
 
     split_counts = _split_counts(splits)
     token_report = _token_report(output_records, options)
@@ -467,6 +523,7 @@ def prepare_records(
         "source_counts": dict(sorted(source_counts.items())),
         "task_counts": dict(sorted(task_counts.items())),
         "license_counts": dict(sorted(license_counts.items())),
+        "quality_accepted_license_counts": dict(sorted(quality_accepted_license_counts.items())),
         "sources": source_inputs or [],
         "source_errors": source_errors or [],
         "cleaning": {
@@ -487,7 +544,7 @@ def prepare_records(
             "completed": False,
             "reviewed_records": 0,
             "required": True,
-            "target_records": 200,
+            "target_records": min(200, len(output_records)),
             "note": (
                 "No human review has been recorded. Generate a review sample with "
                 "scripts/audit_dataset.py; do not mark this complete until reviewers "
@@ -1191,6 +1248,7 @@ def run_config_prepare(
         force=True,
         quality=config.quality,
         tokenizer=config.tokenizer,
+        tokenizer_revision=config.tokenizer_revision,
         tokenizer_local_only=config.tokenizer_local_only,
         max_seq_len=config.quality.max_sequence_tokens,
         dataset_name=config.name,

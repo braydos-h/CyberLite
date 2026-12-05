@@ -1,0 +1,62 @@
+{
+  "input": "data/processed/splunk-detection-engineering-v4/train.jsonl",
+  "input_sha256": "f75f54287f11c20da8f44a65aa66d6fcd518a76195005543a4612c43fc4773e5",
+  "length_distribution": {
+    "limitations": "Token counts are a length signal, not a quality measure. Truncation risk assumes the configured maximum sequence length and does not model the training collator or packing.",
+    "max_sequence_tokens": 1024,
+    "records": 1320,
+    "tokenizer": "Qwen/Qwen3.5-0.8B",
+    "tokens": {
+      "max": 1696,
+      "mean": 637.39,
+      "min": 378,
+      "p50": 634,
+      "p90": 791,
+      "p95": 907,
+      "p99": 1141
+    },
+    "truncation": {
+      "over_limit": 30,
+      "ratio": 0.0227,
+      "risk": "low"
+    },
+    "truncation_by_limit": {
+      "1024": {
+        "over_limit": 30,
+        "ratio": 0.0227
+      },
+      "2048": {
+        "over_limit": 0,
+        "ratio": 0.0
+      },
+      "4096": {
+        "over_limit": 0,
+        "ratio": 0.0
+      },
+      "512": {
+        "over_limit": 1087,
+        "ratio": 0.8235
+      },
+      "8192": {
+        "over_limit": 0,
+        "ratio": 0.0
+      }
+    }
+  },
+  "limitations": "Canonical record text only; excludes training-template overhead and packing. Not a quality or readiness assessment.",
+  "records": 1320,
+  "source_token_shares": {
+    "splunk_security_content": 1.0
+  },
+  "tokenizer": {
+    "estimated": false,
+    "kind": "transformers",
+    "local_only": true,
+    "name": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17"
+  },
+  "tokens_by_source": {
+    "splunk_security_content": 841352
+  },
+  "total_tokens": 841352
+}

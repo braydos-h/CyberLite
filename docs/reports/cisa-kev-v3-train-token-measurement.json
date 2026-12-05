@@ -1,0 +1,62 @@
+{
+  "input": "data/processed/cisa-kev-v3/train.jsonl",
+  "input_sha256": "2974d7e7d732b466fb6ed810c6f09157e0b0cf4448a26b39be826718fa74a96c",
+  "length_distribution": {
+    "limitations": "Token counts are a length signal, not a quality measure. Truncation risk assumes the configured maximum sequence length and does not model the training collator or packing.",
+    "max_sequence_tokens": 2048,
+    "records": 1108,
+    "tokenizer": "Qwen/Qwen3.5-0.8B",
+    "tokens": {
+      "max": 316,
+      "mean": 217.38,
+      "min": 184,
+      "p50": 213,
+      "p90": 243,
+      "p95": 252,
+      "p99": 273
+    },
+    "truncation": {
+      "over_limit": 0,
+      "ratio": 0.0,
+      "risk": "low"
+    },
+    "truncation_by_limit": {
+      "1024": {
+        "over_limit": 0,
+        "ratio": 0.0
+      },
+      "2048": {
+        "over_limit": 0,
+        "ratio": 0.0
+      },
+      "4096": {
+        "over_limit": 0,
+        "ratio": 0.0
+      },
+      "512": {
+        "over_limit": 0,
+        "ratio": 0.0
+      },
+      "8192": {
+        "over_limit": 0,
+        "ratio": 0.0
+      }
+    }
+  },
+  "limitations": "Canonical record text only; excludes training-template overhead and packing. Not a quality or readiness assessment.",
+  "records": 1108,
+  "source_token_shares": {
+    "cisa_kev": 1.0
+  },
+  "tokenizer": {
+    "estimated": false,
+    "kind": "transformers",
+    "local_only": true,
+    "name": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17"
+  },
+  "tokens_by_source": {
+    "cisa_kev": 240857
+  },
+  "total_tokens": 240857
+}

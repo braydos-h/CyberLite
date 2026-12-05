@@ -41,6 +41,7 @@ REVIEW_FIELDS = [
     "safety",
     "overall_quality",
 ]
+AUDIT_NEAR_DUPLICATE_THRESHOLD = 3
 
 
 @dataclass
@@ -105,7 +106,7 @@ def _provenance_gaps(records: list[Record]) -> dict[str, int]:
 
 def _duplicate_analysis(records: list[Record]) -> dict[str, Any]:
     exact = Deduplicator(threshold=0)
-    near = Deduplicator(threshold=3)
+    near = Deduplicator(threshold=AUDIT_NEAR_DUPLICATE_THRESHOLD)
     exact_count = 0
     near_count = 0
     cross_source = 0
@@ -122,13 +123,15 @@ def _duplicate_analysis(records: list[Record]) -> dict[str, Any]:
         else:
             source_by_exact.setdefault(exact._exact_key(text), record.source)
         is_near, _ = near.is_duplicate(text)
-        if is_near:
+        if is_near and not is_exact:
             near_count += 1
     total = len(records)
     return {
         "records_checked": total,
         "exact_duplicates": exact_count,
         "near_duplicates": near_count,
+        "near_duplicate_threshold": AUDIT_NEAR_DUPLICATE_THRESHOLD,
+        "near_duplicate_method": "SimHash Hamming-distance candidates; not adjudicated duplicates",
         "cross_source_duplicates": cross_source,
         "exact_rate": round(exact_count / total, 4) if total else 0.0,
         "near_rate": round(near_count / total, 4) if total else 0.0,
@@ -577,7 +580,8 @@ def render_audit_markdown(report: dict[str, Any]) -> str:
             "| Check | Result |",
             "|---|---:|",
             f"| Exact duplicates | {duplicate['exact_duplicates']} |",
-            f"| Near duplicates | {duplicate['near_duplicates']} |",
+            f"| Near-duplicate candidates (not adjudicated) | {duplicate['near_duplicates']} |",
+            f"| Near-duplicate SimHash threshold | {duplicate['near_duplicate_threshold']} bits |",
             f"| Cross-source duplicates | {duplicate['cross_source_duplicates']} |",
             f"| Cross-split leakage findings | {len(report['cross_split_leakage'])} |",
             f"| Group split violations | {len(report['group_split_violations'])} |",

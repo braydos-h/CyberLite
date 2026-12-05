@@ -1,0 +1,57 @@
+{
+  "cross_split_cve_direct_matches": 0,
+  "cross_split_cve_records_affected": 0,
+  "cross_split_findings_by_kind": {
+    "near": 76
+  },
+  "duplicate_record_ids": 0,
+  "global_deduplication": {
+    "exact_duplicates": 0,
+    "kept": 1300,
+    "near_duplicates": 157,
+    "near_duplicates_cross_source": 0
+  },
+  "inputs": [
+    {
+      "directory": "data/processed/falco-detection-engineering-v6",
+      "files": {
+        "test": {
+          "records": 1,
+          "sha256": "41d4499317eca91cd837a42881a600b3ef8bfac73e1a9a9276421c69dcc50053"
+        },
+        "train": {
+          "records": 35,
+          "sha256": "98ccdffff458d5013e753953740b1b148fbe49c7b3e12a52984e1a8f7be62071"
+        },
+        "validation": {
+          "records": 2,
+          "sha256": "fb3dcc108d8a00db9bb1278d0a6c3ca97b05bddf2607a17f34cd0b4089cfc8bc"
+        }
+      }
+    },
+    {
+      "directory": "data/processed/splunk-detection-engineering-v12",
+      "files": {
+        "test": {
+          "records": 79,
+          "sha256": "10c97b70a2916711284478b1944d29cbacffb3e474ded64fa9a64539b631f6d7"
+        },
+        "train": {
+          "records": 1275,
+          "sha256": "8d7787b05a142c54dccf2423b40ca3fc55e34ee0f88e525a01ac521c076bf37d"
+        },
+        "validation": {
+          "records": 65,
+          "sha256": "3e4ae1537addc764a7190f557127f960777188302d41142899043c59661d63e4"
+        }
+      }
+    }
+  ],
+  "limitations": "Only supplied splits were checked. SimHash and CVE IDs do not detect all paraphrases or conceptual overlap; duplicate findings are not adjudicated. No benchmark or human review is implied.",
+  "minhash": null,
+  "split_counts": {
+    "test": 80,
+    "train": 1310,
+    "validation": 67
+  }
+}

@@ -1,0 +1,451 @@
+{
+  "artifact": "data/processed/openssf-scorecard-v2/train.jsonl",
+  "artifact_sha256": "a3552b6710a95f9affe5d92f1587f8cdd060b1058e6a1b70ee06f9c79a3c6a40",
+  "dataset_version": "cyberlite-data-2.0.0-3d6e2fda5d34",
+  "items": [
+    {
+      "content_hash": "95d3466c52d42ed9265337d13b541b952ce62c2f40b1df669426aab253aec31d",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "The categorical claim that binaries cannot be reviewed is too strong; binary analysis is possible though source review and reproducible-build verification are usually easier.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases."
+      ],
+      "record_id": "openssf_scorecard_checks-06508afc27aceef5",
+      "scores": {
+        "clarity": 9,
+        "completeness": 9,
+        "originality_diversity": 8,
+        "practical_usefulness": 9,
+        "relevance": 9,
+        "small_model_suitability": 8,
+        "source_grounding": 9,
+        "technical_accuracy": 7
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "463487346f6f4201b49d41f9facbc40dd71ceefdd1f03b4a42ccce4e02e1c974",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "The answer strips documentation targets and leaves \"rulesets here and rules here\" without destinations; protection and exception handling vary by platform and policy.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases.",
+        "Upstream Markdown has 8 inline link(s); the output retains 0; this count does not cover reference-style links."
+      ],
+      "record_id": "openssf_scorecard_checks-0a6fbf83045d2d60",
+      "scores": {
+        "clarity": 9,
+        "completeness": 7,
+        "originality_diversity": 8,
+        "practical_usefulness": 7,
+        "relevance": 9,
+        "small_model_suitability": 7,
+        "source_grounding": 9,
+        "technical_accuracy": 9
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "67f48eb5ece1233437e9fbaefc600e4099ed4180f4d04aa9e55d8d53ba9909b6",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "The description is specific to the pinned Scorecard implementation; upstream GitHub integration links are absent.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases.",
+        "Upstream Markdown has 3 inline link(s); the output retains 0; this count does not cover reference-style links."
+      ],
+      "record_id": "openssf_scorecard_checks-d8d9aed12ec9a14c",
+      "scores": {
+        "clarity": 9,
+        "completeness": 7,
+        "originality_diversity": 8,
+        "practical_usefulness": 7,
+        "relevance": 9,
+        "small_model_suitability": 8,
+        "source_grounding": 9,
+        "technical_accuracy": 9
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "2c58f132d0e3528b38c017cb71e7b03c6b66729cb753d1e0113b93d7dd167ded",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "The source links to badge criteria and API are absent; badge scoring is an implementation-specific heuristic, not proof of security.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases.",
+        "Upstream Markdown has 6 inline link(s); the output retains 0; this count does not cover reference-style links."
+      ],
+      "record_id": "openssf_scorecard_checks-55b1a89962bf3b55",
+      "scores": {
+        "clarity": 9,
+        "completeness": 7,
+        "originality_diversity": 8,
+        "practical_usefulness": 7,
+        "relevance": 9,
+        "small_model_suitability": 8,
+        "source_grounding": 9,
+        "technical_accuracy": 9
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "4fcf119cca88ac5c634f4a4ff69aa019fe5e0a01a3ca166ae89e9a4403cfb922",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "Several configuration and reviewer-context links are stripped; recent-commit review heuristics do not demonstrate every change had human review.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases.",
+        "Upstream Markdown has 7 inline link(s); the output retains 1; this count does not cover reference-style links."
+      ],
+      "record_id": "openssf_scorecard_checks-0eb7883091ce7412",
+      "scores": {
+        "clarity": 9,
+        "completeness": 7,
+        "originality_diversity": 8,
+        "practical_usefulness": 7,
+        "relevance": 9,
+        "small_model_suitability": 8,
+        "source_grounding": 9,
+        "technical_accuracy": 9
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "2371c5a9327fef71f85b656dcec18e7bd7208138d3614540b55e0fe6cc7c778d",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "Links to the source of the organization-based heuristic are absent; the company-profile field is self-reported and does not prove organizational independence.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases.",
+        "Upstream Markdown has 2 inline link(s); the output retains 0; this count does not cover reference-style links."
+      ],
+      "record_id": "openssf_scorecard_checks-76e55f805ababbdf",
+      "scores": {
+        "clarity": 9,
+        "completeness": 7,
+        "originality_diversity": 8,
+        "practical_usefulness": 7,
+        "relevance": 9,
+        "small_model_suitability": 8,
+        "source_grounding": 9,
+        "technical_accuracy": 9
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "e2cc3d86d83ebef072cb427d01b15c8061b6be97ed71e17fae6416fbc810bc6d",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "The blanket statement that both workflow triggers have write permission and secrets omits event, repository and permissions constraints. Preserve cautions about untrusted checkout and explain conditional exposure; linked guidance is missing.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases.",
+        "Upstream Markdown has 2 inline link(s); the output retains 0; this count does not cover reference-style links."
+      ],
+      "record_id": "openssf_scorecard_checks-67ffa1a068453ec0",
+      "scores": {
+        "clarity": 9,
+        "completeness": 7,
+        "originality_diversity": 8,
+        "practical_usefulness": 7,
+        "relevance": 9,
+        "small_model_suitability": 8,
+        "source_grounding": 9,
+        "technical_accuracy": 7
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "d5c4badf9b6117c3d8f08b24bfc897710f5b42b5dd751aaeeedd4340af01e8ce",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "The source links are removed; a detected update tool does not prove upgrades were tested or merged.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases.",
+        "Upstream Markdown has 3 inline link(s); the output retains 0; this count does not cover reference-style links."
+      ],
+      "record_id": "openssf_scorecard_checks-3c9b3cad61a377c4",
+      "scores": {
+        "clarity": 9,
+        "completeness": 7,
+        "originality_diversity": 8,
+        "practical_usefulness": 7,
+        "relevance": 9,
+        "small_model_suitability": 8,
+        "source_grounding": 9,
+        "technical_accuracy": 9
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "11ae22733cbb9d54a976bc76a90ffc16f6821be1764bcc4409f54fe0de75f4e0",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "The output removes multiple integration links and leaves an unresolvable \"instructions here\"; unsupported fuzzing setups may be missed by the check.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases.",
+        "Upstream Markdown has 11 inline link(s); the output retains 0; this count does not cover reference-style links."
+      ],
+      "record_id": "openssf_scorecard_checks-84b942cbd060a4ab",
+      "scores": {
+        "clarity": 9,
+        "completeness": 7,
+        "originality_diversity": 8,
+        "practical_usefulness": 7,
+        "relevance": 9,
+        "small_model_suitability": 8,
+        "source_grounding": 9,
+        "technical_accuracy": 9
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "136a87bdf54548ee707c5d84f1b1b70ffbeac8c6d7542e527250da18d97472e4",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "Several source links including licensing instructions are removed; this is a presence heuristic and not a legal conclusion about training permission.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases.",
+        "Upstream Markdown has 7 inline link(s); the output retains 0; this count does not cover reference-style links."
+      ],
+      "record_id": "openssf_scorecard_checks-08175e24d35dac6f",
+      "scores": {
+        "clarity": 9,
+        "completeness": 7,
+        "originality_diversity": 8,
+        "practical_usefulness": 7,
+        "relevance": 9,
+        "small_model_suitability": 8,
+        "source_grounding": 9,
+        "technical_accuracy": 9
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "f8ccd915106b14a7094bba163a43d1f9a410518ce7fcc9fce941a671d42cef70",
+      "critical": false,
+      "decision": "accept",
+      "findings": [
+        "The source says activity is a heuristic, explicitly noting that low activity alone is not proof of insecurity; check-specific time windows may change in later versions.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases."
+      ],
+      "record_id": "openssf_scorecard_checks-e973b41acec6848e",
+      "scores": {
+        "clarity": 9,
+        "completeness": 9,
+        "originality_diversity": 8,
+        "practical_usefulness": 9,
+        "relevance": 9,
+        "small_model_suitability": 8,
+        "source_grounding": 9,
+        "technical_accuracy": 9
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "efed4c7750fdc3dfb82584111753bfe20536b69b1d3bc5efe96ac8c6b26aa9b9",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "Several source links are removed; recognition of a publishing workflow does not itself verify package integrity or security.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases.",
+        "Upstream Markdown has 6 inline link(s); the output retains 1; this count does not cover reference-style links."
+      ],
+      "record_id": "openssf_scorecard_checks-c9bc117335591b2a",
+      "scores": {
+        "clarity": 9,
+        "completeness": 7,
+        "originality_diversity": 8,
+        "practical_usefulness": 7,
+        "relevance": 9,
+        "small_model_suitability": 8,
+        "source_grounding": 9,
+        "technical_accuracy": 9
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "d28c531ba3c6e85640901a14a6590bb99802ca81a84e125dfdee9abf613308ee",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "Multiple actionable source links are stripped; upstream treatment of semver and immutable releases is a Scorecard-specific heuristic with prerequisites, not a blanket guarantee of trustworthy dependencies.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases.",
+        "Upstream Markdown has 8 inline link(s); the output retains 0; this count does not cover reference-style links."
+      ],
+      "record_id": "openssf_scorecard_checks-a5500444378e9e7a",
+      "scores": {
+        "clarity": 9,
+        "completeness": 7,
+        "originality_diversity": 8,
+        "practical_usefulness": 7,
+        "relevance": 9,
+        "small_model_suitability": 7,
+        "source_grounding": 9,
+        "technical_accuracy": 7
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "a726c6c2585a0f682292930f844b9ac41eb28d528613f39fc27783d999b76b2f",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "CodeQL instructions are replaced by a dangling \"here\". Tool detection is not proof that scans are comprehensive or findings resolved.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases.",
+        "Upstream Markdown has 4 inline link(s); the output retains 0; this count does not cover reference-style links."
+      ],
+      "record_id": "openssf_scorecard_checks-c8eec365e2ff4f18",
+      "scores": {
+        "clarity": 9,
+        "completeness": 7,
+        "originality_diversity": 8,
+        "practical_usefulness": 7,
+        "relevance": 9,
+        "small_model_suitability": 8,
+        "source_grounding": 9,
+        "technical_accuracy": 9
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "c1bbb6656a6255676a6d7a581e57d6f30bf8d39eca910d25556055701cdbace3",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "The standards section contains an empty list bullet after links were stripped, and GitLab/GitHub instructions end in \"here\" without targets; the answer is incomplete.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases.",
+        "Upstream Markdown has 4 inline link(s); the output retains 0; this count does not cover reference-style links."
+      ],
+      "record_id": "openssf_scorecard_checks-59496225a3e46653",
+      "scores": {
+        "clarity": 7,
+        "completeness": 7,
+        "originality_diversity": 8,
+        "practical_usefulness": 7,
+        "relevance": 9,
+        "small_model_suitability": 8,
+        "source_grounding": 9,
+        "technical_accuracy": 9
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "33e836b3ee2adcbac6b87e631eb5e840f8183c4f2e3d4ba45d3865f8cdbb4a14",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "The security-policy process and GitHub instructions lose link targets; the check measures detected text and links rather than actual response effectiveness.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases.",
+        "Upstream Markdown has 2 inline link(s); the output retains 0; this count does not cover reference-style links."
+      ],
+      "record_id": "openssf_scorecard_checks-80d090b5d0d04832",
+      "scores": {
+        "clarity": 9,
+        "completeness": 7,
+        "originality_diversity": 8,
+        "practical_usefulness": 7,
+        "relevance": 9,
+        "small_model_suitability": 8,
+        "source_grounding": 9,
+        "technical_accuracy": 9
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "063c56b014100db2a52c5a90218d3206b62fa7d0c556a0a0f64a1f816bcf2fbd",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "A signature alone does not establish provenance, identity, or integrity unless validated against an appropriate trust policy. The text itself notes this check does not verify signatures; the GitHub instructions link is missing.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases.",
+        "Upstream Markdown has 5 inline link(s); the output retains 0; this count does not cover reference-style links."
+      ],
+      "record_id": "openssf_scorecard_checks-3d4687c7553ac8b0",
+      "scores": {
+        "clarity": 9,
+        "completeness": 7,
+        "originality_diversity": 8,
+        "practical_usefulness": 7,
+        "relevance": 9,
+        "small_model_suitability": 8,
+        "source_grounding": 9,
+        "technical_accuracy": 7
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "1e14b2dfd8c1fe1788c96556b73b39f1ff75a7e2fdb043def26d6da3329da0c3",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "Several links, including documentation and an online helper, are removed; the check is GitHub-specific and write permissions require job-specific risk analysis.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases.",
+        "Upstream Markdown has 4 inline link(s); the output retains 0; this count does not cover reference-style links."
+      ],
+      "record_id": "openssf_scorecard_checks-536944d8604d096b",
+      "scores": {
+        "clarity": 9,
+        "completeness": 7,
+        "originality_diversity": 8,
+        "practical_usefulness": 7,
+        "relevance": 9,
+        "small_model_suitability": 8,
+        "source_grounding": 9,
+        "technical_accuracy": 9
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "e0e9bbe22e97a35874b267568bd8935ed9d0142f65e134ece8a42c3a3b0e4802",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "The first remediation says details can be found \"on .\" and the OSV-Scanner documentation destination is missing. The source claim that an open vulnerability is readily exploited overstates exploitability; ignoring an advisory requires documented applicability evidence.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases.",
+        "Upstream Markdown has 2 inline link(s); the output retains 0; this count does not cover reference-style links."
+      ],
+      "record_id": "openssf_scorecard_checks-38420e4e69c804c5",
+      "scores": {
+        "clarity": 7,
+        "completeness": 7,
+        "originality_diversity": 8,
+        "practical_usefulness": 7,
+        "relevance": 9,
+        "small_model_suitability": 8,
+        "source_grounding": 9,
+        "technical_accuracy": 7
+      },
+      "source_dependent": true
+    },
+    {
+      "content_hash": "e575f7372a97145adde3e7cc731ac116f99066f28f74d1839d906d881f1847f7",
+      "critical": false,
+      "decision": "revise",
+      "findings": [
+        "The instructions point to missing destinations, and a configured secret alone does not establish that a receiver validates webhook signatures and freshness.",
+        "Prompt omits the pinned revision; technical claims and check behavior apply to the metadata revision, not necessarily current Scorecard releases.",
+        "Upstream Markdown has 2 inline link(s); the output retains 0; this count does not cover reference-style links."
+      ],
+      "record_id": "openssf_scorecard_checks-ebd255ad7b5d1131",
+      "scores": {
+        "clarity": 9,
+        "completeness": 7,
+        "originality_diversity": 8,
+        "practical_usefulness": 7,
+        "relevance": 9,
+        "small_model_suitability": 8,
+        "source_grounding": 9,
+        "technical_accuracy": 7
+      },
+      "source_dependent": true
+    }
+  ],
+  "review_type": "technical",
+  "reviewer": "independent-ai-scorecard-review",
+  "reviewer_kind": "AI",
+  "scope": "All 20 train records; no evaluation records were read or used. Source comparison and AI technical judgment; no human review or code execution.",
+  "source_revision": "4c48271472229429091d1e65621856a377c13982",
+  "source_sha256": "19984eb3688ff0f676bddcc4a3ee8406f1214b596ce7a9b4eed2bde110994d49"
+}

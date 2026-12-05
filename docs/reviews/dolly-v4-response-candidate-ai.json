@@ -1,0 +1,56 @@
+{
+  "reviewer": "codex-independent-ai-reviewer",
+  "review_type": "deduplication-overlap-triage",
+  "artifact": "dolly-context-free-experimental-v4-cross-split-response-simhash-candidate",
+  "review_provenance": "AI review; not human review. Assessment is limited to the two identified records and the split files needed to bind their hashes.",
+  "inputs": {
+    "test": {
+      "split_sha256": "62e1ce880c80d864f901caa6d5fa5f2a4a53529657070a570de4fd6b7733e4c3",
+      "record_id": "dolly15k_candidate-0aaaf5b06220e7a4",
+      "record_content_sha256": "eef7e90748b33bc5adf41e1e8235a171754e67384e441af77726b6142ec61334",
+      "record_split": "test"
+    },
+    "train": {
+      "split_sha256": "1f11b339da961097c6749c4596fc566e1752b5fdf16e75ae47ddaaa9a34d0a72",
+      "record_id": "dolly15k_candidate-00d745ad7a04ffd7",
+      "record_content_sha256": "4e71965e6fe5505f9bfb9968b09bc383ede66b752bff85c97b1e826610dfb5e1",
+      "record_split": "train"
+    }
+  },
+  "measurement_method": {
+    "simhash": "CyberLite 64-bit SimHash on response strings; candidate threshold is Hamming distance <= 3.",
+    "token_jaccard": "Case-folded Unicode word tokens using Python regex \\w+, compared as sets; this is a lexical measure, not semantic equivalence."
+  },
+  "prompt_comparison": {
+    "char_lengths": [
+      30,
+      45
+    ],
+    "word_counts": [
+      6,
+      10
+    ],
+    "token_set_jaccard": 0.071429,
+    "shared_token_count": 1,
+    "exact_normalized_match": false,
+    "simhash_hamming": 20
+  },
+  "response_comparison": {
+    "char_lengths": [
+      283,
+      5995
+    ],
+    "word_counts": [
+      50,
+      1137
+    ],
+    "token_set_jaccard": 0.041769,
+    "shared_token_count": 17,
+    "exact_normalized_match": false,
+    "simhash_hamming": 3
+  },
+  "decision": "simhash_false_positive_for_response_duplicate",
+  "finding": "The identified pair reaches the 3-bit response SimHash threshold, but the prompts ask unrelated questions and the answers cover unrelated subjects. Response token-set Jaccard is only 0.041769; the normalized responses are not exact matches. The shared words are largely common vocabulary, with only a few topic words. This is evidence of a SimHash false positive for duplicated response content in this pair, not evidence that the two records leak an answer across splits.",
+  "quality_note": "The shorter answer stops after cloud formation and omits precipitation and collection, so it is incomplete for a full explanation of the water cycle. The longer bicycle response is a detailed procedure; this pair-level audit did not verify every repair instruction.",
+  "limitations": "Only the two named records were inspected. This does not prove corpus-wide leakage absence, exclude other semantic overlap, assess source licensing, privacy, or factual accuracy comprehensively, or establish human review. No dataset records were changed."
+}

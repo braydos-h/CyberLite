@@ -1,0 +1,729 @@
+schema_version: 1
+# Source registry for CyberLite dataset preparation.
+#
+# Rules:
+#   * Nothing is downloaded unless the caller passes --download SOURCE or a
+#     dataset configuration explicitly enables acquisition.
+#   * Every source carries an explicit license identifier. Unknown licenses are
+#     quarantined by the preparation pipeline.
+#   * ``redistributable`` describes whether CyberLite may redistribute derived
+#     records. The default is false; obtain permission from the upstream source.
+#   * This file is a starting point, not legal advice. Re-verify licenses and
+#     terms before publishing derived data or models.
+sources:
+  mitre_attack:
+    title: MITRE ATT&CK Enterprise (STIX 2.1)
+    kind: stix_attack
+    license: MITRE-ATTACK
+    homepage: https://attack.mitre.org/
+    url: https://raw.githubusercontent.com/mitre-attack/attack-stix-data/v20.1/enterprise-attack/enterprise-attack.json
+    filename: enterprise-attack.json
+    enabled: true
+    redistributable: false
+    revision: v20.1
+    license_url: https://attack.mitre.org/resources/legal-and-branding/
+    terms_url: https://attack.mitre.org/resources/legal-and-branding/
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use]
+    redistribution_notes: >-
+      Do not redistribute raw STIX data. Derived records must preserve MITRE
+      attribution and comply with the ATT&CK terms.
+    unresolved:
+      - Whether a derived training corpus or model is a derivative work remains a legal question.
+    citation: >-
+      The MITRE Corporation. MITRE ATT&CK. https://attack.mitre.org
+    notes: >-
+      MITRE grants a royalty-free license for research, development, and commercial use,
+      subject to its terms and attribution requirements. Revoked and deprecated
+      objects are excluded during normalization. Do not redistribute raw STIX data.
+
+  mitre_cwe:
+    title: MITRE Common Weakness Enumeration (CWE)
+    kind: cwe_xml
+    license: MITRE-CWE
+    homepage: https://cwe.mitre.org/
+    url: https://cwe.mitre.org/data/xml/cwec_v5.0.xml.zip
+    filename: cwec_v5.0.xml.zip
+    enabled: true
+    redistributable: false
+    revision: "5.0"
+    license_url: https://cwe.mitre.org/about/termsofuse.html
+    terms_url: https://cwe.mitre.org/about/termsofuse.html
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use]
+    redistribution_notes: >-
+      Do not redistribute raw CWE XML. Preserve the MITRE copyright designation
+      and CWE identifiers in derived records.
+    unresolved:
+      - Derived-text redistribution requires a terms review.
+    citation: >-
+      The MITRE Corporation. Common Weakness Enumeration. https://cwe.mitre.org
+    notes: >-
+      CWE is free to use for research, development, and commercial purposes with
+      attribution and the CWE terms of use. Deprecated and obsolete weaknesses are
+      excluded during normalization.
+
+  nist_nvd:
+    title: NIST National Vulnerability Database (NVD) API 2.0
+    kind: nvd_json
+    license: Public-Domain
+    homepage: https://nvd.nist.gov/
+    url: https://services.nvd.nist.gov/rest/json/cves/2.0
+    filename: ""
+    enabled: true
+    redistributable: true
+    revision: nvd-api-2.0
+    license_url: https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications
+    terms_url: https://nvd.nist.gov/developers/terms-of-use
+    attribution_required: false
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      NIST data is generally a U.S. Government work; NVD requests attribution.
+      Do not imply NIST endorsement.
+    citation: >-
+      National Institute of Standards and Technology. National Vulnerability Database.
+    notes: >-
+      Collection uses the paginated API 2.0 with a configurable publication-date
+      range, rate limiting, retries, and a resumable local cache. Rejected entries
+      are skipped. Do not auto-download the full corpus in CI.
+
+  owasp_cheatsheets:
+    title: OWASP Cheat Sheet Series
+    kind: markdown
+    license: CC-BY-SA-4.0
+    homepage: https://cheatsheetseries.owasp.org/
+    url: https://github.com/OWASP/CheatSheetSeries
+    filename: ""
+    enabled: true
+    redistributable: false
+    revision: 05861f28ed88269db390afeb67486abc0adfc076
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/
+    terms_url: https://github.com/OWASP/CheatSheetSeries/blob/master/LICENSE.md
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research]
+    redistribution_notes: >-
+      Share-alike. CyberLite does not redistribute the Markdown text or derived
+      splits; attribution and change indication are required for any redistribution.
+    unresolved:
+      - Whether a trained model or derived training corpus is a derivative work is unsettled.
+    citation: OWASP Foundation. OWASP Cheat Sheet Series.
+    notes: >-
+      Ingested from a pinned repository revision. Navigation and boilerplate are
+      removed; headings and fenced code blocks are preserved.
+
+  linux_man_pages:
+    title: Linux man-pages project
+    kind: manpage
+    license: Mixed-SPDX
+    homepage: https://www.kernel.org/doc/man-pages/
+    url: https://mirrors.edge.kernel.org/pub/linux/docs/man-pages/man-pages-6.9.tar.xz
+    filename: man-pages-6.9.tar.xz
+    enabled: true
+    redistributable: false
+    revision: man-pages-6.9
+    license_url: https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/LICENSES
+    terms_url: https://www.kernel.org/doc/man-pages/
+    attribution_required: true
+    commercial_use: null
+    allowed_uses: [training, research]
+    redistribution_notes: >-
+      Licenses are per page (SPDX headers). Copyleft and one-paragraph notices
+      require attribution; CyberLite does not redistribute the manual text.
+    unresolved:
+      - Training use of Linux-man-pages-copyleft pages is not explicitly addressed.
+      - Pages without an SPDX header are quarantined and excluded from the corpus.
+    citation: Linux man-pages project. https://www.kernel.org/doc/man-pages/
+    notes: >-
+      Only an explicit allowlist of pages is ingested. The SPDX identifier in each
+      page is preserved as the record license; missing identifiers are reported.
+
+  openssh_docs:
+    title: OpenSSH manual pages
+    kind: manpage
+    license: OpenSSH
+    homepage: https://www.openssh.com/manual.html
+    url: https://codeload.github.com/openssh/openssh-portable/tar.gz/d449e662b6b8b8cb20e852d8084c269af1c5e8f1
+    filename: openssh-portable-d449e66.tar.gz
+    enabled: true
+    redistributable: false
+    revision: V_10_6_P2
+    license_url: https://github.com/openssh/openssh-portable/blob/master/LICENCE
+    terms_url: https://www.openssh.com/txt/release-notes
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research]
+    redistribution_notes: >-
+      BSD-style OpenSSH licence. Keep the copyright and permission notice; do not
+      use the OpenSSH name to endorse derived material.
+    unresolved: []
+    citation: The OpenSSH Project. OpenSSH manual pages.
+    notes: >-
+      Pinned source archive; only sshd_config(5) and ssh_config(5) are ingested.
+
+  netfilter_nftables:
+    title: nftables manual page and firewall syntax
+    kind: manpage
+    license: GPL-2.0-only
+    homepage: https://www.netfilter.org/projects/nftables/
+    url: https://www.netfilter.org/projects/nftables/files/nftables-1.1.1.tar.xz
+    filename: nftables-1.1.1.tar.xz
+    enabled: true
+    redistributable: false
+    revision: "1.1.1"
+    license_url: https://www.netfilter.org/projects/nftables/
+    terms_url: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research]
+    redistribution_notes: "Copyleft; do not redistribute derived text without a license review."
+    unresolved:
+      - Mixed GPL-2.0-only and GPL-2.0-or-later contributions; treated conservatively as GPL-2.0-only.
+    citation: The Netfilter Project. nftables manual.
+    notes: >-
+      Pinned release archive; only the generated nft(8) manual page is ingested.
+
+  ietf_rfcs:
+    title: IETF Request for Comments (selected networking standards)
+    kind: rfc_text
+    license: IETF-Trust
+    homepage: https://www.rfc-editor.org/
+    url: https://www.rfc-editor.org/rfc/rfc8446.txt
+    filename: ""
+    enabled: true
+    redistributable: false
+    revision: "2026-11-25-selection-v1"
+    license_url: https://trustee.ietf.org/license-info
+    terms_url: https://www.rfc-editor.org/rfc/rfc5378
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research]
+    redistribution_notes: >-
+      Subject to the IETF Trust legal provisions. Retain copyright notices and do
+      not redistribute modified RFC text without reviewing BCP 78.
+    unresolved:
+      - Derived-text redistribution requires a terms review.
+    citation: IETF Trust. Request for Comments series.
+    notes: >-
+      Only the explicitly selected RFCs are ingested. Page headers, footers, and
+      front matter are removed; section structure and indented examples are kept.
+
+  security_tool_docs:
+    title: Defensive security tool documentation
+    kind: markdown
+    license: See-source
+    homepage: ""
+    url: ""
+    filename: ""
+    enabled: false
+    redistributable: false
+    citation: Varies by tool.
+    notes: >-
+      Tool documentation licenses vary (some are proprietary). Add an explicit license
+      per document before ingestion; the default pipeline will quarantine "See-source".
+
+  project_examples:
+    title: Project-authored defensive-security examples
+    kind: jsonl
+    license: Synthetic
+    homepage: https://github.com/braydos-h/CyberLite
+    url: ""
+    filename: project_examples_v1.jsonl
+    enabled: true
+    redistributable: true
+    revision: v1
+    license_url: https://github.com/braydos-h/CyberLite/blob/main/LICENSE
+    terms_url: https://github.com/braydos-h/CyberLite/blob/main/LICENSE
+    attribution_required: false
+    commercial_use: true
+    allowed_uses: [training, research, redistribution]
+    redistribution_notes: >-
+      Original project-authored drafts. They are AI-assisted and not manually
+      reviewed unless a record's metadata says otherwise.
+    unresolved:
+      - Human quality and safety review is pending for all project-authored records.
+    citation: CyberLite contributors.
+    notes: >-
+      Covers incident response, vulnerability remediation, secure coding, detection
+      engineering, log analysis, and system administration. Records are labeled
+      review_status: pending-human-review; do not describe them as manually verified.
+
+  defensive_workflows:
+    title: Project-authored defensive workflows
+    kind: jsonl
+    license: Synthetic
+    homepage: ""
+    url: ""
+    filename: workflows.jsonl
+    enabled: false
+    redistributable: true
+    citation: CyberLite contributors.
+    notes: Human-reviewed incident response and hardening procedures, authored for this project.
+
+  secure_coding:
+    title: Project-authored secure coding examples
+    kind: jsonl
+    license: Synthetic
+    homepage: ""
+    url: ""
+    filename: secure_coding.jsonl
+    enabled: false
+    redistributable: true
+    citation: CyberLite contributors.
+    notes: Small, reviewable examples; no copied proprietary code.
+
+  vulnerability_remediation:
+    title: Project-authored vulnerability remediation notes
+    kind: jsonl
+    license: Synthetic
+    homepage: ""
+    url: ""
+    filename: remediation.jsonl
+    enabled: false
+    redistributable: true
+    citation: CyberLite contributors.
+    notes: Must be checked against vendor advisories before being treated as operational advice.
+
+  authorized_labs:
+    title: Authorized lab exercises (synthetic)
+    kind: jsonl
+    license: Synthetic
+    homepage: ""
+    url: ""
+    filename: labs.jsonl
+    enabled: false
+    redistributable: true
+    citation: CyberLite contributors.
+    notes: >-
+      Only include exercises performed in environments where the author has explicit
+      authorization. No live target data or credentials.
+
+  cyberlite_synthesis:
+    title: CyberLite curated and source-grounded synthesis corpus
+    kind: jsonl
+    license: Synthetic
+    homepage: https://github.com/braydos-h/CyberLite
+    url: ""
+    filename: ""
+    enabled: true
+    redistributable: true
+    revision: synthesis-v1
+    license_url: https://github.com/braydos-h/CyberLite/blob/main/LICENSE
+    terms_url: https://github.com/braydos-h/CyberLite/blob/main/LICENSE
+    attribution_required: false
+    commercial_use: true
+    allowed_uses: [training, research, redistribution]
+    redistribution_notes: >-
+      Records authored for this project are synthetic and redistributable under
+      the repository licence. Derived task views inherit their upstream source
+      licence and are not covered by this redistribution statement; check each
+      record's `license` and `origin` metadata before publishing.
+    unresolved:
+      - Derived task views of non-redistributable sources remain non-redistributable.
+      - No human review has been recorded; AI review is not human review.
+    citation: CyberLite contributors. Curated synthesis corpus.
+    notes: >-
+      Built by scripts/synthesize_dataset.py from committed knowledge packs and
+      the frozen pilot training split. Every record carries a group, source,
+      licence, task family, difficulty, review status, and content hash.
+
+  cyberlite_eval_holdout:
+    title: CyberLite held-out evaluation sets
+    kind: jsonl
+    license: Synthetic
+    homepage: https://github.com/braydos-h/CyberLite
+    url: ""
+    filename: ""
+    enabled: false
+    redistributable: true
+    revision: eval-v1
+    license_url: https://github.com/braydos-h/CyberLite/blob/main/LICENSE
+    terms_url: https://github.com/braydos-h/CyberLite/blob/main/LICENSE
+    attribution_required: false
+    commercial_use: false
+    allowed_uses: [evaluation]
+    redistribution_notes: >-
+      Evaluation-only. Never consume these files as training data or generation
+      seeds, even though the project-authored text may be redistributed.
+    unresolved: []
+    citation: CyberLite contributors. Held-out evaluation sets.
+    notes: >-
+      Frozen before model comparisons. Training builds screen against every local
+      evaluation JSONL with a 13-gram overlap check.
+
+  cyberlite_smoke:
+    title: CyberLite synthetic smoke dataset
+    kind: jsonl
+    license: Synthetic
+    homepage: ""
+    url: ""
+    filename: smoke.jsonl
+    enabled: true
+    redistributable: true
+    revision: seed-v1
+    citation: CyberLite contributors.
+    notes: Tiny, original examples for pipeline validation only. Not a benchmark.
+
+  teacher-distillation:
+    title: Teacher-generated distillation corpus
+    kind: jsonl
+    license: Synthetic
+    homepage: ""
+    url: ""
+    filename: distill_raw.jsonl
+    enabled: false
+    redistributable: false
+    citation: Generated by a locally run teacher model.
+    notes: >-
+      License status depends on the teacher model. Review the teacher license before
+      redistributing generated text; the preparation pipeline records provenance.
+
+  go_security_best_practices:
+    title: Go Security Best Practices for Go Developers
+    kind: markdown
+    license: BSD-3-Clause
+    homepage: https://go.dev/doc/security/best-practices
+    url: https://raw.githubusercontent.com/golang/website/0eef789c9f9a7cc074eab1b3fb2d96baea282546/_content/doc/security/best-practices.md
+    filename: best-practices.md
+    enabled: false
+    redistributable: true
+    revision: 0eef789c9f9a7cc074eab1b3fb2d96baea282546
+    license_url: https://github.com/golang/website/blob/0eef789c9f9a7cc074eab1b3fb2d96baea282546/LICENSE
+    terms_url: https://github.com/golang/website/blob/0eef789c9f9a7cc074eab1b3fb2d96baea282546/LICENSE
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      Retain the Go Authors' copyright notice, conditions and disclaimer when
+      redistributing; do not imply endorsement. Recheck third-party material.
+    citation: The Go Authors. Security Best Practices for Go Developers.
+    notes: >-
+      One pinned first-party page, not the linked resources. Public documentation
+      may overlap with programming benchmarks; lexical screening is incomplete.
+      Sections are source extracts, pending technical review and not a claim of
+      independence from benchmark questions.
+
+  kubernetes_rbac_practices:
+    title: Kubernetes RBAC Good Practices
+    kind: markdown
+    license: CC-BY-4.0
+    homepage: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+    url: https://raw.githubusercontent.com/kubernetes/website/1ad3951a91f073a5ac0037ede662bebdc054774b/content/en/docs/concepts/security/rbac-good-practices.md
+    filename: rbac-good-practices.md
+    enabled: false
+    redistributable: true
+    revision: 1ad3951a91f073a5ac0037ede662bebdc054774b
+    license_url: https://github.com/kubernetes/website/blob/1ad3951a91f073a5ac0037ede662bebdc054774b/LICENSE
+    terms_url: https://kubernetes.io/docs/contribute/about/cc-by-4.0/
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      CC BY 4.0 requires attribution, a license link, and indication of changes.
+      Check excluded third-party material and do not suggest endorsement.
+    citation: Kubernetes Authors. Role Based Access Control Good Practices.
+    notes: >-
+      One pinned documentation page; output is source extraction pending review.
+      Screen against local benchmarks and check for benchmark and source overlap;
+      lexical screening alone cannot establish independence.
+
+  cisa_kev:
+    title: CISA Known Exploited Vulnerabilities Catalog
+    kind: cisa_kev
+    license: CC0-1.0
+    homepage: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    url: https://raw.githubusercontent.com/cisagov/kev-data/cba9bd5ebbcdf6e914d9398f08009795aca87dec/known_exploited_vulnerabilities.json
+    filename: known_exploited_vulnerabilities.json
+    enabled: false
+    redistributable: true
+    revision: cba9bd5ebbcdf6e914d9398f08009795aca87dec
+    license_url: https://github.com/cisagov/kev-data/blob/cba9bd5ebbcdf6e914d9398f08009795aca87dec/LICENSE
+    terms_url: https://github.com/cisagov/kev-data/blob/cba9bd5ebbcdf6e914d9398f08009795aca87dec/LICENSE
+    attribution_required: false
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      The KEV database is CC0 1.0; third-party websites linked by it have their
+      own terms and are not ingested. Do not use CISA or DHS marks or imply endorsement.
+    citation: CISA. Known Exploited Vulnerabilities Catalog.
+    notes: >-
+      Pin commit and file SHA-256. Descriptions and dates are historical catalog
+      assertions, not evidence that a specific asset remains affected. Existing
+      CVE-based corpora require cross-source and cross-split identifier screening.
+
+  dolly15k_candidate:
+    title: Databricks Dolly 15k context-free instruction candidate
+    kind: dolly_context_free
+    license: CC-BY-SA-3.0
+    homepage: https://huggingface.co/datasets/databricks/databricks-dolly-15k
+    url: https://huggingface.co/datasets/databricks/databricks-dolly-15k/resolve/bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a/databricks-dolly-15k.jsonl
+    filename: databricks-dolly-15k.jsonl
+    enabled: false
+    redistributable: false
+    revision: bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/legalcode
+    terms_url: https://huggingface.co/datasets/databricks/databricks-dolly-15k/blob/bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a/README.md
+    attribution_required: true
+    commercial_use: null
+    allowed_uses: [research]
+    redistribution_notes: >-
+      Publisher states CC BY-SA 3.0; attribution, share-alike and downstream
+      model and data redistribution require source-specific review. Wikipedia
+      context is excluded in this pilot, but that does not establish rights or
+      factual independence of the remaining examples.
+    unresolved:
+      - Review share-alike, attribution and derivative model obligations.
+      - Review privacy, factual accuracy and benchmark overlap.
+      - Obtain independent technical and actual human review before training.
+    citation: Databricks. databricks-dolly-15k, pinned dataset revision.
+    notes: >-
+      Context-free categories are isolated research candidates. Publisher-reported
+      human authorship is not independent human technical review.
+
+  go_vulndb_candidate:
+    title: Go Vulnerability Database OSV entries (research candidate)
+    kind: go_vulndb
+    license: CC-BY-4.0
+    homepage: https://vuln.go.dev/
+    url: https://codeload.github.com/golang/vulndb/tar.gz/d8a8b1ad05e834fdd40b66c80c618ec7a557ba53
+    filename: golang-vulndb-d8a8b1ad.tar.gz
+    enabled: false
+    redistributable: false
+    revision: d8a8b1ad05e834fdd40b66c80c618ec7a557ba53
+    license_url: https://github.com/golang/vulndb/blob/d8a8b1ad05e834fdd40b66c80c618ec7a557ba53/data/LICENSE
+    terms_url: https://github.com/golang/vulndb/blob/d8a8b1ad05e834fdd40b66c80c618ec7a557ba53/data/NOTICES
+    attribution_required: true
+    commercial_use: null
+    allowed_uses: [research]
+    redistribution_notes: >-
+      The publisher licenses data entries under CC BY 4.0 and identifies CVE and
+      GitHub Advisory Database as upstream sources. Preserve applicable attribution,
+      license text, notices and modification disclosures. Third-party content and
+      downstream redistribution remain unresolved; this candidate is not approved.
+    unresolved:
+      - Review rights and notices for embedded third-party advisory descriptions.
+      - Screen privacy, harmful content, benchmark and cross-source overlap.
+      - Independently review technical accuracy and training suitability.
+    citation: The Go Authors. Go Vulnerability Database, pinned OSV entries.
+    options:
+      subdir: data/osv
+    notes: >-
+      Experimental source adapter produces dated descriptions without interpreting
+      affected ranges or remediation; do not use for training until all gates pass.
+
+  rust_by_example_result:
+    title: Rust by Example - Result
+    kind: markdown
+    license: MIT
+    homepage: https://doc.rust-lang.org/rust-by-example/error/result.html
+    url: https://raw.githubusercontent.com/rust-lang/rust-by-example/dcc14f912bf8790792a2df082eddc82ab2539229/src/error/result.md
+    filename: result.md
+    enabled: false
+    redistributable: true
+    revision: dcc14f912bf8790792a2df082eddc82ab2539229
+    license_url: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/LICENSE-MIT
+    terms_url: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/README.md#license
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      Rust by Example is dual MIT OR Apache-2.0; this source selects MIT.
+      Retain copyright and permission notices in copies or substantial portions.
+    citation: The Rust Project Developers. Rust by Example, Result.
+    notes: >-
+      Only the pinned first-party Result page is in scope. Contains a deliberate
+      panic demonstration that must retain its explanation; do not execute its
+      code. Public programming documentation may overlap benchmarks, and local
+      lexical screening cannot establish benchmark independence. AI and human
+      review remain pending.
+
+  openssf_scorecard_checks:
+    title: OpenSSF Scorecard Check Documentation
+    kind: markdown
+    license: Apache-2.0
+    homepage: https://github.com/ossf/scorecard/blob/4c48271472229429091d1e65621856a377c13982/docs/checks.md
+    url: https://raw.githubusercontent.com/ossf/scorecard/4c48271472229429091d1e65621856a377c13982/docs/checks.md
+    filename: checks.md
+    enabled: false
+    redistributable: true
+    revision: 4c48271472229429091d1e65621856a377c13982
+    license_url: https://github.com/ossf/scorecard/blob/4c48271472229429091d1e65621856a377c13982/LICENSE
+    terms_url: https://github.com/ossf/scorecard/blob/4c48271472229429091d1e65621856a377c13982/LICENSE
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      Apache 2.0 applies to the repository; retain the licence and any applicable
+      NOTICE and identify modifications. Linked third-party content is not acquired.
+    citation: Open Source Security Foundation. Scorecard Check Documentation.
+    notes: >-
+      Only the pinned generated checks.md page is acquired. Tool-specific scoring,
+      vendor references, and remediation advice can change. The source is not a
+      benchmark; lexical checks alone cannot prove independence from benchmarks.
+      Preserve source version and review sections and omitted links before use.
+
+  nist_800_53_guidance:
+    title: NIST SP 800-53 Rev 5.2.0 Control Guidance
+    kind: nist_control_guidance
+    license: CC0-1.0
+    homepage: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    url: https://raw.githubusercontent.com/usnistgov/oscal-content/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog-min.json
+    filename: NIST_SP-800-53_rev5_catalog-min.json
+    enabled: false
+    redistributable: true
+    revision: f0de6d8d8c059d374f15e0ae07508d82e370fc1d
+    license_url: https://github.com/usnistgov/oscal-content/blob/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/LICENSE.md
+    terms_url: https://github.com/usnistgov/oscal-content/blob/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/LICENSE.md
+    attribution_required: false
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      NIST identifies this repository as US government work and dedicates it
+      under CC0 1.0 worldwide. Do not imply NIST endorsement; linked external
+      sources are not acquired or licensed by this entry.
+    citation: NIST. Security and Privacy Controls for Information Systems and Organizations, SP 800-53 Rev. 5.
+    notes: >-
+      Pinned OSCAL guidance excerpt only; withdrawn controls, references,
+      parameter substitutions, assessment procedures, and linked sources are
+      excluded. Guidance is not the full control and needs source and technical review.
+
+  nist_800_61r3:
+    title: NIST SP 800-61 Rev. 3 Incident Response Community Profile
+    kind: nist_ir_profile_pdf
+    license: Public-Domain
+    homepage: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf
+    filename: NIST.SP.800-61r3.pdf
+    enabled: false
+    redistributable: true
+    revision: SP 800-61 Rev. 3 (2025-04-03)
+    license_url: https://www.nist.gov/itl/publications/nist-special-publication-800-series-general-information
+    terms_url: https://www.nist.gov/copyrights-disclaimers
+    attribution_required: false
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      NIST states that SP 800 publications are not subject to U.S. copyright and
+      requests attribution. Preserve the citation and do not imply endorsement.
+      This entry does not resolve non-U.S. rights or trained-model status.
+    unresolved:
+      - Human technical review of the extracted rows is pending.
+      - No review of model-derivative questions outside the United States is implied.
+      - Only text in the two CSF profile tables is extracted; figures and linked material are excluded.
+    citation: >-
+      Nelson A, Rekhi S, Souppaya M, Scarfone K (2025) Incident Response
+      Recommendations and Considerations for Cybersecurity Risk Management:
+      A CSF 2.0 Community Profile. NIST SP 800-61r3.
+      https://doi.org/10.6028/NIST.SP.800-61r3
+    notes: >-
+      Pinned by the official publication URL, PDF SHA-256, and pdftotext version.
+      The adapter extracts CSF profile table rows only and preserves the source
+      priority and source text. Lexical screening does not establish semantic
+      independence from incident-response evaluation material.
+    options:
+      pdf_sha256: e5593d6bb85daecec7e8d9549400c7b3473bcc3f06e469c82218073afa7fba2d
+      pdftotext_version: 25.03.0
+
+  splunk_security_content:
+    title: Splunk Security Content Detection Rules
+    kind: yaml_rules
+    license: Apache-2.0
+    homepage: https://github.com/splunk/security_content
+    url: https://codeload.github.com/splunk/security_content/tar.gz/689e177da0c31da9154b51d3dbdd2af40462a03c
+    filename: splunk-security-content-689e177.tar.gz
+    enabled: false
+    redistributable: true
+    revision: 689e177da0c31da9154b51d3dbdd2af40462a03c
+    license_url: https://github.com/splunk/security_content/blob/689e177da0c31da9154b51d3dbdd2af40462a03c/LICENSE
+    terms_url: https://github.com/splunk/security_content/blob/689e177da0c31da9154b51d3dbdd2af40462a03c/LICENSE
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      Apache License 2.0. Retain the pinned root LICENSE and mark modified files;
+      the pinned snapshot has no NOTICE file. Do not use Splunk marks to imply
+      endorsement. The exact pinned license text is retained at
+      data/licenses/splunk-security-content-689e177-LICENSE.
+    unresolved:
+      - Vendor-specific searches may not generalize to other SIEM products.
+      - Backtick macros are not expanded and SPL syntax is not executed or verified.
+      - Twenty-two source rules with questionable ATT&CK mappings are held from v6 using four hash-bound AI reports; a separate v4 AI follow-up verified the macro-parser fix. None is human review.
+      - Independent human technical review is pending.
+    citation: >-
+      Splunk. Splunk Security Content, commit
+      689e177da0c31da9154b51d3dbdd2af40462a03c.
+      https://github.com/splunk/security_content
+    notes: >-
+      Pinned archive SHA-256 c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e
+      (15,331,728 bytes). The normalizer selects production detection YAML only,
+      screens literal network indicators, PII, secrets, and long queries, and
+      retains source paths and ATT&CK mappings. Candidate report records the
+      exact exclusions; no queries are executed.
+    options:
+      subdir: detections
+      archive_sha256: c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e
+      max_file_bytes: 250000
+      max_search_chars: 4000
+      review_holds:
+        revision: 689e177da0c31da9154b51d3dbdd2af40462a03c
+        archive_sha256: c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e
+        reports:
+          - report: docs/reviews/splunk-detection-engineering-v1-independent-ai-review.md
+            report_sha256: d3de6054fe86e32c4d7ec0192186244e35be554d9e74dbb62c69d7198d45d771
+            records:
+              - rule_id: 121b0b11-f8ac-4ed6-a132-3800ca4fc07a
+                reason_code: unsupported_attack_mapping
+              - rule_id: 54dc1265-2f74-4b6d-b30d-49eb506a31b3
+                reason_code: unsupported_attack_mapping
+              - rule_id: 7b83f666-900c-11ec-a2d9-acde48001122
+                reason_code: unsupported_attack_mapping
+              - rule_id: 386dd914-16e5-400b-9bf6-25572cc4415a
+                reason_code: unsupported_attack_mapping
+          - report: docs/reviews/splunk-detection-engineering-v2-independent-ai-review.md
+            report_sha256: 09f63b8106de35b3c7b1972987936bec3128a22ba9ecb45f297e9336a51c4852
+            records:
+              - rule_id: b49b6ef4-57cd-4d42-bd7e-64e00f11cc87
+                reason_code: unsupported_attack_mapping
+              - rule_id: bb1481fd-23c0-4195-b6a0-94d746c9637c
+                reason_code: unsupported_attack_mapping
+              - rule_id: a2b1f1ef-221f-4187-b2a4-d4b08ec745f4
+                reason_code: unsupported_attack_mapping
+              - rule_id: 7ac0fced-9eae-4381-a748-90dcd1aa9393
+                reason_code: unsupported_attack_mapping
+              - rule_id: f1926fc8-f98d-473c-b4f4-465645b8e66a
+                reason_code: unsupported_attack_mapping
+          - report: docs/reviews/splunk-detection-engineering-v3-independent-ai-review.md
+            report_sha256: 81d892b77e78cd42e02df7dab4a3fba8f68e4ea0630f8b201414f209fdc7e31d
+            records:
+              - rule_id: 40925f12-4709-11ec-bb43-acde48001122
+                reason_code: unsupported_attack_mapping
+              - rule_id: 95f8acd6-978e-42d6-99c1-85baacdd2b46
+                reason_code: unsupported_attack_mapping
+              - rule_id: 2f3a4092-548b-421c-9caa-84918e1787ef
+                reason_code: unsupported_attack_mapping
+              - rule_id: bca48629-7fa2-40d3-9e5d-807564504e28
+                reason_code: unsupported_attack_mapping
+              - rule_id: 18916468-9c04-11ec-bdc6-acde48001122
+                reason_code: unsupported_attack_mapping
+              - rule_id: 6ca919db-52f3-4c95-a4e9-7b189e8a043d
+                reason_code: unsupported_attack_mapping
+          - report: docs/reviews/splunk-detection-engineering-v5-independent-ai-review.md
+            report_sha256: 478f0ffbdd753a896da03779d7af3e8e6ebb45cf1e2db6b5e5d5e4bed348e458
+            records:
+              - rule_id: e2b36208-a364-11eb-8909-acde48001122
+                reason_code: unsupported_attack_mapping
+              - rule_id: a19b354d-0d7f-47f3-8ea6-1a7c36434968
+                reason_code: unsupported_attack_mapping
+              - rule_id: 88103f56-8f5c-411f-a87f-71bee776f140
+                reason_code: unsupported_attack_mapping
+              - rule_id: 15d905f6-da6b-11eb-ab82-acde48001122
+                reason_code: unsupported_attack_mapping
+              - rule_id: 7cfec906-2697-43f7-898b-83634a051d9a
+                reason_code: unsupported_attack_mapping
+              - rule_id: 0e4d46b1-22bd-4f0e-8337-ca6f60ad4bea
+                reason_code: unsupported_attack_mapping
+              - rule_id: 980648f3-f4cc-4d56-86cf-0d6e7aa5d34e
+                reason_code: weak_attack_mapping_candidate

@@ -1,0 +1,44 @@
+{
+  "disclaimer": "This report is a research aid, not legal advice. Public accessibility does not imply permission for unrestricted use. Verify upstream terms before redistributing derived text or a trained model.",
+  "licenses": [
+    {
+      "allowed_by_config": true,
+      "attribution_required": true,
+      "identifier": "CC-BY-4.0",
+      "license_url": "https://github.com/golang/vulndb/blob/d8a8b1ad05e834fdd40b66c80c618ec7a557ba53/data/LICENSE",
+      "permitted_uses": [
+        "research"
+      ],
+      "records": 2822,
+      "redistribution": "Restricted or unapproved for one or more sources; see source notes.",
+      "restrictions": "Attribute the source and indicate changes.",
+      "source_records": {
+        "go_vulndb_candidate": 4865
+      },
+      "source_redistribution_notes": "The publisher licenses data entries under CC BY 4.0 and identifies CVE and GitHub Advisory Database as upstream sources. Preserve applicable attribution, license text, notices and modification disclosures. Third-party content and downstream redistribution remain unresolved; this candidate is not approved.",
+      "sources": [
+        "go_vulndb_candidate"
+      ],
+      "terms_url": "https://github.com/golang/vulndb/blob/d8a8b1ad05e834fdd40b66c80c618ec7a557ba53/data/NOTICES",
+      "unresolved": [
+        "Independently review technical accuracy and training suitability.",
+        "Review rights and notices for embedded third-party advisory descriptions.",
+        "Screen privacy, harmful content, benchmark and cross-source overlap."
+      ]
+    }
+  ],
+  "redistribution_policy": "CyberLite commits manifests and reports only. Raw downloads, derived splits, and restricted benchmark items remain outside Git.",
+  "report": "source-license",
+  "schema_version": 1,
+  "unresolved_or_quarantined": [],
+  "unresolved_questions": [
+    {
+      "license": "CC-BY-4.0",
+      "questions": [
+        "Independently review technical accuracy and training suitability.",
+        "Review rights and notices for embedded third-party advisory descriptions.",
+        "Screen privacy, harmful content, benchmark and cross-source overlap."
+      ]
+    }
+  ]
+}

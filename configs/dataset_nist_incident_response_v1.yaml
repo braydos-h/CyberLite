@@ -1,0 +1,53 @@
+schema_version: 1
+name: nist-incident-response-v1
+version: "1.0.0"
+seed: 42
+out_dir: data/processed/nist-incident-response-v1
+raw_dir: data/raw
+cache_dir: data/cache
+eval_dir: data/evaluation
+manifest_dir: data/manifests/nist-incident-response-v1
+registry: data/sources.yaml
+offline: true
+download: false
+tokenizer: Qwen/Qwen3.5-0.8B
+tokenizer_revision: 2fc06364715b967f1860aea9cf38778875588b17
+tokenizer_local_only: true
+split:
+  train: 0.90
+  validation: 0.05
+  test: 0.05
+min_chars: 120
+max_chars: 200000
+# The native CSF element IDs distinguish similar-but-separate rows; a 3-bit
+# SimHash shadow check is reported separately rather than deleting those rows.
+dedup_threshold: 1
+contamination_n: 13
+contamination_threshold: 0.20
+contamination_group_quarantine: true
+group_splits: true
+verify_split_leakage: true
+allowed_licenses: [Public-Domain]
+quality:
+  min_prompt_chars: 10
+  min_response_chars: 120
+  max_response_chars: 20000
+  min_total_chars: 120
+  max_total_chars: 200000
+  max_repeated_line_ratio: 0.35
+  min_unique_token_ratio: 0.20
+  max_url_ratio: 0.45
+  max_boilerplate_ratio: 0.50
+  max_navigation_line_ratio: 0.25
+  reject_pii: true
+  reject_unsupported_absolute_claims: false
+  max_sequence_tokens: 1024
+sources:
+  - name: nist_800_61r3
+    include: true
+    revision: SP 800-61 Rev. 3 (2025-04-03)
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf
+    sha256: e5593d6bb85daecec7e8d9549400c7b3473bcc3f06e469c82218073afa7fba2d
+    options:
+      pdf_sha256: e5593d6bb85daecec7e8d9549400c7b3473bcc3f06e469c82218073afa7fba2d
+      pdftotext_version: 25.03.0

@@ -1,0 +1,10 @@
+{
+  "all_selected_fields_present": 634,
+  "catalog_sha256": "1cbaf5f25aa1c70610324e278323f1d3be380b9183a0e1f44074976d5da55291",
+  "field_mismatch": 0,
+  "kind": "nist",
+  "limitations": "NFKC and whitespace-normalized literal field presence only; does not verify technical correctness, completeness, dates, source rights, privacy, leakage, or human review. Mismatches may reflect normalization or redaction.",
+  "missing_source_entry": 0,
+  "records": 634,
+  "train_sha256": "4ba239becbe26d050c2fdf325764c45502b838cc54e1a6d247e4c3fa8429ef0f"
+}

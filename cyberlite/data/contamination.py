@@ -290,8 +290,14 @@ class BenchmarkIndex:
             metadata=metadata,
         )
         # A duplicate benchmark name would make per-benchmark reporting ambiguous.
-        if any(existing.name == name for existing in self.sets):
-            name = f"{name}:{file_path.stem}"
+        names = {existing.name for existing in self.sets}
+        if name in names:
+            base_name = f"{name}:{file_path.stem}"
+            name = base_name
+            suffix = 2
+            while name in names:
+                name = f"{base_name}:{suffix}"
+                suffix += 1
             item.name = name
         self.sets.append(item)
         self._fingerprints[name] = fingerprints
@@ -425,6 +431,7 @@ def cross_split_leakage(
     findings: list[SplitLeakageFinding] = []
     exact: dict[str, tuple[str, str]] = {}
     bands: dict[tuple[int, int], list[tuple[str, str, int]]] = {}
+    seen_cross_split_pairs: set[tuple[str, str, str, str]] = set()
     for split_name in ("train", "validation", "test"):
         for record in splits.get(split_name, []):
             text = record.text_for_dedup()
@@ -432,15 +439,18 @@ def cross_split_leakage(
             exact_key = hashlib.sha256(normalized.encode("utf-8")).hexdigest()
             previous = exact.get(exact_key)
             if previous and previous[0] != split_name:
-                findings.append(
-                    SplitLeakageFinding(
-                        left_split=previous[0],
-                        right_split=split_name,
-                        left_id=previous[1],
-                        right_id=record.id,
-                        kind="exact",
+                pair_key = (previous[0], previous[1], split_name, record.id)
+                if pair_key not in seen_cross_split_pairs:
+                    findings.append(
+                        SplitLeakageFinding(
+                            left_split=previous[0],
+                            right_split=split_name,
+                            left_id=previous[1],
+                            right_id=record.id,
+                            kind="exact",
+                        )
                     )
-                )
+                    seen_cross_split_pairs.add(pair_key)
             else:
                 exact.setdefault(exact_key, (split_name, record.id))
             if threshold <= 0:
@@ -450,6 +460,9 @@ def cross_split_leakage(
                 key = (band, (fingerprint >> (band * 16)) & 0xFFFF)
                 for other_split, other_id, other_fingerprint in bands.get(key, []):
                     if other_split == split_name:
+                        continue
+                    pair_key = (other_split, other_id, split_name, record.id)
+                    if pair_key in seen_cross_split_pairs:
                         continue
                     distance = hamming_distance(fingerprint, other_fingerprint)
                     if distance <= threshold:
@@ -463,6 +476,7 @@ def cross_split_leakage(
                                 distance=distance,
                             )
                         )
+                        seen_cross_split_pairs.add(pair_key)
             for band in range(4):
                 key = (band, (fingerprint >> (band * 16)) & 0xFFFF)
                 bands.setdefault(key, []).append((split_name, record.id, fingerprint))

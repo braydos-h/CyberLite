@@ -498,20 +498,30 @@ sources:
     commercial_use: true
     allowed_uses: [training, research, commercial-use, redistribution]
     redistribution_notes: >-
-      Apache 2.0; retain LICENSE/NOTICE and mark modified files. Do not use
-      Splunk marks to endorse derived material.
+      Apache 2.0; retain the pinned root LICENSE and mark modified files. The
+      pinned snapshot has no NOTICE file; the exact LICENSE text is retained in
+      data/licenses/splunk-security-content-689e177-LICENSE. Do not use Splunk
+      marks to endorse derived material.
     unresolved:
       - Vendor-specific content may not generalize to other SIEMs.
-      - A new yaml_rules normalizer is required.
+      - Backtick macros are not expanded and SPL syntax is not executed or verified.
+      - Twenty-two source rules with questionable ATT&CK mappings are held in v6 using four hash-bound AI reports; a separate v4 AI follow-up verified the macro-parser fix. None is human review.
+      - Independent human technical review is pending.
     citation: >-
       Splunk. Splunk Security Content. https://github.com/splunk/security_content
     notes: >-
-      License verified from the raw LICENSE file on 2026-11-25 (Apache 2.0).
-      Contamination risk: low; screen against Splunk and SOC detection benchmarks.
+      License re-verified from the pinned raw LICENSE file on 2026-12-05 (Apache 2.0).
+      Archive SHA-256 c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e.
+      Contamination risk: screen against Splunk and SOC detection benchmarks.
+    options:
+      subdir: detections
+      archive_sha256: c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e
+      max_file_bytes: 250000
+      max_search_chars: 4000
 
   nist_800_61r3:
     title: NIST SP 800-61 Rev. 3, Incident Response Recommendations
-    kind: pdf_text
+    kind: nist_ir_profile_pdf
     license: Public-Domain
     homepage: https://csrc.nist.gov/pubs/sp/800/61/r3/final
     url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf
@@ -519,8 +529,8 @@ sources:
     enabled: false
     redistributable: true
     revision: SP 800-61 Rev. 3 (2025-04-03)
-    license_url: https://www.nist.gov/open/license
-    terms_url: https://www.nist.gov/open/license
+    license_url: https://www.nist.gov/itl/publications/nist-special-publication-800-series-general-information
+    terms_url: https://www.nist.gov/copyrights-disclaimers
     attribution_required: false
     commercial_use: true
     allowed_uses: [training, research, commercial-use, redistribution]
@@ -528,8 +538,9 @@ sources:
       U.S. Government work; not copyrighted in the United States. Acknowledge
       NIST, note modifications, and do not imply endorsement.
     unresolved:
-      - A new pdf_text normalizer is required.
       - The publication is a CSF 2.0 community profile, not a step-by-step playbook.
+      - Human technical review of extracted profile rows is pending.
+      - Non-U.S. rights and trained-model questions remain unresolved.
     citation: >-
       National Institute of Standards and Technology. Incident Response
       Recommendations and Considerations for Cybersecurity Risk Management: A
@@ -538,7 +549,11 @@ sources:
     notes: >-
       Public-domain status verified from the NIST copyright and licensing page
       on 2026-11-25. Contamination risk: low lexical; possible conceptual
-      overlap with incident-response certification items.
+      overlap with incident-response certification items. The extraction adapter
+      pins both the PDF SHA-256 and pdftotext version 25.03.0.
+    options:
+      pdf_sha256: e5593d6bb85daecec7e8d9549400c7b3473bcc3f06e469c82218073afa7fba2d
+      pdftotext_version: 25.03.0
 
   nist_800_86:
     title: NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response
@@ -654,3 +669,309 @@ sources:
       Public-domain status verified from the NIST copyright and licensing page
       on 2026-11-25. Contamination risk: low; possible conceptual overlap with
       risk-management certification items.
+
+  rustsec_advisory_db_candidate:
+    title: RustSec advisory database (pinned, mixed per-record licenses)
+    kind: rustsec_advisories
+    license: Mixed-CC0-1.0-and-CC-BY-4.0
+    homepage: https://github.com/RustSec/advisory-db
+    url: https://codeload.github.com/RustSec/advisory-db/tar.gz/7720381ba9643c278c87f0a39c94c5e129d1522d
+    filename: rustsec-advisory-db-7720381.tar.gz
+    enabled: false
+    redistributable: false
+    revision: 7720381ba9643c278c87f0a39c94c5e129d1522d
+    license_url: https://github.com/RustSec/advisory-db/blob/7720381ba9643c278c87f0a39c94c5e129d1522d/LICENSE.txt
+    terms_url: https://github.com/RustSec/advisory-db/blob/7720381ba9643c278c87f0a39c94c5e129d1522d/MAINTAINERS_GUIDE.md
+    attribution_required: true
+    commercial_use: null
+    allowed_uses: [research]
+    redistribution_notes: >-
+      The repository declares CC0 1.0 by default and CC BY 4.0 for imported
+      GHSA material. Do not ingest or redistribute any record until its
+      provenance and attribution satisfy the pinned upstream terms.
+    unresolved:
+      - The maintainer guide and per-record license metadata do not establish provenance for every GHSA-associated record.
+      - Of 28 CC-BY-4.0 records, only one has a direct GHSA advisory URL in the documented url field; four point to GHSA only in references.
+      - Obtain source-owner or legal review of training, attribution, and model/data redistribution terms.
+      - Technical accuracy, privacy, withdrawal status, and content-risk screening are incomplete.
+    citation: >-
+      RustSec. RustSec Advisory Database, pinned repository revision
+      7720381ba9643c278c87f0a39c94c5e129d1522d. https://github.com/RustSec/advisory-db
+    notes: >-
+      The 629,670-byte codeload archive contains 1,597 advisories: 1,569 with
+      default CC0 metadata and 28 marked CC-BY-4.0. Count-only review also found
+      1,020 CC0 records with GHSA aliases, 26 withdrawn records, 111 fenced-code
+      records, and three shared CVE plus two shared GHSA identifiers with the
+      local Go v8 pilot. Keep blocked; do not ingest pending attribution review.
+
+  cve_program_list_v5:
+    title: CVE Program CVE List v5
+    kind: cve_json
+    license: CVE-Program-Terms-of-Use
+    homepage: https://github.com/CVEProject/cvelistV5
+    url: https://github.com/CVEProject/cvelistV5/tree/7f05fbc9cd59ab2f00fbad2685a797b0d876154c
+    filename: ""
+    enabled: false
+    redistributable: false
+    revision: 7f05fbc9cd59ab2f00fbad2685a797b0d876154c
+    license_url: https://www.cve.org/Legal/TermsOfUse
+    terms_url: https://www.cve.org/Legal/TermsOfUse
+    attribution_required: true
+    commercial_use: null
+    allowed_uses: [research]
+    redistribution_notes: >-
+      CVE Program Terms permit copying, derivative works, and distribution
+      subject to MITRE copyright and license notices. Do not use until exact
+      training-use conditions and attribution are reviewed.
+    unresolved:
+      - GitHub reports no SPDX license; custom CVE Program Terms apply.
+      - CNA quality varies; records overlap heavily with NVD and OSV.
+      - PII, benchmark contamination, and duplicate CVEs need record-level screening.
+      - GitHub API repository size is 3,563,839 KiB; no archive was downloaded or measured.
+    citation: >-
+      CVE Program. CVE List v5, commit 7f05fbc9cd59ab2f00fbad2685a797b0d876154c.
+      https://github.com/CVEProject/cvelistV5
+    notes: >-
+      Revision, custom terms, and repository size checked 2026-12-05. Size is
+      repository metadata, not a dataset measurement. Quarantined; no records acquired.
+
+  github_advisory_database_candidate:
+    title: GitHub Advisory Database
+    kind: markdown
+    license: CC-BY-4.0
+    homepage: https://github.com/github/advisory-database
+    url: https://github.com/github/advisory-database/tree/601dd2b0d6370c5f45e4904fcd004de3d2d37502
+    filename: ""
+    enabled: false
+    redistributable: true
+    revision: 601dd2b0d6370c5f45e4904fcd004de3d2d37502
+    license_url: https://github.com/github/advisory-database/blob/601dd2b0d6370c5f45e4904fcd004de3d2d37502/LICENSE
+    terms_url: https://creativecommons.org/licenses/by/4.0/
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      CC BY 4.0; preserve attribution and indicate modifications. Retain
+      per-advisory source metadata before any derived use.
+    unresolved:
+      - GitHub API repository size is 3,610,900 KiB; no archive was downloaded or measured.
+      - High overlap with NVD, OSV, and package-specific advisories requires deduplication.
+      - Per-record source, withdrawal status, privacy, and benchmark screens remain necessary.
+    citation: >-
+      GitHub, Inc. GitHub Advisory Database, commit
+      601dd2b0d6370c5f45e4904fcd004de3d2d37502.
+      https://github.com/github/advisory-database
+    notes: >-
+      First-party repository license and pin checked 2026-12-05. Repository
+      size is not an archive size or advisory count. No records acquired.
+
+  psf_advisory_database_candidate:
+    title: Python Software Foundation Advisory Database
+    kind: markdown
+    license: CC-BY-4.0
+    homepage: https://github.com/psf/advisory-database
+    url: https://github.com/psf/advisory-database/tree/888015b3259f27b08439109e29c6ea8d2eaf0c8a
+    filename: ""
+    enabled: false
+    redistributable: true
+    revision: 888015b3259f27b08439109e29c6ea8d2eaf0c8a
+    license_url: https://github.com/psf/advisory-database/blob/888015b3259f27b08439109e29c6ea8d2eaf0c8a/LICENSE
+    terms_url: https://creativecommons.org/licenses/by/4.0/
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      CC BY 4.0; retain attribution, modifications, and advisory source metadata.
+    unresolved:
+      - GitHub repository size is 524 KiB, not a measured advisory count.
+      - Advisory descriptions overlap with GHSA and NVD; privacy and withdrawal screens remain required.
+    citation: >-
+      Python Software Foundation. Advisory Database, commit
+      888015b3259f27b08439109e29c6ea8d2eaf0c8a.
+      https://github.com/psf/advisory-database
+    notes: >-
+      First-party CC BY 4.0 metadata and pinned revision checked 2026-12-05.
+      Potential Python-specific source after record audit; no records acquired.
+
+  osv_multi_source_candidate:
+    title: OSV vulnerability data from multiple source owners
+    kind: jsonl
+    license: Mixed-OSV-source-licenses
+    homepage: https://osv.dev/
+    url: https://github.com/google/osv.dev/tree/fc447d846f66763c390bddf529584dc4d9efbd1c/docs/data.md
+    filename: ""
+    enabled: false
+    redistributable: false
+    revision: fc447d846f66763c390bddf529584dc4d9efbd1c
+    license_url: https://github.com/google/osv.dev/blob/fc447d846f66763c390bddf529584dc4d9efbd1c/docs/data.md
+    terms_url: https://github.com/google/osv.dev/blob/fc447d846f66763c390bddf529584dc4d9efbd1c/docs/data.md
+    attribution_required: true
+    commercial_use: null
+    allowed_uses: [research]
+    redistribution_notes: >-
+      OSV documents per-source terms including CC0, CC BY, MIT, Apache 2.0,
+      CC BY-SA, and restricted licenses. No record is approved until its
+      owner-specific license and attribution are resolved.
+    unresolved:
+      - A service-repository commit does not pin all rolling underlying feeds.
+      - Source-specific licenses and provenance need an allowlist before acquisition.
+      - High NVD/GHSA overlap, privacy, withdrawals, and benchmark contamination need screening.
+      - GitHub's 107,732 KiB size describes the service repository, not OSV data.
+    citation: >-
+      Google Open Source Security Team. OSV data documentation.
+      https://github.com/google/osv.dev/blob/fc447d846f66763c390bddf529584dc4d9efbd1c/docs/data.md
+    notes: >-
+      Pinned license policy checked 2026-12-05. Aggregated records remain
+      quarantined; no OSV dataset was acquired.
+
+  compliance_as_code_content:
+    title: ComplianceAsCode security hardening content
+    kind: yaml_rules
+    license: BSD-3-Clause
+    homepage: https://github.com/ComplianceAsCode/content
+    url: https://github.com/ComplianceAsCode/content/tree/d8ea2dafcfd02961e0d509608974ed0602eaf3e4
+    filename: ""
+    enabled: false
+    redistributable: false
+    revision: d8ea2dafcfd02961e0d509608974ed0602eaf3e4
+    license_url: https://github.com/ComplianceAsCode/content/blob/d8ea2dafcfd02961e0d509608974ed0602eaf3e4/LICENSE
+    terms_url: https://github.com/ComplianceAsCode/content/blob/d8ea2dafcfd02961e0d509608974ed0602eaf3e4/LICENSE
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use]
+    redistribution_notes: >-
+      Pinned root LICENSE identifies BSD 3-Clause. Keep redistribution disabled
+      until individual rules and third-party materials are checked.
+    unresolved:
+      - GitHub reports 131,625 KiB repository size; no archive was measured.
+      - Per-file license review and platform/version context are required.
+      - SCAP assertions require technical review; do not execute repository scripts or rules.
+    citation: >-
+      ComplianceAsCode Project. Content, commit
+      d8ea2dafcfd02961e0d509608974ed0602eaf3e4.
+      https://github.com/ComplianceAsCode/content
+    notes: >-
+      Pinned root LICENSE and repository metadata checked 2026-12-05. Hardening
+      content is relevant but has not been acquired or approved.
+
+  cisa_directive_site_source:
+    title: CISA Cyber Directives public site repository
+    kind: markdown
+    license: CC0-1.0
+    homepage: https://www.cisa.gov/news-events/directives
+    url: https://github.com/cisagov/cyber.dhs.gov/tree/6757942f1bc6a6b4528ea7c8bfeb094aba0676d7
+    filename: ""
+    enabled: false
+    redistributable: true
+    revision: 6757942f1bc6a6b4528ea7c8bfeb094aba0676d7
+    license_url: https://github.com/cisagov/cyber.dhs.gov/blob/6757942f1bc6a6b4528ea7c8bfeb094aba0676d7/LICENSE.md
+    terms_url: https://creativecommons.org/publicdomain/zero/1.0/
+    attribution_required: false
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      Pinned README states worldwide public domain via CC0 1.0. Review linked
+      or embedded third-party documents separately.
+    unresolved:
+      - This is website source rather than a normalized directives dataset; 0 filenames identify a directive.
+      - The pinned tree has 216 paths and 50 document-like files; selecting actual directive text requires review.
+      - Historical supersession and embedded document terms need per-file provenance.
+    citation: >-
+      CISA. Cyber Directives site, commit
+      6757942f1bc6a6b4528ea7c8bfeb094aba0676d7.
+      https://www.cisa.gov/news-events/directives
+    notes: >-
+      Pinned README and CC0 license verified 2026-12-05. GitHub repository
+      size is 21,963 KiB; no bulk download or normalization was performed.
+
+  docker_documentation_security:
+    title: Docker documentation, selected security pages
+    kind: markdown
+    license: Apache-2.0
+    homepage: https://docs.docker.com/engine/security/
+    url: https://github.com/docker/docs/tree/183a94a67c3f632ac8c7ab28efbcd03cccd68c55
+    filename: ""
+    enabled: false
+    redistributable: true
+    revision: 183a94a67c3f632ac8c7ab28efbcd03cccd68c55
+    license_url: https://github.com/docker/docs/blob/183a94a67c3f632ac8c7ab28efbcd03cccd68c55/LICENSE
+    terms_url: https://github.com/docker/docs/blob/183a94a67c3f632ac8c7ab28efbcd03cccd68c55/LICENSE
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use, redistribution]
+    redistribution_notes: >-
+      Apache 2.0; retain LICENSE/NOTICE, mark modified documents, and check
+      linked third-party material separately.
+    unresolved:
+      - GitHub repository size is 747,082 KiB; no archive was measured.
+      - Only an explicit security-page allowlist is suitable; no full-site ingestion.
+      - Docker version-specific behavior and examples need current technical review.
+    citation: >-
+      Docker, Inc. Docker documentation, commit
+      183a94a67c3f632ac8c7ab28efbcd03cccd68c55. https://docs.docker.com/
+    notes: >-
+      Pinned README and root Apache license checked 2026-12-05. Selected security
+      documentation may fill container-hardening gaps; no records acquired.
+
+  cpython_security_documentation:
+    title: Python security and standard-library documentation
+    kind: markdown
+    license: Python-Software-Foundation-License-2.0
+    homepage: https://docs.python.org/3/library/security_warnings.html
+    url: https://github.com/python/cpython/tree/730a529bcdbcf977581f93cfc771fdb73d6b299d/Doc
+    filename: ""
+    enabled: false
+    redistributable: false
+    revision: 730a529bcdbcf977581f93cfc771fdb73d6b299d
+    license_url: https://raw.githubusercontent.com/python/cpython/730a529bcdbcf977581f93cfc771fdb73d6b299d/Doc/license.rst
+    terms_url: https://docs.python.org/3/license.html
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [training, research, commercial-use]
+    redistribution_notes: >-
+      Documentation is under Python Software Foundation License Version 2.
+      Code examples and recipes are additionally dual-licensed under Zero-Clause
+      BSD starting with Python 3.8.6; preserve notices and review each selection.
+    unresolved:
+      - GitHub repository metadata says NOASSERTION; the pinned Doc/license.rst is first-party license evidence.
+      - GitHub repository size is 922,020 KiB; no archive was measured.
+      - Use a security-page allowlist and version-specific review; no records acquired.
+    citation: >-
+      Python Software Foundation. Python documentation, commit
+      730a529bcdbcf977581f93cfc771fdb73d6b299d. https://docs.python.org/3/
+    notes: >-
+      Pinned Doc/license.rst and official license page checked 2026-12-05.
+      Relevant to Python library security and cryptography warnings; no data ingested.
+
+  d3fend_ontology_candidate:
+    title: MITRE D3FEND ontology
+    kind: rdf_ontology
+    license: MIT
+    homepage: https://d3fend.mitre.org/
+    url: https://github.com/d3fend/d3fend-ontology/tree/d8fefc472829515d85927d23154e2a80133351fc
+    filename: ""
+    enabled: false
+    redistributable: false
+    revision: d8fefc472829515d85927d23154e2a80133351fc
+    license_url: https://github.com/d3fend/d3fend-ontology/blob/d8fefc472829515d85927d23154e2a80133351fc/LICENSE.md
+    terms_url: https://d3fend.mitre.org/about/
+    attribution_required: true
+    commercial_use: true
+    allowed_uses: [research]
+    redistribution_notes: >-
+      GitHub license metadata identifies MIT and the pinned tree contains
+      LICENSE.md. Keep disabled until the ontology files and MITRE site terms
+      are reviewed for training and redistribution.
+    unresolved:
+      - GitHub repository size is 50,499 KiB; no archive was downloaded.
+      - Ontology-specific terms and MITRE site requirements need legal review.
+      - Graph mappings can imply unsupported equivalences; a graph-aware adapter and factual review are required.
+      - D3FEND and ATT&CK overlap creates benchmark contamination risk.
+    citation: >-
+      MITRE. D3FEND ontology, commit
+      d8fefc472829515d85927d23154e2a80133351fc.
+      https://github.com/d3fend/d3fend-ontology
+    notes: >-
+      GitHub API reports MIT license metadata and repository size 50,499 KiB
+      at the pinned revision d8fefc472829515d85927d23154e2a80133351fc on
+      2026-12-05. No records acquired; quarantined.

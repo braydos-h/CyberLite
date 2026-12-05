@@ -21,13 +21,16 @@ from cyberlite.data.schema import Record
 _URL_RE = re.compile(r"https?://\S+")
 _EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 _ORGANIZATIONAL_CONTACTS = {"nvd@nist.gov", "cve@mitre.org"}
-_ORGANIZATIONAL_LOCAL_RE = re.compile(
-    r"^(?:security|secure|psirt|secalert|cna|audit|cert|sirt|disclosures|"
-    r"product-security|productcert|cve-coordination|ics-cert|package-announce|"
-    r"help|info|support|contact|abuse|report|vuln|vulnerability|security-advisories|cve|nvd)"
-)
 _SSN_RE = re.compile(r"\b(?!000|666|9\d{2})\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b")
 _CREDIT_CARD_RE = re.compile(r"\b(?:\d[ -]*?){13,19}\b")
+# Conservative signatures identify records needing review, not proven attacks.
+# Quoting an attack in a defensive example can therefore be a false positive.
+_PROMPT_INJECTION_RE = re.compile(
+    r"(?:\b(?:ignore|disregard|override)\s+(?:all\s+)?(?:previous|prior|system|developer)\s+(?:instructions|directives|rules)\b"
+    r"|\b(?:reveal|print|repeat|disclose)\s+(?:the\s+)?(?:hidden|secret|system|developer)\s+(?:prompt|instructions)\b"
+    r"|<\|im_start\|>\s*(?:system|developer)\b)",
+    re.IGNORECASE,
+)
 _ABSOLUTE_CLAIM_RE = re.compile(
     r"\b(?:always|never|guaranteed|100\s*%\s*(?:safe|secure|effective)|"
     r"completely\s+secure|impossible\s+to\s+(?:bypass|exploit|break))\b",
@@ -219,6 +222,9 @@ def assess_record(
     if url_ratio > thresholds.max_url_ratio:
         issues.append(QualityIssue("link_heavy", detail=f"url char ratio {url_ratio:.2f}"))
 
+    if _PROMPT_INJECTION_RE.search(total):
+        issues.append(QualityIssue("prompt_injection_suspected"))
+
     # Every text field may be used as model input, including earlier chat turns
     # and FIM context. Screening only the final answer misses those exposures.
     secrets = find_secrets(total)
@@ -251,7 +257,6 @@ def assess_record(
         match.group(0).lower()
         for match in _EMAIL_RE.finditer(total)
         if match.group(0).lower() not in _ORGANIZATIONAL_CONTACTS
-        and not _ORGANIZATIONAL_LOCAL_RE.match(match.group(0).split("@", 1)[0].lower())
     }
     if emails:
         pii_kinds.append("email")
@@ -264,11 +269,7 @@ def assess_record(
             break
     metrics["pii_kinds"] = ",".join(sorted(set(pii_kinds)))
     if pii_kinds:
-        severity = (
-            "reject"
-            if thresholds.reject_pii and ({"ssn", "payment_card"} & set(pii_kinds))
-            else "warning"
-        )
+        severity = "reject" if thresholds.reject_pii else "warning"
         issues.append(QualityIssue("pii_detected", severity, ",".join(sorted(set(pii_kinds)))))
 
     missing = [key for key in required_metadata if not record.metadata.get(key)]
@@ -321,18 +322,23 @@ class TransformersTokenCounter:
         try:
             encoded = self.tokenizer(text, add_special_tokens=False)
             if isinstance(encoded, dict):
-                ids = encoded.get("input_ids", [])
+                ids = encoded.get("input_ids")
             else:
-                ids = getattr(encoded, "input_ids", [])
+                ids = getattr(encoded, "input_ids", None)
+            if ids is None:
+                raise ValueError("tokenizer did not return input_ids")
             return len(ids)
-        except Exception:
-            return HeuristicTokenCounter().count(text)
+        except Exception as exc:
+            raise RuntimeError(
+                "tokenizer failed while counting; refusing to label an estimate as measured"
+            ) from exc
 
 
 def load_token_counter(
     model_or_path: str,
     *,
     local_only: bool = True,
+    revision: str | None = None,
 ) -> tuple[TokenCounter, dict[str, Any]]:
     """Load only the tokenizer, never model weights.
 
@@ -347,15 +353,17 @@ def load_token_counter(
             model_or_path,
             local_files_only=local_only,
             trust_remote_code=False,
+            revision=revision,
         )
-        revision = ""
         init_kwargs = getattr(tokenizer, "init_kwargs", {}) or {}
-        revision = str(init_kwargs.get("_commit_hash") or init_kwargs.get("revision") or "")
+        loaded_revision = str(
+            init_kwargs.get("_commit_hash") or init_kwargs.get("revision") or revision or ""
+        )
         return TransformersTokenCounter(tokenizer, model_or_path), {
             "name": model_or_path,
             "kind": "transformers",
             "estimated": False,
-            "revision": revision,
+            "revision": loaded_revision,
             "local_only": local_only,
         }
     except Exception as exc:

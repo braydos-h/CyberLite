@@ -1,0 +1,62 @@
+{
+  "input": "/tmp/cyberlite-dolly-v5-rebuild/train.jsonl",
+  "input_sha256": "1f11b339da961097c6749c4596fc566e1752b5fdf16e75ae47ddaaa9a34d0a72",
+  "length_distribution": {
+    "limitations": "Token counts are a length signal, not a quality measure. Truncation risk assumes the configured maximum sequence length and does not model the training collator or packing.",
+    "max_sequence_tokens": 2048,
+    "records": 6174,
+    "tokenizer": "Qwen/Qwen3.5-0.8B",
+    "tokens": {
+      "max": 8603,
+      "mean": 138.85,
+      "min": 27,
+      "p50": 99,
+      "p90": 252,
+      "p95": 351,
+      "p99": 699
+    },
+    "truncation": {
+      "over_limit": 3,
+      "ratio": 0.0005,
+      "risk": "low"
+    },
+    "truncation_by_limit": {
+      "1024": {
+        "over_limit": 19,
+        "ratio": 0.0031
+      },
+      "2048": {
+        "over_limit": 3,
+        "ratio": 0.0005
+      },
+      "4096": {
+        "over_limit": 1,
+        "ratio": 0.0002
+      },
+      "512": {
+        "over_limit": 126,
+        "ratio": 0.0204
+      },
+      "8192": {
+        "over_limit": 1,
+        "ratio": 0.0002
+      }
+    }
+  },
+  "limitations": "Canonical record text only; excludes training-template overhead and packing. Not a quality or readiness assessment.",
+  "records": 6174,
+  "source_token_shares": {
+    "dolly15k_candidate": 1.0
+  },
+  "tokenizer": {
+    "estimated": false,
+    "kind": "transformers",
+    "local_only": true,
+    "name": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17"
+  },
+  "tokens_by_source": {
+    "dolly15k_candidate": 857277
+  },
+  "total_tokens": 857277
+}

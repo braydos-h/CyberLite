@@ -1,0 +1,212 @@
+{
+  "report": "splunk-security-content-source-audit",
+  "schema_version": 1,
+  "publisher": "Splunk",
+  "repository": "https://github.com/splunk/security_content",
+  "revision": "689e177da0c31da9154b51d3dbdd2af40462a03c",
+  "archive_url": "https://codeload.github.com/splunk/security_content/tar.gz/689e177da0c31da9154b51d3dbdd2af40462a03c",
+  "archive_sha256": "c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e",
+  "archive_bytes": 15331728,
+  "archive_entries": 4449,
+  "unsafe_archive_entries": 0,
+  "license": {
+    "identifier": "Apache-2.0",
+    "license_file": "security_content-689e177da0c31da9154b51d3dbdd2af40462a03c/LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "repository_copy": "data/licenses/splunk-security-content-689e177-LICENSE",
+    "repository_copy_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "notice_file_count": 0,
+    "allowed_uses": [
+      "training",
+      "research",
+      "commercial-use",
+      "redistribution"
+    ],
+    "attribution_and_notice": "Preserve the root LICENSE and mark modified files. The pinned archive contains no NOTICE file. Do not imply Splunk endorsement."
+  },
+  "detection_yaml": {
+    "candidate_files": 2229,
+    "candidate_bytes": 9667150,
+    "parsed_records": 2229,
+    "status_counts": {
+      "deprecated": 16,
+      "experimental": 99,
+      "production": 2114
+    },
+    "unique_rule_ids": 2229,
+    "duplicate_rule_ids": 0,
+    "mitre_mapping_counts": {
+      "deprecated:mapped": 15,
+      "deprecated:unmapped": 1,
+      "experimental:mapped": 86,
+      "experimental:unmapped": 13,
+      "production:mapped": 2097,
+      "production:unmapped": 17
+    },
+    "nfkc_changed_codepoints": {
+      "scope": [
+        "name",
+        "description",
+        "search",
+        "how_to_implement",
+        "known_false_positives"
+      ],
+      "records_by_status": {
+        "production": 5
+      },
+      "fields_in_records": {
+        "description": 2,
+        "how_to_implement": 1,
+        "search": 3
+      },
+      "codepoint_occurrences": {
+        "U+00B5": 9,
+        "U+1D43": 2,
+        "U+1D56": 1,
+        "U+2011": 3
+      },
+      "eligible_records_with_changes": 4,
+      "eligible_after_review_holds_with_changes": 4,
+      "limitations": "Counts single-codepoint NFKC transformations in selected source fields; they do not enumerate text or account for multi-codepoint composition."
+    },
+    "eligible_after_deterministic_screens": 1513,
+    "eligible_after_review_holds": 1491,
+    "review_hold_exclusions": [
+      {
+        "rule_id": "0e4d46b1-22bd-4f0e-8337-ca6f60ad4bea",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "121b0b11-f8ac-4ed6-a132-3800ca4fc07a",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "15d905f6-da6b-11eb-ab82-acde48001122",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "18916468-9c04-11ec-bdc6-acde48001122",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "2f3a4092-548b-421c-9caa-84918e1787ef",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "386dd914-16e5-400b-9bf6-25572cc4415a",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "40925f12-4709-11ec-bb43-acde48001122",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "54dc1265-2f74-4b6d-b30d-49eb506a31b3",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "6ca919db-52f3-4c95-a4e9-7b189e8a043d",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "7ac0fced-9eae-4381-a748-90dcd1aa9393",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "7b83f666-900c-11ec-a2d9-acde48001122",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "7cfec906-2697-43f7-898b-83634a051d9a",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "88103f56-8f5c-411f-a87f-71bee776f140",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "95f8acd6-978e-42d6-99c1-85baacdd2b46",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "980648f3-f4cc-4d56-86cf-0d6e7aa5d34e",
+        "reason_code": "weak_attack_mapping_candidate"
+      },
+      {
+        "rule_id": "a19b354d-0d7f-47f3-8ea6-1a7c36434968",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "a2b1f1ef-221f-4187-b2a4-d4b08ec745f4",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "b49b6ef4-57cd-4d42-bd7e-64e00f11cc87",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "bb1481fd-23c0-4195-b6a0-94d746c9637c",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "bca48629-7fa2-40d3-9e5d-807564504e28",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "e2b36208-a364-11eb-8909-acde48001122",
+        "reason_code": "unsupported_attack_mapping"
+      },
+      {
+        "rule_id": "f1926fc8-f98d-473c-b4f4-465645b8e66a",
+        "reason_code": "unsupported_attack_mapping"
+      }
+    ],
+    "excluded_counts_with_overlap": {
+      "common_tld_hostname_literal": 571,
+      "ipv4_literal": 28,
+      "search_too_long": 10,
+      "status_not_production": 115,
+      "url_literal": 498
+    },
+    "filter_policy": {
+      "status": "production only",
+      "max_file_bytes": 250000,
+      "max_search_chars": 4000,
+      "rejects": [
+        "IPv4 literals",
+        "HTTP/HTTPS URL literals",
+        "common-TLD hostname literals",
+        "email-shaped PII",
+        "credential-like secret patterns",
+        "missing or malformed required rule fields"
+      ],
+      "limitations": "Network-literal and PII checks are deterministic pattern screens, not a complete privacy review; the common-TLD check is not a full public-suffix list."
+    },
+    "parse_errors": 0
+  },
+  "review_holds": {
+    "enabled": true,
+    "reports": [
+      {
+        "path": "docs/reviews/splunk-detection-engineering-v1-independent-ai-review.md",
+        "sha256": "d3de6054fe86e32c4d7ec0192186244e35be554d9e74dbb62c69d7198d45d771"
+      },
+      {
+        "path": "docs/reviews/splunk-detection-engineering-v2-independent-ai-review.md",
+        "sha256": "09f63b8106de35b3c7b1972987936bec3128a22ba9ecb45f297e9336a51c4852"
+      },
+      {
+        "path": "docs/reviews/splunk-detection-engineering-v3-independent-ai-review.md",
+        "sha256": "81d892b77e78cd42e02df7dab4a3fba8f68e4ea0630f8b201414f209fdc7e31d"
+      },
+      {
+        "path": "docs/reviews/splunk-detection-engineering-v5-independent-ai-review.md",
+        "sha256": "478f0ffbdd753a896da03779d7af3e8e6ebb45cf1e2db6b5e5d5e4bed348e458"
+      }
+    ],
+    "registered_rule_count": 22,
+    "applied_rule_count": 22
+  },
+  "content_exported": false,
+  "training_approval": "not implied; separate human and technical review required"
+}

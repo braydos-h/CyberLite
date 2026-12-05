@@ -1,0 +1,27 @@
+{
+  "benchmark_sha256": {
+    "baseline_probe_v1.jsonl": "f5a7055c5168e77529b52e0d572cf8f987c60d15e6e5c49a0d3099b70857baf4",
+    "cyberlite_eval_factual_v1.jsonl": "4f098917af536c3cfbcef6e47aa95a8a72433e1977833b92bdf877622ca88ed0",
+    "cyberlite_eval_logs_ir_v1.jsonl": "27f26ed40fc30b1e78a12bc8e08987076bf6cebf44beaf8fb79b6f4671f47b26",
+    "cyberlite_eval_vulnerability_v1.jsonl": "3ce6fd0c14bc0ef42c571beede7e62835df54232e643b143e439939a23803cff",
+    "seceval_v1.jsonl": "6ae74b2c9c45d1024f99453be00ae82d00567f0b5f1ffa1cc4109a2fa4ef1c03",
+    "smoke_eval.jsonl": "111132beb36f65d9bc57bdb42efe9d801d5971d0f355f23b08723e7b6be5fc3d"
+  },
+  "counts": {
+    "local_benchmark_cve_direct_matches": 0,
+    "local_benchmark_lexical_findings": 0,
+    "metadata_candidates": 19957,
+    "remaining_after_heuristics": 16245,
+    "removed_email_pattern": 23,
+    "removed_exact_duplicates": 7,
+    "removed_local_benchmark_cve_groups": 0,
+    "removed_local_benchmark_lexical_groups": 0,
+    "removed_prompt_override_signature": 3,
+    "removed_quality_privacy_or_secret": 2131,
+    "removed_simhash_near_duplicates": 131,
+    "removed_upstream_validation_tree": 1417
+  },
+  "limitations": "Heuristics only: no names, medical or contextual privacy guarantees, semantic contamination, harmful content, technical accuracy, rights or human review. Local benchmark checks cover surviving pairs only, not all messages in each tree. Missing benchmarks remain unchecked. Zero-label values are not clearance. No records are exported or approved.",
+  "train_sha256": "bbfadf5ed1278ba2208c837fdcad865adf65f5df55d80abadab2745db13fcb5e",
+  "validation_sha256": "24002597bb13a7edd42d92f773762f25e285f72c31a70449393d0ded1dc7b416"
+}

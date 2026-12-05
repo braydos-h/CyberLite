@@ -73,6 +73,9 @@ Supported normalizers:
 | `markdown` | file or recursive directory | heading-aware documentation sections with fenced code preserved |
 | `manpage` / `roff` | roff or mdoc manual page | section-level administrative documentation with per-page SPDX license |
 | `rfc_text` | plain-text IETF RFC | numbered section-level networking standards |
+| `falco_rules` | pinned Falco YAML rule files | enabled stable and incubating runtime detection cards; macros, lists, and rule execution are excluded |
+| `yaml_rules` | pinned Splunk detection YAML files | production detection cards with source-specific screening and mapping caveats |
+| `cisa_bad_practices` | pinned CISA Bad Practices README | three scope-preserving defensive policy examples |
 | `jsonl` | CyberLite schema | project-authored or external records as provided |
 
 ZIP/TAR archives are cached, safely extracted, and normalized. A directory is
@@ -96,6 +99,39 @@ reported without discarding successful files from the same source.
 Tool documentation with `See-source` licensing remains disabled and would be
 quarantined. Missing or unrecognized licenses are rejected by the license gate.
 
+### Isolated vendor and runtime detection pilots
+
+The Falco and Splunk detections each have a pinned source-specific config and
+their own manifest. They are not merged into the historical balanced view.
+Falco v1 selects enabled stable and incubating rules from an Apache-2.0
+snapshot; its cards preserve source expressions but do not expand macros/lists
+or execute rules. Falco v2 applies three hash-bound review holds and carries
+the configured rule files' declared runtime versions and direct macro/list
+references. Falco v3 applies four further holds from its AI review; neither
+version compiles or executes rules, and human review remains zero. See
+[`falco-rules-source.md`](falco-rules-source.md) for provenance, measured
+coverage, the license snapshot, overlap, token lengths, and exact commands.
+Splunk v9 applies seven additional high-confidence mapping holds from the v8
+AI review, for 41 source-level holds across the version history. Splunk source
+and review details are in the versioned sections of
+[`DATASET_CARD.md`](../DATASET_CARD.md).
+
+Falco v6 accepts 38 source-grounded rows after twelve hash-bound AI review
+holds and one pipeline near-duplicate rejection. Its independent AI review
+reconstructed all 38 accepted rows. Falco expressions were not executed and
+human review remains zero. Splunk v12 accepts 1,419 rows after 61 accumulated
+source-rule holds and 33 pipeline rejections. It has 812,213 measured Qwen
+train tokens. Its independent AI review found seven additional mapping conflicts; v13 holds
+those rules. SPL was not run and human review remains zero. Falco v6 and
+Splunk v12 remain isolated; their pairwise lexical screen reports 76
+unadjudicated cross-split SimHash candidates.
+
+The pinned CISA Bad Practices v1 profile contains three CC0-1.0 records and
+has a separate effective offline rebuild config. Its templates preserve the
+source's critical-infrastructure and National Critical Functions scope. The
+three-record AI-only source check is not human review and does not establish
+broad domain coverage.
+
 ### NVD collection
 
 `cyberlite/data/nvd.py` implements API 2.0 collection with:
@@ -111,6 +147,41 @@ quarantined. Missing or unrecognized licenses are rejected by the license gate.
 
 Normalization uses only facts present in the NVD record. It does not add
 remediation steps that the source does not state.
+
+The separate 2020–2025 history profile uses 19 resumable 120-day ranges and
+2,000-record pages. Acquisition yielded 189,228 API entries across 104 cached
+pages, with no incomplete or truncated ranges. NVD v1 accepted 76,220 records;
+its frozen manifest remains unchanged despite an independent AI review finding
+CVSSv2, CPE-logic, and reference-rendering defects. NVD v2 corrected CVSSv2
+severity, preserves nested CPE logic and version bounds, and omits contact
+emails; it accepted 156,664 records. Its audit found zero exact duplicates,
+zero cross-split leakage and zero lexical matches across six local evaluation
+indexes, but 20,298 threshold-3 SimHash candidate records remain
+unadjudicated. Its 40-record independent AI review confirmed CVSSv2 and CPE
+reconstruction, while finding duplicate references in sampled records, silent
+absent-CWE cases, and insufficient CVSS source/version context. V3 is a separate
+offline rebuild: it accepts 156,970 records (141,188 train, 7,873 validation,
+7,909 test), adding reference URL deduplication/caps and explicit absent or
+non-informative CWE reporting. Its audit and tokenizer report are complete. An independent AI review found
+53 silently truncated responses and missing CVSS version/type in answers; a
+corrected v4 rebuild and completed review remain necessary. V1/v2 manifests remain frozen. None of these profiles
+is approved for training; human review and semantic cross-source decontamination
+remain open. Exact counts, hashes, tokenizer results and limitations are in
+the dated expansion checkpoint and [dataset card](../DATASET_CARD.md).
+
+### PSF Python advisory profile
+
+The isolated PSF v1 build accepts 194 of 199 pinned Python advisories (176
+train, 11 validation, 7 test), with 103,309 measured Qwen train tokens. Its
+adapter redacts contact-shaped text, omits email-containing references and
+describes Git commit events without inferring a released or verified fix. A
+40-record independent AI review reconstructed each sample. The pinned
+repository declares CC BY 4.0, but its README says historical records were
+converted from CVE records; source-level rights to that historical text remain
+unresolved. A count-only overlap audit found 60 CVEs also present in NVD v3,
+including 14 matched record pairs assigned to different splits. Keep profiles
+separate until identifier regrouping, leakage re-audit and rights review are
+complete.
 
 ## Pipeline stages
 

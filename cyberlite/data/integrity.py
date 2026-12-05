@@ -18,8 +18,10 @@ from cyberlite.data.contamination import (
     check_contamination_v2,
     cross_split_leakage,
 )
+from cyberlite.data.identifier_screen import quarantine_cross_split_cves, screen_cve_identifiers
 from cyberlite.data.licensing import is_evaluation_only
 from cyberlite.data.schema import Record, load_records, sha256_file
+from cyberlite.data.semantic import quarantine_cross_split_near
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SPLITS = ("train", "validation", "test")
@@ -84,6 +86,8 @@ class DatasetIntegrityReport:
     manifest: dict[str, Any] = field(default_factory=dict)
     duplicate_ids: list[dict[str, Any]] = field(default_factory=list)
     cross_split_leakage: list[dict[str, Any]] = field(default_factory=list)
+    cve_cross_split: dict[str, int] = field(default_factory=dict)
+    minhash_cross_split: dict[str, Any] = field(default_factory=dict)
     evaluation_contamination: dict[str, Any] = field(default_factory=dict)
     issues: list[IntegrityIssue] = field(default_factory=list)
     records: dict[str, list[Record]] = field(default_factory=dict, repr=False)
@@ -135,6 +139,8 @@ class DatasetIntegrityReport:
             "duplicate_id_count": len(self.duplicate_ids),
             "cross_split_leakage": self.cross_split_leakage[:50],
             "cross_split_leakage_count": len(self.cross_split_leakage),
+            "cve_cross_split": self.cve_cross_split,
+            "minhash_cross_split": self.minhash_cross_split,
             "evaluation_contamination": self.evaluation_contamination,
             "issues": [issue.to_dict() for issue in self.issues],
             "blockers": [issue.message for issue in self.errors],
@@ -257,6 +263,7 @@ def verify_dataset(
     contamination_n: int = 13,
     contamination_threshold: float = 0.2,
     dedup_threshold: int = 3,
+    minhash_max_pairs: int = 2_000_000,
     base_dir: str | Path | None = None,
 ) -> DatasetIntegrityReport:
     """Verify dataset files against a frozen manifest without modifying anything."""
@@ -543,6 +550,33 @@ def verify_dataset(
     report.duplicate_ids = duplicate_ids
     report.provenance_gaps = dict(sorted(provenance_gaps.items()))
 
+    _, cve_direct, cve_removed = quarantine_cross_split_cves(all_records)
+    report.cve_cross_split = {
+        "direct_matches": cve_direct,
+        "records_affected_including_groups": cve_removed,
+    }
+    if cve_removed:
+        report.add(
+            "cve_cross_split_leakage",
+            f"{cve_direct} records share CVE identifiers across splits; "
+            f"{cve_removed} records including groups would require quarantine",
+        )
+    if profile != "smoke":
+        try:
+            if not any(all_records.values()):
+                raise ValueError("no records available to screen")
+            _, minhash_report = quarantine_cross_split_near(
+                all_records, threshold=0.8, max_pairs=minhash_max_pairs
+            )
+            report.minhash_cross_split = {"checked": True, **minhash_report}
+            if minhash_report["cross_split_pairs"]:
+                report.add(
+                    "minhash_cross_split_leakage",
+                    f"{minhash_report['cross_split_pairs']} lexical near-duplicate pairs cross split boundaries",
+                )
+        except ValueError as exc:
+            report.minhash_cross_split = {"checked": False}
+            report.add("minhash_screen_incomplete", f"cross-split MinHash screen failed: {exc}")
     leakage = cross_split_leakage(all_records, threshold=dedup_threshold)
     report.cross_split_leakage = [finding.to_dict() for finding in leakage]
     if leakage:
@@ -563,8 +597,15 @@ def verify_dataset(
         ],
         "evaluation_only_findings": eval_only_findings[:50],
     }
-    if profile != "smoke" and require_contamination_screen and eval_dir:
-        eval_path = Path(eval_dir)
+    if profile != "smoke" and require_contamination_screen:
+        eval_path = _resolve_path(eval_dir, base_dir=base) if eval_dir else None
+        if eval_path is None:
+            report.add(
+                "evaluation_files_missing",
+                "no evaluation directory configured; cannot verify benchmark contamination",
+            )
+            report.evaluation_contamination = contamination
+            return report
         eval_files = sorted(eval_path.glob("*.jsonl")) if eval_path.is_dir() else []
         if not eval_files:
             report.add(
@@ -575,26 +616,45 @@ def verify_dataset(
             )
         else:
             benchmark_index = build_benchmark_index([], n=contamination_n)
+            indexing_failed = False
             for eval_file in eval_files:
                 try:
                     benchmark_index.add_file(eval_file)
                 except Exception as exc:
+                    indexing_failed = True
                     report.add(
                         "evaluation_index_invalid",
                         f"could not index evaluation file {eval_file}: {exc}",
-                        severity="warning",
                         path=str(eval_file),
                     )
             if benchmark_index.sets:
                 all_accepted = [record for records in all_records.values() for record in records]
+                identifier_kept: list[Record] = []
+                direct_count = removed_count = 0
+                try:
+                    identifier_kept, direct_count, removed_count = screen_cve_identifiers(
+                        all_accepted, [str(path) for path in eval_files]
+                    )
+                except (OSError, ValueError):
+                    indexing_failed = True
+                    report.add(
+                        "evaluation_identifier_index_invalid",
+                        "could not parse evaluation files for exact identifier screening",
+                    )
+                if removed_count:
+                    report.add(
+                        "benchmark_identifier_contamination",
+                        f"{direct_count} records match held-out CVE identifiers; "
+                        f"{removed_count} records including associated groups are affected",
+                    )
                 kept, findings, screened = check_contamination_v2(
-                    all_accepted,
+                    identifier_kept,
                     benchmark_index,
                     threshold=contamination_threshold,
                     group_quarantine=True,
                 )
                 contamination = {
-                    "checked": True,
+                    "checked": not indexing_failed,
                     "sets": [
                         {
                             "name": item.get("name"),
@@ -608,6 +668,10 @@ def verify_dataset(
                     "total_indexed_ngrams": screened.get("total_indexed_ngrams", 0),
                     "findings": screened.get("findings", [])[:50],
                     "finding_count": len(findings),
+                    "cve_identifier_screen": {
+                        "direct_matches": direct_count,
+                        "records_removed_including_groups": removed_count,
+                    },
                     "verified_kept": len(kept),
                     "limitations": contamination["limitations"],
                     "evaluation_only_findings": eval_only_findings[:50],

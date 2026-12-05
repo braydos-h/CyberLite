@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from cyberlite.data.audit import audit_dataset
+from cyberlite.data.audit import _duplicate_analysis, audit_dataset
 from cyberlite.data.prepare import PrepareOptions, prepare_records, write_prepared_dataset
 from cyberlite.data.schema import Record
 
@@ -69,6 +69,8 @@ def test_audit_reports_and_review_template(tmp_path: Path) -> None:
     assert report["contamination"]["verified"] is True
     assert report["contamination"]["verified_removed"] == 0
     assert report["duplicate_analysis"]["exact_duplicates"] == 0
+    assert report["duplicate_analysis"]["near_duplicate_threshold"] == 3
+    assert "not adjudicated" in report["duplicate_analysis"]["near_duplicate_method"]
     assert report["manual_review"]["completed"] is False
     assert len(result.review_samples) == 10
     assert (tmp_path / "audit" / "audit.json").is_file()
@@ -113,6 +115,24 @@ def test_review_sampling_is_deterministic(tmp_path: Path) -> None:
     assert [item["id"] for item in first.review_samples] == [
         item["id"] for item in second.review_samples
     ]
+
+
+def test_duplicate_audit_keeps_exact_and_near_counts_separate() -> None:
+    record = Record(
+        id="same-content",
+        source="unit",
+        license="Synthetic",
+        task="knowledge",
+        prompt="How should a defender verify this control?",
+        response="Verify the configuration, test expected behavior, and record evidence. " * 6,
+        url="https://example.invalid/source",
+        metadata={"source_version": "v1", "upstream_id": "same-content"},
+    )
+
+    report = _duplicate_analysis([record, record])
+
+    assert report["exact_duplicates"] == 1
+    assert report["near_duplicates"] == 0
 
 
 def test_audit_detects_manifest_hash_mismatch(tmp_path: Path) -> None:

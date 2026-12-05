@@ -1,0 +1,63 @@
+{
+  "cross_split_minhash": {
+    "candidate_cap_hit": false,
+    "candidate_limit": 2000000,
+    "candidate_pairs": 374204,
+    "cross_split_pairs": 1,
+    "input_records": 4538,
+    "limitations": "Approximate lexical MinHash/LSH can miss paraphrases and candidate pairs; group quarantine may remove distinct facts.",
+    "method": "cross-split-five-shingle-minhash-v2",
+    "records_started": 4538,
+    "removed_by_split": {
+      "test": 0,
+      "train": 1,
+      "validation": 0
+    },
+    "threshold": 0.8
+  },
+  "dataset_name": "go-vulndb-experimental-v3-minhash-isolated",
+  "dataset_version": "minhash-isolated-60d5b23efb7ecefe",
+  "files": {
+    "quarantine": {
+      "bytes": 2546,
+      "path": "data/processed/go-vulndb-experimental-v4/quarantine.jsonl",
+      "records": 1,
+      "sha256": "5b4a5a6da7139d054b602abd071183c596b190bacf084111fd03fd2e3525cad0"
+    },
+    "test": {
+      "bytes": 498897,
+      "path": "data/processed/go-vulndb-experimental-v4/test.jsonl",
+      "records": 245,
+      "sha256": "bc528911a097224b816ba70805a231018453983e8dd748bfc54314cd775ecfeb"
+    },
+    "train": {
+      "bytes": 8269324,
+      "path": "data/processed/go-vulndb-experimental-v4/train.jsonl",
+      "records": 4052,
+      "sha256": "c9d016fb1ee7a1cfad852d40e95c45225cf9be809f8ac1edc1221bbcd1e6665e"
+    },
+    "validation": {
+      "bytes": 487403,
+      "path": "data/processed/go-vulndb-experimental-v4/validation.jsonl",
+      "records": 240,
+      "sha256": "2108e103bf23f396bf55c2b1223342cc347c1be94f8f58aeb9d3705984d11a68"
+    }
+  },
+  "license_counts": {
+    "CC-BY-4.0": 4537
+  },
+  "limitations": "New derivative; MinHash is approximate. Rerun all benchmark, license, privacy and technical review gates. No training readiness is implied.",
+  "manual_review": {
+    "completed": false
+  },
+  "parent_dataset_version": "cyberlite-data-2.0.0-dbb358d3e1c3",
+  "parent_manifest_sha256": "274fd25db788acc57a637fba4bcd2d019a59cb19c258851e080098986558b61c",
+  "source_counts": {
+    "go_vulndb_candidate": 4537
+  },
+  "split_counts": {
+    "test": 245,
+    "train": 4052,
+    "validation": 240
+  }
+}

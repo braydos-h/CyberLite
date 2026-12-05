@@ -1,0 +1,68 @@
+{
+  "cross_split_cve_direct_matches": 0,
+  "cross_split_cve_records_affected": 0,
+  "cross_split_findings_by_kind": {
+    "near": 76
+  },
+  "duplicate_record_ids": 0,
+  "global_deduplication": {
+    "exact_duplicates": 0,
+    "kept": 1321,
+    "near_duplicates": 161,
+    "near_duplicates_cross_source": 0
+  },
+  "inputs": [
+    {
+      "directory": "data/processed/falco-detection-engineering-v3",
+      "files": {
+        "test": {
+          "records": 1,
+          "sha256": "41d4499317eca91cd837a42881a600b3ef8bfac73e1a9a9276421c69dcc50053"
+        },
+        "train": {
+          "records": 40,
+          "sha256": "43dc77715018d635f0fffdc47ac042ae29d70cf1d6273cb8d45a9f948eb8c402"
+        },
+        "validation": {
+          "records": 2,
+          "sha256": "fb3dcc108d8a00db9bb1278d0a6c3ca97b05bddf2607a17f34cd0b4089cfc8bc"
+        }
+      }
+    },
+    {
+      "directory": "data/processed/splunk-detection-engineering-v9",
+      "files": {
+        "test": {
+          "records": 79,
+          "sha256": "10c97b70a2916711284478b1944d29cbacffb3e474ded64fa9a64539b631f6d7"
+        },
+        "train": {
+          "records": 1292,
+          "sha256": "00c3ba759b0519b2f8f5f9b780484afa7536184f1128850d7ee13c0c3205a015"
+        },
+        "validation": {
+          "records": 68,
+          "sha256": "15b4c981721e2ed36b027e2ed51809bc22fc300483d400c35d35773ff5916ad9"
+        }
+      }
+    }
+  ],
+  "limitations": "Only supplied splits were checked. SimHash and CVE IDs do not detect all paraphrases or conceptual overlap; duplicate findings are not adjudicated. No benchmark or human review is implied.",
+  "minhash": {
+    "candidate_cap_hit": false,
+    "candidate_limit": 100000,
+    "candidate_pairs": 82114,
+    "cross_source_pairs": 0,
+    "cross_split_pairs": 0,
+    "input_records": 1482,
+    "limitations": "Approximate five-word-shingle MinHash/LSH with a finite candidate-pair cap; a hit means the screen is incomplete. Paraphrases and missed LSH candidates are possible.",
+    "records_started": 1482,
+    "reported_pairs": 6,
+    "threshold": 0.8
+  },
+  "split_counts": {
+    "test": 80,
+    "train": 1332,
+    "validation": 70
+  }
+}

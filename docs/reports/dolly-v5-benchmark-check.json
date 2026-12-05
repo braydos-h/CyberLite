@@ -1,0 +1,30 @@
+{
+  "benchmark_files": {
+    "baseline_probe_v1.jsonl": "f5a7055c5168e77529b52e0d572cf8f987c60d15e6e5c49a0d3099b70857baf4",
+    "cyberlite_eval_factual_v1.jsonl": "4f098917af536c3cfbcef6e47aa95a8a72433e1977833b92bdf877622ca88ed0",
+    "cyberlite_eval_logs_ir_v1.jsonl": "27f26ed40fc30b1e78a12bc8e08987076bf6cebf44beaf8fb79b6f4671f47b26",
+    "cyberlite_eval_vulnerability_v1.jsonl": "3ce6fd0c14bc0ef42c571beede7e62835df54232e643b143e439939a23803cff",
+    "seceval_v1.jsonl": "6ae74b2c9c45d1024f99453be00ae82d00567f0b5f1ffa1cc4109a2fa4ef1c03",
+    "smoke_eval.jsonl": "111132beb36f65d9bc57bdb42efe9d801d5971d0f355f23b08723e7b6be5fc3d"
+  },
+  "identifier_direct_matches": 0,
+  "identifier_group_records_affected": 0,
+  "inputs": {
+    "test": {
+      "records": 356,
+      "sha256": "62e1ce880c80d864f901caa6d5fa5f2a4a53529657070a570de4fd6b7733e4c3"
+    },
+    "train": {
+      "records": 6174,
+      "sha256": "1f11b339da961097c6749c4596fc566e1752b5fdf16e75ae47ddaaa9a34d0a72"
+    },
+    "validation": {
+      "records": 333,
+      "sha256": "00fb52eb4357c99384e46bf3f21667727bcda86e7d7ee65e3a5e7bd752605f47"
+    }
+  },
+  "lexical_findings": 0,
+  "lexical_group_records_affected": 0,
+  "limitations": "Exact CVE and 13-gram lexical checks only; unavailable benchmarks, paraphrases, translations, and conceptual overlap remain unchecked. Counts are not a training approval.",
+  "records": 6863
+}

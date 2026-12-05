@@ -126,6 +126,15 @@ independence.
 
 ## Honest limitations
 
+Review application recomputes the hash of each record's current text; a stored
+metadata hash alone does not establish that a review matches. Known author
+self-acceptances are excluded, while negative self-reviews can quarantine a
+record. Other reviewer independence remains asserted provenance, not proven.
+The review report summarizes applicable reviews; stale and known self-review
+records are counted or flagged separately. This legacy text hash does not bind
+message roles, source, license or other metadata; changes to those fields need
+separate review even when the text hash is unchanged.
+
 - The knowledge packs and reviews are AI-authored. AI review is not human
   review, and same-model-family reviewers can share blind spots.
 - MinHash is a lexical approximation, not embedding-based semantic similarity.
@@ -153,3 +162,57 @@ invalid counts; inspect `token_coverage` before interpreting them. Counts may
 be tokenizer estimates and do not account for chat-template or packing overhead.
 These statistics describe the selected split; they do not establish quality or
 prove an optimal mixture.
+
+For a training-only export, select the train split explicitly:
+
+```bash
+python scripts/export_dataset.py --splits-dir data/processed/synthesis-production-balanced \
+  --out-dir data/processed/synthesis-production-train-export --split train
+```
+
+The legacy default combines all available splits and is for inspection, not
+training. A split-specific export rejects records whose embedded split disagrees
+with the selected file. Preference pairs are omitted from split-specific
+exports because the preference file does not establish their split lineage.
+Split-specific exports require an empty output directory, even with `--force`,
+so stale files from a previous combined export cannot enter a training run.
+
+Balanced builds now write `manifest.json` and `balanced_manifest.json` inside
+the selected `--out-dir`; older configurations pointing to frozen manifests
+remain historical and must be updated to the new path for a new build. All
+three input splits must exist, and embedded split labels must match their files.
+The input and output directories cannot overlap. `--force` replaces only the
+known output files and rejects unexpected files or non-regular entries. Pass
+`--source-manifest PATH` to bind the build to a source manifest whose split
+hashes match the inputs. The new manifest describes the selection and does not
+inherit previous screening or review claims; run the applicable integrity,
+contamination, and review gates before training.
+
+For a separately versioned, input-hash-bound token report, cache the exact
+Qwen tokenizer revision through the Hugging Face Hub, then run:
+
+```bash
+python scripts/measure_dataset_tokens.py \
+  --input data/processed/cisa-kev-v2/train.jsonl \
+  --out /tmp/cisa-kev-v2-train-tokens.json \
+  --revision 2fc06364715b967f1860aea9cf38778875588b17
+```
+
+The script loads only a matching local snapshot and refuses a heuristic fallback
+or an existing output. Counts cover canonical record text; they exclude training
+templates and packing and do not indicate model quality.
+
+The synthesis MinHash candidate limit defaults to 5,000 and is configurable
+with `--semantic-max-pairs` or `semantic_max_pairs` in the build YAML. Reaching
+the cap now fails the build instead of reporting a partial pass as complete.
+A higher limit requires additional memory and CPU; a completed LSH pass is still
+approximate and cannot establish semantic independence. Use a new dataset
+version and paths after changing the limit or pipeline.
+
+Research preflight and training integrity also run a cross-split MinHash/LSH
+screen at 0.80 five-word-shingle Jaccard. Any cross-split match or candidate
+cap hit blocks verification; smoke runs remain harness-only. The candidate cap
+is configured by `data.minhash_max_pairs` (default 2,000,000). A higher cap
+can substantially increase CPU and memory use, and even an unsaturated LSH
+screen can miss paraphrases and conceptual overlap. A flagged dataset must be
+revised or quarantined as a new version; do not rewrite historical manifests.

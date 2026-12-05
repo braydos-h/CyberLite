@@ -1,0 +1,51 @@
+{
+  "cross_split_cve_direct_matches": 0,
+  "cross_split_cve_records_affected": 0,
+  "cross_split_findings_by_kind": {
+    "near": 104
+  },
+  "duplicate_record_ids": 0,
+  "global_deduplication": {
+    "exact_duplicates": 0,
+    "kept": 1307,
+    "near_duplicates": 169,
+    "near_duplicates_cross_source": 0
+  },
+  "inputs": [
+    {
+      "directory": "data/processed/splunk-detection-engineering-v1",
+      "files": {
+        "test": {
+          "records": 78,
+          "sha256": "1c43953296c8b19d9b3bae81b9a8fe2efe473e09f799ae33e6879dde38ed1259"
+        },
+        "train": {
+          "records": 1325,
+          "sha256": "4531d8193fbc3aba982592506a07728430a9997110da2a50a4f61c077a9e246b"
+        },
+        "validation": {
+          "records": 73,
+          "sha256": "9e93157751fd502b120cba8f8faa0a76bd166277b0e70be4bc057eb35830e021"
+        }
+      }
+    }
+  ],
+  "limitations": "Only supplied splits were checked. SimHash and CVE IDs do not detect all paraphrases or conceptual overlap; duplicate findings are not adjudicated. No benchmark or human review is implied.",
+  "minhash": {
+    "candidate_cap_hit": false,
+    "candidate_limit": 100000,
+    "candidate_pairs": 69971,
+    "cross_source_pairs": 0,
+    "cross_split_pairs": 0,
+    "input_records": 1476,
+    "limitations": "Approximate five-word-shingle MinHash/LSH with a finite candidate-pair cap; a hit means the screen is incomplete. Paraphrases and missed LSH candidates are possible.",
+    "records_started": 1476,
+    "reported_pairs": 1,
+    "threshold": 0.8
+  },
+  "split_counts": {
+    "test": 78,
+    "train": 1325,
+    "validation": 73
+  }
+}

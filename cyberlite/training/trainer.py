@@ -213,6 +213,7 @@ def verify_training_data(config: ExperimentConfig) -> tuple[DatasetIntegrityRepo
         contamination_n=13,
         contamination_threshold=0.2,
         dedup_threshold=3,
+        minhash_max_pairs=config.data.minhash_max_pairs,
         base_dir=Path.cwd(),
     )
     if not config.data.verify_integrity and profile == "research":

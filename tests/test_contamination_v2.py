@@ -55,6 +55,32 @@ def test_empty_evaluation_index_is_rejected(tmp_path: Path) -> None:
         build_benchmark_index([path])
 
 
+def test_repeated_benchmark_names_keep_distinct_indexes(tmp_path: Path) -> None:
+    paths = []
+    for number in range(3):
+        directory = tmp_path / str(number)
+        directory.mkdir()
+        paths.append(
+            _eval_file(
+                directory / "same.jsonl",
+                " ".join(f"unique{number}word{i}" for i in range(20)),
+                benchmark="repeated",
+                version="v1",
+            )
+        )
+    index = build_benchmark_index(paths)
+    assert len({item.name for item in index.sets}) == 3
+    for number, item in enumerate(index.sets):
+        record = Record(
+            id=str(number),
+            source="unit",
+            license="Synthetic",
+            prompt="q",
+            response=" ".join(f"unique{number}word{i}" for i in range(20)),
+        )
+        assert [finding.benchmark for finding in index.screen(record)] == [item.name]
+
+
 def test_group_quarantine_removes_whole_document(tmp_path: Path) -> None:
     shared = " ".join(["credential", "exposure", "rotation"] * 30)
     eval_path = _eval_file(tmp_path / "bench.jsonl", shared, benchmark="b", version="v1")
@@ -98,10 +124,33 @@ def test_cross_split_exact_and_near_leakage() -> None:
         "test": [Record(id="e", source="s", license="Synthetic", prompt="q", response=text)],
     }
     findings = cross_split_leakage(splits, threshold=3)
-    assert any(item.kind == "exact" for item in findings)
+    assert len(findings) == 1
+    assert findings[0].kind == "exact"
     assert not cross_split_leakage(splits, threshold=0) or all(
         item.kind == "exact" for item in cross_split_leakage(splits, threshold=0)
     )
+
+
+def test_cross_split_near_leakage_emits_one_finding_per_pair() -> None:
+    response = "A stable sentence about authentication logging and verification. " * 6
+    splits = {
+        "train": [Record(id="t", source="s", license="Synthetic", prompt="q", response=response)],
+        "validation": [],
+        "test": [
+            Record(
+                id="e",
+                source="s",
+                license="Synthetic",
+                prompt="q",
+                response=response + " Additional context.",
+            )
+        ],
+    }
+
+    findings = cross_split_leakage(splits, threshold=3)
+
+    assert len(findings) == 1
+    assert findings[0].kind == "near"
 
 
 def test_screening_does_not_mutate_unrelated_records(tmp_path: Path) -> None:

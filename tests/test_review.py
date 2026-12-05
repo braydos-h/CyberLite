@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 
 from cyberlite.data.review import aggregate, load_review
+from cyberlite.data.schema import Record, load_records, write_jsonl
+from scripts.apply_reviews import main as apply_reviews
 
 
 def _scores(value: float = 9.5) -> dict[str, float]:
@@ -89,3 +91,145 @@ def test_missing_rubric_dimension_rejected(tmp_path: Path) -> None:
         assert "missing scores" in str(exc)
     else:
         raise AssertionError("expected a validation error")
+
+
+def test_apply_binds_actual_text_and_reports_only_eligible_reviews(tmp_path: Path) -> None:
+    splits = tmp_path / "splits"
+    reviews = tmp_path / "reviews"
+    manifest = tmp_path / "manifest"
+    splits.mkdir()
+    reviews.mkdir()
+    record = Record(
+        id="rec-1", source="example", license="CC0-1.0", prompt="Question?", response="Answer."
+    )
+    old_hash = record.content_hash()
+    record.response = "Changed answer."
+    record.metadata = {"content_hash": old_hash, "authoring_agent": "author"}
+    write_jsonl([record], splits / "train.jsonl")
+    for name, reviewer, decision, content_hash in (
+        ("stale", "reviewer-old", "quarantine", old_hash),
+        ("valid", "reviewer-new", "accept", record.content_hash()),
+        ("self", "author", "accept", record.content_hash()),
+    ):
+        path = _write(reviews, f"{name}.json", reviewer, decision)
+        payload = json.loads(path.read_text())
+        payload["items"][0]["content_hash"] = content_hash
+        path.write_text(json.dumps(payload))
+
+    assert (
+        apply_reviews(
+            [
+                "--splits-dir",
+                str(splits),
+                "--manifest-dir",
+                str(manifest),
+                "--reviews-dir",
+                str(reviews),
+            ]
+        )
+        == 0
+    )
+    report = json.loads((manifest / "review_report.json").read_text())
+    assert report["applied"]["reviewed_records"] == 1
+    assert report["applied"]["quarantined_records"] == 0
+    assert report["applied"]["stale_review_records"] == 1
+    assert report["applied"]["independence_warnings"] == ["rec-1"]
+    assert report["summary"]["reviews"] == 1
+    assert report["summary"]["disagreement_rate"] == 0
+    assert report["decisions"] == {"accept": 1}
+
+    # A matching metadata hash must not make an old acceptance valid.
+    (reviews / "valid.json").unlink()
+    (reviews / "self.json").unlink()
+    stale_path = reviews / "stale.json"
+    stale_payload = json.loads(stale_path.read_text())
+    stale_payload["items"][0]["decision"] = "accept"
+    stale_path.write_text(json.dumps(stale_payload))
+    assert (
+        apply_reviews(
+            [
+                "--splits-dir",
+                str(splits),
+                "--manifest-dir",
+                str(manifest),
+                "--reviews-dir",
+                str(reviews),
+            ]
+        )
+        == 0
+    )
+    report = json.loads((manifest / "review_report.json").read_text())
+    assert report["applied"]["reviewed_records"] == 0
+    assert report["summary"]["reviews"] == 0
+
+    # A negative self-review remains a conservative reason to quarantine.
+    self_path = _write(reviews, "self-negative.json", "author", "revise")
+    self_payload = json.loads(self_path.read_text())
+    self_payload["items"][0]["content_hash"] = record.content_hash()
+    self_path.write_text(json.dumps(self_payload))
+    assert (
+        apply_reviews(
+            [
+                "--splits-dir",
+                str(splits),
+                "--manifest-dir",
+                str(manifest),
+                "--reviews-dir",
+                str(reviews),
+            ]
+        )
+        == 0
+    )
+    report = json.loads((manifest / "review_report.json").read_text())
+    assert report["applied"]["quarantined_records"] == 1
+    assert report["decisions"] == {"revise": 1}
+
+    # Applying a valid independent acceptance also repairs stale stored metadata.
+    self_path.unlink()
+    stale_path.unlink()
+    valid_path = _write(reviews, "valid.json", "reviewer-new")
+    valid_payload = json.loads(valid_path.read_text())
+    valid_payload["items"][0]["content_hash"] = record.content_hash()
+    valid_path.write_text(json.dumps(valid_payload))
+    (manifest / "manifest.json").write_text(json.dumps({"dataset_version": "v1"}))
+    assert (
+        apply_reviews(
+            [
+                "--splits-dir",
+                str(splits),
+                "--manifest-dir",
+                str(manifest),
+                "--reviews-dir",
+                str(reviews),
+                "--apply",
+            ]
+        )
+        == 0
+    )
+    saved = load_records(splits / "train.jsonl")[0]
+    assert saved.metadata["content_hash"] == saved.content_hash()
+    assert saved.metadata["review_status"] == "ai-independently-reviewed"
+
+
+def test_apply_rejects_duplicate_ids_across_splits(tmp_path: Path) -> None:
+    import pytest
+
+    splits = tmp_path / "splits"
+    reviews = tmp_path / "reviews"
+    splits.mkdir()
+    reviews.mkdir()
+    record = Record(id="rec-1", source="example", license="CC0-1.0", prompt="Q", response="A")
+    write_jsonl([record], splits / "train.jsonl")
+    write_jsonl([record], splits / "test.jsonl")
+    _write(reviews, "review.json", "reviewer")
+    with pytest.raises(SystemExit, match="duplicate record id"):
+        apply_reviews(
+            [
+                "--splits-dir",
+                str(splits),
+                "--manifest-dir",
+                str(tmp_path / "manifest"),
+                "--reviews-dir",
+                str(reviews),
+            ]
+        )

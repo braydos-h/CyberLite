@@ -1,0 +1,145 @@
+{
+  "archive": {
+    "bytes": 278689,
+    "member_count": 133,
+    "sha256": "9c67ddb1f438b51ccab6a35e8a3904178c0498093a2d430bf3bbc55550f75268"
+  },
+  "counts": {
+    "candidates_after_review_holds": 50,
+    "detection_rules_in_audited_files": {
+      "archive/falco-deprecated_rules.yaml": 4,
+      "rules/falco-incubating_rules.yaml": 32,
+      "rules/falco-sandbox_rules.yaml": 39,
+      "rules/falco_rules.yaml": 25
+    },
+    "deterministic_screen_rejections": {
+      "common_tld_hostname_literal": 4,
+      "ipv4_literal": 2,
+      "url_literal": 2
+    },
+    "eligible_after_deterministic_screens": 51,
+    "eligible_after_review_holds": 44,
+    "eligible_records_held": 7,
+    "enabled_state": {
+      "disabled": 18,
+      "enabled": 82
+    },
+    "maturity": {
+      "maturity_deprecated": 4,
+      "maturity_incubating": 32,
+      "maturity_sandbox": 39,
+      "maturity_stable": 25
+    },
+    "policy_candidates_stable_or_incubating_enabled": 57,
+    "review_hold_count": 7,
+    "review_holds_by_reason": {
+      "condition_claim_mismatch": 1,
+      "source_description_condition_conflict": 1,
+      "source_description_overclaim": 1,
+      "source_scope_requires_bounded_interpretation": 1,
+      "unsupported_attack_mapping": 3
+    }
+  },
+  "homepage": "https://github.com/falcosecurity/rules",
+  "license": {
+    "identifier": "Apache-2.0",
+    "registry_path_mismatches": [
+      {
+        "archive_path": "archive/falco-deprecated_rules.yaml",
+        "registry_path": "rules/falco-deprecated_rules.yaml"
+      }
+    ],
+    "root_license_bytes": 11348,
+    "root_license_sha256": "f65bbfe8deb986105063c967001b84c00232c31ea4b28564d54b5133435c6453",
+    "selected_rule_file_registry_licenses": {
+      "archive/falco-deprecated_rules.yaml": "apache-2.0",
+      "rules/falco-incubating_rules.yaml": "apache-2.0",
+      "rules/falco-sandbox_rules.yaml": "apache-2.0",
+      "rules/falco_rules.yaml": "apache-2.0"
+    }
+  },
+  "limitations": [
+    "Static source YAML inspection only; no Falco engine or event simulation was executed.",
+    "Macros, lists, plugin requirements, and condition dependencies are not resolved.",
+    "Upstream MITRE ATT&CK tags are not independently validated by this audit.",
+    "Automated screens do not establish rule correctness, low false-positive rates, or human review.",
+    "Lexical screens do not establish benchmark independence or source-text uniqueness.",
+    "Only the four listed rule files were inspected; other repository content is outside this report."
+  ],
+  "policy": {
+    "excluded": [
+      "sandbox and deprecated maturity levels",
+      "disabled rules",
+      "macros and lists (not question-answer detection records)",
+      "archived application rules"
+    ],
+    "included_maturity": [
+      "maturity_incubating",
+      "maturity_stable"
+    ],
+    "screens": [
+      "required field and tag schema",
+      "maximum rule text length",
+      "literal IPv4, URL, and common-TLD hostname indicators",
+      "secret patterns",
+      "email-like PII patterns"
+    ]
+  },
+  "publisher": "The Falco Authors",
+  "review_holds": {
+    "applied_rule_count": 7,
+    "enabled": true,
+    "registered_rule_count": 7,
+    "reports": [
+      {
+        "path": "docs/reviews/falco-detection-engineering-v1-independent-ai-review.md",
+        "sha256": "f9fc81ac3a9021a02901d01cdf272498ac8e79ab0f9e191afe43b26cd2096588"
+      },
+      {
+        "path": "docs/reviews/falco-detection-engineering-v2-independent-ai-review.md",
+        "sha256": "1a71539c69e47e806c34140c3aa08593cee8f1ae514331767c7434a6260a6b5f"
+      }
+    ]
+  },
+  "revision": "e7b066bfbc8d81226ca5fa3e95ffd4dee38a2428",
+  "schema_version": 1,
+  "selected_files": {
+    "archive/falco-deprecated_rules.yaml": {
+      "bytes": 10037,
+      "eligible_count": 0,
+      "repository_registry_license": "apache-2.0",
+      "repository_registry_path": "rules/falco-deprecated_rules.yaml",
+      "repository_registry_path_matches": false,
+      "rule_count": 4,
+      "sha256": "dc045df8453d54ada600cb4703bb19bb1f0fe0206a78a09f1351c53c5f8d0284"
+    },
+    "rules/falco-incubating_rules.yaml": {
+      "bytes": 70793,
+      "eligible_count": 30,
+      "repository_registry_license": "apache-2.0",
+      "repository_registry_path": "rules/falco-incubating_rules.yaml",
+      "repository_registry_path_matches": true,
+      "rule_count": 32,
+      "sha256": "b384d16416ff610ca5672151e078fc62e7ea8d79f58d9851215a9d3d99e2e3b6"
+    },
+    "rules/falco-sandbox_rules.yaml": {
+      "bytes": 100034,
+      "eligible_count": 0,
+      "repository_registry_license": "apache-2.0",
+      "repository_registry_path": "rules/falco-sandbox_rules.yaml",
+      "repository_registry_path_matches": true,
+      "rule_count": 39,
+      "sha256": "f05ad34f07c43930932ea6dd84c08a37bc8e5ba9f88901ca091ff1b52b3f33d3"
+    },
+    "rules/falco_rules.yaml": {
+      "bytes": 64538,
+      "eligible_count": 21,
+      "repository_registry_license": "apache-2.0",
+      "repository_registry_path": "rules/falco_rules.yaml",
+      "repository_registry_path_matches": true,
+      "rule_count": 25,
+      "sha256": "30a1a60263ab97650c851011468da03b17fc0096a7cfa3b6686eba5de73b865b"
+    }
+  },
+  "source": "falco_rules"
+}

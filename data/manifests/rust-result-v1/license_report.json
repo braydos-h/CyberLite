@@ -1,0 +1,34 @@
+{
+  "disclaimer": "This report is a research aid, not legal advice. Public accessibility does not imply permission for unrestricted use. Verify upstream terms before redistributing derived text or a trained model.",
+  "licenses": [
+    {
+      "allowed_by_config": true,
+      "attribution_required": true,
+      "identifier": "MIT",
+      "license_url": "https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/LICENSE-MIT",
+      "permitted_uses": [
+        "training",
+        "research",
+        "commercial-use",
+        "redistribution"
+      ],
+      "records": 2,
+      "redistribution": "Permitted with the copyright and permission notice.",
+      "restrictions": "Retain the notice.",
+      "source_records": {
+        "rust_by_example_result": 2
+      },
+      "source_redistribution_notes": "Rust by Example is dual MIT OR Apache-2.0; this source selects MIT. Retain copyright and permission notices in copies or substantial portions.",
+      "sources": [
+        "rust_by_example_result"
+      ],
+      "terms_url": "https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/README.md#license",
+      "unresolved": []
+    }
+  ],
+  "redistribution_policy": "CyberLite commits manifests and reports only. Raw downloads, derived splits, and restricted benchmark items remain outside Git.",
+  "report": "source-license",
+  "schema_version": 1,
+  "unresolved_or_quarantined": [],
+  "unresolved_questions": []
+}

@@ -1,0 +1,221 @@
+{
+  "reviewer": "codex-primary-separate-from-source-adapter-author",
+  "review_type": "technical",
+  "artifact": "nist-guidance-v2-train",
+  "dataset_version": "cyberlite-data-2.0.0-c8a32b608149",
+  "train_sha256": "4ba239becbe26d050c2fdf325764c45502b838cc54e1a6d247e4c3fa8429ef0f",
+  "review_provenance": "AI review by the coordinating agent; separate from source adapter author but collaborated on the task. No human review.",
+  "sampling": "first training record from each of the first ten distinct control families in file order",
+  "items": [
+    {
+      "record_id": "nist_800_53_guidance-ab80abee24890742",
+      "content_hash": "3f3ecaf5a9a9d3fbfe86a949bd463aec39c51a566de19667ef8857296f98ebc7",
+      "scores": {
+        "technical_accuracy": 9,
+        "source_grounding": 10,
+        "completeness": 8,
+        "relevance": 9,
+        "clarity": 9,
+        "practical_usefulness": 6,
+        "originality_diversity": 5,
+        "small_model_suitability": 6
+      },
+      "findings": [
+        "The excerpt is faithful but largely repeats the same policy-and-procedure boilerplate in other control families; a compact comparison or consolidation would improve diversity without implying the complete control is included."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "nist_800_53_guidance-1b9f419e05b19765",
+      "content_hash": "9dd5e49d6607dfd6704df1b354bf9bb8af8df8e77b612c06fa71051784f38e3f",
+      "scores": {
+        "technical_accuracy": 9,
+        "source_grounding": 10,
+        "completeness": 8,
+        "relevance": 9,
+        "clarity": 9,
+        "practical_usefulness": 6,
+        "originality_diversity": 5,
+        "small_model_suitability": 6
+      },
+      "findings": [
+        "The excerpt describes no-notice social-engineering exercises but does not itself state the need for organizational authorization and safeguards; a standalone instructional example should make that scope explicit."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "nist_800_53_guidance-00c6182c8d05b0bb",
+      "content_hash": "70681c05a62b317efad82658894a3ebdbe8cafb9c25b08be0d0117c815662ef1",
+      "scores": {
+        "technical_accuracy": 9,
+        "source_grounding": 10,
+        "completeness": 8,
+        "relevance": 9,
+        "clarity": 9,
+        "practical_usefulness": 6,
+        "originality_diversity": 5,
+        "small_model_suitability": 6
+      },
+      "findings": [
+        "This policy-and-procedure guidance substantially repeats AC-1 and IR-1 with family terms changed; assess cross-response duplication before including all three in a small-model mixture."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "nist_800_53_guidance-0a61b1ba0abc6c3a",
+      "content_hash": "29dd0b9a4f510c6da99ce8cad6a63b8686d13695a3d9e4475fb8bd27d70afe89",
+      "scores": {
+        "technical_accuracy": 9,
+        "source_grounding": 10,
+        "completeness": 8,
+        "relevance": 9,
+        "clarity": 9,
+        "practical_usefulness": 6,
+        "originality_diversity": 5,
+        "small_model_suitability": 6
+      },
+      "findings": [
+        "The source excerpt is long for a small-model example and contains several distinct independence considerations; a concise, source-grounded presentation would be more usable while retaining the full-control caveat."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "nist_800_53_guidance-157a0dc0b1f10c68",
+      "content_hash": "9772eae05bdccb4c466f17bb59aaa04cbe473c4d2823fa24c7d5f8f30a48d4d9",
+      "scores": {
+        "technical_accuracy": 9,
+        "source_grounding": 10,
+        "completeness": 8,
+        "relevance": 9,
+        "clarity": 9,
+        "practical_usefulness": 9,
+        "originality_diversity": 8,
+        "small_model_suitability": 9
+      },
+      "findings": [
+        "The excerpt distinguishes a documented, reviewed baseline from subsequent configuration changes and correctly labels itself as partial guidance, not the complete control."
+      ],
+      "decision": "accept",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "nist_800_53_guidance-6cf4abb368292ac0",
+      "content_hash": "0e74d808867966eb55b5a80d3fff845860ab7d134cb936a5fa879d0f9a4fcc2b",
+      "scores": {
+        "technical_accuracy": 9,
+        "source_grounding": 10,
+        "completeness": 8,
+        "relevance": 9,
+        "clarity": 9,
+        "practical_usefulness": 9,
+        "originality_diversity": 8,
+        "small_model_suitability": 9
+      },
+      "findings": [
+        "The answer lists related plan categories and identifies the text as guidance. Readers still need the full control to determine the organization-specific coordination requirement."
+      ],
+      "decision": "accept",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "nist_800_53_guidance-7d12342b975bf07e",
+      "content_hash": "c932c7184aecf8e1115e2e0fa0d5fd2fbcf11cedb3f8d494221f47ccf459486c",
+      "scores": {
+        "technical_accuracy": 9,
+        "source_grounding": 10,
+        "completeness": 8,
+        "relevance": 9,
+        "clarity": 9,
+        "practical_usefulness": 6,
+        "originality_diversity": 5,
+        "small_model_suitability": 6
+      },
+      "findings": [
+        "A separate device can reduce some credential-compromise risks, but its presence alone does not establish phishing resistance or immunity to compromise; an explanatory treatment should retain those limits."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "nist_800_53_guidance-30aea266aa17c769",
+      "content_hash": "10a40b483cedb24bc1cad5fe7a62011a4ca28d2f2438c2dacf1711185151068d",
+      "scores": {
+        "technical_accuracy": 9,
+        "source_grounding": 10,
+        "completeness": 8,
+        "relevance": 9,
+        "clarity": 9,
+        "practical_usefulness": 6,
+        "originality_diversity": 5,
+        "small_model_suitability": 6
+      },
+      "findings": [
+        "This policy-and-procedure passage is substantially repeated across families, including AC-1 and AU-1, reducing the diversity of a small training mixture."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "nist_800_53_guidance-fa7a5a756c5cde7c",
+      "content_hash": "f04b0674a6cdd7bcf9c12b9636c9d6cf0d8dd900202279af23242523d062a70b",
+      "scores": {
+        "technical_accuracy": 9,
+        "source_grounding": 10,
+        "completeness": 8,
+        "relevance": 9,
+        "clarity": 9,
+        "practical_usefulness": 9,
+        "originality_diversity": 8,
+        "small_model_suitability": 9
+      },
+      "findings": [
+        "The guidance describes maintenance scope and record categories without disclosing real people, while identifying supply-chain risk and its status as an excerpt."
+      ],
+      "decision": "accept",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "nist_800_53_guidance-2f577668e68166bd",
+      "content_hash": "3273c5d99bde8c7174d0786610c1d53bb79bb29c7bda5a7d5d2af00d33808422",
+      "scores": {
+        "technical_accuracy": 9,
+        "source_grounding": 10,
+        "completeness": 8,
+        "relevance": 9,
+        "clarity": 9,
+        "practical_usefulness": 9,
+        "originality_diversity": 8,
+        "small_model_suitability": 9
+      },
+      "findings": [
+        "The examples distinguish digital and non-digital media and authorized access. Some media examples are dated but the response does not claim they are exhaustive."
+      ],
+      "decision": "accept",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    }
+  ]
+}

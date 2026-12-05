@@ -1,0 +1,209 @@
+{
+  "reviewer": "codex-primary-separate-from-source-adapter-author",
+  "review_type": "technical",
+  "artifact": "cisa-kev-v3-train",
+  "dataset_version": "cyberlite-data-2.0.0-0360e5bcc074",
+  "train_sha256": "2974d7e7d732b466fb6ed810c6f09157e0b0cf4448a26b39be826718fa74a96c",
+  "review_provenance": "AI review by the coordinating agent, separate from the adapter author but involved in the task; no human review.",
+  "sampling": "eight evenly spaced training indices and the first Known ransomware-status record",
+  "items": [
+    {
+      "record_id": "cisa_kev-5282ec088650c36a",
+      "content_hash": "7361b95c76cce6204cd6719c90e486a4b5cb255769674b9d9f88d5420e14e709",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 7,
+        "relevance": 9,
+        "clarity": 8,
+        "practical_usefulness": 6,
+        "originality_diversity": 4,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "The catalog summary does not identify affected versions or a complete remediation; the stated omission and dated snapshot must be retained before operational use.",
+        "The repeated boilerplate and omitted source fields reduce standalone utility; this limited review does not verify the underlying vulnerability claim independently."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "cisa_kev-747c86ab4319600a",
+      "content_hash": "7676b835179ccdc59eef72f67174a1b5d89d2976cc7ee43f997b5fb02a1a7f26",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 7,
+        "relevance": 9,
+        "clarity": 8,
+        "practical_usefulness": 6,
+        "originality_diversity": 4,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "The quoted catalog description asserts a severe consequence in a particular token/CORS context; verify prerequisites and current vendor guidance before inferring compromise for an asset.",
+        "The repeated boilerplate and omitted source fields reduce standalone utility; this limited review does not verify the underlying vulnerability claim independently."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "cisa_kev-d9b54a32eaa0d811",
+      "content_hash": "9dc8cabfd00e534b48351669ce0212915e048b31422e52507a65e0957e3fd98b",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 7,
+        "relevance": 9,
+        "clarity": 8,
+        "practical_usefulness": 6,
+        "originality_diversity": 4,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "The source description specifies a local privilege-escalation scenario, but affected versions and host exposure are not included; do not use the excerpt alone for applicability.",
+        "The repeated boilerplate and omitted source fields reduce standalone utility; this limited review does not verify the underlying vulnerability claim independently."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "cisa_kev-3b244663da5842f7",
+      "content_hash": "b0660ae42a53134af07f0ea919391bb9f47b5f17c50fdd6c6a53d481f3d45c53",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 7,
+        "relevance": 9,
+        "clarity": 8,
+        "practical_usefulness": 6,
+        "originality_diversity": 4,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "The description names other CVEs as a possible chain; the training item does not establish that any component is present or that chaining is feasible in a given environment.",
+        "The repeated boilerplate and omitted source fields reduce standalone utility; this limited review does not verify the underlying vulnerability claim independently."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "cisa_kev-e220dd700e4e73ed",
+      "content_hash": "c05a5e0d38444528e5123c453bde5ee3948fdbfa5fbd68fa5489b4585199df46",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 7,
+        "relevance": 9,
+        "clarity": 8,
+        "practical_usefulness": 6,
+        "originality_diversity": 4,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "The source text includes the prerequisite of an already compromised renderer; preserve that prerequisite when explaining sandbox escape, and verify browser versions separately.",
+        "The repeated boilerplate and omitted source fields reduce standalone utility; this limited review does not verify the underlying vulnerability claim independently."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "cisa_kev-e522c87cf654e86c",
+      "content_hash": "dd1ea0cc067cedc9a1ffa8470fa4205d5c62927ef21d7467ea6ebcd49a561bb1",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 7,
+        "relevance": 9,
+        "clarity": 8,
+        "practical_usefulness": 6,
+        "originality_diversity": 4,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "Known ransomware status is a historical catalog field and does not imply that the current asset was attacked or infected; remediation and dates are omitted.",
+        "The repeated boilerplate and omitted source fields reduce standalone utility; this limited review does not verify the underlying vulnerability claim independently."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "cisa_kev-e179a5ed8e16a46b",
+      "content_hash": "a545560e75af127ea4d72c6b1941facff81318cda1c54858016d8583926d5628",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 7,
+        "relevance": 9,
+        "clarity": 8,
+        "practical_usefulness": 6,
+        "originality_diversity": 4,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "The brief source description does not identify which dependent devices or versions are affected; consult current vendor guidance before deciding exposure.",
+        "The repeated boilerplate and omitted source fields reduce standalone utility; this limited review does not verify the underlying vulnerability claim independently."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "cisa_kev-464b3570944309ab",
+      "content_hash": "9cd5142599c6c3cf22bf1f7f389e0e5e94023b415748fbe36a21ef5a4f0dba1a",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 7,
+        "relevance": 9,
+        "clarity": 8,
+        "practical_usefulness": 6,
+        "originality_diversity": 4,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "The short extract omits affected product versions and prescribed action; do not equate a product family name with confirmed exposure.",
+        "The repeated boilerplate and omitted source fields reduce standalone utility; this limited review does not verify the underlying vulnerability claim independently."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_id": "cisa_kev-ad9177dd52328281",
+      "content_hash": "a43a5ee42653e8d3b9dfe771bf0f0b506c4335d1fd91de6521cc87f636cba947",
+      "scores": {
+        "technical_accuracy": 8,
+        "source_grounding": 10,
+        "completeness": 7,
+        "relevance": 9,
+        "clarity": 8,
+        "practical_usefulness": 6,
+        "originality_diversity": 4,
+        "small_model_suitability": 7
+      },
+      "findings": [
+        "The catalog product label names DSM while its short description refers to BeeStation OS; verify the affected product and versions from the current source before taking action.",
+        "The repeated boilerplate and omitted source fields reduce standalone utility; this limited review does not verify the underlying vulnerability claim independently."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    }
+  ]
+}

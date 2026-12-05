@@ -1,0 +1,214 @@
+schema_version: 1
+name: splunk-detection-engineering-v12
+version: 12.0.0
+seed: 42
+out_dir: data/processed/splunk-detection-engineering-v12
+raw_dir: data/raw
+cache_dir: data/cache
+eval_dir: data/evaluation
+manifest_dir: data/manifests/splunk-detection-engineering-v12
+registry: data/sources.yaml
+offline: false
+download: true
+tokenizer: Qwen/Qwen3.5-0.8B
+tokenizer_revision: 2fc06364715b967f1860aea9cf38778875588b17
+tokenizer_local_only: true
+split:
+  train: 0.9
+  validation: 0.05
+  test: 0.05
+min_chars: 120
+max_chars: 200000
+dedup_threshold: 1
+contamination_n: 13
+contamination_threshold: 0.2
+contamination_group_quarantine: true
+group_splits: true
+verify_split_leakage: true
+allowed_licenses:
+- Apache-2.0
+quality:
+  min_prompt_chars: 40
+  min_response_chars: 300
+  max_response_chars: 20000
+  min_total_chars: 350
+  max_total_chars: 200000
+  max_repeated_line_ratio: 0.35
+  min_unique_token_ratio: 0.2
+  max_url_ratio: 0.1
+  max_boilerplate_ratio: 0.5
+  max_navigation_line_ratio: 0.25
+  reject_pii: true
+  reject_unsupported_absolute_claims: false
+  max_sequence_tokens: 1024
+sources:
+- name: splunk_security_content
+  include: true
+  revision: 689e177da0c31da9154b51d3dbdd2af40462a03c
+  archive_url: https://codeload.github.com/splunk/security_content/tar.gz/689e177da0c31da9154b51d3dbdd2af40462a03c
+  sha256: c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e
+  options:
+    subdir: detections
+    archive_sha256: c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e
+    max_file_bytes: 250000
+    max_search_chars: 4000
+    card_text_version: 2
+    apply_review_holds: true
+    preserve_nfkc_changed_characters: true
+    review_holds:
+      revision: 689e177da0c31da9154b51d3dbdd2af40462a03c
+      archive_sha256: c288ca8642e90c4d76c678fba2527d9d7cbbac0441f847687fd94fbea8cab94e
+      reports:
+      - report: docs/reviews/splunk-detection-engineering-v1-independent-ai-review.md
+        report_sha256: d3de6054fe86e32c4d7ec0192186244e35be554d9e74dbb62c69d7198d45d771
+        records:
+        - rule_id: 121b0b11-f8ac-4ed6-a132-3800ca4fc07a
+          reason_code: unsupported_attack_mapping
+        - rule_id: 54dc1265-2f74-4b6d-b30d-49eb506a31b3
+          reason_code: unsupported_attack_mapping
+        - rule_id: 7b83f666-900c-11ec-a2d9-acde48001122
+          reason_code: unsupported_attack_mapping
+        - rule_id: 386dd914-16e5-400b-9bf6-25572cc4415a
+          reason_code: unsupported_attack_mapping
+      - report: docs/reviews/splunk-detection-engineering-v2-independent-ai-review.md
+        report_sha256: 09f63b8106de35b3c7b1972987936bec3128a22ba9ecb45f297e9336a51c4852
+        records:
+        - rule_id: b49b6ef4-57cd-4d42-bd7e-64e00f11cc87
+          reason_code: unsupported_attack_mapping
+        - rule_id: bb1481fd-23c0-4195-b6a0-94d746c9637c
+          reason_code: unsupported_attack_mapping
+        - rule_id: a2b1f1ef-221f-4187-b2a4-d4b08ec745f4
+          reason_code: unsupported_attack_mapping
+        - rule_id: 7ac0fced-9eae-4381-a748-90dcd1aa9393
+          reason_code: unsupported_attack_mapping
+        - rule_id: f1926fc8-f98d-473c-b4f4-465645b8e66a
+          reason_code: unsupported_attack_mapping
+      - report: docs/reviews/splunk-detection-engineering-v3-independent-ai-review.md
+        report_sha256: 81d892b77e78cd42e02df7dab4a3fba8f68e4ea0630f8b201414f209fdc7e31d
+        records:
+        - rule_id: 40925f12-4709-11ec-bb43-acde48001122
+          reason_code: unsupported_attack_mapping
+        - rule_id: 95f8acd6-978e-42d6-99c1-85baacdd2b46
+          reason_code: unsupported_attack_mapping
+        - rule_id: 2f3a4092-548b-421c-9caa-84918e1787ef
+          reason_code: unsupported_attack_mapping
+        - rule_id: bca48629-7fa2-40d3-9e5d-807564504e28
+          reason_code: unsupported_attack_mapping
+        - rule_id: 18916468-9c04-11ec-bdc6-acde48001122
+          reason_code: unsupported_attack_mapping
+        - rule_id: 6ca919db-52f3-4c95-a4e9-7b189e8a043d
+          reason_code: unsupported_attack_mapping
+      - report: docs/reviews/splunk-detection-engineering-v5-independent-ai-review.md
+        report_sha256: 478f0ffbdd753a896da03779d7af3e8e6ebb45cf1e2db6b5e5d5e4bed348e458
+        records:
+        - rule_id: e2b36208-a364-11eb-8909-acde48001122
+          reason_code: unsupported_attack_mapping
+        - rule_id: a19b354d-0d7f-47f3-8ea6-1a7c36434968
+          reason_code: unsupported_attack_mapping
+        - rule_id: 88103f56-8f5c-411f-a87f-71bee776f140
+          reason_code: unsupported_attack_mapping
+        - rule_id: 15d905f6-da6b-11eb-ab82-acde48001122
+          reason_code: unsupported_attack_mapping
+        - rule_id: 7cfec906-2697-43f7-898b-83634a051d9a
+          reason_code: unsupported_attack_mapping
+        - rule_id: 0e4d46b1-22bd-4f0e-8337-ca6f60ad4bea
+          reason_code: unsupported_attack_mapping
+        - rule_id: 980648f3-f4cc-4d56-86cf-0d6e7aa5d34e
+          reason_code: weak_attack_mapping_candidate
+      - report: docs/reviews/splunk-detection-engineering-v6-independent-ai-review.md
+        report_sha256: 832d44bae2b170447e33360b09d14ed76d07c6562797209618e75d9bd4c7966e
+        records:
+        - rule_id: e9926391-ec0c-4bad-8a95-e450dbf6aae4
+          reason_code: unsupported_attack_mapping
+        - rule_id: 77b85062-274e-43a5-9dab-c25862b85291
+          reason_code: unsupported_attack_mapping
+        - rule_id: 5b2f4596-7d4c-11ec-88a7-acde48001122
+          reason_code: unsupported_attack_mapping
+      - report: docs/reviews/splunk-detection-engineering-v7-independent-ai-review.md
+        report_sha256: 649bfafe41d0801aea200d2808b20ddf55e6abcea74d49c12a91fc065589e22c
+        records:
+        - rule_id: a17af481-e2ad-494c-9da6-afb4d243a019
+          reason_code: unsupported_attack_mapping
+        - rule_id: fe143ad6-ef29-4571-be14-0cd08a32ff34
+          reason_code: unsupported_attack_mapping
+        - rule_id: 127c8d08-25ff-11ec-9223-acde48001122
+          reason_code: unsupported_attack_mapping
+        - rule_id: bd596c22-ad1e-44fc-b242-817253ce8b08
+          reason_code: unsupported_attack_mapping
+        - rule_id: 4af01f6b-d8d4-4f96-8635-758a01557130
+          reason_code: unsupported_attack_mapping
+        - rule_id: 2fa9dec8-9d8e-46d3-96c1-202c06f0e6e1
+          reason_code: weak_attack_mapping_candidate
+        - rule_id: 993ce99d-9cdd-42c7-a2cf-733d5954e5a6
+          reason_code: weak_attack_mapping_candidate
+        - rule_id: 6a80300a-9f8a-4f22-bd3e-09ca577cfdfc
+          reason_code: weak_attack_mapping_candidate
+        - rule_id: 894f48ea-8d85-4dcd-9132-c66cdb407c9b
+          reason_code: weak_attack_mapping_candidate
+      - report: docs/reviews/splunk-detection-engineering-v8-independent-ai-review.md
+        report_sha256: 2588d587a0b0a88dee5b5416f2479a5d998e2c783e36dca19cec56b3c9a26de7
+        records:
+        - rule_id: d57ce957-151a-4aec-ada5-5fb1eb555b6b
+          reason_code: unsupported_attack_mapping
+        - rule_id: 25ae862a-1ac3-11ec-94a1-acde48001122
+          reason_code: unsupported_attack_mapping
+        - rule_id: d696f622-6b08-4336-b456-696cb5b43ba0
+          reason_code: unsupported_attack_mapping
+        - rule_id: c1eea697-99ed-44c2-9b70-d8935464c499
+          reason_code: unsupported_attack_mapping
+        - rule_id: d17dae9e-2618-11ec-b9f5-acde48001122
+          reason_code: unsupported_attack_mapping
+        - rule_id: 6ee1d152-56c7-40e8-8db0-edb0074a6bb2
+          reason_code: unsupported_attack_mapping
+        - rule_id: b66aeaa4-586f-428b-8a2b-c4fd3039d8d3
+          reason_code: unsupported_attack_mapping
+      - report: docs/reviews/splunk-detection-engineering-v9-independent-ai-review.md
+        report_sha256: 3f89e3c0bd3953c4bf7f50cab79396b1785f14bf3ccb14261649866c22667b89
+        records:
+        - rule_id: f308490a-473a-40ef-ae64-dd7a6eba284a
+          reason_code: unsupported_attack_mapping
+        - rule_id: 1abce487-f480-4d5f-a551-01de0bece0bd
+          reason_code: unsupported_attack_mapping
+        - rule_id: 1f35e1da-267b-11ec-90a9-acde48001122
+          reason_code: unsupported_attack_mapping
+        - rule_id: e26bc52d-9cbc-4743-9745-e8781d935042
+          reason_code: unsupported_attack_mapping
+        - rule_id: 0ada2f82-b7af-40cc-b1d7-1e5985afcb4e
+          reason_code: unsupported_attack_mapping
+        - rule_id: a4214f0b-e01c-41bc-8cc4-d2b71e3056b4
+          reason_code: unsupported_attack_mapping
+        - rule_id: ce27646e-d411-11eb-8a00-acde48001122
+          reason_code: unsupported_attack_mapping
+        - rule_id: 9a3e57e7-33f4-470e-b25d-165baa6e8357
+          reason_code: unsupported_attack_mapping
+        - rule_id: 8a618ade-ca8f-4d04-b972-2d526ba59924
+          reason_code: unsupported_attack_mapping
+      - report: docs/reviews/splunk-detection-engineering-v10-independent-ai-review.md
+        report_sha256: 8bc089fc2a3d4128cf5f868c7322a94f362f0826077d826d6f7942344291db6a
+        records:
+        - rule_id: 503d17cb-9eab-4cf8-a20e-01d5c6987ae3
+          reason_code: weak_attack_mapping_candidate
+        - rule_id: ee54241e-0815-4423-9729-e1f5dfc402de
+          reason_code: unsupported_attack_mapping
+        - rule_id: 314cb263-7eeb-4d45-b693-bb21699c73d2
+          reason_code: weak_attack_mapping_candidate
+        - rule_id: d1d7048e-d095-4fb5-b43b-e570d574a1aa
+          reason_code: unsupported_attack_mapping
+        - rule_id: 5682052e-ce55-4f9f-8d28-59191420b7e0
+          reason_code: unsupported_attack_mapping
+        - rule_id: dc615235-1241-411a-b170-b34a4c8924aa
+          reason_code: unsupported_attack_mapping
+
+      - report: docs/reviews/splunk-detection-engineering-v11-independent-ai-review.md
+        report_sha256: 9807987f6052d6d7e84f50602cdbcde7c31e4363d947cfc347d444f9bd9aa984
+        records:
+        - rule_id: 0b5c9c2b-e2cb-4831-b4f1-af125ceb1386
+          reason_code: unsupported_attack_mapping
+        - rule_id: 553d0429-1a1c-44bf-b3f5-a8513deb9ee5
+          reason_code: unsupported_attack_mapping
+        - rule_id: f1c07594-a141-11eb-8407-acde48001122
+          reason_code: unsupported_attack_mapping
+        - rule_id: 320099b7-7eb1-4153-a2b4-decb53267de2
+          reason_code: unsupported_attack_mapping
+        - rule_id: eabbac3a-45aa-4659-920f-6b8cff383fb8
+          reason_code: unsupported_attack_mapping

@@ -1,0 +1,66 @@
+{
+  "report": "nist-800-61r3-dedup-shadow",
+  "schema_version": 1,
+  "dataset_name": "nist-incident-response-v1",
+  "dataset_version": "cyberlite-data-2.0.0-43949eb68d4a",
+  "source_pdf_sha256": "e5593d6bb85daecec7e8d9549400c7b3473bcc3f06e469c82218073afa7fba2d",
+  "config_sha256": "1a893ed22ebeb603251ce4c8a3d2eba2d1c81cf82021bdb4ba344dfef5d809e6",
+  "tokenizer": "Qwen/Qwen3.5-0.8B",
+  "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "split_sha256": {
+    "train": "cd04be059faee65cbe785f17e9959d153fe1288224506291a997026a5d9f2a87",
+    "validation": "33c671bcdf7cf5126ed0da49adeb76d38328449ce70f6a61ac82c1dd7100e930",
+    "test": "ea15e37f8182024191caa41fdd7caf61a4804ace419783b86dd96a63dec4b713"
+  },
+  "method": "Pairwise full-record 64-bit SimHash using the current normalized-word implementation. The normalizer also computes exact normalized-token matches. No response text is exported.",
+  "interpretation": "SimHash proximity is a screening signal, not proof of semantic duplication. The two CSF profile tables may include different guidance for related elements.",
+  "records_compared": 134,
+  "pairwise_comparisons": 8911,
+  "exact_duplicate_pairs": 0,
+  "exact_duplicate_pair_ids": [],
+  "simhash_nonexact_pair_counts_within_threshold": {
+    "1": 0,
+    "2": 1,
+    "3": 2
+  },
+  "simhash_nonexact_pairs_within_3_bits": [
+    {
+      "hamming_distance": 2,
+      "left": {
+        "id": "nist_800_61r3-dd11ac70ec8c023a",
+        "split": "train",
+        "upstream_id": "preparation-and-lessons-learned:PR.AA-01",
+        "table": "preparation-and-lessons-learned",
+        "csf_element_id": "PR.AA-01"
+      },
+      "right": {
+        "id": "nist_800_61r3-0062b4db874c1391",
+        "split": "validation",
+        "upstream_id": "preparation-and-lessons-learned:PR.PS-05",
+        "table": "preparation-and-lessons-learned",
+        "csf_element_id": "PR.PS-05"
+      },
+      "response_word_jaccard": 0.5581
+    },
+    {
+      "hamming_distance": 3,
+      "left": {
+        "id": "nist_800_61r3-ce425e9696caadab",
+        "split": "train",
+        "upstream_id": "preparation-and-lessons-learned:PR.DS",
+        "table": "preparation-and-lessons-learned",
+        "csf_element_id": "PR.DS"
+      },
+      "right": {
+        "id": "nist_800_61r3-bbd7135ac2066caa",
+        "split": "train",
+        "upstream_id": "preparation-and-lessons-learned:PR.PS",
+        "table": "preparation-and-lessons-learned",
+        "csf_element_id": "PR.PS"
+      },
+      "response_word_jaccard": 0.6852
+    }
+  ],
+  "configured_dedup_threshold": 1,
+  "configured_threshold_nonexact_pairs": 0
+}

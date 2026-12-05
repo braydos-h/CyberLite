@@ -1,0 +1,47 @@
+{
+  "disclaimer": "This report is a research aid, not legal advice. Public accessibility does not imply permission for unrestricted use. Verify upstream terms before redistributing derived text or a trained model.",
+  "licenses": [
+    {
+      "allowed_by_config": true,
+      "attribution_required": true,
+      "identifier": "Apache-2.0",
+      "license_url": "https://github.com/splunk/security_content/blob/689e177da0c31da9154b51d3dbdd2af40462a03c/LICENSE",
+      "permitted_uses": [
+        "training",
+        "research",
+        "commercial-use",
+        "redistribution"
+      ],
+      "records": 1476,
+      "redistribution": "Permitted with notices and license text.",
+      "restrictions": "Retain notices; state changes.",
+      "source_records": {
+        "splunk_security_content": 1513
+      },
+      "source_redistribution_notes": "Apache License 2.0. Retain the pinned root LICENSE and mark modified files; the pinned snapshot has no NOTICE file. Do not use Splunk marks to imply endorsement.",
+      "sources": [
+        "splunk_security_content"
+      ],
+      "terms_url": "https://github.com/splunk/security_content/blob/689e177da0c31da9154b51d3dbdd2af40462a03c/LICENSE",
+      "unresolved": [
+        "Backtick macros are not expanded and SPL syntax is not executed or verified.",
+        "Independent human technical review is pending.",
+        "Vendor-specific searches may not generalize to other SIEM products."
+      ]
+    }
+  ],
+  "redistribution_policy": "CyberLite commits manifests and reports only. Raw downloads, derived splits, and restricted benchmark items remain outside Git.",
+  "report": "source-license",
+  "schema_version": 1,
+  "unresolved_or_quarantined": [],
+  "unresolved_questions": [
+    {
+      "license": "Apache-2.0",
+      "questions": [
+        "Backtick macros are not expanded and SPL syntax is not executed or verified.",
+        "Independent human technical review is pending.",
+        "Vendor-specific searches may not generalize to other SIEM products."
+      ]
+    }
+  ]
+}

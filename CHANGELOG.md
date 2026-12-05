@@ -14,14 +14,147 @@ Move entries into a versioned section only when a release is tagged.
 
 ## [Unreleased]
 
+### Added
+
+- Add isolated PSF advisory and Splunk v13 profiles, with pinned provenance, source audits, and hash-bound review holds.
+- Document the current expansion checkpoint and training blockers in the README.
+- Add a pinned Falco runtime-rule normalizer, count-only archive/licensing audit, and isolated v1 training-profile export.
+- Add an offline-reproducible Falco source archive and cross-source overlap report against Splunk v7.
+- Add Falco v2 file-scoped runtime requirement metadata, direct dependency references, three hash-bound AI-review holds, and a new isolated export.
+- Add a pinned Splunk Security Content detection-rule adapter, text-free source audit, retained Apache-2.0 license copy, and isolated dataset profile.
+- Add count-only SimHash and MinHash overlap evidence for the Splunk detection engineering pilot.
+- Add a Splunk v8 profile with nine additional source-rule holds bound to the v7 AI review and a new source audit.
+- Add a Falco v3 profile with four further hash-bound AI-review holds and source-audit accounting for held rules.
+- Add a hash-bound AI-only review of the Falco v4 sample, documenting source correspondence, accumulated-hold checks, and two ATT&CK hold recommendations.
+- Add a Splunk v9 profile with seven further hash-bound ATT&CK mapping holds from the v8 review.
+- Add a Public-Domain NVD 2020-2025 vulnerability-intelligence profile with resumable date-range acquisition.
+- Add versioned Splunk v2-v8 review holds and reproducible source-audit configs.
+- Add an offline-reproducible NIST SP 800-61 Rev. 3 PDF adapter for its two CSF 2.0 profile tables and a text-free SimHash shadow audit.
+- Pin optional dataset token counting to the same immutable Qwen tokenizer revision used by the model baseline.
+- Add a research-only Dolly adapter and count-only source/response audits for an isolated context-free candidate.
+- Add a count-only provenance and content-risk audit for a pinned RustSec source candidate, exporting no advisory text.
+- Preserve pinned source and terms links on context-free Dolly records.
+
+- Add a hash-bound audit of Go pilot SimHash decisions, exposing potential over-filtering without automatically restoring records.
+
+- Add a hash-verified, group-preserving derivative builder that quarantines candidate records sharing CVE identifiers with a reference corpus.
+
+- Add an experimental Go vulnerability description adapter that retains advisory aliases, excludes withdrawn entries and leaves remediation interpretation to later review.
+
+- Measure affected-package and version-range event coverage during Go vulnerability candidate assessment without inferring universal fixes.
+
+- Add a hash-bound, count-only audit for Go vulnerability database candidates and exact-CVE overlap with local benchmarks and the CISA pilot.
+
+### Fixed
+
+- Preserve oversized NVD responses for the quality gate and render CVSS version and metric type explicitly; the corrected v4 dataset still requires a rebuild and review.
+
+- Count accepted licenses from exported splits, retain quality-passing pre-dedup counts separately, and emit one cross-split finding per unique record pair.
+- Preserve earlier Splunk review-hold sets in versioned configs when a later independent sample review adds new rule-level holds.
+- Filter Falco stable/incubating rule content with literal network, secret, PII, and schema screens while keeping Falco field references from triggering hostname false positives.
+- Label broad SimHash near-match counts with their threshold and describe them as unadjudicated candidates in dataset audits.
+- Parse Splunk macro references as single-line backtick tokens so Markdown fences do not become false macro metadata.
+- Preserve NFKC-changing security-rule characters as reversible Unicode escapes in the v6 source cards and report count-only source-wide transformation statistics.
+- Measure pinned tokenizer lengths directly from the tokenizer cache and let token reports state their sequence-length threshold.
+- Join PDF line-wrap hyphenation in the NIST profile extraction and mark its reference-card difficulty as unclassified.
+- Keep Public-Domain license summaries source-neutral instead of applying NVD attribution text to unrelated sources.
+- Distinguish omitted structured affected ranges from version details that may appear in Go advisory prose.
+
+- Identify placeholder Go advisory modification timestamps and avoid repeating summaries already present in descriptions.
+
+- Respect explicit source-use restrictions in license reports and prevent research-only records from passing training-license checks.
+- Clarify unresolved-license report wording so limited permitted uses do not imply redistribution clearance.
+
+- Reject FIFO and device entries in downloaded tar archives before extraction to prevent acquisition from creating special filesystem objects.
+
+- Refresh stored content hashes when applying a matching review so reviewed output cannot retain stale text metadata.
+
+- Bind applied reviews to the actual current record text, exclude author self-acceptance, and report only applicable reviews so stale metadata and unrelated ledgers cannot inflate review evidence.
+
+### Docs
+
+- Document an independent AI review of the PSF advisory sample, source rights, and cross-source CVE overlap.
+- Record a hash-bound AI-only review of the NVD 2020–2025 v2 sample, confirming CVSSv2 and CPE reconstruction while flagging duplicate references, silent missing CWEs, and CVSS provenance gaps.
+- Record a hash-bound AI-only review of the NVD 2020–2025 v1 sample, including CVSS/CPE extraction defects, PII and dedup tradeoffs, and unresolved training gates.
+- Record an independent AI review of the Falco v6 collection, confirming 38 source-grounded accepted records and absence of twelve accumulated holds; no new high-confidence issue was found.
+- Record an independent AI review of the Falco v5 accepted collection, with source reconstruction, eleven inherited-hold checks, and a new ATT&CK mapping concern.
+- Record a hash-bound AI review of the corrected Splunk detection-engineering v2 sample, including mapping concerns and unresolved human-review gates.
+- Record the Splunk v3-v6 independent AI review findings, versioned 25-rule mapping holds, Markdown-fence macro fix, and NFKC source-fidelity correction; v7 review is in progress.
+- Record the hash-bound Splunk v8 AI-only review, 34 applied-hold absence checks, source-fidelity results, and seven additional high-confidence ATT&CK mapping conflicts.
+- Record the hash-bound Splunk v9 AI-only review, 41 accumulated-hold absence checks, and additional high-confidence ATT&CK mapping conflicts.
+- Record the hash-bound Splunk v10 AI-only review, 50 accumulated-hold absence checks, source reconstruction, six additional high-confidence ATT&CK mapping conflicts, and unresolved training-readiness limits.
+- Record the hash-bound Splunk v11 AI-only review, 56 accumulated-hold checks, all-split source reconstruction, five new high-confidence ATT&CK mapping conflicts, and unresolved identifier, review, and SPL-validation issues.
+- Record the hash-bound Splunk v12 AI-only review, 61 accumulated-hold checks, full source reconstruction, new ATT&CK mapping conflicts, and unresolved human-review and SPL-validation limits.
+- Record the Falco v2 AI review findings and v3 held-rule dispositions, plus the Splunk v8 AI review and v9 mapping-hold dispositions.
+- Document the Falco source license and pinned archive, 51-record v1 profile, excluded rule categories, stale upstream deprecated-rule path, token lengths, and cross-source overlap results.
+- Document the Splunk pilot's source filters, split/token counts, broader near-pair shadow findings, Apache-2.0 provenance, and pending review gates.
+- Document the NIST incident-response pilot's measured coverage, Qwen token lengths, extraction correction, review status, and remaining licensing and human-review blockers.
+- Record hash-bound independent AI reviews of the initial and corrected NIST profile builds. Neither review is human or legal approval.
+- Record Dolly v3/v5 build evidence, train and response-level AI reviews, benchmark limits, and unresolved CC BY-SA attribution questions; keep the source quarantined.
+- Record an independent AI review of RustSec's mixed CC0/CC-BY provenance and block ingestion pending source-level attribution review.
+- Document sequential Go SimHash shadow comparisons as hypotheses, not duplicate adjudication.
+
+- Document isolated Go advisory pilot versions, independent AI reviews, source restrictions, reproducibility and outstanding quality issues.
+
+- Record independent AI review of eight Go advisory training excerpts and source-wide timestamp, duplication and provenance findings; no human approval is implied.
+
+- Record a pinned OSV schema source assessment, including embedded-example, contact and contamination concerns before any training use.
+
+- Record content-hash correspondence between the CISA v3 AI review sample and the later v6 training split.
+
+- Record a hash-bound AI review of all nine NIST training records flagged for absolute language, distinguishing qualifications from claims needing context.
+
+- Record that the MinHash-isolated CISA view reproduces after incremental signature processing.
+
+- Record hash-bound AI triage of four similar CISA training-record pairs without collapsing distinct CVE identifiers.
+
+- Record a hash-bound nine-record AI review of the current CISA KEV pilot and its applicability limitations.
+
+- Record a hash-bound ten-record AI review of NIST guidance, including duplicate-boilerplate and technical-context findings.
+
+- Record exact offline split and quarantine hash reproduction for the CISA KEV v3 and NIST guidance v2 pilots.
+
+- Record an independent, hash-bound AI technical review of the 20 OpenSSF
+  Scorecard v2 training records, including source-link and accuracy gaps.
+
 ### Security
 
+- Require a bounded cross-split MinHash screen in research preflight and training integrity; a match or saturated candidate cap blocks verification.
+
+- Fail synthesis builds when MinHash candidate limits are reached, and quarantine cross-split MinHash matches in a new hash-bound CISA view.
+
+- Quarantine records matching conservative prompt-override and role-spoofing signatures, retaining explicit false-positive and coverage limitations.
+
+- Quarantine email-shaped personal-information candidates when PII rejection is enabled and narrow the organizational-contact exception to explicit known addresses.
+
+- Quarantine held-out CVE matches before quality and deduplication reporting,
+  preventing early rejection details from revealing benchmark membership.
+- Detect CVE identifiers shared across dataset splits and quarantine whole
+  affected groups, preserving held-out splits before training data.
+- Screen synthesis and research training datasets for exact held-out CVE
+  identifiers, quarantine affected groups, and report counts without identifiers.
+- Fail research dataset integrity checks when a required benchmark directory is
+  missing or any evaluation file cannot be indexed, rather than treating a
+  partially screened corpus as fully checked.
+- Keep benchmark indexes distinct even when multiple evaluation files share a
+  benchmark name and filename, avoiding accidental loss of coverage.
 - Screen all training text for known credentials and PII, preserve redaction
   metadata for completion and fill-in-middle records, and prevent overlapping
   secret matches from restoring redacted text.
 
 ### Changed
 
+- Restrict research cross-split MinHash candidates to comparisons across splits, retaining held-out priority and fail-closed budget handling.
+
+- Compute MinHash signatures incrementally so a saturated candidate budget stops processing the rest of a corpus.
+
+- Preserve inline code syntax and provide opt-in documented link and heading handling for technical Markdown ingestion.
+
+- Export dataset views by an explicit split, preventing held-out records and unbound preference pairs from entering training exports.
+
+- Balanced dataset builds require all three correctly labeled input splits,
+  verify any supplied source manifest, and write manifests inside the selected
+  output directory to protect frozen historical evidence.
 - Mixture planning can report the training split separately and exposes source, domain, and task-family token shares alongside missing-token coverage.
 
 - The paper, citation metadata, and section text no longer claim a shipped
@@ -33,6 +166,31 @@ Move entries into a versioned section only when a release is tagged.
   5-point safety gate).
 
 ### Added
+
+- Count-only benchmark verification and a new CISA derivative retain quarantined records locally while preserving held-out splits.
+
+- An optional bounded MinHash overlap diagnostic reports cross-source and cross-split near-pair counts without exposing record text.
+
+- Count response-only duplicate signals and quarantine lower-confidence secret patterns in the OASST1 diagnostic without exporting candidates.
+
+- A bounded response-level lexical similarity audit measures possible repeated answers without removing or exporting records.
+
+- Count-only OASST1 exploratory screening measures holdout, privacy and duplicate rejections while keeping all candidate conversations quarantined.
+
+- A quarantined OASST1 candidate audit records source terms, privacy flags, and upstream train/validation text overlap without exporting conversations.
+
+- Hash-bound literal source-field checks for the CISA and NIST pilot training splits, explicitly separate from technical review.
+
+- Count-only cross-corpus overlap diagnostics bind split hashes and report exact, SimHash and CVE leakage checks without exporting source text.
+
+- Pinned CISA KEV and NIST SP 800-53 guidance pilots with source-specific normalization, isolated reports, and explicit outstanding review and leakage blockers.
+- Isolated Kubernetes RBAC, Rust error-handling and OpenSSF Scorecard source pilots, with pinned licenses and technical-review findings.
+
+- Deterministic, hash-verified dataset profiles preserve held-out splits and refuse undersized inputs; KEV smoke and development profiles are engineering artifacts pending review.
+
+- Pinned-tokenizer measurement reports for dataset splits, with source shares and input hashes; runtime tokenization failures no longer masquerade as measured counts.
+- Independent AI technical reviews of the Go, Kubernetes RBAC, and CISA KEV pilots, with limitations and remaining review work.
+- Twelve unapproved source-discovery leads with pinned observed commits and explicit open licensing and quality questions.
 
 - A pinned Go security documentation pilot, with isolated build reports and explicit review and contamination limitations.
 - A source triage checkpoint recording 19 leads and their outstanding licensing and quality reviews.
@@ -168,6 +326,10 @@ Move entries into a versioned section only when a release is tagged.
   re-reporting unexecuted plans as results.
 
 ### Fixed
+
+- Enforce the MinHash candidate limit inside each bucket so a large collision bucket cannot exceed the configured budget.
+
+- Quarantine text fields exceeding the normalized size limit rather than silently truncating training records.
 
 - `scripts/compare_predictions.py` now groups mixed-task prediction files by
   task instead of treating the first task as representative; a vulnerability
