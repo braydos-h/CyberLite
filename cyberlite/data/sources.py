@@ -736,6 +736,71 @@ def normalize_go_vulndb(path: str | Path, spec: SourceSpec) -> list[Record]:
     return [record] if record else []
 
 
+def normalize_dolly_context_free(path: str | Path, spec: SourceSpec) -> list[Record]:
+    """Select context-free instruction examples for an unapproved research pilot.
+
+    Source rights and factual independence still need review even when the
+    reference-context field is empty. This adapter does not establish them.
+    """
+    allowed_categories = {
+        "brainstorming",
+        "classification",
+        "open_qa",
+        "general_qa",
+        "creative_writing",
+    }
+    records: list[Record] = []
+    with Path(path).open(encoding="utf-8") as handle:
+        for number, line in enumerate(handle, 1):
+            if len(line) > 1_000_000:
+                raise ValueError("oversized Dolly source line")
+            entry = json.loads(line)
+            if not isinstance(entry, dict) or any(
+                not isinstance(entry.get(key), str)
+                for key in ("instruction", "context", "response", "category")
+            ):
+                raise ValueError(f"invalid Dolly source entry at line {number}")
+            if entry["context"].strip() or entry["category"] not in allowed_categories:
+                continue
+            prompt = normalize_text(entry["instruction"], max_chars=200_001)
+            response = normalize_text(entry["response"], max_chars=200_001)
+            if len(prompt) > 200_000 or len(response) > 200_000:
+                raise ValueError(f"oversized Dolly text at line {number}")
+            if not prompt or not response:
+                raise ValueError(f"empty Dolly text at line {number}")
+            records.append(
+                Record(
+                    id="",
+                    source=spec.name,
+                    license=normalize_license(spec.license),
+                    task="general-retention",
+                    prompt=prompt,
+                    response=response,
+                    url=spec.url or spec.homepage,
+                    metadata={
+                        "upstream_id": f"line-{number}",
+                        "source_version": spec.revision,
+                        "source_url": spec.url,
+                        "source_title": spec.title,
+                        "citation": spec.citation,
+                        "license_url": spec.license_url,
+                        "terms_url": spec.terms_url,
+                        "transformation": TRANSFORMATION,
+                        "group": f"{spec.name}:line-{number}",
+                        "category": entry["category"],
+                        "origin": "publisher-reported-human-authored",
+                        "generation_method": "source-extract-context-free-v2",
+                        "task_family": "general-retention",
+                        "difficulty": "unclassified",
+                        "review_status": "pending-technical-review",
+                        "human_reviewed": False,
+                        "source_allowed_uses": ["research"],
+                    },
+                )
+            )
+    return _apply_limit(records, spec)
+
+
 def normalize_nist_control_guidance(path: str | Path, spec: SourceSpec) -> list[Record]:
     """Extract standalone NIST control guidance; never infer parameter values."""
     payload = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -1057,6 +1122,7 @@ NORMALIZERS = {
     "nvd_json": normalize_nvd_json,
     "cisa_kev": normalize_cisa_kev,
     "go_vulndb": normalize_go_vulndb,
+    "dolly_context_free": normalize_dolly_context_free,
     "nist_control_guidance": normalize_nist_control_guidance,
     "jsonl": normalize_jsonl,
     "markdown": normalize_markdown,
@@ -1161,6 +1227,7 @@ def _directory_files(path: Path, spec: SourceSpec) -> list[Path]:
         "nvd_json": (".json",),
         "cisa_kev": (".json",),
         "go_vulndb": (".json",),
+        "dolly_context_free": (".jsonl",),
         "nist_control_guidance": (".json",),
         "cwe_xml": (".xml",),
         "jsonl": (".jsonl",),

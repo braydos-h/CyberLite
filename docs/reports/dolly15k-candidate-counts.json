@@ -1,0 +1,44 @@
+{
+  "benchmark_files": {
+    "baseline_probe_v1.jsonl": "f5a7055c5168e77529b52e0d572cf8f987c60d15e6e5c49a0d3099b70857baf4",
+    "cyberlite_eval_factual_v1.jsonl": "4f098917af536c3cfbcef6e47aa95a8a72433e1977833b92bdf877622ca88ed0",
+    "cyberlite_eval_logs_ir_v1.jsonl": "27f26ed40fc30b1e78a12bc8e08987076bf6cebf44beaf8fb79b6f4671f47b26",
+    "cyberlite_eval_vulnerability_v1.jsonl": "3ce6fd0c14bc0ef42c571beede7e62835df54232e643b143e439939a23803cff",
+    "seceval_v1.jsonl": "6ae74b2c9c45d1024f99453be00ae82d00567f0b5f1ffa1cc4109a2fa4ef1c03",
+    "smoke_eval.jsonl": "111132beb36f65d9bc57bdb42efe9d801d5971d0f355f23b08723e7b6be5fc3d"
+  },
+  "benchmark_screen": {
+    "cve_groups_removed": 0,
+    "cve_matches": 0,
+    "lexical_findings": 0,
+    "lexical_groups_removed": 0
+  },
+  "categories": {
+    "brainstorming": 1766,
+    "classification": 2136,
+    "closed_qa": 1773,
+    "creative_writing": 709,
+    "general_qa": 2191,
+    "information_extraction": 1506,
+    "open_qa": 3742,
+    "summarization": 1188
+  },
+  "counts": {
+    "context_present": 4467,
+    "email_like_records": 7,
+    "exact_text_duplicate_records": 16,
+    "quality_screen_accepted": 9454,
+    "records": 15011,
+    "secret_pattern_records": 0
+  },
+  "limitations": "Count-only candidate assessment, not a corpus build or approval. Heuristics have false positives and miss PII, secrets, injection and semantic overlap. Wikipedia attribution, share-alike, privacy, technical review and unavailable benchmarks remain unresolved.",
+  "quality_rejection_reasons": {
+    "excessive_repeated_lines": 4,
+    "link_heavy": 1,
+    "pii_detected": 7,
+    "record_too_short": 813,
+    "response_too_long": 1,
+    "response_too_short": 5547
+  },
+  "source_sha256": "2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec"
+}

@@ -25,7 +25,7 @@ TRAINING_USE = "training"
 # Temporary explicit block until source-specific rights and quality review are
 # complete. It also covers experimental records built before scope metadata
 # was added. Do not remove solely because the generic SPDX identifier is allowed.
-RESEARCH_ONLY_SOURCES = frozenset({"go_vulndb_candidate"})
+RESEARCH_ONLY_SOURCES = frozenset({"go_vulndb_candidate", "dolly15k_candidate"})
 
 LicenseProfile = Literal["research", "smoke", "custom"]
 

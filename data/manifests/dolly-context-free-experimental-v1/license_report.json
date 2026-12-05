@@ -1,0 +1,46 @@
+{
+  "disclaimer": "This report is a research aid, not legal advice. Public accessibility does not imply permission for unrestricted use. Verify upstream terms before redistributing derived text or a trained model.",
+  "licenses": [
+    {
+      "allowed_by_config": true,
+      "attribution_required": true,
+      "identifier": "CC-BY-SA-3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/legalcode",
+      "permitted_uses": [],
+      "records": 6863,
+      "redistribution": "Restricted or unapproved for one or more sources; see source notes.",
+      "restrictions": "Do not redistribute without a verified license.",
+      "source_records": {
+        "dolly15k_candidate": 10544
+      },
+      "source_redistribution_notes": "Publisher states CC BY-SA 3.0; attribution, share-alike and downstream model and data redistribution require source-specific review. Wikipedia context is excluded in this pilot, but that does not establish rights or factual independence of the remaining examples.",
+      "sources": [
+        "dolly15k_candidate"
+      ],
+      "terms_url": "https://huggingface.co/datasets/databricks/databricks-dolly-15k/blob/bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a/README.md",
+      "unresolved": [
+        "License is not in the reviewed guidance map.",
+        "Obtain independent technical and actual human review before training.",
+        "Review privacy, factual accuracy and benchmark overlap.",
+        "Review share-alike, attribution and derivative model obligations."
+      ]
+    }
+  ],
+  "redistribution_policy": "CyberLite commits manifests and reports only. Raw downloads, derived splits, and restricted benchmark items remain outside Git.",
+  "report": "source-license",
+  "schema_version": 1,
+  "unresolved_or_quarantined": [
+    "CC-BY-SA-3.0"
+  ],
+  "unresolved_questions": [
+    {
+      "license": "CC-BY-SA-3.0",
+      "questions": [
+        "License is not in the reviewed guidance map.",
+        "Obtain independent technical and actual human review before training.",
+        "Review privacy, factual accuracy and benchmark overlap.",
+        "Review share-alike, attribution and derivative model obligations."
+      ]
+    }
+  ]
+}

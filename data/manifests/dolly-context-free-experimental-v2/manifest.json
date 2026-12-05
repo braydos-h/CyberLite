@@ -1,0 +1,63 @@
+{
+  "cross_split_minhash": {
+    "candidate_cap_hit": false,
+    "candidate_limit": 2000000,
+    "candidate_pairs": 1,
+    "cross_split_pairs": 0,
+    "input_records": 6863,
+    "limitations": "Approximate lexical MinHash/LSH can miss paraphrases and candidate pairs; group quarantine may remove distinct facts.",
+    "method": "cross-split-five-shingle-minhash-v2",
+    "records_started": 6863,
+    "removed_by_split": {
+      "test": 0,
+      "train": 0,
+      "validation": 0
+    },
+    "threshold": 0.8
+  },
+  "dataset_name": "dolly-context-free-experimental-v1-minhash-isolated",
+  "dataset_version": "minhash-isolated-c850aad3311f92f9",
+  "files": {
+    "quarantine": {
+      "bytes": 0,
+      "path": "data/processed/dolly-context-free-experimental-v2/quarantine.jsonl",
+      "records": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "test": {
+      "bytes": 625079,
+      "path": "data/processed/dolly-context-free-experimental-v2/test.jsonl",
+      "records": 356,
+      "sha256": "c17c6c0dca8ce169a7f8872a25b626b8df91191a67a4cbca66da81cad4bc9b70"
+    },
+    "train": {
+      "bytes": 10920981,
+      "path": "data/processed/dolly-context-free-experimental-v2/train.jsonl",
+      "records": 6174,
+      "sha256": "59a8db50f0db1fb86061fe1919f054a672b4e1d4408dc5a913f79f7e428fc433"
+    },
+    "validation": {
+      "bytes": 577152,
+      "path": "data/processed/dolly-context-free-experimental-v2/validation.jsonl",
+      "records": 333,
+      "sha256": "f90315ebab88dfb3ac2ff2ac75167ffef69218755c24f0f4f2a2e72832943bdc"
+    }
+  },
+  "license_counts": {
+    "CC-BY-SA-3.0": 6863
+  },
+  "limitations": "New derivative; MinHash is approximate. Rerun all benchmark, license, privacy and technical review gates. No training readiness is implied.",
+  "manual_review": {
+    "completed": false
+  },
+  "parent_dataset_version": "cyberlite-data-2.0.0-fb8d6efb2b8e",
+  "parent_manifest_sha256": "268515e14652ece251bd907800d50b77bd88001d5df1ffc401794de2e7afbc43",
+  "source_counts": {
+    "dolly15k_candidate": 6863
+  },
+  "split_counts": {
+    "test": 356,
+    "train": 6174,
+    "validation": 333
+  }
+}

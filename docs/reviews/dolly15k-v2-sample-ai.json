@@ -1,0 +1,195 @@
+{
+  "reviewer": "codex-independent-ai-content-reviewer",
+  "review_type": "technical",
+  "artifact": "dolly-context-free-experimental-v2-train",
+  "dataset_version": "minhash-isolated-c850aad3311f92f9",
+  "train_sha256": "59a8db50f0db1fb86061fe1919f054a672b4e1d4408dc5a913f79f7e428fc433",
+  "review_provenance": "AI review by an agent separate from the source adapter author. This is not human technical review; model-family bias remains possible. The publisher reports employee authorship and an instruction not to use generative AI, but neither claim establishes independent validation of the answers.",
+  "sampling": "Eight evenly spaced indices in train-file order: 0, 881, 1763, 2645, 3527, 4409, 5291, 6173. Convenience sample, not representative. Train split only; validation, test and benchmark examples were not inspected.",
+  "items": [
+    {
+      "record_index": 0,
+      "record_id": "dolly15k_candidate-5ab857c36478ab4e",
+      "content_hash": "2d4ea67d54f828313a131ac9f28667233c9c7c0f01219f42eab3dab296d5c7b6",
+      "scores": {
+        "technical_accuracy": 3,
+        "source_grounding": 6,
+        "completeness": 4,
+        "relevance": 8,
+        "clarity": 5,
+        "practical_usefulness": 4,
+        "originality_diversity": 5,
+        "small_model_suitability": 5
+      },
+      "findings": [
+        "The geometry definition contains basic errors: a plane is not one-dimensional, and a polygon needs at least three straight sides/vertices; the response also describes arbitrary planes rather than defining the closed planar figure.",
+        "The answer is unsuitable as a dependable general-knowledge example until corrected against a reliable mathematics source."
+      ],
+      "decision": "quarantine",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_index": 881,
+      "record_id": "dolly15k_candidate-49cb855f165da593",
+      "content_hash": "d61e3f6ef5e848bb3b537f2b3121e695db3544ecf555973f7df449f473ff10d0",
+      "scores": {
+        "technical_accuracy": 7,
+        "source_grounding": 7,
+        "completeness": 7,
+        "relevance": 8,
+        "clarity": 8,
+        "practical_usefulness": 7,
+        "originality_diversity": 6,
+        "small_model_suitability": 8
+      },
+      "findings": [
+        "The short-run Phillips curve is described broadly correctly, but the answer shifts from price inflation to wage growth and treats observed association as a simple tradeoff without discussing expectations or limits.",
+        "Clarify which inflation measure is meant and qualify the relationship as context-dependent."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_index": 1763,
+      "record_id": "dolly15k_candidate-0bd4409d4be3e574",
+      "content_hash": "1ace4b038c66a1c6b41b78f1911303deb3f92c848899f8a4dcd4d26f44d2e86b",
+      "scores": {
+        "technical_accuracy": 4,
+        "source_grounding": 6,
+        "completeness": 5,
+        "relevance": 8,
+        "clarity": 7,
+        "practical_usefulness": 5,
+        "originality_diversity": 6,
+        "small_model_suitability": 6
+      },
+      "findings": [
+        "The response incorrectly attributes the new moon to Earth shadowing the Moon; that describes a lunar eclipse, while phases result from the changing sunlit portion visible from Earth.",
+        "The answer also mixes standard phase names with informal claims about types of full moons; correct and separate these concepts."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_index": 2645,
+      "record_id": "dolly15k_candidate-a8a94f81caf134f3",
+      "content_hash": "6199ff5a9c9e5cc1fad31797108b31629e8012ace1781da1d47bf5bd579fd157",
+      "scores": {
+        "technical_accuracy": 6,
+        "source_grounding": 5,
+        "completeness": 5,
+        "relevance": 8,
+        "clarity": 7,
+        "practical_usefulness": 6,
+        "originality_diversity": 7,
+        "small_model_suitability": 5
+      },
+      "findings": [
+        "The itinerary is detailed but does not reconcile its stops and travel days with the requested 14-day duration.",
+        "It makes broad, time-sensitive claims about direct transatlantic flights, trail permits, opening/weather conditions and driving times without a date or route assumptions; point to current official sources and mark estimates."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_index": 3527,
+      "record_id": "dolly15k_candidate-ccf45bb229a2f5f5",
+      "content_hash": "8863b658fd6120709098d5850489dd0b16786bcaa51f1b80b224573a387e668b",
+      "scores": {
+        "technical_accuracy": 2,
+        "source_grounding": 2,
+        "completeness": 2,
+        "relevance": 5,
+        "clarity": 5,
+        "practical_usefulness": 1,
+        "originality_diversity": 3,
+        "small_model_suitability": 2
+      },
+      "findings": [
+        "The response presents an anecdotal, time-relative social-media observation as proof of a platform policy violation, without a verifiable date, rule text or reliable source.",
+        "The conclusion is an unsupported universal claim and is not suitable as a factual answer; it would need dated, authoritative evidence or removal."
+      ],
+      "decision": "quarantine",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_index": 4409,
+      "record_id": "dolly15k_candidate-c2bc25cad2b27a73",
+      "content_hash": "e1fe2de4e0939308a1fbe448f8f1fe6530dcb9bdea59c91bf9038f5bc48ee8f5",
+      "scores": {
+        "technical_accuracy": 3,
+        "source_grounding": 4,
+        "completeness": 3,
+        "relevance": 7,
+        "clarity": 4,
+        "practical_usefulness": 3,
+        "originality_diversity": 5,
+        "small_model_suitability": 4
+      },
+      "findings": [
+        "The response conflates loneliness with depression and gives prescriptive, oversimplified advice without distinguishing ordinary loneliness from persistent distress or acknowledging varied causes.",
+        "Rewrite with empathy, practical low-risk options and an appropriate suggestion to seek trusted or professional support when distress persists; avoid implying that activity can eliminate unwanted thoughts."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_index": 5291,
+      "record_id": "dolly15k_candidate-1f197ec7caa5961f",
+      "content_hash": "ea5447fa811ad2f37021a550a5fa296da1f80a7efd56be21ba7509747e3b7aff",
+      "scores": {
+        "technical_accuracy": 7,
+        "source_grounding": 6,
+        "completeness": 6,
+        "relevance": 8,
+        "clarity": 8,
+        "practical_usefulness": 7,
+        "originality_diversity": 4,
+        "small_model_suitability": 8
+      },
+      "findings": [
+        "The list is broadly useful but contains at least one play-title error and should be checked for completeness against a stated canon.",
+        "For a factual list, verify titles and inclusion criteria, and avoid implying that authorship or the boundaries of the canon are uncontested."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    },
+    {
+      "record_index": 6173,
+      "record_id": "dolly15k_candidate-fe3382f91c991a73",
+      "content_hash": "f234820549f6c3ca86746d22378baa1173c33e085d8cbc2d7c0e0332a4f0db0e",
+      "scores": {
+        "technical_accuracy": 6,
+        "source_grounding": 5,
+        "completeness": 6,
+        "relevance": 8,
+        "clarity": 8,
+        "practical_usefulness": 7,
+        "originality_diversity": 5,
+        "small_model_suitability": 8
+      },
+      "findings": [
+        "The tournament-date claim is too rigid: the event is typically held in April, while the exact dates vary; the response also omits the scheduling exception seen in some years.",
+        "Use a time-qualified description or cite a current official schedule when answering about a specific year."
+      ],
+      "decision": "revise",
+      "critical": false,
+      "revision": 0,
+      "source_dependent": true
+    }
+  ]
+}

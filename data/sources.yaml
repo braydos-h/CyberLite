@@ -454,6 +454,35 @@ sources:
       assertions, not evidence that a specific asset remains affected. Existing
       CVE-based corpora require cross-source and cross-split identifier screening.
 
+  dolly15k_candidate:
+    title: Databricks Dolly 15k context-free instruction candidate
+    kind: dolly_context_free
+    license: CC-BY-SA-3.0
+    homepage: https://huggingface.co/datasets/databricks/databricks-dolly-15k
+    url: https://huggingface.co/datasets/databricks/databricks-dolly-15k/resolve/bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a/databricks-dolly-15k.jsonl
+    filename: databricks-dolly-15k.jsonl
+    enabled: false
+    redistributable: false
+    revision: bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/legalcode
+    terms_url: https://huggingface.co/datasets/databricks/databricks-dolly-15k/blob/bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a/README.md
+    attribution_required: true
+    commercial_use: null
+    allowed_uses: [research]
+    redistribution_notes: >-
+      Publisher states CC BY-SA 3.0; attribution, share-alike and downstream
+      model and data redistribution require source-specific review. Wikipedia
+      context is excluded in this pilot, but that does not establish rights or
+      factual independence of the remaining examples.
+    unresolved:
+      - Review share-alike, attribution and derivative model obligations.
+      - Review privacy, factual accuracy and benchmark overlap.
+      - Obtain independent technical and actual human review before training.
+    citation: Databricks. databricks-dolly-15k, pinned dataset revision.
+    notes: >-
+      Context-free categories are isolated research candidates. Publisher-reported
+      human authorship is not independent human technical review.
+
   go_vulndb_candidate:
     title: Go Vulnerability Database OSV entries (research candidate)
     kind: go_vulndb

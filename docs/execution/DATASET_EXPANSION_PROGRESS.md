@@ -1,6 +1,6 @@
 # Dataset expansion checkpoint
 
-Status: in progress, 2026-12-04. Current branch: `codex/dataset-expansion-next`.
+Status: in progress, 2026-12-05. Current branch: `codex/dataset-expansion-next`.
 The original expansion branch began at `1f1f353`; its PR was merged separately.
 
 ## Baseline and constraints
@@ -362,6 +362,17 @@ changes, Ruff lint/format, mypy (58 source files), repository validation and
 progress-check passed. The non-integration suite passed 402 tests with one
 deselected and two dependency warnings.
 
+A pinned Dolly 15k general-instruction candidate was acquired locally and
+assessed without exporting records. Its 15,011 entries include 4,467 contexts
+identified by the publisher as Wikipedia-derived; per-record article/revision
+attribution is absent. Independent AI source review found CC BY-SA 3.0 and
+explicit publisher training intent, but attribution, share-alike, privacy,
+quality and redistribution remain unresolved. A count-only screen found 16
+normalized exact duplicates, seven email-pattern records, no secret-pattern
+matches, and no exact-CVE or 13-gram hits in six available benchmarks. The
+default quality heuristic accepted 9,454 entries; this is not an approved or
+reviewed corpus. See `docs/reports/dolly15k-candidate-review.md`.
+
 A new conservative prompt-override signature screen quarantines possible
 instruction-injection text, including benign quotations that match; it is not
 comprehensive poisoning detection. In OASST1 the second exploratory screen
@@ -510,3 +521,90 @@ only applicable reviews. Other independence is asserted rather than proven.
 No pilot review decisions were applied in this change. Ruff lint/format, mypy,
 repository validation and progress-check passed; 383 non-integration tests
 passed, one was deselected, and two dependency warnings were emitted.
+
+## Checkpoint 2026-12-05
+
+### Completed since the previous checkpoint
+
+- Added `scripts/audit_response_duplicates.py` and focused tests. It reports
+  normalized exact answer repeats, approximate SimHash repeats, and cross-split
+  answer candidates without exporting text or IDs.
+- Added a pinned Dolly context-free adapter and isolated source-only views.
+  The 15,011-record candidate has 75 later records with a normalized exact
+  response already seen; the count-only source report also finds 16 exact full
+  record duplicates, seven email-pattern records, and no secret-pattern hits.
+  These are automatic counts; 9,454 entries passed the heuristic screen but
+  have not passed technical or human review.
+- Dolly v3 preserves the v2 split text while adding per-record source and terms
+  links. Its current v5 MinHash derivative compared one cross-split candidate,
+  removed none and did not hit the 2,000,000 candidate cap. V5 contains 6,863 records
+  (6,174/333/356); training text measures 857,277 Qwen tokens. Independent AI
+  review of eight v2 train records recommended two quarantines and six
+  revisions; it is hash-bound to unchanged v2/v3/v5 text and was not applied.
+- The first v4 derivative was only a staging build: its v3 parent manifest
+  changed after provenance metadata was enriched. V5 was rebuilt from the
+  current v3 manifest (SHA-256 `b3c1022058aeb8439b3b825dd94fc0b7cd886fb1d86f70ec7b00b45f2ba40668`),
+  with version `minhash-isolated-1c9fba71de7c3663`. Its four split/quarantine
+  hashes reproduce in a separate output path; the earlier v4 staging view is
+  not treated as a published dataset version.
+- Dolly's v5 record-level checks against six local evaluation files found no
+  exact-CVE or 13-gram matches; the supplied Dolly/Go/CISA/NIST views contained
+  11,637 records with no global exact/SimHash duplicate or cross-split record
+  finding. A response-only audit found two repeated answers within train and
+  one train/test SimHash candidate (four near pairs overall). Independent AI
+  triage found that candidate to be a false positive: unrelated prompts and
+  response token-set Jaccard 0.041769 despite Hamming distance 3. The test
+  answer was incomplete. The pair was reviewed on v4 files and carried forward
+  to v5 because its train/test split hashes are identical. See
+  `docs/reviews/dolly-v4-response-candidate-ai.md`;
+  this is not a corpus-wide leakage assessment or human review.
+- Added a sequential Go v6 SimHash shadow comparison. Candidate source-aware
+  confirmation thresholds reduced near-pair removals from 2,013 to 169 (word
+  set Jaccard >=0.75), 76 (>=0.90), or 68 (exact word-set equality). These
+  counts are pre-split hypotheses, not adjudicated false positives; no records
+  were restored.
+
+### Current blockers and next actions
+
+- Dolly and Go remain research-only. Dolly CC BY-SA 3.0 attribution and
+  share-alike obligations are unresolved; source records include Wikipedia
+  context without per-article revision attribution. Dolly's small AI sample
+  found substantial correctness issues. Go provenance and technical-review
+  concerns remain, and shadow thresholds need independent adjudication.
+- No human review is evidenced. Exact/SimHash/MinHash/CVE checks are bounded
+  lexical screens, not semantic or source-wide validation.
+- Reproduce v3/v5 in clean paths, rerun required repository checks, then
+  checkpoint and push the draft PR. Continue source discovery only with
+  versioned terms and training permission evidence; do not promote candidates
+  whose rights or accuracy remain unresolved.
+- This checkpoint started from feature branch head `bdaa6a7`. No 100k
+  screened-record, 25-source, mixture optimization,
+  human-review, or end-to-end training milestone is complete.
+
+### Reproduction commands
+
+With the pinned Dolly file, cached tokenizer and six local evaluation files:
+
+```bash
+python scripts/prepare_dataset.py \
+  --config configs/dataset_dolly_context_free_v3.yaml --offline \
+  --out /tmp/cyberlite-dolly-v3-rebuild \
+  --manifest-dir /tmp/cyberlite-dolly-v3-manifest
+python scripts/quarantine_cross_split_minhash.py \
+  --splits-dir /tmp/cyberlite-dolly-v3-rebuild \
+  --manifest data/manifests/dolly-context-free-experimental-v3/manifest.json \
+  --out-dir /tmp/cyberlite-dolly-v5-rebuild --max-pairs 2000000
+python scripts/audit_response_duplicates.py \
+  --splits-dir /tmp/cyberlite-dolly-v5-rebuild \
+  --out /tmp/cyberlite-dolly-response-audit.json
+```
+
+The raw candidate count-only screen is reproducible with
+`python scripts/audit_dolly_candidate.py --source data/raw/dolly15k-research/source.jsonl --sha256 2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec --eval-dir data/evaluation --out /tmp/dolly15k-candidate-counts.json`.
+
+The v3/v5 offline rebuild reproduced all split and quarantine file hashes, and
+the candidate count and v5 response audit JSON matched their committed reports.
+The final required checks for this checkpoint passed: Ruff lint and format,
+mypy over 58 source files, `pytest -m "not integration"` (409 passed, one
+deselected, two dependency warnings), repository validation (753 files), and
+progress-check (34/47 milestones). No training or model evaluation was run.

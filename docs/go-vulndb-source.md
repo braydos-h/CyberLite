@@ -27,6 +27,16 @@ Its automated pipeline retained 2,822 records and quarantined 2,043, including
 shared an alias. This suggests substantial over-filtering but is not an
 adjudicated false-positive rate; no records were restored. See
 `docs/reports/go-v6-dedup-audit.md`.
+
+A separate sequential shadow comparison applied candidate description-Jaccard
+confirmations while replaying each policy's own retained anchors. At the same
+SimHash threshold, description Jaccard >=0.75 retained 169 near-pair removals,
+>=0.90 retained 76, and exact word-set equality retained 68, compared with
+2,013 in the frozen rule. The alias-or-0.90 rule also retained 76. These are
+pre-split hypotheses, not adjudicated false positives, accepted corpus sizes,
+or grounds to restore records. See
+`docs/reports/go-v6-dedup-shadow.md` for inputs and reproduction.
+
 In an independent AI convenience review of eight v6 training records, all were
 recommended for further revision or source review. The reviewer found that the
 wrapper should say **structured** affected-package ranges are omitted, because

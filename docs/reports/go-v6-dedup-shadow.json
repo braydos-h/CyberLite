@@ -1,0 +1,55 @@
+{
+  "archive_sha256": "9964aa4f8950fd01b0835b21aa29d6ce16075aa13219afbb9d92197177474d93",
+  "benchmark_file_count": 6,
+  "early_benchmark_quarantined": 1,
+  "effective_config_sha256": "0f9271080e5a5c1886e7e54d852a4fa3f81ecbe504373e6b39d10bf1f3bc5e89",
+  "eligible_for_deduplication": 4838,
+  "frozen_baseline": {
+    "decisions_match": true,
+    "exact_removed": 0,
+    "near_removed": 2013
+  },
+  "limitations": "Sequential pre-split simulations only; high word overlap or shared aliases do not prove equivalent examples. No technical, privacy, semantic-contamination, cross-source, cross-split, license or human review is implied. No records are exported or restored.",
+  "manifest_sha256": "d1e268d6b37cbdcb68ca792c3c095e8ed0036d62afeeb21c4392d71fa6dee927",
+  "normalized_records": 4865,
+  "quarantine_sha256": "f0accdfe7e2012b748713f2fe9f5713b32bc230089c07cd415e338ef2425500a",
+  "registry_sha256": "a2e89aa0c1e9618730d3ef1e7ad981cc53faa531fe0f2fce92d3dfa8f141df20",
+  "shadow_policies": {
+    "alias_or_details_jaccard_090": {
+      "confirmed_by_alias": 0,
+      "confirmed_by_description": 76,
+      "exact_removed": 0,
+      "kept": 4762,
+      "near_removed": 76,
+      "retained_after_unconfirmed_near": 2569,
+      "simhash_comparisons": 1523435
+    },
+    "details_jaccard_075": {
+      "confirmed_by_alias": 0,
+      "confirmed_by_description": 169,
+      "exact_removed": 0,
+      "kept": 4669,
+      "near_removed": 169,
+      "retained_after_unconfirmed_near": 2464,
+      "simhash_comparisons": 1492378
+    },
+    "details_jaccard_090": {
+      "confirmed_by_alias": 0,
+      "confirmed_by_description": 76,
+      "exact_removed": 0,
+      "kept": 4762,
+      "near_removed": 76,
+      "retained_after_unconfirmed_near": 2569,
+      "simhash_comparisons": 1523435
+    },
+    "details_jaccard_100": {
+      "confirmed_by_alias": 0,
+      "confirmed_by_description": 68,
+      "exact_removed": 0,
+      "kept": 4770,
+      "near_removed": 68,
+      "retained_after_unconfirmed_near": 2579,
+      "simhash_comparisons": 1526402
+    }
+  }
+}

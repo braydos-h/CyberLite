@@ -16,6 +16,9 @@ Move entries into a versioned section only when a release is tagged.
 
 ### Added
 
+- Add a research-only Dolly adapter and count-only source/response audits for an isolated context-free candidate.
+- Preserve pinned source and terms links on context-free Dolly records.
+
 - Add a hash-bound audit of Go pilot SimHash decisions, exposing potential over-filtering without automatically restoring records.
 
 - Add a hash-verified, group-preserving derivative builder that quarantines candidate records sharing CVE identifiers with a reference corpus.
@@ -42,6 +45,9 @@ Move entries into a versioned section only when a release is tagged.
 - Bind applied reviews to the actual current record text, exclude author self-acceptance, and report only applicable reviews so stale metadata and unrelated ledgers cannot inflate review evidence.
 
 ### Docs
+
+- Record Dolly v3/v5 build evidence, train and response-level AI reviews, benchmark limits, and unresolved CC BY-SA attribution questions; keep the source quarantined.
+- Document sequential Go SimHash shadow comparisons as hypotheses, not duplicate adjudication.
 
 - Document isolated Go advisory pilot versions, independent AI reviews, source restrictions, reproducibility and outstanding quality issues.
 

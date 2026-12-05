@@ -97,8 +97,9 @@ def test_explicit_training_source_scope_is_accepted() -> None:
     assert result.ok
 
 
-def test_research_only_source_is_blocked_even_without_scope_metadata() -> None:
-    result = _validate([_record("a", "Public-Domain", source="go_vulndb_candidate")])
+@pytest.mark.parametrize("source", ["go_vulndb_candidate", "dolly15k_candidate"])
+def test_research_only_source_is_blocked_even_without_scope_metadata(source: str) -> None:
+    result = _validate([_record("a", "Public-Domain", source=source)])
     assert not result.ok
     assert result.rejected[0].reason == "prohibited_use"
 

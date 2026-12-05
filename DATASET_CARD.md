@@ -56,6 +56,21 @@ corrected derivative has evidence of potentially excessive SimHash filtering.
 Human review has not occurred. Details, counts and rebuild commands are in
 [`docs/go-vulndb-source.md`](docs/go-vulndb-source.md).
 
+### Dolly general-instruction candidate
+
+The isolated context-free Dolly v5 derivative contains 6,863 automatically
+screened examples (6,174 train, 333 validation and 356 test). Its bounded
+cross-split MinHash check examined one candidate pair and removed none. A
+response-only audit found two exact repeated answers in train and one
+train/test SimHash candidate, which an independent pair-level AI triage
+classified as a false positive based on unrelated prompts and low token-set
+overlap. That triage also found the short test answer incomplete. An independent
+AI review of eight train records recommended revision or quarantine for every
+sampled record, including two material factual errors. The source is licensed CC BY-SA 3.0, but
+attribution and share-alike obligations remain unresolved, and human review has
+not occurred. The source is blocked from training. See
+[`docs/reports/dolly15k-candidate-review.md`](docs/reports/dolly15k-candidate-review.md).
+
 ### Frozen `pilot-v2`
 
 | Source | Accepted records | Task categories |
