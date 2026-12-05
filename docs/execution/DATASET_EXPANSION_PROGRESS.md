@@ -608,3 +608,51 @@ The final required checks for this checkpoint passed: Ruff lint and format,
 mypy over 58 source files, `pytest -m "not integration"` (409 passed, one
 deselected, two dependency warnings), repository validation (753 files), and
 progress-check (34/47 milestones). No training or model evaluation was run.
+
+### RustSec source review checkpoint
+
+- Investigated the RustSec advisory database at pinned revision
+  `7720381ba9643c278c87f0a39c94c5e129d1522d`; its 629,670-byte archive has
+  SHA-256
+  `6cb4505ddd7815722d3a7da96d1271f65b98a4c942a6803e935c446134f7d142`.
+  Added it as candidate 23 in the candidate ledger, disabled and blocked from
+  training. It is not a registered or integrated training source.
+- The metadata-only audit parsed 1,597 advisory files: 1,569 marked CC0-1.0
+  and 28 marked CC-BY-4.0. Only one CC-BY entry has a direct GHSA URL in the
+  documented `url` field; four have one in `references`. A further 1,020 CC0
+  records carry GHSA aliases, which do not establish copied-text lineage.
+  Other aggregate checks found 26 withdrawn advisories, 111 code-fenced
+  records, six body email-pattern matches, and zero secret-pattern matches.
+  The pattern checks are not a full privacy or content review.
+- Identifier-only comparison found three shared CVE and two shared GHSA IDs
+  with the local Go v8 pilot; no overlap with CISA KEV v6 or NIST guidance v2.
+  These counts are not text-duplicate or semantic-overlap measurements.
+- An independent AI source assessment recommends blocking ingestion pending
+  source-owner/legal review, per-record provenance/attribution, privacy,
+  technical review, and content-risk filtering. It is explicitly not legal,
+  human technical, or training approval. No advisory text was exported and no
+  records were added to training data.
+- Rebuild the count-only report from the pinned, locally cached archive with:
+
+```bash
+python scripts/audit_rustsec_candidate.py \
+  --archive data/cache/archives/rustsec-advisory-db-7720381.tar.gz \
+  --source-dir data/cache/extracted/rustsec-advisory-db-7720381.tar-6cb4505ddd781572/advisory-db-7720381ba9643c278c87f0a39c94c5e129d1522d \
+  --sha256 6cb4505ddd7815722d3a7da96d1271f65b98a4c942a6803e935c446134f7d142 \
+  --revision 7720381ba9643c278c87f0a39c94c5e129d1522d \
+  --compare-dir data/processed/go-vulndb-experimental-v8 \
+  --compare-dir data/processed/cisa-kev-v6 \
+  --compare-dir data/processed/nist-guidance-v2 \
+  --out /tmp/rustsec-advisory-db-audit.json
+```
+
+  Report: `docs/reports/rustsec-advisory-db-audit.json`. Independent AI
+  assessment: `docs/reviews/rustsec-advisory-db-source-ai.md`. Reconsider only
+  after the explicit source-rights and per-record provenance blockers are
+  resolved; do not normalize or build this source while blocked.
+- The report was rebuilt to `/tmp/rustsec-advisory-db-audit-rebuilt.json`; its
+  SHA-256 matched the committed report byte-for-byte. Focused tests passed (3).
+  Full checks passed: Ruff lint, Ruff format, mypy (58 files),
+  `pytest -m "not integration"` (412 passed, one deselected, two dependency
+  warnings), repository validation (792 files), and progress-check (34/47,
+  72%). No training or evaluation was run.

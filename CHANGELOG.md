@@ -17,6 +17,7 @@ Move entries into a versioned section only when a release is tagged.
 ### Added
 
 - Add a research-only Dolly adapter and count-only source/response audits for an isolated context-free candidate.
+- Add a count-only provenance and content-risk audit for a pinned RustSec source candidate, exporting no advisory text.
 - Preserve pinned source and terms links on context-free Dolly records.
 
 - Add a hash-bound audit of Go pilot SimHash decisions, exposing potential over-filtering without automatically restoring records.
@@ -47,6 +48,7 @@ Move entries into a versioned section only when a release is tagged.
 ### Docs
 
 - Record Dolly v3/v5 build evidence, train and response-level AI reviews, benchmark limits, and unresolved CC BY-SA attribution questions; keep the source quarantined.
+- Record an independent AI review of RustSec's mixed CC0/CC-BY provenance and block ingestion pending source-level attribution review.
 - Document sequential Go SimHash shadow comparisons as hypotheses, not duplicate adjudication.
 
 - Document isolated Go advisory pilot versions, independent AI reviews, source restrictions, reproducibility and outstanding quality issues.

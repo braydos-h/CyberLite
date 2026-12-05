@@ -1,0 +1,76 @@
+{
+  "advisories": {
+    "cc0_records_with_ghsa_alias": 1020,
+    "ccby_records_with_direct_ghsa_url": 1,
+    "ccby_records_with_ghsa_reference_url": 4,
+    "cve_aliases": 680,
+    "files": 1597,
+    "ghsa_aliases": 1119,
+    "informational_categories": {
+      "notice": 7,
+      "unmaintained": 293,
+      "unsound": 244
+    },
+    "license_counts": {
+      "CC-BY-4.0": 28,
+      "CC0-1.0": 1569
+    },
+    "records_with_ghsa_reference_url": 5,
+    "rustsec_identifiers": 1597,
+    "vulnerability_categories": {
+      "code-execution": 46,
+      "crypto-failure": 123,
+      "denial-of-service": 211,
+      "file-disclosure": 22,
+      "format-injection": 30,
+      "malicious": 85,
+      "memory-corruption": 315,
+      "memory-exposure": 113,
+      "privilege-escalation": 53,
+      "thread-safety": 69
+    },
+    "withdrawn": 26
+  },
+  "content_risk_counts": {
+    "body_word_count": 183270,
+    "records_with_code_fences": 111,
+    "records_with_email_pattern_in_body": 6,
+    "records_with_secret_pattern_in_body": 0
+  },
+  "limitations": "Count-only audit; no advisory text or identifiers are exported. CC0/CC-BY lineage, source-owner training/redistribution interpretation, privacy, technical correctness, and content risk remain unresolved. Identifier overlap does not establish text duplication. No records are approved for training.",
+  "local_identifier_overlap": {
+    "data/processed/cisa-kev-v6": {
+      "shared_cve_identifiers": 0,
+      "shared_ghsa_identifiers": 0,
+      "split_records": {
+        "test": 60,
+        "train": 1107,
+        "validation": 69
+      }
+    },
+    "data/processed/go-vulndb-experimental-v8": {
+      "shared_cve_identifiers": 3,
+      "shared_ghsa_identifiers": 2,
+      "split_records": {
+        "test": 158,
+        "train": 2531,
+        "validation": 131
+      }
+    },
+    "data/processed/nist-guidance-v2": {
+      "shared_cve_identifiers": 0,
+      "shared_ghsa_identifiers": 0,
+      "split_records": {
+        "test": 39,
+        "train": 634,
+        "validation": 45
+      }
+    }
+  },
+  "source": {
+    "archive_bytes": 629670,
+    "archive_sha256": "6cb4505ddd7815722d3a7da96d1271f65b98a4c942a6803e935c446134f7d142",
+    "homepage": "https://github.com/RustSec/advisory-db",
+    "revision": "7720381ba9643c278c87f0a39c94c5e129d1522d"
+  }
+}

@@ -654,3 +654,37 @@ sources:
       Public-domain status verified from the NIST copyright and licensing page
       on 2026-11-25. Contamination risk: low; possible conceptual overlap with
       risk-management certification items.
+
+  rustsec_advisory_db_candidate:
+    title: RustSec advisory database (pinned, mixed per-record licenses)
+    kind: rustsec_advisories
+    license: Mixed-CC0-1.0-and-CC-BY-4.0
+    homepage: https://github.com/RustSec/advisory-db
+    url: https://codeload.github.com/RustSec/advisory-db/tar.gz/7720381ba9643c278c87f0a39c94c5e129d1522d
+    filename: rustsec-advisory-db-7720381.tar.gz
+    enabled: false
+    redistributable: false
+    revision: 7720381ba9643c278c87f0a39c94c5e129d1522d
+    license_url: https://github.com/RustSec/advisory-db/blob/7720381ba9643c278c87f0a39c94c5e129d1522d/LICENSE.txt
+    terms_url: https://github.com/RustSec/advisory-db/blob/7720381ba9643c278c87f0a39c94c5e129d1522d/MAINTAINERS_GUIDE.md
+    attribution_required: true
+    commercial_use: null
+    allowed_uses: [research]
+    redistribution_notes: >-
+      The repository declares CC0 1.0 by default and CC BY 4.0 for imported
+      GHSA material. Do not ingest or redistribute any record until its
+      provenance and attribution satisfy the pinned upstream terms.
+    unresolved:
+      - The maintainer guide and per-record license metadata do not establish provenance for every GHSA-associated record.
+      - Of 28 CC-BY-4.0 records, only one has a direct GHSA advisory URL in the documented url field; four point to GHSA only in references.
+      - Obtain source-owner or legal review of training, attribution, and model/data redistribution terms.
+      - Technical accuracy, privacy, withdrawal status, and content-risk screening are incomplete.
+    citation: >-
+      RustSec. RustSec Advisory Database, pinned repository revision
+      7720381ba9643c278c87f0a39c94c5e129d1522d. https://github.com/RustSec/advisory-db
+    notes: >-
+      The 629,670-byte codeload archive contains 1,597 advisories: 1,569 with
+      default CC0 metadata and 28 marked CC-BY-4.0. Count-only review also found
+      1,020 CC0 records with GHSA aliases, 26 withdrawn records, 111 fenced-code
+      records, and three shared CVE plus two shared GHSA identifiers with the
+      local Go v8 pilot. Keep blocked; do not ingest pending attribution review.
